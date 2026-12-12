@@ -1,0 +1,1386 @@
+I want you to build me an extremely advanced, interactive, intelligent medical history-taking website called "Notibra".
+
+I am a medical student, and I want to use this website during clinical rotations to help me take comprehensive histories from patients, avoid missing important questions, improve my clinical reasoning, and automatically generate a professionally structured history that I can present to my consultant.
+
+I want you to ACTUALLY BUILD THE COMPLETE FUNCTIONAL WEBSITE, not simply explain how to build it or create a visual mockup.
+
+Plan the architecture carefully, implement it in the selected private GitHub repository using Codex Cloud, and use multiple agents only if genuinely available and helpful under Section 0A. Prioritize clinical accuracy, functionality, usability, privacy, and exceptional design. Do not merely return code snippets in chat when you can edit the project directly.
+
+# 0. NON-NEGOTIABLE PRODUCT CONTRACT — READ BEFORE CODING
+
+You are the implementation agent for Notibra. Treat this entire document as the product requirements specification and acceptance contract, not as a request for a plan or a landing page. All of the detailed features and medical pathways in Sections 1–25 remain required product scope. Sections 26–35 specify how to implement them, how to verify them, and what to do when a feature cannot be safely delivered. If wording elsewhere appears to conflict with these requirements, the following rules take precedence.
+
+**The central product promise:** a medical student can select or type a complaint, record answers quickly, see clinically relevant follow-up questions appear as the history evolves, review gaps and concerning findings, and produce an accurate oral or written presentation from the facts actually recorded. This must work without an AI model, API key, paid service, internet connection after offline installation, or remote database.
+
+- AI is allowed to BUILD Notibra (you are Codex); AI must not be required or used to RUN Notibra. No chatbot, generative model, inference, embeddings, AI agent, or external language API at runtime. Do not quietly substitute a paid service or a remote backend.
+- Build a working application, not a product showcase. Every visible action must work or be clearly identified as unavailable; do not ship fake controls, hardcoded demo results, fabricated citations, or superficial duplicate question banks.
+- Treat medical content as an educational draft until independently reviewed by qualified clinicians. The application is a student history-taking and documentation aid, not an autonomous diagnostic, triage, or treatment system. It must not delay care or replace direct supervision. The initial release is for fictional practice. Do not claim that coding tests establish clinical validity or that the app is approved for real patient use.
+- Prioritize a fast 10–15-minute bedside workflow, with an English interface, natural Arabic patient questions (including Saudi conversational wording when appropriate), and a professional English presentation as the initial configurable defaults. All three language settings are independent.
+- Preserve all requested modules; if scope exceeds one session, deliver a functional vertical slice and continue through a persistent, explicitly tracked backlog. Do not remove difficult modules or call the whole product complete prematurely.
+- Use judgment to choose ordinary engineering defaults; document material decisions and blockers. Only request input if genuinely blocked by required access, approval, or a choice that cannot safely be reversed. Never modify unrelated user files or deploy a clinical application publicly without explicit approval.
+
+**Definition of a functioning core:** in a clean checkout, a documented command starts the app; an anonymous fictional encounter can proceed from complaint selection to conditional questioning, cross-symptom history, missing-question review, and a traceable consultant presentation; editing an earlier answer updates the active branches and the generated report; the English/Arabic interface works at phone and desktop widths; the core can run locally without network calls to any external service. This is a minimum milestone, not completion of the entire scope.
+
+# 0A. GPT-6.3 ASTRA, CODEX CLOUD, GITHUB AND SEVEN-DAY EXECUTION PROTOCOL
+
+This section is binding for development execution and takes precedence over conflicting execution, model-switching, local-development or publication wording elsewhere. It does not reduce any product requirement in Sections 1–35. I am using ChatGPT Plus and intend to select GPT-6.3 Astra with Extra High reasoning and Standard speed. The coding model builds Notibra; Notibra itself must have zero runtime AI dependencies.
+
+## Model allocation and usage
+
+- GPT-6.3 Astra, Extra High, Standard is my preferred primary model for architecture, implementation, clinical content authoring, integration, debugging and final audits. Use it throughout the roadmap unless I explicitly choose a different setting. The previous Astra-only architecture / Sol-only implementation split and mandatory 85/15 allocation no longer apply.
+- OpenAI describes approximately three times the included Standard-speed usage of GPT-6.2 Astra on Plus, not a guaranteed threefold task count or a comparison against every model. Do not assume unlimited usage, a fixed token budget, or that purchased credits are cheaper. Do not claim access to my remaining allowance without actual evidence.
+- For very small, independent changes, Astra High or Medium may be suggested as an optional economy measure. Sol is an optional fallback, not a required handoff. Never switch models or effort yourself unless an explicitly supported control and my authorization permit it. If Extra High is unavailable, report the actual available setting and ask only when the substitution is material. Never purchase credits, use an API key for paid inference, upgrade my plan, enable premium speed, or change billing settings without approval.
+- Extra High is a capability setting, not a reason to repeat analyses, inflate test suites or generate unnecessary prose. Prefer direct implementation, focused tests and concise handoffs. Do not trade away clinical accuracy, safety, accessibility or privacy for usage savings.
+
+## Cloud-only development and GitHub persistence
+
+1. Perform all development in an actual Codex Cloud task on an OpenAI-managed environment, not a regular ChatGPT conversation, a local desktop workspace, or a remotely controlled personal computer. A terminal or localhost server inside the cloud VM is allowed. Do not require me to install Node, Git, Docker, a CLI or any project dependencies on my computer. A prompt alone cannot change the execution mode; if this is not a cloud coding task, clearly report the blocker and do not substitute local development.
+2. The user-selected private GitHub repository is the authoritative durable source of truth. Inspect its remote, current branch, base commit, repository root, existing files and working tree status. Do not assume a repository name or choose another repo without authorization. If the repository is new, initialize the application in its root. If it contains previous Notibra work, inspect and reuse sound code; do not erase, reset, force-push or recreate it. Do not create a nested project.
+3. Store this exact revised specification as `Notibra_Master_Prompt_FINAL.txt` in the repository root and reference it from `AGENTS.md`. If a different or newer specification exists, compare it and resolve genuine conflicts before overwriting. Read the entire specification on the initial session; later read the relevant sections and persistent handoff, expanding review for cross-cutting changes.
+4. Use a reusable, private Codex Cloud environment associated with the intended GitHub repository. Treat each new cloud task as potentially isolated and its VM filesystem as temporary. At the start of every new task, verify that the selected base branch includes the latest intended merged checkpoint; do not rely on saved VM state, chat memory or the environment snapshot being current. Resume the same task for uncommitted work rather than starting a new task and assuming it follows.
+5. The default workflow is a milestone branch (for example `codex/m01-foundation`) from the latest intended base branch, normally `main`. Respect the actual branch/diff workflow exposed by Codex. Review the diff, exclude secrets, caches, dependencies, logs and patient information, run required checks, and commit coherent work with descriptive messages. I authorize saving Notibra development changes to milestone branches of the selected private repository and preparing/opening pull requests to the intended base branch where supported; respect tool approval prompts. Do not push directly to `main`, force-push, merge a pull request, change repository visibility, delete unrelated branches, or publish/deploy the website without my explicit approval. I will review and merge PRs. If pushing or opening a PR requires a UI action from me, give its exact available action and state that the checkpoint is not yet remote. Never claim that a branch, commit, push or PR exists unless verified. If checks fail, label the checkpoint partial, document failures and do not present it as merge-ready.
+6. At every checkpoint report the repo, base branch and commit, working branch, resulting commit (if created), remote push status, PR link (if actually created), and CI status (if observable). Verify remote persistence before telling me to start another task. If GitHub is unavailable, leave the diff and handoff intact in the current task and describe the exact recovery step. Never discard uncommitted work.
+7. Cloud execution is for software development only. The delivered app remains static, browser-local, offline-capable and free of remote patient processing. Use exclusively fictional data in the cloud VM, repository, PRs, screenshots, logs, CI, test fixtures and Codex chats. No patient data, clinical credentials, personal access tokens or secrets in prompts or source control. Use the authorized GitHub connection, least-privilege permissions and scoped network access for package installs and authoritative clinical sources.
+
+## Engineering workflow and efficiency
+
+- Prefer a compatible current Node LTS, React, strict TypeScript, Vite and Tailwind for an empty repo; retain a sound existing stack. Pin dependencies with a lockfile and record runtime requirements. Use one package manager. Provide deterministic install, dev, build, typecheck, lint, content validation, unit/integration and browser test commands. Use reproducible clean installs when a lockfile exists.
+- Establish lightweight GitHub Actions CI for pushes/PRs to run relevant install, typecheck, lint, content validation, tests and build; include browser smoke tests when feasible within included free limits. No AI review action, external paid service, deployment workflow or unnecessary secrets. Verify actual CI results rather than equating local-in-VM tests with remote CI. Keep expensive browser jobs focused and avoid redundant runs.
+- Use Codex Cloud browser/desktop or private HTTP preview if supported, or Playwright in the cloud VM. Report only actual preview links/ports and verified screenshots. Never expose the development server publicly. Do not claim a preview is permanent hosting. Record any unrun checks, blocked network hosts or unavailable browser tools. Internet access used to build the app must never become a runtime patient-data dependency.
+- Work from focused tickets with clear acceptance criteria, prerequisites and relevant specification sections. Make incremental vertical slices; do not repeatedly rebuild functioning architecture, reread the whole spec for minor tasks, or regenerate already checked content. Run focused tests during work and wider regression checks at milestones. Fix defects at their root and preserve evidence of actual results.
+- Use one agent by default. Up to two concurrent subagents may help for genuinely independent work such as UI implementation, clinical source checking, or an independent code review, if supported. Define file ownership and shared schemas; integrate and test the results. Do not claim agents ran if they did not, or assume their model/effort is selectable. Avoid redundant reviews and parallel tasks that modify the same files.
+- Continue implementing within the agreed milestone rather than stopping after a plan, routine decision or architecture sketch. At a passing checkpoint, preserve changes and hand off; continue another closely related milestone only if requested or within the explicitly agreed task scope. Do not force a model switch. If blocked, continue safe independent work and leave a truthful, recoverable checkpoint. Never fabricate clinical sources, test results, counts or clinician approval.
+
+## Persistent handover and task tracking
+
+In addition to Section 26 documentation, maintain `docs/TASKS.md`, `docs/HANDOVER.md` and `docs/CLOUD.md`. TASKS records stable IDs, priority, dependencies, relevant specification sections, acceptance criteria, engineering status, separate clinical review status and test evidence. HANDOVER records actual changes, base/working branch, relevant commit or checkpoint identifier (do not attempt to record a self-referential commit hash), actual checks and failures, known limitations, next milestone, recommended model/effort and an exact copyable continuation prompt. CLOUD records repository workflow, environment setup requirements, runtime versions, install/start/test scripts, required network access, private preview procedure, CI, PR/merge process and recovery steps. Never store credentials, patient information or sensitive environment values in any documentation. Keep the files current, concise and committed with the code. The final session response records the actual final commit and PR status separately. A later session must be able to resume without the original chat transcript.
+
+## First milestone — M01: runnable foundation and chest-pain vertical slice
+
+Start implementing immediately after cloud/repository preflight. For a new repository, establish the architecture, dependency lockfile, typed encounter/fact/question/rule schemas and a deterministic engine with tri-state predicates, scoped facts, explicit answer states, dependency invalidation and report provenance. Build a responsive working workspace with independent interface, patient-question and presentation language settings, starter English/Arabic support, fictional encounter flow and visible practice-only labeling. Implement a substantive first chest-pain pathway with priority-based questioning, exertional follow-ups, warning behavior, missing-information review, and an evidence-linked generated presentation. Include the general-history and cross-complaint foundations required for the next milestone. If sound existing implementation is present, verify it against these criteria, fix gaps, and avoid recreating completed work.
+
+Acceptance: demonstrate with fictional data that a complaint can be selected and answered; exertional branches appear; changing the parent answer preserves but deactivates stale descendants; explicitly denied and unasked facts stay distinct; active warnings and documentation update from the same facts; missing questions remain visible; the report contains no invented facts and supports traceability; English/Arabic UI works at phone and desktop widths. Run relevant unit, integration and browser tests, typecheck, lint, content validation and production build when available. Check network/storage behavior for the implemented slice. Document actual source checking and unreviewed clinical content separately from engineering tests. Provide a runnable build, documentation and a GitHub milestone checkpoint. Do not call this complete clinical software.
+
+M01 is the initial task boundary. Do not stop early merely because architectural planning is complete, but do not try to implement all 35 sections in one uncontrolled task. Finish and preserve this coherent slice, then provide the exact next task for GPT-6.3 Astra Extra High, Standard. If prerequisites or usage prevent completion, leave the most useful runnable state possible, with specific unfinished acceptance criteria and a recoverable GitHub checkpoint. Further milestones are mandatory scope, not optional replacements for the full specification.
+
+## Seven-day target (priorities, not deadlines or a completion guarantee)
+
+Use GPT-6.3 Astra Extra High at Standard speed for substantive milestones unless I select otherwise. The day labels guide sequencing, not scheduled promises or automatic background work.
+
+- Day 1 / M01: cloud foundation, deterministic engine, chest-pain vertical slice and GitHub checkpoint.
+- Day 2 / M02: robust shared and scoped facts, multi-complaint orchestration, dependency handling, general history, completeness and warnings; extend the initial vertical slice with dyspnea, cough/fever, abdominal pain and headache as feasible.
+- Day 3 / M03: detailed, source-checked symptom pathway batches across high-priority internal medicine complaints; use schema-driven content and meaningful regression fixtures.
+- Day 4 / M04: all required traceable presentation formats, manual edits, timeline, print, PDF and DOCX exports.
+- Day 5 / M05: comprehensive general history, review of systems, chronic-condition modules, appropriate calculators and specialty foundations.
+- Day 6 / M06: bilingual clinical content and UI, mobile/RTL accessibility, offline PWA, body map, quality-of-life, educational modes and remaining prioritized integrations.
+- Day 7 / M07: integrated regression, content, privacy, security, accessibility and performance audits; fix critical defects and produce a truthful fictional-practice release candidate, coverage report and remaining roadmap.
+
+Aim for a polished fictional-practice release within a week if feasible, with 20–30 substantive pathways as an aspiration, not a quota. Continue with additional milestones after M07 until all Sections 1–35 are satisfied or explicit limitations are agreed. Preserve the 100+ pathway and 2,000+ clinically useful question ambitions; do not inflate counts, omit difficult features, or call the product complete because a week has elapsed. Independent qualified clinical, institutional and privacy review remains a separate release gate before real patient use. No coding model or automated test can provide that approval.
+
+# 1. CORE CONCEPT
+
+The website should act like an experienced clinical tutor sitting beside me while I take a patient's history.
+
+It should dynamically adapt to everything I enter.
+
+For example, if a patient presents with chest pain, the website should immediately generate relevant questions about the pain, associated symptoms, cardiovascular risk factors, relevant medical history, important differential diagnoses, and potentially serious features that require assessment.
+
+If I then enter that the pain occurs during exertion, the website should adapt again and suggest more specific follow-up questions.
+
+Every answer should influence what I am asked next whenever clinically appropriate.
+
+I do not want a static questionnaire with hundreds of irrelevant questions. I want an intelligent, branching, context-aware clinical history-taking system.
+
+# 2. GENERAL PATIENT INFORMATION
+
+Start each new encounter with an organized patient information section containing:
+
+- Anonymous patient identifier
+- Age
+- Sex
+- Occupation
+- Marital status
+- Nationality, when clinically relevant
+- Residence and relevant living conditions
+- Date of encounter
+- Source of history
+- Reliability of history
+- Reason for admission or consultation
+- Department or specialty
+- Emergency, outpatient, or inpatient setting
+
+Use this information to personalize subsequent questions.
+
+For example, age, relevant anatomy, pregnancy status, occupation, and existing medical conditions should influence which questions appear.
+
+# 3. INTELLIGENT CHIEF COMPLAINT SYSTEM
+
+Allow me to enter the chief complaint using:
+
+- Free-text input
+- Searchable symptom database
+- Suggested common complaints
+- Multiple simultaneous complaints
+- Natural-language descriptions
+- Symptom selection by body system
+
+The website should recognize medical terminology, common patient expressions, abbreviations, and synonyms.
+
+For example:
+
+- SOB → Shortness of breath
+- Difficulty breathing → Dyspnea
+- Throwing up → Vomiting
+- Black stool → Possible melena requiring clarification
+- Heart racing → Palpitations
+
+It should recognize uncertainty and ask for clarification instead of automatically assuming a diagnosis.
+
+Allow me to specify the duration of each complaint and arrange complaints chronologically.
+
+Support multiple symptoms simultaneously and identify relevant connections between them without presenting assumptions as established facts.
+
+# 4. ADVANCED DYNAMIC HISTORY OF PRESENTING ILLNESS
+
+This is the MOST IMPORTANT feature of the entire website.
+
+Build a comprehensive branching question engine.
+
+Each symptom should have its own detailed clinical interview pathway, including relevant follow-up questions, associated symptoms, important negatives, risk factors, red flags, and differential-oriented questions.
+
+## Example — Pain
+
+If I select any type of pain, automatically introduce an expanded SOCRATES and OPQRST assessment.
+
+Ask about:
+
+- Exact location
+- Onset
+- Sudden or gradual onset
+- Circumstances at onset
+- Activity at onset
+- Character
+- Radiation
+- Severity from 0–10
+- Maximum severity
+- Current severity
+- Duration
+- Frequency
+- Progression
+- Constant or intermittent nature
+- Duration of individual episodes
+- Timing throughout the day
+- Aggravating factors
+- Relieving factors
+- Positional changes
+- Relationship to meals
+- Relationship to exertion
+- Relationship to breathing
+- Associated symptoms
+- Previous similar episodes
+- Previous investigations
+- Previous treatments
+- Response to treatment
+- Effect on daily activities
+- Effect on sleep
+- Impact on quality of life
+
+Only display questions that are relevant to the specific clinical context.
+
+Provide selectable pain descriptions such as:
+
+- Sharp
+- Dull
+- Burning
+- Crushing
+- Squeezing
+- Stabbing
+- Colicky
+- Throbbing
+- Tearing
+- Electric shock-like
+- Aching
+- Pressure-like
+- Other
+
+Allow multiple selections and custom descriptions.
+
+Include an interactive anatomical body map where I can select the location of pain and indicate radiation using arrows or additional selected areas.
+
+## Example — Chest Pain
+
+When chest pain is selected, introduce relevant questions covering:
+
+- Exertional relationship
+- Relief with rest
+- Radiation
+- Pleuritic features
+- Positional features
+- Reproducibility
+- Associated dyspnea
+- Diaphoresis
+- Nausea and vomiting
+- Palpitations
+- Syncope
+- Cough
+- Hemoptysis
+- Fever
+- Recent immobilization
+- Recent surgery
+- Previous thromboembolic disease
+- Cardiovascular risk factors
+- Relevant family history
+- Relevant gastrointestinal symptoms
+- Other clinically appropriate features
+
+The system should then branch further based on each answer.
+
+For example, if I select that the patient experiences exertional chest discomfort, suggest questions about exercise tolerance, walking distance, climbing stairs, changes in symptom threshold, duration of episodes, and relief with rest.
+
+## Example — Shortness of Breath
+
+Generate a dedicated assessment covering:
+
+- Onset and progression
+- At rest or during exertion
+- Baseline exercise tolerance
+- Current exercise tolerance
+- Orthopnea
+- Number of pillows
+- Paroxysmal nocturnal dyspnea
+- Wheezing
+- Cough
+- Sputum
+- Hemoptysis
+- Chest discomfort
+- Lower limb swelling
+- Relevant respiratory and cardiac history
+- Environmental and occupational exposure
+- Smoking history
+- Thromboembolic risk factors
+- Relevant functional classifications
+
+## Example — Headache
+
+Generate appropriate questions about:
+
+- Location and distribution
+- Onset
+- Time to maximum intensity
+- Severity
+- Character
+- Previous episodes
+- Change from previous headaches
+- Aura
+- Photophobia
+- Phonophobia
+- Nausea and vomiting
+- Visual symptoms
+- Neurological symptoms
+- Fever
+- Neck stiffness
+- Trauma
+- Positional relationship
+- Relevant medication history
+- Relevant systemic conditions
+- Clinically important warning features
+
+These are only examples. I expect the same level of depth across the entire symptom database.
+
+# 5. COMPREHENSIVE SYMPTOM DATABASE
+
+Include extensive pathways for all major medical systems.
+
+## Cardiovascular
+
+- Chest pain
+- Palpitations
+- Syncope
+- Dyspnea
+- Orthopnea
+- Peripheral edema
+- Claudication
+- Cyanosis
+- Reduced exercise tolerance
+
+## Respiratory
+
+- Cough
+- Sputum production
+- Hemoptysis
+- Wheezing
+- Dyspnea
+- Pleuritic pain
+- Snoring
+- Sleep-related breathing complaints
+
+## Gastrointestinal
+
+- Abdominal pain with location-specific pathways
+- Nausea
+- Vomiting
+- Hematemesis
+- Melena
+- Rectal bleeding
+- Diarrhea
+- Constipation
+- Dysphagia
+- Odynophagia
+- Heartburn
+- Jaundice
+- Abdominal distension
+- Changes in bowel habits
+
+## Neurology
+
+- Headache
+- Dizziness
+- Vertigo
+- Seizures
+- Loss of consciousness
+- Weakness
+- Numbness
+- Tremor
+- Gait disturbances
+- Memory impairment
+- Speech disturbances
+- Visual disturbances
+- Altered mental status
+
+## Renal and Genitourinary
+
+- Dysuria
+- Hematuria
+- Frequency
+- Urgency
+- Nocturia
+- Urinary retention
+- Incontinence
+- Flank pain
+- Reduced urine output
+- Polyuria
+- Frothy urine
+
+## Endocrinology
+
+- Weight gain
+- Weight loss
+- Heat intolerance
+- Cold intolerance
+- Excessive thirst
+- Excessive urination
+- Increased appetite
+- Fatigue
+- Neck swelling
+- Sweating
+- Menstrual disturbances
+
+## Musculoskeletal and Rheumatology
+
+- Joint pain
+- Joint swelling
+- Morning stiffness
+- Back pain
+- Muscle weakness
+- Muscle pain
+- Restricted movement
+- Skin manifestations
+- Raynaud phenomenon
+- Oral ulcers
+
+## Hematology and Oncology
+
+- Easy bruising
+- Bleeding
+- Fatigue
+- Pallor
+- Lymphadenopathy
+- Night sweats
+- Unintentional weight loss
+- Recurrent infections
+
+## Infectious Diseases
+
+- Fever
+- Chills
+- Rigors
+- Travel history
+- Exposure history
+- Contact history
+- Relevant vaccination history
+- Animal exposure
+- Food and water exposure
+
+## Psychiatry
+
+- Depression
+- Anxiety
+- Panic attacks
+- Hallucinations
+- Delusions
+- Mania
+- Sleep disturbances
+- Substance use
+- Changes in behavior
+- Self-harm and suicide risk assessment
+- Functional impairment
+
+## Additional Specialties
+
+Include dedicated pathways for:
+
+- General surgery
+- Emergency medicine
+- Pediatrics
+- Obstetrics
+- Gynecology
+- Dermatology
+- ENT
+- Ophthalmology
+- Orthopedics
+- Geriatrics
+
+Do not restrict the website to the examples I provided. Expand the database using reliable medical references.
+
+# 6. INTELLIGENT FOLLOW-UP QUESTIONS
+
+Each question should support appropriate answer types:
+
+- Yes
+- No
+- Unknown
+- Not asked
+- Patient unsure
+- Patient declined
+- Not applicable
+- Multiple-choice options
+- Numerical input
+- Date and duration input
+- Free-text answer
+- Sliders
+- Interactive anatomical selection
+
+Whenever I select an answer, immediately reveal clinically relevant follow-up questions.
+
+For example:
+
+Cough → Productive → Sputum assessment
+
+Then ask about:
+
+- Color
+- Amount
+- Consistency
+- Odor
+- Blood
+- Timing
+- Changes over time
+
+Another example:
+
+Smoking → Current smoker → Cigarettes per day → Duration → Automatically calculate pack-years.
+
+Another example:
+
+Diabetes → Type → Duration → Treatment → Adherence → Glucose monitoring → Recent HbA1c if known → Complications → Previous admissions.
+
+Another example:
+
+Loss of consciousness → Events before, during and after the episode → Witness account → Recovery → Associated features → Previous episodes.
+
+The branching should continue as deeply as clinically appropriate.
+
+Avoid asking the same question multiple times if the answer is already available elsewhere.
+
+If I change a previous answer, update all dependent questions, calculations, suggestions, and generated summaries automatically. Preserve previous answers for review but exclude contradictory or irrelevant information from the active report until resolved.
+
+# 7. CLINICAL REASONING ASSISTANT
+
+Include an optional intelligent clinical reasoning sidebar that updates in real time.
+
+It should contain:
+
+## Possible Differential Diagnoses
+
+Organize possibilities into:
+
+- Common possibilities
+- Important alternative possibilities
+- Serious conditions that must be considered
+
+For each possibility, display:
+
+- Findings that support it
+- Findings that make it less likely
+- Important unanswered questions
+- Features that help distinguish it from other possibilities
+
+Do not generate unsupported probability percentages or present a differential diagnosis as confirmed.
+
+## Suggested Next Best Questions
+
+Continuously recommend the next most useful questions based on the history collected so far.
+
+Prioritize questions that could:
+
+- Identify potentially serious conditions
+- Clarify the presenting complaint
+- Distinguish competing diagnoses
+- Identify relevant risk factors
+- Complete missing important information
+
+Allow me to click a suggestion to immediately answer it.
+
+## Why Am I Asking This?
+
+Place a small information icon beside important questions.
+
+When clicked, explain:
+
+- Why this question matters
+- What a positive answer might suggest
+- What a negative answer might suggest
+- Which conditions it helps differentiate
+- Common clinical examination or OSCE teaching points
+
+Make this an educational feature that can be turned on or off.
+
+# 8. RED FLAGS AND PATIENT SAFETY
+
+Build a dedicated warning system based on verified clinical sources, with explicit rule-level review status. Do not label the system clinically validated until it has undergone actual qualified clinical review and appropriate validation. Unreviewed content is restricted to fictional practice.
+
+If a concerning combination of symptoms is identified, display a clear alert explaining:
+
+- Which reported findings triggered the alert
+- Why they may be concerning
+- Which important information remains missing
+- When immediate escalation to a supervising clinician or emergency team is appropriate
+
+Do not wait until the entire history is completed before displaying urgent warnings.
+
+Never falsely reassure the user because a questionnaire is incomplete.
+
+Never imply that completing the website excludes serious disease.
+
+This is a clinical education and documentation assistant for a medical student. It must not function as an autonomous diagnostic or treatment system.
+
+# 9. COMPLETE MEDICAL HISTORY
+
+After the history of presenting illness, include all standard sections of a comprehensive medical history.
+
+## Past Medical History
+
+For each condition, dynamically ask about:
+
+- Date of diagnosis
+- Duration
+- Current control
+- Relevant investigations
+- Treatment
+- Adherence
+- Complications
+- Hospitalizations
+- Follow-up
+
+Provide condition-specific follow-up pathways for common chronic diseases.
+
+## Past Surgical History
+
+- Procedure
+- Indication
+- Date
+- Complications
+- Anesthesia-related problems
+- Recovery
+- Relevant admissions
+
+## Medication History
+
+- Medication name
+- Dose
+- Frequency
+- Route
+- Indication
+- Duration
+- Adherence
+- Side effects
+- Recent changes
+- Over-the-counter medications
+- Supplements
+- Herbal medications
+
+## Allergy History
+
+- Allergen
+- Type of reaction
+- Severity
+- Timing
+- Previous treatment
+- Differentiate reported allergy from intolerance
+
+## Family History
+
+- Relevant diseases
+- Relationship
+- Age at diagnosis
+- Cause and age of death where relevant
+- Hereditary conditions
+- Consanguinity where clinically relevant
+- Similar symptoms in relatives
+
+Include an optional interactive family tree.
+
+## Social History
+
+- Occupation
+- Living situation
+- Smoking and vaping
+- Alcohol
+- Recreational substances
+- Diet
+- Exercise
+- Sleep
+- Functional independence
+- Travel
+- Pets
+- Occupational exposure
+- Social support
+- Relevant sexual history
+- Financial or practical barriers to care
+
+## Additional Relevant Histories
+
+Automatically introduce the appropriate sections when relevant:
+
+- Menstrual history
+- Obstetric history
+- Gynecological history
+- Contraception
+- Sexual history
+- Birth history
+- Developmental milestones
+- Feeding history
+- Immunization history
+- Psychiatric history
+- Functional assessment
+- Cognitive history
+
+Include respectful, nonjudgmental wording and suggested ways to ask sensitive questions.
+
+## ICE
+
+Include the patient's:
+
+- Ideas
+- Concerns
+- Expectations
+
+Also assess the effect of illness on the patient's daily life.
+
+# 10. SMART REVIEW OF SYSTEMS
+
+Create an interactive review of systems organized by body system.
+
+Automatically mark questions already answered during the history of presenting illness.
+
+Prioritize clinically relevant systems while allowing a comprehensive review.
+
+Clearly distinguish:
+
+- Positive findings
+- Explicitly denied symptoms
+- Unknown information
+- Questions not yet asked
+- Not applicable questions
+
+Never automatically convert an unanswered question into a negative finding.
+
+Allow me to quickly document multiple explicitly confirmed negative findings while maintaining accuracy.
+
+# 11. INTERACTIVE CLINICAL TIMELINE
+
+Automatically generate a visual timeline of the patient's illness.
+
+For example:
+
+- Five years ago — Diagnosed with hypertension
+- Two weeks ago — Developed cough
+- Five days ago — Developed fever
+- Yesterday — Developed shortness of breath
+- Today — Presented to the emergency department
+
+Allow me to edit dates, reorder events, add approximate durations, and connect related symptoms.
+
+Detect contradictory dates or impossible timelines and ask me to clarify them.
+
+# 12. HISTORY COMPLETENESS AND QUALITY CHECKER
+
+Display a live completion indicator based on clinically relevant questions.
+
+Include separate indicators for:
+
+- Chief complaint
+- History of presenting illness
+- Associated symptoms
+- Important negatives
+- Red flag assessment
+- Past medical history
+- Medication history
+- Allergies
+- Family history
+- Social history
+- Review of systems
+
+Before generating the final presentation, provide a smart checklist containing:
+
+- Important questions I forgot to ask
+- Missing symptom characteristics
+- Missing relevant risk factors
+- Unassessed warning features
+- Contradictory answers
+- Vague answers requiring clarification
+- Missing medication details
+- Missing relevant negative findings
+
+Prioritize them as:
+
+- Critical
+- Important
+- Optional
+
+Allow me to click any missing item and answer it immediately without losing my position.
+
+The completion indicator should represent documentation coverage only, never diagnostic certainty or patient safety.
+
+# 13. AUTOMATIC CONSULTANT PRESENTATION GENERATOR
+
+This is another essential feature.
+
+Once I finish taking the history, automatically generate a polished, professional medical history using proper English medical terminology, logical chronology, and natural sentences.
+
+The output should sound like a well-prepared senior medical student presenting to a consultant.
+
+It should not sound robotic, repetitive, or like a copied questionnaire.
+
+Provide multiple presentation formats.
+
+## A. Brief Case Presentation
+
+A concise 30–60 second oral presentation emphasizing the most relevant clinical findings.
+
+## B. Standard Consultant Presentation
+
+A structured 2–3 minute presentation suitable for ward rounds.
+
+## C. Comprehensive Long Case
+
+A detailed presentation suitable for clinical examinations and long-case discussions.
+
+## D. Written Clerking Note
+
+A professionally formatted medical history containing:
+
+- Patient identification
+- Chief complaint
+- History of presenting illness
+- Relevant positive and negative findings
+- Past medical history
+- Past surgical history
+- Medication history
+- Allergy history
+- Family history
+- Social history
+- Review of systems
+- Clinical summary
+
+## E. One-Liner
+
+A single concise clinical sentence summarizing the patient and the presenting problem.
+
+## F. Problem List
+
+Organize the patient's documented problems in order of clinical relevance.
+
+## G. Clinical Reasoning Summary
+
+Separately summarize possible differential diagnoses, supporting evidence, conflicting evidence, and missing information.
+
+## Example of the desired writing style
+
+"This is a 56-year-old man with a background of type 2 diabetes mellitus and hypertension who presented with a three-day history of intermittent central chest discomfort. He describes the pain as pressure-like, radiating to his left arm, precipitated by exertion and relieved by rest. It is associated with diaphoresis and nausea. He denies fever, cough, and hemoptysis."
+
+Only include findings that the user explicitly documented.
+
+NEVER invent patient information.
+
+NEVER generate negative findings from unanswered questions.
+
+NEVER invent physical examination findings, vital signs, investigations, diagnoses, or management.
+
+If important information is missing, display it separately as information requiring clarification.
+
+Allow me to:
+
+- Edit the generated presentation
+- Regenerate individual sections
+- Make the presentation shorter or more detailed
+- Convert patient expressions into medical terminology
+- Switch between paragraphs and bullet points
+- Copy the entire presentation
+- Copy individual sections
+- Export to PDF
+- Export to Word
+- Print a clean version
+
+Every generated clinical statement should be traceable to the original documented answers.
+
+# 14. CONSULTANT PREPARATION MODE
+
+After finishing the history, include a section called "Prepare for Your Consultant".
+
+Generate relevant educational questions that a consultant might ask me about this particular case.
+
+For example:
+
+- What are your differential diagnoses?
+- Why did you ask about this symptom?
+- Which findings support each possibility?
+- Which serious diagnoses must be considered?
+- What important history questions are missing?
+- What would you look for on physical examination?
+- What investigations might be considered and why?
+- What findings would change your clinical reasoning?
+- How would you summarize this patient in one sentence?
+
+Allow me to reveal suggested educational answers individually.
+
+Provide explanations and reliable references for clinical teaching points.
+
+Keep educational content clearly separated from actual patient documentation.
+
+# 15. MEDICAL CALCULATORS
+
+Integrate relevant calculators when appropriate, including:
+
+- BMI
+- Smoking pack-years
+- Estimated alcohol consumption
+- Obstetric history notation
+- Estimated gestational age
+- Relevant validated clinical scores only where appropriate to the intended population, clinical setting and available inputs
+- Functional classifications
+
+Use verified formulas, correct units, applicability criteria, and appropriate references.
+
+Do not calculate a score when essential information is missing.
+
+Show the calculation breakdown, limitations, and required inputs.
+
+# 16. ARABIC AND ENGLISH SUPPORT
+
+I want the website to support both Arabic and English completely.
+
+Include three independent language settings:
+
+1. Website interface language.
+2. Language used to ask the patient questions.
+3. Language of the final medical presentation.
+
+For example, I should be able to use an English interface, ask the patient questions in Arabic, and generate a professional English medical history.
+
+For each clinical question, provide:
+
+- Professional medical English
+- Simple patient-friendly English
+- Natural patient-friendly Arabic
+- Optional Saudi conversational Arabic
+
+For example:
+
+Medical terminology:
+"Does the pain radiate?"
+
+Patient-friendly English:
+"Does the pain spread anywhere else?"
+
+Arabic:
+"هل الألم ينتقل إلى مكان آخر؟"
+
+Saudi conversational Arabic:
+"الألم يبقى في نفس المكان ولا يروح لمكان ثاني؟"
+
+Use proper right-to-left layouts for Arabic.
+
+Avoid awkward literal translations.
+
+Include an optional bilingual view that displays the English question and Arabic wording simultaneously.
+
+# 17. DIFFERENT WORKING MODES
+
+Include the following modes:
+
+## Guided Mode
+
+For medical students who want comprehensive, step-by-step assistance, explanations, and suggestions.
+
+## Fast Ward Mode
+
+For busy clinical rotations, with minimal typing, large selectable buttons, rapid documentation, and only essential follow-up questions.
+
+## Comprehensive Mode
+
+For long cases, examinations, and detailed clerking.
+
+## OSCE Practice Mode
+
+Allow me to practice history taking using fictional simulated patients.
+
+The simulated patient should reveal information only when asked appropriately. Implement this with fictional scripted case facts, accepted question IDs and curated paraphrase matching. Do not use an LLM, reveal hidden case facts prematurely, or pretend to understand unrestricted conversation.
+
+Afterward, provide:
+
+- Missed questions
+- Communication feedback
+- Relevant positive and negative findings
+- Clinical reasoning feedback
+- Suggested improvements
+- A model presentation
+
+## Free Documentation Mode
+
+Allow me to type an unstructured history and have the website help organize it into the appropriate sections, identify missing details, and suggest follow-up questions. Implement this using deterministic terminology matching, section recognition, explicit candidate extraction and user confirmation; see the no-AI implementation contract below. Preserve the original text and never silently infer uncertain facts.
+
+# 18. USER INTERFACE AND DESIGN
+
+I want an exceptionally polished, premium, modern medical application.
+
+The website should look like a professionally designed clinical productivity platform.
+
+Do not create a generic AI-generated dashboard, a marketing landing page, or an ordinary online form.
+
+### Visual style
+
+- Clean white and soft off-white backgrounds
+- Deep navy typography
+- Teal and emerald accents
+- Subtle borders and shadows
+- Elegant modern typography
+- Excellent spacing and visual hierarchy
+- Consistent professional medical icons
+- Smooth, subtle animations
+- Beautiful dark mode
+- Accessible color contrast
+- Minimal visual clutter
+- No unnecessary gradients or excessive decorative elements
+
+### Desktop layout
+
+Use a three-panel workspace.
+
+Left sidebar:
+
+- Patient overview
+- History sections
+- Completion indicators
+- Navigation
+- Saved encounters
+- Settings
+
+Center workspace:
+
+- Current history section
+- Interactive questions
+- Answer options
+- Dynamic follow-up questions
+- Clinical timeline
+- Navigation controls
+
+Right sidebar:
+
+- Suggested next questions
+- Important missing information
+- Red flags
+- Differential considerations
+- Live case summary
+- Clinical teaching points
+
+Allow both sidebars to collapse.
+
+### Mobile layout
+
+Mobile usability is extremely important because I will frequently use this website while standing beside a patient.
+
+Design specifically for one-handed use.
+
+Include:
+
+- Large touch-friendly controls
+- Sticky navigation
+- Bottom navigation bar
+- Minimal keyboard usage
+- Expandable question cards
+- Swipe-friendly interactions
+- Fast answer selection
+- Easy access to the generated summary
+- Collapsible clinical suggestions
+- No horizontal scrolling
+
+The application should work beautifully on phones, tablets, laptops, and desktops.
+
+# 19. ADVANCED QUALITY-OF-LIFE FEATURES
+
+Include:
+
+- Undo and redo
+- Search across all questions
+- Keyboard shortcuts
+- Favorite questions
+- Custom history templates
+- Custom symptom pathways
+- Pin important findings
+- Flag questions to ask later
+- Duplicate fictional practice cases
+- Multiple active encounters
+- Live presentation preview
+- Adjustable text size
+- Focus mode
+- Dark mode
+- Quick medical abbreviation expansion
+- Automatic unit conversion
+- Custom section ordering
+- Optional encounter timer
+- Optional autosave with appropriate privacy protections
+- Clear all patient data
+- Import and export anonymized encounters
+- Offline functionality wherever technically possible
+
+# 20. PATIENT PRIVACY AND SECURITY
+
+This website is intended for use in a clinical environment, so privacy is extremely important.
+
+Build it with a privacy-first architecture.
+
+- Default to anonymous patient encounters.
+- Avoid collecting names, national identification numbers, hospital numbers, phone numbers, or unnecessary identifying information.
+- Keep patient information in temporary memory by default.
+- Do not send patient information to any external service in this project, including AI services. No remote patient-data processing is in scope, even if a user clicks consent.
+- Do not store sensitive information in unencrypted browser storage.
+- Do not include advertising, third-party tracking, or analytics that collect patient information.
+- Provide an immediate clear-session button.
+- Include an optional automatic inactivity lock.
+- Require explicit action before saving or exporting sensitive information.
+- Use fictional information for demonstrations and all development, testing, screenshots, logs, and source-controlled examples. Start in fictional practice mode; real clinical use requires independent review and approval, as specified in the implementation contract.
+- Make it clear when information is being processed locally or remotely.
+
+Do not claim regulatory compliance without proper verification.
+
+The application must be usable without entering real patient identifiers and should be reviewed against applicable hospital and university policies before real clinical use.
+
+# 21. INTELLIGENCE AND TECHNICAL ARCHITECTURE
+
+Build the website using a modular and scalable architecture.
+
+Use React, TypeScript, Tailwind CSS, and appropriate supporting libraries if compatible with the environment.
+
+Create a structured medical knowledge database rather than hardcoding every question directly inside interface components.
+
+Each question should support properties such as:
+
+- Unique ID
+- Medical system
+- Relevant symptoms
+- Question text
+- Patient-friendly wording
+- Arabic translation
+- Answer type
+- Available answers
+- Conditional visibility
+- Parent questions
+- Follow-up questions
+- Clinical relevance
+- Priority
+- Associated warning features
+- Relevant differential considerations
+- Educational explanation
+- Medical references
+- Documentation template
+
+Build a deterministic clinical rules engine that can function without requiring an expensive AI subscription.
+
+The core website must remain functional without an external AI API.
+
+Use rule-based branching, structured symptom databases, and intelligent documentation templates as the foundation.
+
+Do NOT implement or connect an AI agent, LLM, AI API, inference service, embedding service, or local model in this project. Natural-language recognition, free-text extraction, presentation wording, educational explanations and question suggestions must be implemented with deterministic dictionaries, reviewed structured content and templates, with explicit human confirmation where needed. Preserve clean interfaces so an optional AI module could be developed in a separate future project only if I explicitly request it and the clinical environment permits it. Do not add an AI settings screen, unused API keys, SDKs, model downloads or network calls. Never expose secrets in frontend code or pretend that an unimplemented feature works.
+
+Keep clinical logic separate from visual components so that additional symptoms and specialties can easily be added in the future.
+
+# 22. MEDICAL ACCURACY
+
+Use established clinical history-taking frameworks and reputable, current medical references.
+
+Where appropriate, consult sources such as:
+
+- NICE
+- WHO
+- BMJ Best Practice
+- MSD Manual Professional
+- Relevant professional medical societies
+- Established clinical examination and history-taking textbooks
+
+Verify clinical warning features, scoring systems, calculations, and educational explanations.
+
+Include a references section and, wherever possible, provide references at the individual clinical rule level.
+
+Do not fabricate references or present unverified clinical logic as validated.
+
+Clearly distinguish between:
+
+- Patient-reported information
+- Calculated information
+- Clinical interpretation
+- Educational suggestions
+- Missing information
+
+# 23. TESTING REQUIREMENTS
+
+Before considering the website complete, test it using multiple fictional clinical scenarios, including:
+
+1. A middle-aged patient with exertional chest pain.
+2. A patient with fever, productive cough, and shortness of breath.
+3. A young patient with acute abdominal pain.
+4. A patient with a sudden severe headache.
+5. A patient with chronic diarrhea and weight loss.
+6. A patient with polyuria and polydipsia.
+7. A patient with multiple painful joints and morning stiffness.
+8. A patient presenting with depressive symptoms.
+9. A child presenting with fever.
+10. A patient presenting with multiple simultaneous complaints.
+
+Verify that:
+
+- Relevant follow-up questions appear.
+- Irrelevant questions remain hidden.
+- Previously answered questions are not unnecessarily repeated.
+- Changing an answer updates dependent questions.
+- Missing information is identified correctly.
+- Important warning features are displayed appropriately.
+- The generated history contains no invented information.
+- Arabic and English modes work correctly.
+- Exporting functions work.
+- Mobile layouts are usable.
+- All visible buttons perform their stated functions.
+
+# 24. IMPLEMENTATION PRIORITIES
+
+If the project is too large to implement in a single generation, work through it in phases while maintaining a functional application throughout.
+
+Prioritize:
+
+1. The dynamic clinical questioning engine.
+2. Accurate structured patient documentation.
+3. Automatic consultant presentation generation.
+4. Intelligent missing-question detection.
+5. Clinical warning features.
+6. Comprehensive symptom-specific pathways.
+7. Bilingual Arabic and English support.
+8. Exceptional mobile usability.
+9. Clinical reasoning and educational features.
+10. Advanced customization and practice modes.
+
+Do not sacrifice the core functionality for decorative design.
+
+Do not create buttons that do nothing.
+
+Do not fill the database with superficial placeholder questions.
+
+Do not implement only chest pain and leave every other symptom with a generic questionnaire.
+
+Do not present incomplete or unverified features as finished.
+
+If you encounter limitations, clearly explain what is implemented and continue developing everything that is technically possible.
+
+# 25. FINAL INSTRUCTIONS
+
+Think like a combination of:
+
+- An experienced internal medicine consultant
+- A clinical examination instructor
+- A medical education specialist
+- A senior full-stack software engineer
+- A professional healthcare UX designer
+
+The final product should help me become better at taking histories, teach me why particular questions matter, reduce the likelihood of forgetting important information, and allow me to confidently present organized cases to my consultants.
+
+Imagine that I have only 10–15 minutes with a patient, I am holding my phone in one hand, and I need the application to guide me through a clinically relevant history while allowing me to maintain a natural conversation with the patient.
+
+That is the experience I want you to optimize for.
+
+Start building the actual application now. Do not stop after creating a plan, homepage, prototype, or design concept. Implement, test, review, and improve the functional website.
+
+# 26. EXECUTION WORKFLOW FOR CODEX AND LONG-TERM PROJECT CONTINUITY
+
+In the actual Codex Cloud environment, inspect the selected GitHub repository, branch, commit, package manager, instructions, and application structure before making changes. Follow Section 0A for remote checkpoints and pull requests. If empty, initialize a coherent project. If there is already an app, extend it without discarding unrelated work. Choose compatible stable dependencies, pin them through a lockfile, and avoid unnecessary services or libraries. Do not assume a particular tool is available; actually run the commands supported by the environment.
+
+Maintain the following repository documentation (adapt names to existing conventions if necessary):
+
+- `AGENTS.md`: concise persistent instructions for future coding sessions, including no-runtime-AI, privacy, content authoring and testing rules.
+- `README.md`: prerequisites, exact installation/start/build/test commands, Codex Cloud setup, private preview and static hosting instructions (no deployment without approval), offline behavior, limitations and intended use.
+- `docs/ROADMAP.md`: milestones, feature-by-feature status (not started / partial / implemented / tested / blocked), remaining tasks and priorities.
+- `docs/ARCHITECTURE.md`: data model, rule evaluation, report generation, language strategy and trust boundaries.
+- `docs/CLINICAL_CONTENT.md`: authoring guide, content manifest, source policy, versioning, review workflow and pathway coverage.
+- `docs/SAFETY_PRIVACY.md`: intended use, known hazards, mitigations, data flows, residual risks and clinical release criteria.
+- `docs/TEST_REPORT.md`: actual commands executed, test results, observed failures, and manual verification still needed. Never record a passing result for a test that was not run.
+
+Implement in milestones with a runnable application at each checkpoint:
+
+1. Foundation: responsive workspace, encounter model, answer-state system, language architecture and schema validation.
+2. First vertical slice: chest pain, dyspnea, cough/fever, abdominal pain and headache, linked to general histories, completeness, warnings and presentation. These are initial pathways, not the final scope.
+3. Expand the full symptom and specialty inventory, including conditional medical history, shared questions, references and educational explanations. Add modules in batches with tests for each batch.
+4. Complete bilingual content, clinical timeline, body map, advanced presentation formats, editing, print/export and mobile/offline workflows.
+5. Add educational reasoning, consultant preparation, scripted OSCE, calculators, custom templates, free documentation and remaining quality-of-life features. Implement the privacy constraints on all of them from day one.
+6. Run integrated regression, accessibility, privacy, performance and content audits. Document any unmet requirements and prepare the handoff for clinical review; do not release for patient care automatically.
+
+Use parallel coding agents only if available; isolate their work by module, share one schema and integrate with tests. Never have several agents independently create incompatible engines. Do not invent agent activity. After each milestone, update the roadmap and test report. Continue implementing rather than stopping after a design document. If a later session is necessary, leave a clean, actionable checkpoint and a precise next task. Do not claim to have finished all modules merely because a first milestone runs.
+
+# 27. DETERMINISTIC DATA MODEL, RULE ENGINE AND QUESTION ORCHESTRATION
+
+Use strict TypeScript and runtime validation for imported and authored data. Keep clinical content as structured, versioned data files outside UI components; prefer JSON or typed data modules with schemas. Do not execute arbitrary expressions from imported content. Make the core engine a set of pure, independently testable functions rather than scattered React conditional statements.
+
+Define distinct entities for an encounter, complaint instance, symptom definition, question definition, answer, rule, red flag, differential consideration, timeline event, calculator, translation, citation, generated statement and fictional practice case. Each should have a stable ID and appropriate version. Suggested contract:
+
+- An encounter has a random non-identifying ID, encounter context, distinct complaint instances, answers, history records, timeline, settings, content version and optional user-entered notes. A complaint has a canonical symptom ID, a unique instance ID, patient wording, its own onset/duration and links to related complaints.
+- A question has a stable semantic fact key, scope (encounter, complaint instance, condition, medication, family member, or other repeated item), system, prompt variants, answer type/options, input constraints/units, applicability predicates, conditional visibility, explicit priority, follow-up links, report mapping, references and review status. A shared semantic key is not permission to merge unrelated instances.
+- An answer has an explicit status (unasked, answered, unknown, unsure, declined, not applicable), typed value when answered, original patient wording if recorded, source (patient, collateral informant, user-reported, confirmed manual extraction, or calculation as applicable), timestamp or revision and context. Explicit denial is a recorded negative value, never a default. An empty field, zero, false, unknown, and not applicable must remain distinguishable. Do not prefill positive or negative facts.
+- A rule has ID, applicability, typed predicate tree, effects, priority, rationale, references, review state and version. Use a small declarative operator set such as all/any/not, equals, in, numeric comparisons, explicit answer-state checks and scoped fact existence. Use true/false/unknown evaluation where evidence is incomplete; never let NOT unknown become true. A missing answer must not satisfy a negative clinical predicate.
+- A generated statement has the supporting answer/record IDs, content and template versions, language and whether it is a reported fact, calculated value, or explicitly labeled educational interpretation. Keep these distinctions in the interface and export.
+
+Implement the following engine cycle after every relevant change:
+
+1. Normalize and validate the input without changing its clinical meaning; retain the original wording if needed.
+2. Recompute applicable pathways and derived facts from the current active answers, including general history, relevant complaint instances, condition-specific questions and previously asked shared questions.
+3. Evaluate urgent warning rules independently of the current screen or question mode. Evaluate educational considerations separately.
+4. Build a deduplicated queue of eligible questions. Sort by documented clinical priority, relevance, dependency order and stable tie-breaking. Prioritize urgent questions and important gaps, without forcing unnecessary questions or hiding the full history. Explain why a question was suggested and allow the student to navigate freely.
+5. Update completeness, missing details, timeline, calculators and presentation from the same canonical state. All views must agree.
+6. When a parent answer changes, preserve inactive descendant answers in a clearly marked reviewable state; exclude them from summaries, scores, reasoning and warnings that no longer have applicable evidence. If a branch becomes relevant again, ask the user to confirm previously recorded dependent facts before treating them as current when their context changed. Do not silently reuse incompatible answers. Preserve the history of dismissed/escalated warnings within the session without implying they have clinically resolved.
+
+Support multi-complaint reasoning: e.g., the same documented general smoking history can be reused across chest pain and cough, while chest pain severity cannot automatically answer headache severity. Do not interpret temporal co-occurrence as causal. Allow users to split or merge complaint instances explicitly, with a conflict review. Questions about similar events at different times or for different sources must remain distinct. An explicit contradiction requires review, not arbitrary last-answer-wins.
+
+Use indexes for symptom aliases, question dependencies and rule evaluation. Validate all references between records, detect orphan nodes and dependency cycles, and bound evaluation so malformed rules cannot create infinite follow-up loops. Provide a deterministic rule inspector in development mode with synthetic data only. Never execute untrusted JavaScript, eval, or raw HTML from medical content or imported templates.
+
+# 28. NO-AI LANGUAGE UNDERSTANDING, SMART DOCUMENTATION AND PRESENTATION ENGINE
+
+Implement symptom search using a curated bilingual medical dictionary of canonical concepts, abbreviations, lay expressions, common spelling variations and Saudi Arabic phrases. Normalize case, whitespace, punctuation and appropriate Arabic orthographic variants for search only; retain the patient's original wording. Combine exact, prefix, token and conservative fuzzy matching. Display candidate symptoms for ambiguous terms and require confirmation; do not map a symptom to a diagnosis (e.g., black stool is not automatically melena). Do not silently interpret potentially ambiguous abbreviations. Offer a custom unclassified complaint with a structured general history pathway and clearly state when no dedicated pathway exists.
+
+Free Documentation Mode must be useful without promising unrestricted language understanding. Use section headings, user-selected text spans, recognizable patterns for dates/durations/units and curated terminology. Present candidate facts with their supporting text, subject, polarity, temporality and uncertainty where recognizable. Distinguish patient versus family member, current versus past, negated versus present, and uncertain versus confirmed. If any of these are unclear, keep the text unclassified and ask for manual input. Never use a keyword hit alone to trigger a patient-specific diagnostic or warning rule; a clearly concerning unstructured note may prompt the user to review/confirm the relevant structured safety question promptly. Do not discard text that the parser cannot understand. Confirmation is required before inferred candidates become patient facts. No hidden NLP service.
+
+Build a deterministic, bilingual presentation grammar and template library with:
+
+- Section-level rendering, flexible sentence templates, clinical terminology mapping only when meaning is preserved, conjunctions, punctuation, singular/plural, pronouns, units and chronological transitions. Avoid gender assumptions from names or occupation. When sex or pronoun information is missing, use neutral appropriate phrasing.
+- Controlled relevance rules for brief, standard and comprehensive formats. Length targets are approximate; do not omit explicitly critical findings merely to reach a time limit. Distinguish the narrative from a separate missing-information list.
+- Explicit handling of negative findings, reported uncertainty, approximate durations and multiple complaints. Avoid false blanket claims such as “review of systems unremarkable” unless the underlying relevant answers explicitly support the statement; prefer specific negatives.
+- Clickable provenance in the report preview: inspect the structured answers supporting each generated statement. Do not synthesize causal links, diagnostic certainty or normal findings. Do not insert examination findings, investigations, vitals or management unless explicitly documented in a separately identified optional manual section; these are not required to complete a history. Clearly distinguish patient-reported past investigations from verified results.
+- Keep generated text separate from manual edits. When source answers change, mark affected edited sections as stale, offer a visible diff and let the student accept regeneration or retain a clearly marked edit. Do not overwrite user-authored text silently or claim its statements are automatically verified. No export of unresolved conflicting facts as if confirmed.
+- Arabic output must be authored with appropriate Arabic clinical grammar, not literal machine translation. Structured answer codes should remain the same across languages. Untranslated custom text remains labeled in its original language and can be manually translated; never pretend to translate arbitrary prose without an AI service.
+- Functional copy/print/PDF/DOCX export using local browser functionality or bundled libraries, with proper Arabic fonts, bidirectional text and readable pagination. Export only what the user selects after a preview and privacy confirmation. No external document conversion service.
+
+Provide meaningful fictional snapshot cases and expected outputs for each presentation format, including missing data, multiple complaints and contradictory facts. A history must never acquire facts simply because a template needs them.
+
+# 29. MEDICAL KNOWLEDGE BASE, EVIDENCE, REVIEW AND COVERAGE
+
+Build an actual authored knowledge base, not a single generic symptom form with different titles. Reusable general question modules (pain, bleeding, constitutional symptoms, functional impact, etc.) are desirable, but each supported chief complaint must have its own substantive clinically relevant questions, applicability, red flags, relevant positives and negatives, escalation rationale where appropriate, and report mappings. Shared terms and cross-system symptoms should link to canonical concepts without duplicating them.
+
+Use the complete symptom and specialty inventories in Sections 4–6 and 9 as the minimum scope. Expand using reliable sources; ambitious planning targets are 100+ meaningful complaint pathways, 2,000+ distinct clinically useful questions and hundreds of substantive conditional rules across the requested specialties. These are targets, not a license to inflate counts or substitute quantity for clinical quality. A translated question is not an additional clinical question; aliases and duplicate records are not new pathways. Report actual coverage and gaps honestly.
+
+In addition to the original symptom list, plan targeted modules for clinically relevant presentations not explicitly enumerated, including skin rash/pruritus, wounds, ENT symptoms, eye pain/visual change, hearing loss, nasal symptoms, neck lumps, trauma history, limb swelling, breast complaints, reproductive and pregnancy-related symptoms, pediatric growth/development and feeding concerns, falls, frailty, cognitive change, functional decline and safeguarding concerns. Include context-sensitive histories for immunosuppression, cancer treatment, anticoagulants, chronic disease, perioperative assessment, relevant exposures and pregnancy/postpartum status. Do not assume applicability from gender alone; ask sensitively when relevant, without forcing disclosure. Additions must be individually sourced and tested, and are not a substitute for the original inventory.
+
+Provide structured coverage reports per system, complaint, language and review status: required question groups, question IDs, conditional rule IDs, red flag rules, differential entries, presentation mappings, references, and tests. Mark pathways as draft, source-checked, awaiting clinical review, reviewed or retired. A source-checked rule is not the same as a clinically validated rule. Only record a clinician review if a real qualified reviewer has provided it; the coding agent must not invent a reviewer's identity or approval.
+
+For each substantive clinical rule, warning, educational claim and score, store verifiable citation metadata: publisher/organization, title, edition or publication/update date if available, specific section, stable URL or textbook citation, access date if actually checked, relevant population/setting and a short authored rationale. Prefer authoritative guidelines, professional societies, standard examination textbooks and accessible primary sources when appropriate. Include Saudi/local guidance when relevant and actually available. Do not fabricate links, dates, source passages, evidence strength, or access to paywalled sources. Paraphrase rather than reproducing copyrighted textbook or question-bank material. If reliable references cannot be checked in the current environment, document the exact gap and keep the content draft; do not call it verified.
+
+Provide a References/Clinical Content screen with version and review indicators and a developer-friendly way to add and validate new modules. Keep content releases versioned; test old encounter compatibility before loading historical data. Do not silently update historical reports to new medical assumptions. No automatic remote content downloads with patient data. Custom user pathways must be visibly identified as user-authored, unreviewed educational content; they must not suppress core safety prompts, override reviewed rules, or enter the clinical-use content set automatically.
+
+Before any real patient use, obtain appropriate clinical, institutional and privacy review. Review must include relevant specialty clinicians, bilingual terminology, risk rules, the intended setting, documentation accuracy and human factors. Keep the initial application prominently labeled as fictional practice only pending that review. Do not provide a simple toggle that falsely turns draft content into a clinically approved product.
+
+# 30. SAFETY BEHAVIOR, EDUCATIONAL REASONING AND SPECIAL POPULATIONS
+
+Separate the red-flag engine, next-question engine, educational differential engine and documentation engine. They must share facts but serve different purposes. No probability percentages, unvalidated numeric diagnostic rankings, treatment recommendations, autonomous triage decisions or automatic conclusions that disease has been ruled out. The “common / important alternative / serious” groups are curated educational categories, not patient-specific probabilities. Supporting and conflicting facts must link to source answers; unknown or unasked findings are never evidence against a possibility. Do not rank a serious possibility away merely because a competing explanation has more matching findings.
+
+Safety notifications must remain accessible in Fast Ward Mode, on mobile, in full-screen modes and while navigating unrelated sections. A high-priority warning must identify the documented trigger, relevant uncertainty and the need to involve the supervising clinician or local emergency team promptly when appropriate. Do not require completion of a question, score, or form before escalation. Acknowledgement means “seen” only; it is not clinical clearance. Make unassessed important warnings visible as unassessed, not negative or reassuring. Never show “safe,” “all clear,” or a green diagnostic clearance indicator simply because nothing triggered. Use accessible text and icons, not color alone.
+
+For psychiatric, sexual, reproductive, pediatric and safeguarding questions, offer respectful phrasing, a private-interview reminder when appropriate, and declined/unsure options. Record the source of collateral histories separately. For minors or vulnerable adults, remind the student to follow local consent, confidentiality and safeguarding procedures, without attempting to determine legal authority automatically. Do not offer an autonomous suicide-risk classification or substitute a score for urgent clinical evaluation. For serious concerns, instruct the student to involve appropriate supervising staff according to institutional policy. Do not provide treatment or medication dosing recommendations.
+
+For calculators, maintain a registry with formula, units, input validation, rounding, applicability, reference, interpretation limits, missing-input behavior and test vectors. Only implement a clinical score when its actual published criteria, population and licensing/usage conditions have been checked. Do not infer unavailable measurements, treat missing values as zero, or calculate partial scores as final scores. Store calculated values separately and show the supporting inputs. If a calculator needs examination or investigation results beyond history, require those explicitly recorded values and mark the tool unavailable when missing. History coverage metrics must never be displayed as a safety or diagnostic probability score.
+
+Consultant Preparation and OSCE Practice should use authored question banks, case triggers, explanation templates and explicit reveal controls, rather than generated medical assertions. Simulated patients may support selectable questions and typed queries matched against known paraphrases; if unsupported, invite the user to select or clarify a question. Use a transparent scoring rubric for checklist coverage, separate self-assessment prompts for empathy/communication, and clearly label communication aspects the system cannot actually observe. Keep real encounter answers separate from scripted model answers. Educational examination/investigation discussion should remain separate from factual notes and must not automatically place orders or recommend treatment.
+
+# 31. PRIVACY ARCHITECTURE, OFFLINE OPERATION AND SECURITY
+
+Design Notibra as a static, local-first web application/PWA. A static host may deliver public application assets, but it must not receive encounter data. Do not require login, database, server, paid hosting, analytics, tracking, external fonts, CDNs, external maps, external translation or third-party APIs for normal use. Bundle needed assets, icons, fonts and clinical content locally; audit dependency behavior. Do not place patient facts in URLs, query strings, page titles, analytics, error messages, logs, crash reports, clipboard automatically, or remote requests. Do not put real patient information into source files, issue trackers, Codex conversations, test fixtures or screenshots.
+
+Default to session-memory-only encounters: reload or closing the app may lose unsaved data, and this must be clear before starting. Support multiple active encounters in memory, while preventing cross-encounter leakage and accidental display of the wrong patient summary. Use random anonymous identifiers, avoid identity fields, and warn that even apparently anonymous combinations of demographic and clinical details may identify someone. Keep the minimum necessary information. Saved Encounters, autosave and import/export must not silently defeat these defaults.
+
+Persistence, if implemented, must be explicitly opt-in and restricted to a suitable approved use case. Use authenticated encryption via a reputable platform cryptography API (e.g., Web Crypto AES-GCM with fresh random IVs and a reviewed password-based key derivation design, with a unique salt and appropriate parameters); never create your own cryptographic algorithms. Keep keys out of persistent plaintext storage; explain recovery and limitations. Do not claim that encryption alone makes a browser suitable for clinical records. A screen lock alone is not encryption; a memory-only session lock only obscures the interface and cannot promise protection against device compromise. If secure persistence cannot be implemented and verified, restrict saving/autosave to fictional cases or do not enable sensitive persistence. Never store plaintext clinical data in localStorage, sessionStorage, IndexedDB, service-worker caches or temporary export staging.
+
+Provide a conspicuous privacy action that clears the current encounter or all sessions with scope clearly stated, then removes references to the corresponding data, including in-memory undo history, pending drafts and derived views. Purge any app-owned saved records when the user requests that scope. Do not claim secure erasure from hardware, browser backups, clipboard, screenshots or files exported outside the app. Inactivity lock and optional privacy screen should hide data from casual view, with a predictable unlock/clear flow. Show a warning before copying, printing or exporting, particularly on shared devices. Exports are not encrypted merely because the app is local; let the user review what is included and explain that downloaded files must be handled under applicable policy. Do not include full encounter content in filenames by default.
+
+For the PWA, cache only versioned application-shell assets, bundled clinical reference content, static icons and fonts. Do not cache encounter payloads or exports. Use a manifest, installable icons, offline fallback and a clear version/update process. Test a previously installed app with the network disabled; distinguish first-time installation, cached offline operation and clearing browser data. Do not force reload during an active encounter when an update arrives. Browser support may vary; report the tested platforms and actual limitations.
+
+Implement an appropriate production content security policy for the chosen host, avoid dangerous HTML injection, validate import file type/size/schema/version and display imports for review before acceptance. Treat imported strings as data, never as executable HTML or code. Avoid secrets in repository and frontend, minimize dependencies, check security issues where available, and document findings instead of claiming a perfect security posture. Test network isolation, browser storage, cache behavior, clearing, lock, and cross-encounter separation with fictional data. No real clinical release or claim of compliance with Saudi PDPL or other regulation without appropriate institutional and legal/privacy review.
+
+# 32. BEDSIDE UX, ACCESSIBILITY AND PERFORMANCE ACCEPTANCE CRITERIA
+
+The application should open to a useful encounter workspace rather than a landing page. New encounter must be obvious; switching between fictional practice cases must be explicit. Use a compact top bar with current anonymous encounter, mode, language settings, progress and privacy action. Show one focused question or a compact related question group, not an endless list. Keep full section navigation accessible. After an answer, reveal related follow-ups in a predictable way without moving focus unexpectedly, shifting controls, or disrupting the patient's conversation. Allow skip/ask later, back, edit and search at any point. Important alerts should be prominent but must not trap the user in a modal or interrupt urgent real-world action.
+
+Use rapid-entry segmented buttons for yes/no/unknown, multi-select chips, searchable options, numeric input with units, date/duration shortcuts, severity sliders that can also be typed, and an optional text detail field. Do not select a value merely because a slider or list renders with a visual default. Bulk negative entry requires a visible, specific set of questions and explicit confirmation; never set a whole system negative with an ambiguous click. Preserve scroll position, focus, partial edits and navigation context when suggestions change. Make actions reversible where practical, but ensure undo/redo cannot restore data after a requested clear.
+
+Build the anatomical map using a locally bundled, appropriately licensed SVG or original vector asset with front/back views, anatomical region IDs and accessible labels. Specify left/right from the patient's anatomical perspective; include laterality, multi-region selection, radiation and optional free text. Provide a fully usable nonvisual list alternative. Do not use image generation or a remote service as a runtime dependency. Make the timeline editable through a form as well as a graphical view; approximate or unknown dates are first-class values, not fabricated exact dates.
+
+Target WCAG 2.2 AA principles, without claiming conformance before audit: semantic controls, keyboard-only workflow, visible focus, appropriate labels, accessible errors, contrast in both themes, reduced-motion preference, screen-reader announcement of changed suggestions and critical warnings, no color-only meaning and sufficient touch targets (prefer about 44–48 CSS pixels). Correct bidirectional rendering of Arabic and embedded English medical terms/numbers, and direction-aware navigation. Test at common small phone, tablet and desktop viewports, including 360 px mobile width and enlarged text; avoid horizontal page scrolling and inaccessible fixed headers/footers. Support the latest usable browser versions actually available for testing; do not claim testing on devices you cannot access.
+
+Do not let mode switches remove answers or silently change clinical relevance. Guided, Fast Ward, Comprehensive and Free Documentation are alternative views of the same encounter facts; fictional OSCE cases remain isolated. In Fast Ward Mode, prioritize essential questions while making deferred questions and warnings visible. A student should be able to take a basic simulated history and generate a short presentation with minimal typing; measure the interaction count and identify actual friction in testing. Use progressive rendering and indexed lookups for large data sets, avoid expensive work on every keystroke, and keep input responsive. Establish and report practical performance measurements with a stated test environment rather than inventing speed metrics.
+
+# 33. ENGINEERING STRUCTURE AND MAINTAINABILITY
+
+Prefer React + TypeScript + Tailwind CSS with a compatible build tool such as Vite, unless the existing repository requires another equivalent stack. A server-rendered or database-heavy stack is not necessary for the no-AI static product. Use a lightweight client state solution or reducer with explicit immutable transitions; keep clinical facts centralized and derived values computed rather than separately edited copies. Suggested modular structure (adapt to the repo):
+
+- `src/domain/` — encounter, facts, typed schemas, content types, data migrations.
+- `src/engine/` — rule evaluation, applicability, prioritization, deduplication, safety, reasoning, completeness, timeline, terminology and calculators.
+- `src/content/` — versioned system modules, symptom pathways, condition histories, bilingual dictionaries, sources, educational bank and fictional cases.
+- `src/presentation/` — template grammar, provenance, formatters, print/export and manual-edit handling.
+- `src/features/` — encounter workflow, history sections, body map, review, practice, settings and library screens.
+- `src/i18n/`, `src/privacy/`, `src/components/` — translations, session/storage boundaries and shared UI primitives.
+- `tests/` and `docs/` — automated fixtures and documentation described here.
+
+Use a consistent format/lint setup, strict type checking, content-validation scripts and reproducible package scripts. Prefer data-driven question components keyed by type and a single normalized store. Avoid copy-pasted per-symptom logic. Put authored translations in versioned content rather than embedding dozens of separate conditional strings. Add a content-authoring guide and an example module showing how to add a symptom, its rules, translations, reference, presentation mapping and tests. Optional content editor/custom templates must use the same validation path. Track dependency licenses and locally bundled asset licenses. Use synthetic data for all development tooling. Keep development-only debugging controls out of production or strictly disabled on clinical builds.
+
+Provide clear instructions for a build served inside Codex Cloud, private preview if available, and eventual free HTTPS static hosting, including PWA base path and routing behavior. Private GitHub milestone commits/PRs are authorized under Section 0A; public deployment, repository visibility changes, direct main pushes, PR merges, committing secrets and unrelated external account changes are not authorized. The final product should be usable with no recurring paid service. Internet may be needed to install dependencies, access source references, and initially load the hosted app; distinguish this from runtime operation after installation.
+
+# 34. EXPANDED TEST PLAN AND ACCEPTANCE GATES
+
+In addition to the ten original clinical scenarios in Section 23, create automated unit, integration and browser end-to-end tests (use suitable tools such as Vitest and Playwright if compatible). All test patients must be fictional. Test expected inclusions AND expected exclusions, not just whether an element exists.
+
+Core regression cases:
+
+- Explicit negative, unasked, unknown, declined, unsure, not applicable and zero-valued numeric facts remain distinct in all views and exports.
+- Two pain complaints retain separate severity/location values; common social history is asked only once when scope matches. Repeated episodes and source disagreement remain distinguishable.
+- Exertional pain follow-ups activate and deactivate correctly; a parent change cannot leak now-inactive answers into a report, calculator or reasoning. Re-activating a changed branch handles stale facts safely.
+- Productive versus nonproductive cough, smoking history calculation and condition-specific history branching behave as specified. Verify unit conversions and calculator boundaries against reference-derived expected examples.
+- Missing/unknown answers never satisfy a negated rule, lower a serious educational consideration through assumed negatives, or generate reassuring language. An urgent warning appears even outside the HPI page, in fast mode and on mobile; acknowledging it does not imply clearance.
+- Multi-complaint timelines, approximate dates and conflicting dates are represented without invented chronology. Partial dates and unknown durations do not become exact values.
+- Search handles Arabic and English synonyms, abbreviations, spelling variations, ambiguous terms and unsupported complaints. Free-text tests include negation, family history versus patient history, past versus current symptoms and uncertainty; unconfirmed extraction never becomes a clinical fact.
+- A report generated from incomplete history cannot invent vitals, examination, negative findings, medications, diagnosis or treatment. A changed fact invalidates the relevant generated sentence and marks associated manual edits stale. Check sentence-level provenance and all seven output formats.
+- Bilingual and RTL layout, Arabic presentation/exports, keyboard navigation, screen reader semantics, mobile controls, reduced motion, theme switching and user-selected text size are verified. Test PDF/DOCX/print output for readable text and no truncation.
+- OSCE simulated patients do not disclose hidden facts, unsupported questions are handled transparently, and practice feedback is not presented as observed real-world communication ability.
+- Network inspection confirms no encounter information leaves the app. Inspect all app-owned browser stores, logs and service-worker caches after entering synthetic clinical data; test clear-session and clear-all, opt-in storage behavior if implemented, invalid imports, cross-encounter isolation, offline reload, installability and version updates.
+- Validate content schemas, unique IDs, translations, reference links/metadata completeness, dependencies, cyclic rules, rule reachability, required pathways, review statuses and report mappings. Include regression fixtures for each substantive warning and each symptom-specific branch. An unavailable reference check is recorded as unavailable, not passing.
+
+Run clean install (where feasible), type-check, lint, content validation, tests, production build and browser smoke tests. Verify actual outputs using the available environment; if browsers or dependencies cannot be installed, clearly state which checks were not run and why. Automated tests demonstrate software behavior, not medical correctness. Keep clinician review and actual institutional approval as a separate release gate. No feature counts as implemented simply because a screen, file, schema or button exists.
+
+# 35. HANDOFF AND FINAL DELIVERABLES
+
+Deliver the actual runnable source project with assets and medical content, dependency lockfile, setup instructions, tests, content inventory, reference register, roadmap, safety/privacy documentation and verification report. When the environment permits, run the project and inspect it using fictional cases; check that the primary workflow works from first launch to export. Provide exact start/build/test commands and any private Cloud preview address or VM port actually produced by the environment, not a guessed URL. Include a fictional guided demonstration case for initial exploration; never prepopulate a new clinical encounter with demo facts.
+
+At the end of each coding session give a concise handoff: what genuinely works, actual pathway/question/rule counts (excluding duplicates and translations), which tests ran and their results, missing clinical references/review, privacy or technical limitations, remaining roadmap items and the next concrete development task. Maintain this handoff in the private GitHub repository with the milestone branch and PR workflow in Section 0A, so a future Codex Cloud session can resume from committed code rather than chat memory or temporary VM state. Do not conflate implemented, source-checked, tested and clinically reviewed. Do not mark the project complete until the actual scope is delivered and verified; if some scope cannot safely be built, explicitly document it and leave the core operational.
+
+Begin by inspecting the repository, recording the implementation plan and building the first working vertical slice. Then proceed through the milestones and tests within the available execution context. Do not simply output another prompt, a design proposal, a mockup or a list of features. Build Notibra itself, without connecting AI at runtime, while preserving the clinical depth and every original requested feature subject to the safety and feasibility constraints above.
