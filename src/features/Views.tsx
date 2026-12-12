@@ -10,6 +10,9 @@ import {
 } from 'lucide-react'
 import {
   type Complaint,
+  type Symptom,
+  type Encounter,
+  informants,
   type Question,
   type Lang,
   type Statement,
@@ -17,13 +20,14 @@ import {
   sections,
   version,
 } from '../domain/model'
-import { chest, suggestsChest, byKey } from '../content/questions'
+import { byKey } from '../content/questions'
 import { sources, alerts } from '../content/sources'
-import { type View } from '../engine/session'
+import { type Overview } from '../engine/overview'
+import { complaintName, suggest, catalog } from '../content/catalog'
 import { display } from '../presentation/report'
 import { labels as t, ranks, direction } from './language'
-type Jump = (q: Question) => void
-type Props = { v: View; ui: Lang; jump: Jump }
+type Jump = (q: Question, c?: Complaint) => void
+type Props = { all: Overview; ui: Lang; jump: Jump }
 export function Chief({
   ui,
   choose,
@@ -31,10 +35,11 @@ export function Chief({
   setQuery,
 }: {
   ui: Lang
-  choose: (id: 'chest' | 'other') => void
+  choose: (id: Symptom) => void
   query: string
   setQuery: (value: string) => void
 }) {
+  const candidates = suggest(query)
   return (
     <section className="card choose">
       <label htmlFor="complaint">{L('What brings the patient in?', 'ما سبب الزيارة؟')[ui]}</label>
@@ -51,9 +56,9 @@ export function Chief({
           placeholder={L('Search in English or Arabic…', 'ابحث بالعربية أو الإنجليزية…')[ui]}
         />
       </div>
-      <div className="eyebrow">{L('Available pathway', 'المسار المتاح')[ui]}</div>
-      {suggestsChest(query) ? (
-        <button className="pathway" onClick={() => choose('chest')}>
+      <div className="eyebrow">{L('Confirm a pathway', 'اختر المسار المناسب')[ui]}</div>
+      {candidates.some((x) => x.id === 'chest') && (
+        <button className="pathway" data-path="chest" onClick={() => choose('chest')}>
           <svg
             aria-hidden="true"
             viewBox="0 0 80 76"
@@ -71,15 +76,31 @@ export function Chief({
             <path d="M13 45h20l4-6 5 13 4-7h21" strokeWidth="2.6" />
           </svg>
           <span>
-            <strong>{chest.label[ui]}</strong>
+            <strong>{catalog.chest.label[ui]}</strong>
             <small>
               {L('Focused history', 'قصة مرضية مركزة')[ui]} ·{' '}
-              <bdi>{chest.label[ui === 'ar' ? 'en' : 'ar']}</bdi>
+              <bdi>{catalog.chest.label[ui === 'ar' ? 'en' : 'ar']}</bdi>
             </small>
           </span>
           <ArrowRight className="forward" />
         </button>
-      ) : (
+      )}
+      <div className="pathChoices">
+        {candidates
+          .filter((x) => x.id !== 'chest')
+          .map((x) => (
+            <button className="pathChoice" data-path={x.id} key={x.id} onClick={() => choose(x.id)}>
+              <span>
+                {x.label[ui]}{' '}
+                <small>
+                  <bdi>{x.label[ui === 'en' ? 'ar' : 'en']}</bdi>
+                </small>
+              </span>
+              <ArrowRight className="forward" />
+            </button>
+          ))}
+      </div>
+      {!candidates.length && (
         <p>
           {
             L(
@@ -130,32 +151,54 @@ export function ReferenceList({ ui }: { ui: Lang }) {
     </div>
   )
 }
-export function Warnings({ ui, v, jump }: Props) {
+function scope(c: Complaint | undefined, ui: Lang) {
+  return c ? complaintName(c, ui) : t.shared[ui]
+}
+export function Warnings({
+  ui,
+  all,
+  jump,
+  e,
+  mark,
+}: Props & { e: Encounter; mark: (fingerprint: string) => void }) {
+  const urgent = all.alertCount
   return (
-    <div className={'card safety ' + (v.warnings.length ? 'alarm' : '')}>
+    <div className={'card safety ' + (urgent ? 'alarm' : '')}>
       <h3>
         <ShieldAlert className="inline" /> {t.safety[ui]}
       </h3>
-      {v.warnings.length > 0 && <strong>{t.escalate[ui]}</strong>}
-      {v.warnings.map(({ rule, triggers }) => (
-        <div className="warning" key={rule.id}>
-          <b>{chest.label[ui]} + </b>
-          {triggers.map((k) => (
-            <button key={k} className="link" onClick={() => jump(byKey.get(k)!)}>
-              {byKey.get(k)!.label[ui]} · {display(byKey.get(k)!, v.read(k), ui)}{' '}
+      {!!urgent && <strong>{t.escalate[ui]}</strong>}
+      {all.disputedSafety.map(({ q, c, id }) => (
+        <button key={id} className="row" onClick={() => jump(q, c)}>
+          {scope(c, ui)} · {q.label[ui]} · {t.conflict[ui]}
+        </button>
+      ))}
+      {all.warnings.map(({ rule, triggers, fingerprint, seen }) => (
+        <div className="warning" key={fingerprint}>
+          {triggers.map(({ q, c, answer }) => (
+            <button key={answer.id} className="link" onClick={() => jump(q, c)}>
+              {scope(c, ui)} · {q.label[ui]} · {display(q, answer, ui)} · {informants[answer.source][ui]}
             </button>
           ))}
           <p>
             {rule.reason[ui]} <small>({rule.refs.join(', ')})</small>
           </p>
+          {seen ? (
+            <b>{t.seen[ui]}</b>
+          ) : (
+            <button className="option" onClick={() => mark(fingerprint)}>
+              {L('Mark as seen', 'تسجيل الاطلاع')[ui]}
+            </button>
+          )}
         </div>
       ))}
       <p>
-        {L('Unassessed safety questions', 'أسئلة السلامة غير المحسومة')[ui]} · {v.safety.length}
+        {L('Unassessed safety questions', 'أسئلة السلامة غير المحسومة')[ui]} · {all.safety.length}
       </p>
       <div className="chips">
-        {v.safety.map((q) => (
-          <button key={q.key} onClick={() => jump(q)}>
+        {all.safety.map(({ q, c, id }) => (
+          <button key={id} onClick={() => jump(q, c)}>
+            {c && '#' + c.episode + ' · '}
             {q.label[ui]}
           </button>
         ))}
@@ -163,13 +206,35 @@ export function Warnings({ ui, v, jump }: Props) {
       <small>
         {t.incomplete[ui]} {t.unreviewed[ui]}
       </small>
+      {!!e.seen.length && (
+        <details className="log">
+          <summary>
+            {L('Seen this session', 'سجل الاطلاع لهذه الجلسة')[ui]} · {e.seen.length}
+          </summary>
+          <strong>{t.seen[ui]}</strong>
+          {e.seen.map((log) => (
+            <p key={log.fingerprint}>
+              r{log.revision} · {log.episodes.map((n) => '#' + n).join(' + ')} ·{' '}
+              {alerts.find((r) => r.id === log.ruleId)?.reason[ui]}
+              {log.triggers.map(({ key, answer }) => (
+                <small key={answer.id}>
+                  {byKey.get(key)!.label[ui]} · {display(byKey.get(key)!, answer, ui)} ·{' '}
+                  {informants[answer.source][ui]} · r{answer.revision}
+                </small>
+              ))}
+            </p>
+          ))}
+        </details>
+      )}
     </div>
   )
 }
-export function Gaps({ ui, v, jump }: Props) {
+export function Gaps({ ui, all, jump }: Props) {
+  const critical = all.items.filter((x) => x.q.priority === 'critical').length
+  const associated = all.items.filter(({ q }) => q.section === 'associated')
   return (
     <>
-      {v.stale.length > 0 && (
+      {!!all.stale.length && (
         <section className="card pad">
           <h3>{t.inactive[ui]}</h3>
           <p>
@@ -180,40 +245,94 @@ export function Gaps({ ui, v, jump }: Props) {
               )[ui]
             }
           </p>
-          {v.stale.map((q) => (
-            <p key={q.key}>
-              {q.label[ui]} · <bdi>{display(q, v.raw(q), ui)}</bdi>
-            </p>
+          {all.stale.map(({ q, c, view, id }) => (
+            <div key={id}>
+              {view
+                .accounts(q)
+                ?.entries.filter((a) => a.stale)
+                .map((a) => (
+                  <p key={a.id}>
+                    {scope(c, ui)} · {q.label[ui]} · {informants[a.source][ui]} · r{a.revision} ·{' '}
+                    <bdi>{display(q, a, ui)}</bdi>
+                  </p>
+                ))}
+            </div>
           ))}
         </section>
       )}
       <section className="card pad">
         <h3>
-          {t.missing[ui]} · {v.gaps.length}
+          {t.coverage[ui]} · {all.done}/{all.total}
         </h3>
-        {v.gaps.map((q) => (
-          <button key={q.key} className="row" onClick={() => jump(q)}>
+        <p>{t.incomplete[ui]}</p>
+        <div className="chips coverage">
+          <span>
+            {t.chief[ui]} · {all.episodes.length}/{Math.max(1, all.episodes.length)}
+          </span>
+          {!!critical && (
             <span>
-              <small className={q.priority === 'critical' ? 'amber' : ''}>{ranks[q.priority][ui]}</small>
+              {t.safety[ui]} · {critical - all.safety.length}/{critical}
+            </span>
+          )}
+          {[...new Set(all.items.map((i) => i.q.section))].map((section) => {
+            const n = all.items.filter((i) => i.q.section === section).length
+            return (
+              <span key={section}>
+                {sections[section][ui]} · {n - all.gaps.filter((i) => i.q.section === section).length}/
+                {n}
+              </span>
+            )
+          })}
+        </div>
+        {!!associated.length && (
+          <details>
+            <summary>
+              {L('Review of systems · associated symptoms', 'مراجعة الأجهزة · الأعراض المصاحبة')[ui]}
+            </summary>
+            {associated.map(({ q, c, view, id }) => (
+              <button className="row" key={id} onClick={() => jump(q, c)}>
+                {scope(c, ui)} · {q.label[ui]} ·{' '}
+                <bdi>
+                  {view.conflicts.has(q.key) ? t.conflict[ui] : display(q, view.read(q.key), ui)}
+                </bdi>
+              </button>
+            ))}
+          </details>
+        )}
+        {!!all.conflicts.length && (
+          <div className="danger">
+            <strong>{t.conflict[ui]}</strong>
+            {all.conflicts.map(({ q, c, id }) => (
+              <button key={id} className="row" onClick={() => jump(q, c)}>
+                {scope(c, ui)} · {q.label[ui]}
+              </button>
+            ))}
+          </div>
+        )}
+      </section>
+      <section className="card pad">
+        <h3>
+          {t.missing[ui]} · {all.gaps.length}
+        </h3>
+        {all.gaps.map(({ q, c, id, view }) => (
+          <button key={id} className="row" onClick={() => jump(q, c)}>
+            <span>
+              <small className={q.priority === 'critical' ? 'amber' : ''}>
+                {ranks[q.priority][ui]} · {scope(c, ui)}
+              </small>
               {q.label[ui]}
             </span>
-            <small>{v.conflicts.has(q.key) ? t.conflict[ui] : display(q, v.read(q.key), ui)}</small>
+            <small>
+              {view.conflicts.has(q.key) ? t.conflict[ui] : display(q, view.read(q.key), ui)}
+            </small>
             <ChevronRight className="forward" />
           </button>
         ))}
-        <p>{t.incomplete[ui]}</p>
       </section>
     </>
   )
 }
-export function Report({
-  ui,
-  v,
-  c,
-  lines,
-  lang,
-  jump,
-}: { c?: Complaint; lines: Statement[]; lang: Lang } & Props) {
+export function Report({ ui, all, lines, lang, jump }: { lines: Statement[]; lang: Lang } & Props) {
   const [open, setOpen] = useState('')
   return (
     <section className="card pad narrative" dir={direction(lang)} lang={lang}>
@@ -228,68 +347,92 @@ export function Report({
           )[lang]
         }
       </small>
-      {[...new Set(lines.map((l) => l.section))].map((section) => (
-        <section key={section}>
-          <h4>{(section === 'chief' ? t.chief : sections[section])[lang]}</h4>
-          {lines
-            .filter((l) => l.section === section)
-            .map((line) => (
-              <div key={line.id}>
-                <button
-                  className="statement"
-                  aria-expanded={open === line.id}
-                  onClick={() => setOpen(open === line.id ? '' : line.id)}
-                >
-                  {line.text}
-                </button>
-                {open === line.id && (
-                  <div className="evidence" lang={ui} dir={direction(ui)}>
-                    <b>{t.source[ui]}</b>
-                    {line.sources.map((id) => {
-                      if (c && id === c.id)
-                        return (
-                          <p key={id}>
-                            {(c.symptom === 'chest' ? chest.label : t.custom)[ui]} <bdi>{c.wording}</bdi>
-                          </p>
-                        )
-                      const q = v.visible.find((item) => v.read(item.key)?.id === id)!
-                      const a = v.read(q.key)!
-                      return (
-                        <button className="row" key={id} onClick={() => jump(q)}>
-                          <span>
-                            {q.label[ui]} · <bdi>{display(q, a, ui)}</bdi>{' '}
-                            <small>
-                              {q.key} · r{a.revision}
-                            </small>
-                          </span>
-                          <ChevronRight className="forward" />
-                        </button>
-                      )
-                    })}
-                  </div>
-                )}
+      {!!all.conflicts.length && (
+        <p className="danger">
+          {t.conflict[lang]} · {all.conflicts.length}
+        </p>
+      )}
+      {lines.map((line, i) => {
+        const c = all.episodes.find((x) => x.c.id === line.complaintId)?.c
+        const previous = lines[i - 1]
+        return (
+          <div key={line.id}>
+            {(!previous || previous.complaintId !== line.complaintId) && (
+              <h4 className="scope">{scope(c, lang)}</h4>
+            )}
+            {line.section !== 'chief' && line.section !== previous?.section && (
+              <h4>{sections[line.section][lang]}</h4>
+            )}
+            <button
+              className="statement"
+              aria-expanded={open === line.id}
+              onClick={() => setOpen(open === line.id ? '' : line.id)}
+            >
+              {line.text}
+            </button>
+            {open === line.id && (
+              <div className="evidence" lang={ui} dir={direction(ui)}>
+                <b>{t.source[ui]}</b>
+                {line.sources.map((id) => {
+                  if (c && id === c.id)
+                    return (
+                      <p key={id}>
+                        {scope(c, ui)} <bdi>{c.wording}</bdi>
+                        {c.merged.map((m) => (
+                          <small key={m.episode}>
+                            + #{m.episode} <bdi>{m.wording}</bdi>
+                          </small>
+                        ))}
+                      </p>
+                    )
+                  const { q, view, c: episode } = all.items.find((x) => x.view.read(x.q.key)?.id === id)!
+                  const a = view.read(q.key)!
+                  return (
+                    <button className="row" key={id} onClick={() => jump(q, episode)}>
+                      <span>
+                        {q.label[ui]} · <bdi>{display(q, a, ui)}</bdi>
+                        <small>
+                          {scope(episode, ui)} · {informants[a.source][ui]} · {q.key} · r{a.revision}
+                          {a.origin &&
+                            a.origin !== episode?.episode &&
+                            ' · ' + L('From', 'من')[ui] + ' #' + a.origin}
+                        </small>
+                      </span>
+                      <ChevronRight className="forward" />
+                    </button>
+                  )
+                })}
               </div>
-            ))}
-        </section>
-      ))}
+            )}
+          </div>
+        )
+      })}
     </section>
   )
 }
-export function WarningStrip({ ui, v, review }: { ui: Lang; v: View; review: () => void }) {
+export function WarningStrip({ ui, all, review }: { ui: Lang; all: Overview; review: () => void }) {
+  const count = all.alertCount
+  const first =
+    all.warnings.find((w) => new Set(w.triggers.map((t) => t.c.id)).size > 1) ?? all.warnings[0]
   return (
     <div role="alert">
-      {!!v.warnings.length && (
+      {!!count && (
         <button className="strip" onClick={review}>
           <AlertTriangle />
           <span>
             <strong>
-              {v.warnings.length} · {t.safety[ui]} —{' '}
-              {v.warnings[0].triggers
-                .map((key) => {
-                  const q = byKey.get(key)!
-                  return q.field.type === 'binary' ? q.label[ui] : display(q, v.read(key), ui)
-                })
-                .join(' + ')}
+              {count} · {t.safety[ui]} —{' '}
+              {first
+                ? first.triggers
+                    .map(
+                      ({ c, q, answer }) =>
+                        '#' +
+                        c.episode +
+                        ' ' +
+                        (q.field.type === 'binary' ? q.label[ui] : display(q, answer, ui)),
+                    )
+                    .join(' + ')
+                : t.conflict[ui]}
               .
             </strong>{' '}
             {t.escalate[ui]}

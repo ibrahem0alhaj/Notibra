@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, useMemo } from 'react'
 import {
   Activity,
   ArrowLeft,
@@ -27,11 +27,14 @@ import {
   UserRound,
   X,
 } from 'lucide-react'
-import { type Section, type Question, type Symptom, L, sections } from '../domain/model'
-import { addComplaint, blank, assess, record } from '../engine/session'
-import { chest } from '../content/questions'
-import { present } from '../presentation/report'
+import { type Section, type Question, type Symptom, type Complaint, L, sections } from '../domain/model'
+import { addComplaint, blank, record, resolve, address } from '../engine/session'
+import { complaintName, sectionFor } from '../content/catalog'
+import { Switcher, Episodes } from './Episodes'
+import { overview, acknowledge } from '../engine/overview'
+import { presentAll } from '../presentation/report'
 import { defaults, direction, labels as t, ranks } from './language'
+import pulse from '../pulse.svg?inline'
 import { QuestionCard } from './QuestionCard'
 import { Chief, Warnings, WarningStrip, Gaps, Report, ReferenceList } from './Views'
 
@@ -41,10 +44,17 @@ const icons = {
   urgent: HeartPulse,
   effort: Activity,
   pain: NotebookPen,
+  respiratory: Activity,
+  sputum: NotebookPen,
+  infection: Activity,
   associated: ListChecks,
   other: NotebookPen,
   risk: ShieldAlert,
   history: History,
+  medicines: NotebookPen,
+  allergies: ShieldAlert,
+  family: UserRound,
+  social: MessagesSquare,
   ice: MessagesSquare,
 }
 const tabs = { interview: NotebookPen, review: ClipboardCheck, presentation: FileText }
@@ -97,18 +107,23 @@ function Workspace({
     [right, setRight] = useState(true)
   const [query, setQuery] = useState(''),
     [filter, setFilter] = useState('')
-  const [back, setBack] = useState<{ tab: Tab; page: Page; y: number }>()
+  const [back, setBack] = useState<{ tab: Tab; page: Page; y: number; id?: string }>()
   const dialog = useRef<HTMLDialogElement>(null)
   const { ui, report } = languages
-  const c = e.complaints[0],
-    v = assess(e, c)
-  const lines = present(v, c, report)
-  const pages: Page[] = ['chief', ...new Set(v.visible.map((q) => q.section))]
+  const [active, setActive] = useState<string>()
+  const all = useMemo(() => overview(e), [e])
+  const current = all.episodes.find((x) => x.c.id === active) ?? all.episodes[0]
+  const c = current?.c,
+    v = current?.view ?? all.shared
+  const lines = useMemo(() => presentAll(all, report), [all, report])
+  const pages: Page[] = [
+    'chief',
+    ...(Object.keys(sections) as Section[]).filter((s) => v.visible.some((q) => q.section === s)),
+  ]
   const selected = page === 'chief' ? 'profile' : page
   const group = v.visible.filter((q) => q.section === selected)
-  const gaps = v.gaps.length + Number(!c)
-  const total = v.visible.length + 1,
-    done = total - gaps
+  const { total, done } = all
+  const gaps = total - done
   const forward = pages[pages.indexOf(page) + (page === 'chief' ? 2 : 1)]
   const previous = pages[pages.indexOf(page) - 1]
   function open(m: Overlay) {
@@ -136,17 +151,22 @@ function Workspace({
       }
     })
   }
-  function jump(q: Question) {
-    setBack({ tab, page, y: window.scrollY })
+  function jump(q: Question, episode?: Complaint) {
+    setBack({ tab, page, y: window.scrollY, id: c?.id })
+    if (episode) setActive(episode.id)
     go('interview', q.section, q.key)
   }
-  function choose(id: Symptom) {
-    update(addComplaint(e, id, query))
-    setQuery('')
-    go('interview', id === 'chest' ? 'urgent' : 'other')
+  function select(episode: Complaint) {
+    setActive(episode.id)
+    go('interview', sectionFor(episode.symptom))
   }
-  const name =
-    c?.symptom === 'chest' ? chest.label[ui] : c ? t.custom[ui] : L('New encounter', 'حالة جديدة')[ui]
+  function choose(id: Symptom) {
+    const next = addComplaint(e, id, query)
+    update(next)
+    setQuery('')
+    select(next.complaints.at(-1)!)
+  }
+  const name = c ? complaintName(c, ui) : L('New encounter', 'حالة جديدة')[ui]
   const actions = { ui: t.ui, patient: t.patient, report: t.report }
   const nav = (
     <>
@@ -164,7 +184,7 @@ function Workspace({
       <div className="progress">
         <div className="between">
           <b>{t.coverage[ui]}</b>
-          <span>
+          <span dir="ltr">
             {done} / {total}
           </span>
         </div>
@@ -175,7 +195,10 @@ function Workspace({
         {pages.map((p) => {
           const Icon = icons[p],
             items = v.visible.filter((q) => q.section === p),
-            n = p === 'chief' ? Number(!!c) : items.length - v.gaps.filter((q) => q.section === p).length
+            n =
+              p === 'chief'
+                ? e.complaints.length
+                : items.length - v.gaps.filter((q) => q.section === p).length
           return (
             <button
               className="navbtn"
@@ -186,7 +209,7 @@ function Workspace({
               <Icon />
               {title(p)[ui]}
               <small>
-                {n}/{p === 'chief' ? 1 : items.length}
+                {n}/{p === 'chief' ? Math.max(1, e.complaints.length) : items.length}
               </small>
             </button>
           )
@@ -226,14 +249,15 @@ function Workspace({
               <ChevronRight className="forward" />
             </button>
           )}
-          {v.queue.slice(0, c ? 3 : 2).map((q, i) => (
-            <button className="row" key={q.key} onClick={() => jump(q)}>
+          {all.queue.slice(0, c ? 3 : 2).map(({ q, c: episode, id }, i) => (
+            <button className="row" key={id} onClick={() => jump(q, episode)}>
               <span className="step">{i + (c ? 1 : 2)}</span>
               <span>
                 {q.label[ui]}
                 {c && (
                   <small>
-                    {ranks[q.priority][ui]} · {sections[q.section][ui]}
+                    {ranks[q.priority][ui]} ·{' '}
+                    {episode ? complaintName(episode, ui) : sections[q.section][ui]}
                   </small>
                 )}
               </span>
@@ -245,17 +269,17 @@ function Workspace({
           {t.missing[ui]} ({gaps}) <ArrowRight className="forward" />
         </button>
       </section>
-      {c?.symptom === 'chest' && (
+      {all.episodes.some((x) => x.c.symptom !== 'other') && (
         <button
-          className={'card mini-safety ' + (v.warnings.length ? 'danger' : '')}
+          className={'card mini-safety ' + (all.alertCount ? 'danger' : '')}
           onClick={() => go('review')}
         >
           <ShieldAlert />
           <span>
             {t.safety[ui]}
             <small>
-              {v.safety.length} {L('unassessed', 'غير محسومة')[ui]} · {v.warnings.length}{' '}
-              {v.warnings.length === 1 ? L('alert', 'تنبيه')[ui] : L('alerts', 'تنبيهات')[ui]}
+              {all.safety.length} {L('unassessed', 'غير محسومة')[ui]} · {all.alertCount}{' '}
+              {all.alertCount === 1 ? L('alert', 'تنبيه')[ui] : L('alerts', 'تنبيهات')[ui]}
             </small>
           </span>
           <ChevronRight className="forward" />
@@ -296,14 +320,18 @@ function Workspace({
       </p>
     </>
   )
-  const viewProps = { v, ui, jump }
+  const viewProps = { all, ui, jump }
   const question = (q: Question) => (
     <QuestionCard
-      key={q.key}
+      key={address(q, c)}
       q={q}
-      a={v.raw(q)}
+      accounts={v.accounts(q)}
+      current={v.raw(q)}
+      historySource={all.shared.read('informant')}
+      symptom={c?.symptom}
+      resolve={(id) => update(resolve(e, c, q, id))}
       languages={languages}
-      save={(input) => update(record(e, c, q.key, input))}
+      save={(input, source, id) => update(record(e, c, q.key, input, source, id))}
       conflict={v.conflicts.has(q.key)}
     />
   )
@@ -320,7 +348,7 @@ function Workspace({
             <Menu />
           </button>
           <div className="brand">
-            <img src="./pulse.svg" alt="" />
+            <img src={pulse} alt="" />
             Notibra
           </div>
           <nav className="tabs">{tabList}</nav>
@@ -338,7 +366,7 @@ function Workspace({
             </button>
           </div>
         </div>
-        <WarningStrip ui={ui} v={v} review={() => go('review')} />
+        <WarningStrip ui={ui} all={all} review={() => go('review')} />
       </header>
       <div className={'layout ' + (!left ? 'hideLeft ' : '') + (!right ? 'hideRight' : '')}>
         <aside className="left">{nav}</aside>
@@ -375,6 +403,7 @@ function Workspace({
             <button
               className="link"
               onClick={() => {
+                setActive(back.id)
                 setPage(back.page)
                 setTab(back.tab)
                 setBack(undefined)
@@ -389,16 +418,20 @@ function Workspace({
           <h1 id="heading" tabIndex={-1}>
             {tab === 'interview' ? title(page)[ui] : t[tab][ui]}
           </h1>
+          {c && tab === 'interview' && (
+            <Switcher e={e} c={c} ui={ui} select={select} add={() => go('interview', 'chief')} />
+          )}
           {c && (
-            <p className="subtitle">
-              {name} · {t.unreviewed[ui]}
-            </p>
+            <small className="subtitle">
+              {tab !== 'interview' && t.episodes[ui] + ' · ' + e.complaints.length + ' · '}
+              {t.unreviewed[ui]}
+            </small>
           )}
           {c?.symptom === 'other' && <p className="hint">{t.unsupported[ui]}</p>}
-          {tab === 'interview' && c?.symptom === 'chest' && (
+          {tab === 'interview' && all.episodes.some((x) => x.c.symptom !== 'other') && (
             <button className="mobile safetyLink" onClick={() => go('review')}>
               <ShieldAlert />
-              {t.safety[ui]} · {v.safety.length} {L('unassessed', 'غير محسومة')[ui]}{' '}
+              {t.safety[ui]} · {all.safety.length} {L('unassessed', 'غير محسومة')[ui]}{' '}
               <ChevronRight className="forward" />
             </button>
           )}
@@ -407,7 +440,7 @@ function Workspace({
               <>
                 {page === 'chief' && (
                   <>
-                    {!c ? (
+                    {!c && (
                       <>
                         <p className="subtitle">
                           {
@@ -418,23 +451,23 @@ function Workspace({
                           }
                         </p>
                         <small className="mobile privacy">{t.loss[ui]}</small>
-                        <Chief ui={ui} query={query} setQuery={setQuery} choose={choose} />
                       </>
-                    ) : (
-                      <section className="card pad">
-                        <h3>{name}</h3>
-                        {c.wording && (
-                          <p>
-                            {t.original[ui]} · <bdi>{c.wording}</bdi>
-                          </p>
-                        )}
-                        <button
-                          className="link spaced"
-                          onClick={() => go('interview', c.symptom === 'chest' ? 'urgent' : 'other')}
-                        >
-                          {L('Continue history', 'متابعة القصة')[ui]} <ArrowRight className="forward" />
-                        </button>
-                      </section>
+                    )}
+                    <Chief ui={ui} query={query} setQuery={setQuery} choose={choose} />
+                    {c && (
+                      <Episodes
+                        key={c.id}
+                        c={c}
+                        e={e}
+                        ui={ui}
+                        select={select}
+                        change={(next, episode, review) => {
+                          update(next)
+                          setActive(episode.id)
+                          if (review) go('review', 'chief')
+                          else if (episode.id !== c.id) select(episode)
+                        }}
+                      />
                     )}
                     <h2>{sections.profile[ui]}</h2>
                   </>
@@ -462,9 +495,11 @@ function Workspace({
               <>
                 {notChosen}
                 {tab === 'presentation' && lines.length > 0 && (
-                  <Report {...viewProps} lines={lines} lang={report} c={c} />
+                  <Report {...viewProps} lines={lines} lang={report} />
                 )}
-                {c?.symptom === 'chest' && <Warnings {...viewProps} />}
+                {all.episodes.some((x) => x.c.symptom !== 'other') && (
+                  <Warnings {...viewProps} e={e} mark={(id) => update(acknowledge(e, id))} />
+                )}
                 <Gaps {...viewProps} />
               </>
             )}
@@ -476,7 +511,7 @@ function Workspace({
                 {JSON.stringify(
                   {
                     active: v.visible.flatMap((q) => q.gate?.id ?? []),
-                    warnings: v.warnings.map((w) => w.rule.id),
+                    warnings: all.warnings.map((w) => w.rule.id),
                     inactive: v.stale.map((q) => q.key),
                   },
                   null,
@@ -529,16 +564,16 @@ function Workspace({
                   onChange={(ev) => setFilter(ev.target.value)}
                   placeholder={t.search[ui]}
                 />
-                {v.visible
-                  .filter((q) =>
+                {all.items
+                  .filter(({ q }) =>
                     [...Object.values(q.label), ...Object.values(q.prompt)]
                       .join(' ')
                       .toLowerCase()
                       .includes(filter.trim().toLowerCase()),
                   )
-                  .map((q) => (
-                    <button className="row" key={q.key} onClick={() => jump(q)}>
-                      {q.label[ui]}
+                  .map(({ q, c: episode, id }) => (
+                    <button className="row" key={id} onClick={() => jump(q, episode)}>
+                      {q.label[ui]} · {episode ? complaintName(episode, ui) : t.shared[ui]}
                       <ChevronRight className="forward" />
                     </button>
                   ))}

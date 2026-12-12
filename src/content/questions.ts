@@ -1,93 +1,9 @@
-import {
-  L,
-  version,
-  type Question,
-  type Field,
-  type Section,
-  type Priority,
-  type Source,
-  type Predicate,
-  type Label,
-} from '../domain/model.ts'
-import { is, rationale } from './sources.ts'
-export const chest = {
-  id: 'chest',
-  label: L('Chest pain', 'ألم الصدر'),
-  aliases: [
-    'chest pain',
-    'chest discomfort',
-    'chest tightness',
-    'chest pressure',
-    'cp',
-    'ألم في الصدر',
-    'وجع الصدر',
-    'ألم الصدر',
-    'صدري يعورني',
-    'كتمة بالصدر',
-    'الم صدري',
-  ],
-}
-const normalize = (s: string) =>
-  s
-    .toLowerCase()
-    .normalize('NFKC')
-    .replace(/[أآإ]/g, 'ا')
-    .replace(/[\u064B-\u065Fـ]/g, '')
-    .replace(/[^\p{L}\p{N}]+/gu, ' ')
-    .trim()
-const aliases = chest.aliases.map(normalize)
-export function suggestsChest(input: string) {
-  const s = normalize(input)
-  return (
-    !s ||
-    aliases.some(
-      (a) => a.startsWith(s) || s.split(' ').some((t) => t.length >= 3 && a.split(' ').includes(t)),
-    )
-  )
-}
-const binary: Field = { type: 'binary' },
-  free: Field = { type: 'text' }
-const number = (min: number, max: number, en: string, ar: string): Field => ({
-  type: 'number',
-  min,
-  max,
-  unit: L(en, ar),
-})
-const choice = (options: Record<string, Label>): Field => ({ type: 'choice', options })
-type Options = { field?: Field; when?: Predicate; priority?: Priority; ref?: Source; shared?: boolean }
-function group(section: Section, ref: Source, priority: Priority = 'important') {
-  return (key: string, label: Label, prompt: Label, report: Label, opt: Options = {}): Question => {
-    const source = opt.ref ?? ref,
-      rank = opt.priority ?? priority
-    const shared = opt.shared ?? ['profile', 'history', 'ice'].includes(section)
-    return {
-      key,
-      label,
-      section,
-      prompt,
-      report,
-      ref: source,
-      priority: rank,
-      version,
-      review: 'draft',
-      scope: shared ? 'encounter' : 'complaint',
-      symptom: shared ? 'shared' : section === 'other' ? 'other' : 'chest',
-      field: opt.field ?? binary,
-      gate: opt.when
-        ? {
-            id: 'show.' + key,
-            version,
-            when: opt.when,
-            effect: 'show',
-            priority: rank,
-            reason: rationale(source),
-            refs: [source],
-            review: 'draft',
-          }
-        : undefined,
-    }
-  }
-}
+import { L, type Question } from '../domain/model.ts'
+import { group, choice, free, number } from './builder.ts'
+import { is } from './sources.ts'
+import { painPathways } from './pain.ts'
+import { respiratory } from './respiratory.ts'
+export { chest, suggestsChest } from './catalog.ts'
 const context = group('profile', 'practice'),
   first = group('urgent', 'acute', 'critical'),
   exert = group('effort', 'stable'),
@@ -95,6 +11,10 @@ const context = group('profile', 'practice'),
   assoc = group('associated', 'msd'),
   risk = group('risk', 'stable'),
   history = group('history', 'practice'),
+  social = group('social', 'practice'),
+  medicines = group('medicines', 'medicines'),
+  allergies = group('allergies', 'practice'),
+  family = group('family', 'practice'),
   ice = group('ice', 'practice', 'optional'),
   other = group('other', 'practice')
 const exercise = is('exertion')
@@ -122,6 +42,82 @@ export const questions: Question[] = [
     L('Reported occupation: {}.', 'المهنة المذكورة: {}.'),
     { field: free, priority: 'optional' },
   ),
+  context(
+    'informant',
+    L('History source', 'مصدر القصة'),
+    L('Who is giving the history? No names, please.', 'من يروي القصة؟ دون ذكر أسماء.'),
+    L('History supplied by {}.', 'مصدر القصة {}.'),
+    {
+      field: choice({
+        self: L('the patient', 'المريض'),
+        collateral: L('a collateral informant', 'مرافق'),
+        both: L('the patient and a collateral informant', 'المريض ومرافق'),
+      }),
+    },
+  ),
+  context(
+    'reliability',
+    L('Limits of the history', 'حدود المعلومات'),
+    L('Is anything uncertain or hard to recall?', 'هل في شيء مو متأكد منه أو صعب تتذكره؟'),
+    L('Reported limitations include {}.', 'حدود المعلومات المذكورة تشمل {}.'),
+    { field: free },
+  ),
+  context(
+    'setting',
+    L('Setting', 'مكان المقابلة'),
+    L('Where is this encounter taking place?', 'أين تتم المقابلة؟'),
+    L('Setting recorded as {}.', 'مكان المقابلة {}.'),
+    {
+      field: choice({
+        ed: L('emergency department', 'الطوارئ'),
+        clinic: L('outpatient clinic', 'العيادة الخارجية'),
+        ward: L('inpatient ward', 'قسم التنويم'),
+      }),
+    },
+  ),
+  context(
+    'visit',
+    L('Reason for consultation', 'سبب الاستشارة'),
+    L('What led you to seek help today?', 'وش اللي خلاك تراجع اليوم؟'),
+    L('Reason for consultation given as {}.', 'سبب المراجعة المذكور هو {}.'),
+    { field: free },
+  ),
+  context(
+    'department',
+    L('Specialty', 'التخصص'),
+    L('Which service is seeing you?', 'في أي تخصص تتم المراجعة؟'),
+    L('The specialty is {}.', 'التخصص هو {}.'),
+    { field: free, priority: 'optional' },
+  ),
+  context(
+    'visitDate',
+    L('Fictional encounter date', 'تاريخ المقابلة الافتراضية'),
+    L('What date or approximate time should be recorded?', 'ما التاريخ أو الوقت التقريبي للمقابلة؟'),
+    L('Encounter timing recorded as {}.', 'توقيت المقابلة {}.'),
+    { field: free, priority: 'optional' },
+  ),
+  context(
+    'marital',
+    L('Marital status', 'الحالة الاجتماعية'),
+    L(
+      'If relevant, would you like to share your marital status?',
+      'إذا كان مناسب، تحب تذكر حالتك الاجتماعية؟',
+    ),
+    L('Reported marital status is {}.', 'الحالة الاجتماعية المذكورة {}.'),
+    { field: free, priority: 'optional' },
+  ),
+  context(
+    'nationality',
+    L('Nationality if relevant', 'الجنسية عند الحاجة'),
+    L(
+      'Only if relevant, would you like to share your nationality?',
+      'إذا كان لها علاقة بالحالة، تود تذكر جنسيتك؟',
+    ),
+    L('Reported nationality is {}.', 'الجنسية المذكورة {}.'),
+    { field: free, priority: 'optional' },
+  ),
+  ...respiratory,
+  ...painPathways,
   first(
     'now',
     L('Current chest pain', 'ألم الصدر الحالي'),
@@ -264,7 +260,7 @@ export const questions: Question[] = [
     L('Sudden onset', 'بداية مفاجئة'),
     L('Did it start suddenly?', 'هل بدأ الألم فجأة؟'),
     L('sudden onset', 'بداية مفاجئة للألم'),
-    { priority: 'critical' },
+    { priority: 'critical', also: ['abdomen'] },
   ),
   pain(
     'activity',
@@ -312,7 +308,7 @@ export const questions: Question[] = [
       'من صفر إلى عشرة، كم كانت شدة الألم في أسوأ وقت؟',
     ),
     L('Peak severity was {}/10.', 'بلغت أقصى شدة للألم {} من ١٠.'),
-    { field: severity },
+    { field: severity, also: ['abdomen', 'headache'] },
   ),
   pain(
     'current',
@@ -340,6 +336,7 @@ export const questions: Question[] = [
     L('Progression', 'تطور الألم'),
     L('Is it getting worse?', 'هل الألم يزيد مع الوقت؟'),
     L('worsening pain', 'تفاقم الألم'),
+    { also: ['abdomen'] },
   ),
   pain(
     'pleuritic',
@@ -364,13 +361,14 @@ export const questions: Question[] = [
     L('Relation to meals', 'العلاقة بالأكل'),
     L('Is there a link with eating?', 'هل تلاحظ علاقة بين الألم والأكل؟'),
     L('a relationship to meals', 'علاقة الألم بالأكل'),
+    { also: ['abdomen'] },
   ),
   pain(
     'relief',
     L('Relieving factors', 'ما يخفف الألم'),
     L('What helps the pain?', 'وش الأشياء الثانية اللي تخفف الألم؟'),
     L('Reported relieving factors: {}.', 'ما يخفف الألم أيضًا: {}.'),
-    { field: free },
+    { field: free, also: ['abdomen', 'headache'] },
   ),
   assoc(
     'nausea',
@@ -391,7 +389,7 @@ export const questions: Question[] = [
     L('Haemoptysis', 'نفث الدم'),
     L('Have you coughed up blood?', 'هل طلع دم مع الكحة؟'),
     L('haemoptysis', 'نفث الدم'),
-    { priority: 'critical', ref: 'pe' },
+    { priority: 'critical', ref: 'pe', also: ['dyspnoea', 'cough'] },
   ),
   assoc(
     'palpitations',
@@ -402,27 +400,30 @@ export const questions: Question[] = [
   assoc(
     'cough',
     L('Cough', 'السعال'),
-    L('Have you had a cough with this?', 'هل مع الألم كحة؟'),
+    L('Have you had a cough with this?', 'هل مع هالمشكلة كحة؟'),
     L('cough', 'السعال'),
+    { also: ['dyspnoea', 'fever'] },
   ),
   assoc(
     'productive',
     L('Sputum production', 'البلغم'),
     L('Do you bring up phlegm?', 'هل يطلع بلغم مع الكحة؟'),
     L('sputum production', 'خروج بلغم'),
-    { when: is('cough'), ref: 'practice' },
+    { when: is('cough'), ref: 'cough', also: ['dyspnoea', 'fever'] },
   ),
   assoc(
     'fever',
     L('Fever', 'الحمى'),
     L('Have you had a fever?', 'هل ارتفعت حرارتك؟'),
     L('fever', 'الحمى'),
+    { also: ['dyspnoea', 'cough'] },
   ),
   assoc(
     'swelling',
     L('Leg swelling', 'تورم الساق'),
     L('Have you noticed swelling in either leg?', 'لاحظت تورّم في أي من الساقين؟'),
     L('leg swelling', 'تورم الساق'),
+    { also: ['dyspnoea'] },
   ),
   assoc(
     'reflux',
@@ -481,6 +482,23 @@ export const questions: Question[] = [
     { ref: 'stable' },
   ),
   history(
+    'diabetesType',
+    L('Type of diabetes', 'نوع السكري'),
+    L('What type of diabetes were you told you have?', 'قالوا لك وش نوع السكري عندك؟'),
+    L('Diabetes type reported as {}.', 'نوع السكري المذكور {}.'),
+    { field: free, when: is('diabetes') },
+  ),
+  history(
+    'diabetesCourse',
+    L('Diabetes duration and control', 'مدة السكري وضبطه'),
+    L(
+      'How long have you had diabetes and how has your glucose been recently?',
+      'من متى عندك السكري وكيف كان السكر مؤخرًا؟',
+    ),
+    L('Reported diabetes course and control were {}.', 'مسار السكري وضبطه حسب الإفادة {}.'),
+    { field: free, when: is('diabetes') },
+  ),
+  history(
     'hypertension',
     L('Hypertension', 'ضغط الدم'),
     L('Have you been diagnosed with high blood pressure?', 'هل شخّصوا عندك ارتفاع ضغط الدم؟'),
@@ -494,19 +512,39 @@ export const questions: Question[] = [
     L('raised blood lipids', 'ارتفاع دهون الدم'),
     { ref: 'stable' },
   ),
-  history(
+  social(
     'smoke',
     L('Smoking history', 'تاريخ التدخين'),
     L('Have you ever smoked?', 'هل سبق لك التدخين؟'),
     L('a history of smoking', 'تاريخ تدخين'),
     { ref: 'stable' },
   ),
-  history(
+  social(
     'smokingNow',
     L('Current smoking', 'التدخين حاليًا'),
     L('Do you smoke now?', 'هل تدخن حاليًا؟'),
     L('current smoking', 'التدخين حاليًا'),
     { when: is('smoke') },
+  ),
+  history(
+    'lungDisease',
+    L('Respiratory history', 'تاريخ أمراض التنفس'),
+    L(
+      'Have you had asthma, COPD or another lung disease?',
+      'سبق شخّصوا عندك ربو أو انسداد رئوي مزمن أو مرض رئوي آخر؟',
+    ),
+    L('a history of respiratory disease', 'تاريخ مرض تنفسي'),
+    { ref: 'dyspnoea' },
+  ),
+  history(
+    'lungDetails',
+    L('Previous respiratory episodes', 'نوبات تنفسية سابقة'),
+    L(
+      'Which condition, and how did past episodes compare?',
+      'ما الحالة وكيف كانت النوبات السابقة مقارنة بهذه؟',
+    ),
+    L('Respiratory history as described was {}.', 'تفاصيل التاريخ التنفسي حسب الإفادة {}.'),
+    { field: free, when: is('lungDisease'), ref: 'dyspnoea' },
   ),
   history(
     'conditions',
@@ -522,34 +560,124 @@ export const questions: Question[] = [
     L('Reported surgical history: {}.', 'التاريخ الجراحي المذكور: {}.'),
     { field: free },
   ),
-  history(
+  medicines(
     'meds',
     L('Medication history', 'الأدوية'),
     L('Which medicines or supplements do you take?', 'وش الأدوية أو المكملات اللي تستخدمها؟'),
     L('Reported medication history: {}.', 'الأدوية المذكورة: {}.'),
     { field: free },
   ),
-  history(
+  medicines(
+    'medDetail',
+    L('Dose, route and frequency', 'الجرعة والطريقة والتكرار'),
+    L(
+      'For any medicines you take, what are the dose, route and frequency?',
+      'إذا تستخدم أدوية، كم جرعة كل دواء وكيف وكم مرة تستخدمه؟',
+    ),
+    L('Reported medicine use was {}.', 'طريقة استخدام الأدوية حسب الإفادة {}.'),
+    { field: free, when: { op: 'state', key: 'meds', value: 'answered' } },
+  ),
+  medicines(
+    'medChange',
+    L('Recent medication changes', 'تغييرات الأدوية'),
+    L('What has changed recently and why?', 'وش تغيّر في أدويتك مؤخرًا وليش؟'),
+    L('Reported medication changes were {}.', 'تغييرات الأدوية المذكورة {}.'),
+    { field: free },
+  ),
+  medicines(
+    'diabetesTreatment',
+    L('Diabetes treatment', 'علاج السكري'),
+    L(
+      'How do you manage diabetes and are there difficulties following the plan?',
+      'كيف تتحكم بالسكري وهل تواجه صعوبة في اتباع الخطة؟',
+    ),
+    L('Diabetes management as reported was {}.', 'تدبير السكري حسب الإفادة {}.'),
+    { field: free, when: is('diabetes'), ref: 'practice' },
+  ),
+  allergies(
     'allergy',
     L('Allergies', 'الحساسية'),
     L('Do you have any allergies?', 'هل عندك أي حساسية؟'),
     L('allergies', 'حساسية'),
   ),
-  history(
+  allergies(
     'reaction',
     L('Allergen and reaction', 'المسبب والتفاعل'),
     L('What caused the reaction and what happened?', 'وش سبب الحساسية ووش صار لك؟'),
     L('Allergy details: {}.', 'تفاصيل الحساسية: {}.'),
     { field: free, when: is('allergy') },
   ),
-  history(
+  allergies(
+    'drugReaction',
+    L('Drug involved', 'علاقة التفاعل بدواء'),
+    L('Was any of this linked to a medicine?', 'هل كان لأي من هذه التفاعلات علاقة بدواء؟'),
+    L('a reported reaction linked to medication', 'تفاعل مرتبط بدواء حسب الإفادة'),
+    { when: is('allergy'), ref: 'drug' },
+  ),
+  allergies(
+    'reactionTime',
+    L('Timing and severity', 'التوقيت والشدة'),
+    L(
+      'Which medicine was it, when did this happen and how severe was it?',
+      'وش الدواء ومتى صار التفاعل وكم كانت شدته؟',
+    ),
+    L('Drug reaction details were {}.', 'تفاصيل التفاعل الدوائي {}.'),
+    { field: free, when: is('drugReaction'), ref: 'drug' },
+  ),
+  allergies(
+    'intolerance',
+    L('Other adverse reactions', 'تفاعلات أخرى'),
+    L(
+      'Any other medicine side effects or intolerances, separate from allergies?',
+      'هل في أدوية ما تناسبك أو سببت لك آثار جانبية غير الحساسية؟',
+    ),
+    L('Other reported medication effects were {}.', 'آثار الأدوية الأخرى حسب الإفادة {}.'),
+    { field: free, ref: 'drug' },
+  ),
+  family(
     'familyOther',
     L('Other family history', 'أمراض العائلة'),
     L('What other illnesses run in your family?', 'وش الأمراض الثانية المنتشرة في عائلتك؟'),
     L('Other family history: {}.', 'التاريخ العائلي الآخر: {}.'),
     { field: free },
   ),
-  history(
+  family(
+    'relative',
+    L('Affected relative', 'القريب المصاب'),
+    L(
+      'Which relative and roughly how old were they at diagnosis? No names.',
+      'وش صلة القرابة وكم كان العمر تقريبًا وقت التشخيص؟ دون أسماء.',
+    ),
+    L(
+      'Family relationship and age at coronary diagnosis reported as {}.',
+      'صلة القرابة والعمر عند تشخيص مرض الشرايين التاجية حسب الإفادة {}.',
+    ),
+    { field: free, when: is('family') },
+  ),
+  social(
+    'living',
+    L('Living conditions', 'ظروف السكن'),
+    L(
+      'What is your living situation like? Please omit addresses.',
+      'كيف ظروف السكن؟ من غير ذكر العنوان.',
+    ),
+    L('Reported living conditions were {}.', 'ظروف السكن المذكورة {}.'),
+    { field: free, priority: 'optional' },
+  ),
+  social(
+    'exposure',
+    L('Work exposures', 'التعرض في العمل'),
+    L('Any dust, fumes or chemicals at work?', 'هل تتعرض لغبار أو أبخرة أو مواد كيميائية في العمل؟'),
+    L('occupational exposure to dust, fumes or chemicals', 'تعرّض مهني لغبار أو أبخرة أو مواد كيميائية'),
+  ),
+  social(
+    'exposureDetails',
+    L('Exposure details', 'تفاصيل التعرض'),
+    L('What are you exposed to and for how long?', 'وش تتعرض له ومن متى؟'),
+    L('Reported exposure history was {}.', 'تفاصيل التعرض المذكورة {}.'),
+    { field: free, when: is('exposure') },
+  ),
+  social(
     'home',
     L('Social support', 'الدعم الاجتماعي'),
     L('What support do you have at home?', 'مين يساعدك في البيت؟'),
@@ -583,6 +711,20 @@ export const questions: Question[] = [
     L('What do you hope for today?', 'وش تتمنى من زيارة اليوم؟'),
     L('Expectations: {}.', 'التوقعات: {}.'),
     { field: free },
+  ),
+  other(
+    'duration',
+    L('Overall duration', 'مدة الشكوى'),
+    L(
+      'How long has this problem been going on, approximately?',
+      'تقريبًا من متى وأنت تعاني من هالمشكلة؟',
+    ),
+    L('Reported overall duration is {}.', 'مدة الشكوى المذكورة {}.'),
+    {
+      field: free,
+      also: ['chest', 'dyspnoea', 'cough', 'fever', 'headache', 'abdomen'],
+      ref: 'practice',
+    },
   ),
   other(
     'otherStart',

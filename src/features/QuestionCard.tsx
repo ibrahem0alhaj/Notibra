@@ -1,21 +1,55 @@
 import { useState } from 'react'
 import { CircleHelp, MessageCircle, Check, CornerDownRight } from 'lucide-react'
-import { type Question, type Input, type Answer, L } from '../domain/model'
-import { rationale } from '../content/sources'
-import { accepts } from '../engine/session'
+import {
+  type Question,
+  type Input,
+  type Answer,
+  type Symptom,
+  type Accounts,
+  type Informant,
+  informants,
+  L,
+} from '../domain/model'
+import { rationale, referenceFor } from '../content/sources'
+import { accepts, defaultSource } from '../engine/session'
 import { display, yes, no, states } from '../presentation/report'
 import { labels, direction, type Languages } from './language'
 type Props = {
   q: Question
-  a?: Answer
+  accounts?: Accounts
+  current?: Answer
+  historySource?: Answer
+  symptom?: Symptom
+  resolve: (id: string) => void
   languages: Languages
-  save: (input: Input) => void
+  save: (input: Input, source: Informant, id?: string) => void
   conflict: boolean
 }
-export function QuestionCard({ q, a, languages, save, conflict }: Props) {
+export function QuestionCard({
+  q,
+  accounts,
+  current,
+  historySource,
+  symptom,
+  languages,
+  save: commit,
+  conflict,
+  resolve,
+}: Props) {
   const [draft, setDraft] = useState('')
   const [help, setHelp] = useState(false)
   const { ui, patient } = languages
+  const entries = accounts?.entries ?? []
+  const [slot, setSlot] = useState<number>()
+  const [informant, setInformant] = useState<Informant>()
+  const selected = entries.findIndex((x) => x.id === current?.id)
+  const index = slot ?? (selected >= 0 ? selected : 0)
+  const a = entries[index]
+  const source = a?.source ?? informant ?? defaultSource(q, historySource)
+  const ref = referenceFor(q, symptom)
+  function save(input: Input) {
+    commit(input, source, a?.id)
+  }
   const field = q.field
   const value = a && !a.stale && a.status === 'answered' ? a.value : undefined
   const status = a && !a.stale ? a.status : 'unasked'
@@ -56,10 +90,10 @@ export function QuestionCard({ q, a, languages, save, conflict }: Props) {
       </div>
       {help && (
         <div className="hint">
-          {rationale(q.ref)[ui]}{' '}
+          {rationale(ref)[ui]}{' '}
           <small>
             {' '}
-            · {q.ref} · {labels.unreviewed[ui]}
+            · {ref} · {labels.unreviewed[ui]}
           </small>
         </div>
       )}
@@ -67,6 +101,71 @@ export function QuestionCard({ q, a, languages, save, conflict }: Props) {
         <MessageCircle />
         {q.prompt[patient]}
       </p>
+      <div className="accounts">
+        <small>
+          {q.scope === 'encounter' && labels.shared[ui] + ' · '}
+          {labels.sourceLabel[ui]} · {informants[source][ui]} {a && ' · r' + a.revision}
+        </small>
+        <details open={conflict || entries.length > 1 ? true : undefined}>
+          <summary>{labels.reviewSources[ui]}</summary>
+          <small>
+            {
+              L(
+                'Choose whose answer to edit. A different source adds a separate account.',
+                'اختر مصدر الإجابة لتعديلها. تغيير المصدر يضيف إفادة منفصلة.',
+              )[ui]
+            }
+          </small>
+          <div className="chips">
+            {entries.map((x, i) => (
+              <div key={i}>
+                <button
+                  aria-pressed={index === i}
+                  className="option"
+                  onClick={() => {
+                    setSlot(i)
+                    setDraft('')
+                  }}
+                >
+                  {informants[x.source][ui]} {x.origin && '#' + x.origin} · r{x.revision} ·{' '}
+                  <bdi>{display(q, x, ui)}</bdi>
+                  {x.stale && labels.inactive[ui]}
+                  {accounts?.selected === x.id && <Check />}
+                </button>
+                {entries.length > 1 && x.status !== 'unasked' && accounts?.selected !== x.id && (
+                  <button
+                    className="link"
+                    onClick={() => {
+                      setSlot(i)
+                      setDraft('')
+                      resolve(x.id)
+                    }}
+                  >
+                    {x.stale ? labels.confirm[ui] : L('Use this account', 'اعتماد هذه الإفادة')[ui]} · r
+                    {x.revision}
+                  </button>
+                )}
+              </div>
+            ))}
+            {(Object.keys(informants) as Informant[])
+              .filter((s) => !entries.some((x) => x.source === s))
+              .map((s) => (
+                <button
+                  className="option"
+                  key={s}
+                  aria-pressed={source === s}
+                  onClick={() => {
+                    setSlot(entries.length)
+                    setInformant(s)
+                    setDraft('')
+                  }}
+                >
+                  {informants[s][ui]}
+                </button>
+              ))}
+          </div>
+        </details>
+      </div>
       {a?.stale && (
         <div className="hint">
           {labels.inactive[ui]} · <bdi>{display(q, a, ui)}</bdi>{' '}

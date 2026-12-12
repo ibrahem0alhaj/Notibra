@@ -1,5 +1,6 @@
-import { questions, chest } from './questions.ts'
-import { sources, alerts } from './sources.ts'
+import { catalog } from './catalog.ts'
+import { questions } from './questions.ts'
+import { sources, alerts, pathwayAlerts, concurrent, referenceFor } from './sources.ts'
 import {
   sections,
   version,
@@ -8,7 +9,7 @@ import {
   type Rule,
   type Question,
 } from '../domain/model.ts'
-import { accepts, priority } from '../engine/session.ts'
+import { accepts, priority, applies } from '../engine/session.ts'
 import { keys } from '../engine/rules.ts'
 import { pathToFileURL } from 'node:url'
 function check(ok: unknown, id: string) {
@@ -36,8 +37,11 @@ export function validate(bank = questions, warnings = alerts) {
       const parent = seen.get(p.key)
       check(
         parent &&
-          (!q || parent.symptom === 'shared' || parent.symptom === q.symptom) &&
-          parent.symptom !== 'other',
+          (!q ||
+            parent.symptom === 'shared' ||
+            (q.symptom !== 'shared' &&
+              applies(parent, q.symptom) &&
+              q.also?.every((id) => applies(parent, id)) !== false)),
         p.key,
       )
       if (p.op === 'eq') check(accepts(parent!, p.value), p.key)
@@ -70,7 +74,14 @@ export function validate(bank = questions, warnings = alerts) {
     label(r.reason, r.id)
     predicate(r.when, q)
   }
-  label(chest.label, chest.id)
+  const pathways = Object.keys(catalog)
+  for (const [id, path] of Object.entries(catalog)) {
+    label(path.label, id)
+    check(
+      id === path.id && path.aliases.every((s) => s.trim()) && bank.some((q) => q.symptom === id),
+      id,
+    )
+  }
   for (const q of bank) {
     const { key, field } = q
     check(
@@ -81,7 +92,10 @@ export function validate(bank = questions, warnings = alerts) {
         refs.has(q.ref) &&
         q.review === 'draft' &&
         q.version === version &&
-        ['chest', 'shared', 'other'].includes(q.symptom) &&
+        [...pathways, 'shared', 'other'].includes(q.symptom) &&
+        (!q.also ||
+          (q.scope === 'complaint' &&
+            q.also.every((id) => pathways.includes(id) && id !== q.symptom))) &&
         q.scope === (q.symptom === 'shared' ? 'encounter' : 'complaint'),
       key,
     )
@@ -101,12 +115,51 @@ export function validate(bank = questions, warnings = alerts) {
     seen.set(key, q)
   }
   for (const r of warnings) rule(r)
+  const routed = new Set<string>()
+  for (const path of Object.values(catalog)) {
+    const rules = pathwayAlerts[path.id]
+    check(rules.length > 0, path.id)
+    for (const r of rules) {
+      check(
+        ids.has(r.id) &&
+          keys(r.when).every((k) => {
+            const q = seen.get(k)
+            return q && q.scope === 'complaint' && applies(q, path.id)
+          }),
+        r.id,
+      )
+      routed.add(r.id)
+    }
+  }
+  check(
+    warnings.every((r) => r.id === concurrent.id || routed.has(r.id)),
+    'unreachable warning',
+  )
+  check(
+    keys(concurrent.when).length === 2 &&
+      keys(concurrent.when).every((k, i) => seen.get(k)?.symptom === ['chest', 'dyspnoea'][i]),
+    concurrent.id,
+  )
   for (const key of ['now', 'exertion', 'rest', 'walk', 'breath', 'peak', 'meds', 'allergy'])
     check(seen.has(key), key)
   return { questions: seen.size, branches: ids.size - warnings.length, warnings: warnings.length }
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   console.log(validate())
+  for (const path of [...Object.values(catalog).map((p) => p.id), 'other', undefined] as const) {
+    const scoped = questions.filter((q) =>
+      path ? q.scope === 'complaint' && applies(q, path) : q.scope === 'encounter',
+    )
+    console.log(
+      path ?? 'shared',
+      scoped.length,
+      'questions',
+      scoped.filter((q) => q.gate).length,
+      'gates',
+      path ? pathwayAlerts[path].map((r) => r.id) : [],
+      scoped.map((q) => q.key + '@' + referenceFor(q, path)).join(' '),
+    )
+  }
   for (const section of Object.keys(sections))
     console.log(
       section,

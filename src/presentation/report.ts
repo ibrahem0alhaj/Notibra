@@ -9,7 +9,8 @@ import {
   type Section,
   version,
 } from '../domain/model.ts'
-import { chest } from '../content/questions.ts'
+import { catalog } from '../content/catalog.ts'
+import type { Overview } from '../engine/overview.ts'
 import type { View } from '../engine/session.ts'
 export const states: Record<Exclude<Status, 'answered'>, ReturnType<typeof L>> = {
   unasked: L('Not asked', 'لم يُسأل'),
@@ -32,7 +33,7 @@ function join(list: string[], lang: Lang) {
   if (lang === 'ar') return list.join('، و')
   return list.slice(0, -1).join(', ') + ' and ' + list.at(-1)
 }
-export function present(v: View, c: Complaint | undefined, lang: Lang) {
+export function present(v: View, c: Complaint | undefined, lang: Lang, scopedOnly = false) {
   const lines: Statement[] = []
   const ar = lang === 'ar'
   function add(section: Section | 'chief', text: string, sources: string[]) {
@@ -43,12 +44,16 @@ export function present(v: View, c: Complaint | undefined, lang: Lang) {
       text,
       sources,
       version,
-      templateVersion: '1',
+      templateVersion: '2',
+      complaintId: c?.id,
       kind: 'reported',
     })
   }
   if (c) {
-    const name = c.symptom === 'chest' ? chest.label[lang].toLowerCase() : '«' + c.wording + '»'
+    const name =
+      c.symptom !== 'other'
+        ? catalog[c.symptom].label[lang].toLowerCase()
+        : '«\u2068' + c.wording + '\u2069»'
     add('chief', ar ? 'الشكوى الرئيسية هي ' + name + '.' : 'The patient presents with ' + name + '.', [
       c.id,
     ])
@@ -56,6 +61,7 @@ export function present(v: View, c: Complaint | undefined, lang: Lang) {
   // Combine linked facts only when each part is explicit.
   const consumed = new Set<string>()
   const answer = (key: string) => {
+    if (v.conflicts.has(key)) return
     const a = v.read(key)
     return a?.status === 'answered' ? a : undefined
   }
@@ -64,14 +70,25 @@ export function present(v: View, c: Complaint | undefined, lang: Lang) {
     'urgent',
     'pain',
     'effort',
+    'respiratory',
+    'sputum',
+    'infection',
     'associated',
     'other',
     'risk',
     'history',
+    'medicines',
+    'allergies',
+    'family',
+    'social',
     'ice',
   ]
   for (const section of groups) {
-    if (section === 'effort' && answer('exertion')?.value === true) {
+    if (
+      section === 'effort' &&
+      answer('exertion')?.value === true &&
+      ['exertion', 'rest', 'restTime'].every((k) => !answer(k) || answer(k)?.source === 'patient')
+    ) {
       const rest = answer('rest'),
         time = answer('restTime')
       const phrase = ar ? 'يبدأ ألم الصدر مع المجهود' : 'Physical exertion brings on chest pain'
@@ -94,13 +111,40 @@ export function present(v: View, c: Complaint | undefined, lang: Lang) {
       add(section, phrase + relief + '.', refs)
     }
     const items = v.visible.filter(
-      (q) => q.section === section && !v.conflicts.has(q.key) && !consumed.has(q.key),
+      (q) =>
+        (!scopedOnly || q.scope === 'complaint') &&
+        q.section === section &&
+        !v.conflicts.has(q.key) &&
+        !consumed.has(q.key),
     )
     const positives: Question[] = [],
       negatives: Question[] = []
     for (const q of items) {
       const a = v.read(q.key)
       if (a?.status !== 'answered') continue
+      const collateral = a.source === 'collateral'
+      if (typeof a.value === 'boolean' && a.source === 'student') {
+        const verb = a.value
+          ? ar
+            ? 'وثّق الطالب وجود '
+            : 'The student records '
+          : ar
+            ? 'وثّق الطالب غياب '
+            : 'The student records absence of '
+        add(section, verb + q.report[lang] + '.', [a.id])
+        continue
+      }
+      if (typeof a.value === 'boolean' && collateral) {
+        const verb = a.value
+          ? ar
+            ? 'يذكر المرافق وجود '
+            : 'The informant reports '
+          : ar
+            ? 'ينفي المرافق وجود '
+            : 'The informant denies '
+        add(section, verb + q.report[lang] + '.', [a.id])
+        continue
+      }
       if (typeof a.value === 'boolean') {
         ;(a.value ? positives : negatives).push(q)
         continue
@@ -109,7 +153,8 @@ export function present(v: View, c: Complaint | undefined, lang: Lang) {
       const printed = q.field.type === 'text' ? '«\u2068' + val + '\u2069»' : val
       add(
         section,
-        q.report[lang].replace('{}', () => printed),
+        (collateral ? (ar ? 'بحسب المرافق، ' : 'Collateral account — ') : '') +
+          q.report[lang].replace('{}', () => printed),
         [a.id],
       )
     }
@@ -138,4 +183,13 @@ export function present(v: View, c: Complaint | undefined, lang: Lang) {
     }
   }
   return lines
+}
+
+export function presentAll(all: Overview, lang: Lang) {
+  const shared = present(all.shared, undefined, lang)
+  return [
+    ...shared.filter((l) => l.section === 'profile'),
+    ...all.episodes.flatMap(({ view, c }) => present(view, c, lang, true)),
+    ...shared.filter((l) => l.section !== 'profile'),
+  ]
 }
