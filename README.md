@@ -1,6 +1,6 @@
 # Notibra
 
-A browser-local medical history workspace for **fictional adult practice only**. M03-01 adds palpitations and possible blackouts to concurrent chest pain, breathlessness, cough, fever, abdominal pain and headache histories in English and Arabic. No clinical validation, triage, diagnosis, treatment advice or real-patient approval. Never wait for a form to finish before involving appropriate supervising or emergency staff.
+A browser-local medical history workspace for **fictional adult practice only**. M03-01b adds orthopnoea and peripheral oedema. The ten English and Arabic histories also cover chest pain, palpitations, possible blackouts, breathlessness, cough, fever, abdominal pain and headache. No clinical validation, triage, diagnosis, treatment advice or real-patient approval. Never wait for a form to finish before involving appropriate supervising or emergency staff.
 
 ## In Codex Cloud
 
@@ -40,6 +40,13 @@ Skip installation when the environment has already restored matching dependencie
 2. Add **Syncope / blackout** or search for إغماء. Record **Unknown** for loss of consciousness. Open **Witness account**. Confirm someone saw the event and a direct account is available. Enter a fictional description without names. Record jerking and its estimated duration.
 3. Open **Recovery** and review any confusion or weakness. The unconscious interval requires explicit loss. Under **Initial assessment**, change recovery from incomplete to complete. Confirm the question about remaining changes gives way to time to recovery.
 4. Change witness availability to **No**. Inspect the inactive findings in Review. The presentation excludes the witness description and jerking duration. Returning to **Yes** requires reconfirmation. Clear the session.
+
+## Try a fictional breathing and swelling history
+
+1. Choose **Orthopnoea** or search for يضيق نفسي إذا انسدحت. Record current breathlessness. Under **Breathing history**, record worse breathing lying flat, a pillow count and waking breathless. In **Position and sleep**, capture the interval before waking and whether sitting up helps.
+2. Change the lying-flat answer to **No**. Check that the pillow count leaves Presentation while the waking history remains. Open a sentence to trace its source.
+3. Return to **Interview**, add **Peripheral oedema** or search for تورم الساقين and record swelling now. Review the warning linking the two current reports. Check **Swelling distribution** for a left-sided tender leg. Change to both sides and compare them. Earlier one-sided details now require review.
+4. Under **Swelling over time**, record a fluctuating course with swelling-free intervals and describe recurrence. Check the report in both languages, then clear the session.
 
 ## Try multiple complaints
 

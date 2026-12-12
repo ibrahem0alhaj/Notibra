@@ -3,6 +3,7 @@ import { group, choice, free, number } from './builder.ts'
 import { is } from './sources.ts'
 import { painPathways } from './pain.ts'
 import { cardiac } from './cardiac.ts'
+import { fluidHistory, oedemaInitial } from './fluidHistory.ts'
 import { respiratory } from './respiratory.ts'
 export { chest, suggestsChest } from './catalog.ts'
 const context = group('profile', 'practice'),
@@ -119,6 +120,7 @@ export const questions: Question[] = [
   ),
   ...cardiac,
   ...respiratory,
+  ...oedemaInitial,
   ...painPathways,
   first(
     'now',
@@ -391,7 +393,7 @@ export const questions: Question[] = [
     L('Haemoptysis', 'نفث الدم'),
     L('Have you coughed up blood?', 'هل طلع دم مع الكحة؟'),
     L('haemoptysis', 'نفث الدم'),
-    { priority: 'critical', ref: 'pe', also: ['dyspnoea', 'cough'] },
+    { priority: 'critical', ref: 'pe', also: ['dyspnoea', 'cough', 'orthopnoea', 'oedema'] },
   ),
   assoc(
     'palpitations',
@@ -404,14 +406,14 @@ export const questions: Question[] = [
     L('Cough', 'السعال'),
     L('Have you had a cough with this?', 'هل مع هالمشكلة كحة؟'),
     L('cough', 'السعال'),
-    { also: ['dyspnoea', 'fever'] },
+    { also: ['dyspnoea', 'fever', 'orthopnoea'] },
   ),
   assoc(
     'productive',
     L('Sputum production', 'البلغم'),
     L('Do you bring up phlegm?', 'هل يطلع بلغم مع الكحة؟'),
     L('sputum production', 'خروج بلغم'),
-    { when: is('cough'), ref: 'cough', also: ['dyspnoea', 'fever'] },
+    { when: is('cough'), ref: 'cough', also: ['dyspnoea', 'fever', 'orthopnoea'] },
   ),
   assoc(
     'fever',
@@ -425,8 +427,9 @@ export const questions: Question[] = [
     L('Leg swelling', 'تورم الساق'),
     L('Have you noticed swelling in either leg?', 'لاحظت تورّم في أي من الساقين؟'),
     L('leg swelling', 'تورم الساق'),
-    { also: ['dyspnoea'] },
+    { also: ['dyspnoea', 'orthopnoea'] },
   ),
+  ...fluidHistory,
   assoc(
     'reflux',
     L('Acid regurgitation', 'الارتجاع'),
@@ -724,7 +727,7 @@ export const questions: Question[] = [
     L('Reported overall duration is {}.', 'مدة الشكوى المذكورة {}.'),
     {
       field: free,
-      also: ['chest', 'dyspnoea', 'cough', 'fever', 'headache', 'abdomen'],
+      also: ['chest', 'dyspnoea', 'cough', 'fever', 'headache', 'abdomen', 'orthopnoea', 'oedema'],
       ref: 'practice',
     },
   ),

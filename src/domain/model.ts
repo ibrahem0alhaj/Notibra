@@ -1,4 +1,4 @@
-export const version = '0.3.0'
+export const version = '0.3.1'
 export type Lang = 'en' | 'ar'
 export type Label = Record<Lang, string>
 export const L = (en: string, ar: string): Label => ({ en, ar })
@@ -12,6 +12,9 @@ export const sections = {
   witness: L('Witness account', 'إفادة الشاهد'),
   recovery: L('Recovery', 'التعافي'),
   respiratory: L('Breathing history', 'تاريخ التنفس'),
+  sleep: L('Position and sleep', 'الوضعية والنوم'),
+  distribution: L('Swelling distribution', 'توزّع التورّم'),
+  course: L('Swelling over time', 'تغيّر التورّم مع الوقت'),
   sputum: L('Cough and sputum', 'السعال والبلغم'),
   infection: L('Fever history', 'تاريخ الحمى'),
   associated: L('Associated symptoms', 'الأعراض المصاحبة'),
@@ -47,6 +50,8 @@ export type Answer = Input & {
 export type Symptom =
   | 'chest'
   | 'other'
+  | 'orthopnoea'
+  | 'oedema'
   | 'dyspnoea'
   | 'cough'
   | 'fever'
@@ -105,6 +110,12 @@ export type Source =
   | 'syncope'
   | 'blackouts'
   | 'fainting'
+  | 'chronicHF'
+  | 'sleepSupport'
+  | 'heartNhs'
+  | 'oedema'
+  | 'oedemaNhs'
+  | 'peripheral'
   | 'practice'
 export type Rule = {
   id: string

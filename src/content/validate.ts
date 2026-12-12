@@ -1,6 +1,6 @@
 import { catalog } from './catalog.ts'
 import { questions } from './questions.ts'
-import { sources, alerts, pathwayAlerts, concurrent, referenceFor } from './sources.ts'
+import { sources, alerts, pathwayAlerts, concurrentAlerts, referenceFor } from './sources.ts'
 import {
   sections,
   version,
@@ -139,14 +139,26 @@ export function validate(bank = questions, warnings = alerts) {
       routed.add(r.id)
     }
   }
+  for (const r of concurrentAlerts) {
+    const [first, second] = keys(r.when).map((key) => seen.get(key))
+    // Pair matching in overview requires two distinct, positive episode facts.
+    check(
+      ids.has(r.id) &&
+        r.when.op === 'all' &&
+        r.when.terms.length === 2 &&
+        first?.symptom === (r.id === 'currentChestBreath' ? 'chest' : 'oedema') &&
+        second?.symptom === 'dyspnoea' &&
+        applies(second, 'orthopnoea') &&
+        r.when.terms.every(
+          (term) => term.op === 'eq' && term.value === true && seen.get(term.key)?.scope === 'complaint',
+        ),
+      r.id,
+    )
+    routed.add(r.id)
+  }
   check(
-    warnings.every((r) => r.id === concurrent.id || routed.has(r.id)),
+    warnings.every((r) => routed.has(r.id)),
     'unreachable warning',
-  )
-  check(
-    keys(concurrent.when).length === 2 &&
-      keys(concurrent.when).every((k, i) => seen.get(k)?.symptom === ['chest', 'dyspnoea'][i]),
-    concurrent.id,
   )
   for (const key of ['now', 'exertion', 'rest', 'walk', 'breath', 'peak', 'meds', 'allergy'])
     check(seen.has(key), key)

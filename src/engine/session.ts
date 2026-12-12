@@ -186,13 +186,11 @@ export function resolve(e: Encounter, c: Complaint | undefined, q: Question, id:
     selected: confirmed.id,
   })
 }
-// A shared field such as age becomes a safety gap only for pathways using it in an alert.
-const sharedTriggers = new Map(
+// A reused definition can be a safety input in only some of its pathways.
+const alertInputs = new Map(
   Object.entries(pathwayAlerts).map(([path, rules]) => [
     path,
-    new Set(
-      rules.flatMap((rule) => keys(rule.when)).filter((key) => byKey.get(key)?.scope === 'encounter'),
-    ),
+    new Set(rules.flatMap((rule) => keys(rule.when))),
   ]),
 )
 export function assess(e: Encounter, c?: Complaint) {
@@ -213,6 +211,19 @@ export function assess(e: Encounter, c?: Complaint) {
     conflicts.add('peak')
     conflicts.add('current')
   }
+  // Withhold contradictory statements, but keep direct positive safety signals.
+  if (value('pinkFroth') === true) {
+    for (const key of ['cough', 'productive']) {
+      if (value(key) === false) {
+        conflicts.add('pinkFroth')
+        conflicts.add(key)
+      }
+    }
+  }
+  if (value('speech') === true && value('dyspNow') === false) {
+    conflicts.add('speech')
+    conflicts.add('dyspNow')
+  }
   if (current === 0 && value('now') === true) {
     conflicts.add('current')
     conflicts.add('now')
@@ -225,11 +236,13 @@ export function assess(e: Encounter, c?: Complaint) {
     conflicts.add('vomitBlood')
     conflicts.add('abdVomiting')
   }
-  const rank = (q: Question): Priority =>
-    q.scope === 'encounter' &&
-    e.complaints.some(({ symptom }) => sharedTriggers.get(symptom)?.has(q.key))
-      ? 'critical'
-      : q.priority
+  const rank = (q: Question): Priority => {
+    const safetyInput =
+      q.scope === 'encounter'
+        ? e.complaints.some(({ symptom }) => alertInputs.get(symptom)?.has(q.key))
+        : q.also && c && alertInputs.get(c.symptom)?.has(q.key)
+    return safetyInput ? 'critical' : q.priority
+  }
   const gaps = visible
     .filter((q) => read(q.key)?.status !== 'answered' || conflicts.has(q.key))
     .sort(
