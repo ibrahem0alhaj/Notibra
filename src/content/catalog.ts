@@ -27,6 +27,43 @@ const normalize = (s: string) =>
 
 export const catalog = {
   chest,
+  palpitations: {
+    id: 'palpitations',
+    label: L('Palpitations', 'خفقان القلب'),
+    aliases: [
+      'palpitation',
+      'heart palpitations',
+      'racing heart',
+      'heart racing',
+      'heart pounding',
+      'skipped beats',
+      'fluttering heart',
+      'خفقان',
+      'الخفقان',
+      'قلبي يدق بسرعة',
+      'دقات قلبي سريعة',
+      'رفرفة بالقلب',
+    ],
+  },
+  syncope: {
+    id: 'syncope',
+    label: L('Syncope / blackout', 'إغماء أو فقدان الوعي'),
+    aliases: [
+      'syncope',
+      'faint',
+      'fainting',
+      'blackout',
+      'passed out',
+      'loss of consciousness',
+      'TLoC',
+      'إغماء',
+      'الإغماء',
+      'فقدان الوعي',
+      'أغمي علي',
+      'غبت عن الوعي',
+      'طحت مغشي علي',
+    ],
+  },
   dyspnoea: {
     id: 'dyspnoea',
     label: L('Shortness of breath', 'ضيق النفس'),

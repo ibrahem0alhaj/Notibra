@@ -44,6 +44,10 @@ const icons = {
   urgent: HeartPulse,
   effort: Activity,
   pain: NotebookPen,
+  rhythm: HeartPulse,
+  before: History,
+  witness: MessagesSquare,
+  recovery: Activity,
   respiratory: Activity,
   sputum: NotebookPen,
   infection: Activity,
@@ -249,14 +253,14 @@ function Workspace({
               <ChevronRight className="forward" />
             </button>
           )}
-          {all.queue.slice(0, c ? 3 : 2).map(({ q, c: episode, id }, i) => (
+          {all.queue.slice(0, c ? 3 : 2).map(({ q, c: episode, id, view }, i) => (
             <button className="row" key={id} onClick={() => jump(q, episode)}>
               <span className="step">{i + (c ? 1 : 2)}</span>
               <span>
                 {q.label[ui]}
                 {c && (
                   <small>
-                    {ranks[q.priority][ui]} ·{' '}
+                    {ranks[view.rank(q)][ui]} ·{' '}
                     {episode ? complaintName(episode, ui) : sections[q.section][ui]}
                   </small>
                 )}
@@ -404,10 +408,16 @@ function Workspace({
               className="link"
               onClick={() => {
                 setActive(back.id)
-                setPage(back.page)
+                // Editing a parent can remove the entire witness or recovery section.
+                const prior = all.episodes.find(({ c }) => c.id === back.id)
+                const removed =
+                  prior &&
+                  back.page !== 'chief' &&
+                  !prior.view.visible.some((q) => q.section === back.page)
+                setPage(removed ? sectionFor(prior.c.symptom) : back.page)
                 setTab(back.tab)
                 setBack(undefined)
-                requestAnimationFrame(() => window.scrollTo(0, back.y))
+                requestAnimationFrame(() => window.scrollTo(0, removed ? 0 : back.y))
               }}
             >
               <ArrowLeft className="forward" />

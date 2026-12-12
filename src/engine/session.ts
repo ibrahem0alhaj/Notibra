@@ -91,6 +91,8 @@ export function project(e: Encounter, c?: Complaint) {
   const raw = (q: Question) => agreed(accounts(q))
   for (const q of questions) {
     if (!applies(q, c?.symptom)) continue
+    const { relevantTo } = q
+    if (relevantTo && !e.complaints.some((item) => relevantTo.includes(item.symptom))) continue
     const fact = raw(q)
     if (accounts(q)?.entries.some((a) => a.stale)) stale.push(q)
     if (q.gate && evaluate(q.gate.when, read) !== true) continue
@@ -121,6 +123,7 @@ function change(e: Encounter, c: Complaint | undefined, q: Question, accounts: A
   return { ...e, revision: e.revision + 1, facts }
 }
 export function defaultSource(q: Question, historySource?: Answer): Informant {
+  if (q.witness) return 'collateral'
   if (q.section === 'profile') return 'student'
   return historySource?.status === 'answered' && historySource.value === 'collateral'
     ? 'collateral'
@@ -143,6 +146,7 @@ export function record(
   )
     throw Error('Invalid answer')
   source ??= defaultSource(q, project(e).read('informant'))
+  if (q.witness && source !== 'collateral') throw Error('Witness account required')
   if (!Object.hasOwn(informants, source)) throw Error('Unknown informant')
   const entries = e.facts[address(q, c)]?.entries ?? []
   const matching = entries.filter((a) => a.source === source && (!editId || a.id === editId))
@@ -182,6 +186,15 @@ export function resolve(e: Encounter, c: Complaint | undefined, q: Question, id:
     selected: confirmed.id,
   })
 }
+// A shared field such as age becomes a safety gap only for pathways using it in an alert.
+const sharedTriggers = new Map(
+  Object.entries(pathwayAlerts).map(([path, rules]) => [
+    path,
+    new Set(
+      rules.flatMap((rule) => keys(rule.when)).filter((key) => byKey.get(key)?.scope === 'encounter'),
+    ),
+  ]),
+)
 export function assess(e: Encounter, c?: Complaint) {
   const view = project(e, c),
     { visible, read } = view
@@ -212,13 +225,23 @@ export function assess(e: Encounter, c?: Complaint) {
     conflicts.add('vomitBlood')
     conflicts.add('abdVomiting')
   }
+  const rank = (q: Question): Priority =>
+    q.scope === 'encounter' &&
+    e.complaints.some(({ symptom }) => sharedTriggers.get(symptom)?.has(q.key))
+      ? 'critical'
+      : q.priority
   const gaps = visible
     .filter((q) => read(q.key)?.status !== 'answered' || conflicts.has(q.key))
-    .sort((a, b) => priority[a.priority] - priority[b.priority] || Number(!!b.gate) - Number(!!a.gate))
+    .sort(
+      (a, b) =>
+        priority[rank(a)] - priority[rank(b)] ||
+        Number(!!b.gate) - Number(!!a.gate) ||
+        Number(b.scope === 'complaint') - Number(a.scope === 'complaint'),
+    )
   const queue = gaps.filter(
     (q) => !read(q.key) || read(q.key)?.status === 'unasked' || conflicts.has(q.key),
   )
-  const safety = gaps.filter((q) => q.priority === 'critical')
-  return { ...view, gaps, queue, safety, warnings, conflicts }
+  const safety = gaps.filter((q) => rank(q) === 'critical')
+  return { ...view, rank, gaps, queue, safety, warnings, conflicts }
 }
 export type View = ReturnType<typeof assess>

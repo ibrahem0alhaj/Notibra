@@ -2,10 +2,11 @@
 
 **Unreviewed educational draft for fictional adult cases only.** No institutional, clinical, bilingual or regulatory approval. Never use it for a patient record, triage, diagnosis, prescribing or exclusion of disease. Serious illness may have none of the triggers and urgency may precede any answer. Involve a supervising clinician or local emergency team immediately for serious concerns. Do not delay care to continue an interview.
 
-| Hazard | M02 controls | Residual risk |
+| Hazard | M03-01 controls | Residual risk |
 |---|---|---|
-| False reassurance or excessive warnings | No clearance state, persistent prompt with documented evidence and unassessed items | 25 draft rules including one current-symptom pair. Seen records stay in memory and do not suppress alerts. Changing history can hide a warning without resolving clinical risk. No validated sensitivity or specificity. |
+| False reassurance or excessive warnings | No clearance state, persistent prompt with documented evidence and unassessed items | 38 draft rules including one current-symptom pair. Seen records stay in memory and do not suppress alerts. Changing history can hide a warning without resolving clinical risk. No validated sensitivity or specificity. |
 | Fabrication or lost context | Affirmative and denied findings require explicit answers. Stale descendants excluded. Sentence-level links. | Unstructured text is unverified. English and Arabic wording and clinical meaning need human review. Source disagreements and selected structured contradictions are detected. Unrecognised contradictions and incorrect user merges remain possible. |
+| Misattributed blackout history | Loss is a separate question. Direct witness entries require a collateral source and availability. Ask for no names. Reported and missing information stay separate. | Source reliability is unverified. Multiple witnesses cannot be distinguished within a single role. Unknown loss can still require urgent assessment. No ECG, examination or diagnosis. |
 | Wrong case or disclosure | Random identifier, one active case with numbered episodes, explicit clear including all versions in memory, no save, no names or identifier fields | Rare details can identify people. Shared screens, browser extensions, autofill, memory snapshots and screenshots are outside app control. |
 | Data loss | Clear and reload warnings, no persistent patient data | Clearing is immediate and irreversible in the app. Closing, refresh or a crash can discard work. No claim of hardware erasure. |
 

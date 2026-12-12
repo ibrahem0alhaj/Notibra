@@ -66,13 +66,13 @@ export function overview(e: Encounter) {
     .filter(({ q, view }) => view.gaps.includes(q))
     .sort(
       (a, b) =>
-        priority[a.q.priority] - priority[b.q.priority] ||
+        priority[a.view.rank(a.q)] - priority[b.view.rank(b.q)] ||
         Number(conflicts.includes(b)) - Number(conflicts.includes(a)) ||
         Number(!!b.q.gate) - Number(!!a.q.gate) ||
         Number(!!b.c) - Number(!!a.c),
     )
   const queue = gaps.filter(({ q, view }) => view.queue.includes(q))
-  const safety = gaps.filter(({ q }) => q.priority === 'critical')
+  const safety = gaps.filter(({ q, view }) => view.rank(q) === 'critical')
   const disputedSafety = safety.filter(({ q, view }) => view.disputes.has(q.key))
   const total = items.length + Math.max(1, episodes.length)
   const done = total - gaps.length - Number(!episodes.length)

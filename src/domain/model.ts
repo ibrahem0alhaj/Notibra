@@ -1,4 +1,4 @@
-export const version = '0.2.0'
+export const version = '0.3.0'
 export type Lang = 'en' | 'ar'
 export type Label = Record<Lang, string>
 export const L = (en: string, ar: string): Label => ({ en, ar })
@@ -7,6 +7,10 @@ export const sections = {
   urgent: L('Initial assessment', 'التقييم الأولي'),
   effort: L('Exertional pattern', 'العلاقة بالمجهود'),
   pain: L('Pain profile', 'خصائص الألم'),
+  rhythm: L('Heartbeat pattern', 'نمط الخفقان'),
+  before: L('Before the event', 'قبل النوبة'),
+  witness: L('Witness account', 'إفادة الشاهد'),
+  recovery: L('Recovery', 'التعافي'),
   respiratory: L('Breathing history', 'تاريخ التنفس'),
   sputum: L('Cough and sputum', 'السعال والبلغم'),
   infection: L('Fever history', 'تاريخ الحمى'),
@@ -40,7 +44,16 @@ export type Answer = Input & {
   revision: number
   stale: boolean
 }
-export type Symptom = 'chest' | 'other' | 'dyspnoea' | 'cough' | 'fever' | 'abdomen' | 'headache'
+export type Symptom =
+  | 'chest'
+  | 'other'
+  | 'dyspnoea'
+  | 'cough'
+  | 'fever'
+  | 'abdomen'
+  | 'headache'
+  | 'palpitations'
+  | 'syncope'
 export type Complaint = {
   id: string
   episode: number
@@ -87,6 +100,11 @@ export type Source =
   | 'stomach'
   | 'head'
   | 'headache'
+  | 'palpitations'
+  | 'palpitationsNhs'
+  | 'syncope'
+  | 'blackouts'
+  | 'fainting'
   | 'practice'
 export type Rule = {
   id: string
@@ -117,6 +135,10 @@ export type Question = {
   version: string
   // Additional pathways using this exact question, still scoped to each instance.
   also?: Symptom[]
+  // Shared once, only in encounters containing a relevant pathway.
+  relevantTo?: Symptom[]
+  // A direct witness prompt starts a collateral account, even in a patient-led history.
+  witness?: boolean
   // A boolean object phrase, or a statement with one value slot
   report: Label
 }

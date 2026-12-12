@@ -17,6 +17,71 @@ const nice = {
   accessed,
 }
 export const sources: Record<Exclude<Source, 'practice'>, Citation> = {
+  palpitations: {
+    publisher: 'MSD Manual Professional',
+    title: 'Palpitations',
+    date: '2026-05',
+    part: 'Evaluation – History, Red flags, Suggestive Historical Findings table',
+    url: 'https://www.msdmanuals.com/professional/cardiovascular-disorders/symptoms-of-cardiovascular-disorders/palpitations',
+    setting: 'Clinical assessment of palpitations, adult history',
+    accessed: '2026-12-13',
+    rationale: L(
+      'Clarify onset, cadence, triggers and accompanying symptoms. A perceived rhythm alone cannot identify an arrhythmia.',
+      'استوضح البداية وانتظام الدقات والمحفزات والأعراض المصاحبة. الإحساس بالنبض وحده لا يحدد اضطراب النظم.',
+    ),
+  },
+  palpitationsNhs: {
+    publisher: 'NHS',
+    title: 'Heart palpitations',
+    date: '2026-03-17',
+    part: 'What heart palpitations feel like, Causes, Immediate action required',
+    url: 'https://www.nhs.uk/symptoms/heart-palpitations/',
+    setting: 'UK public guidance, adult symptoms',
+    accessed: '2026-12-13',
+    rationale: L(
+      'Distinguish symptoms that have settled from ongoing palpitations, particularly with pain, breathlessness or feeling faint.',
+      'ميّز الخفقان المستمر عن الذي توقف، خاصة عند وجود ألم أو ضيق نفس أو شعور بقرب الإغماء.',
+    ),
+  },
+  blackouts: {
+    publisher: 'NICE',
+    title: 'Transient loss of consciousness (blackouts) in over 16s (CG109)',
+    date: '2023-11-21',
+    part: '1.1.1.1–4, 1.1.2.1, 1.1.4.1–4, 1.2.2.1, 1.3.1.1, 1.3.2.1',
+    url: 'https://www.nice.org.uk/guidance/cg109/chapter/Recommendations',
+    setting: 'Suspected transient loss of consciousness, adult history subset',
+    accessed: '2026-12-13',
+    rationale: L(
+      'Compare the accounts before, during and after a possible blackout. Brief jerking alone does not establish epilepsy.',
+      'قارن الإفادات عمّا حدث قبل احتمال فقدان الوعي وأثناءه وبعده. النفضات القصيرة وحدها لا تثبت الصرع.',
+    ),
+  },
+  syncope: {
+    publisher: 'MSD Manual Professional',
+    title: 'Syncope',
+    date: '2024-08',
+    part: 'Evaluation – History, Red flags, Interpretation of findings',
+    url: 'https://www.msdmanuals.com/professional/cardiovascular-disorders/symptoms-of-cardiovascular-disorders/syncope',
+    setting: 'Clinical evaluation of suspected syncope, adult history',
+    accessed: '2026-12-13',
+    rationale: L(
+      'Clarify activity, posture, prior episodes, associated symptoms and recovery. Exertional events can have serious cardiac causes.',
+      'استوضح النشاط والوضعية والنوبات السابقة والأعراض المصاحبة والتعافي. قد تكون للنوبات أثناء المجهود أسباب قلبية خطيرة.',
+    ),
+  },
+  fainting: {
+    publisher: 'NHS',
+    title: 'Fainting',
+    date: '2026-08-17',
+    part: 'Immediate action required',
+    url: 'https://www.nhs.uk/symptoms/fainting/',
+    setting: 'UK public guidance, adult symptoms',
+    accessed: '2026-12-13',
+    rationale: L(
+      'Clarify incomplete recovery, difficulty moving and associated cardiac symptoms immediately.',
+      'استوضح فورًا عدم اكتمال التعافي وصعوبة الحركة والأعراض القلبية المصاحبة.',
+    ),
+  },
   abdomen: {
     publisher: 'MSD Manual Professional',
     title: 'Acute Abdominal Pain',
@@ -214,10 +279,10 @@ export function rationale(ref: Source) {
     : sources[ref].rationale
 }
 export const is = (key: string, value: boolean | string = true): Predicate => ({ op: 'eq', key, value })
-const alert = (id: string, when: Predicate, ref: Source, en: string, ar: string): Rule => ({
+const alert = (id: string, when: Predicate, ref: Source | Source[], en: string, ar: string): Rule => ({
   id,
   when,
-  refs: [ref],
+  refs: Array.isArray(ref) ? ref : [ref],
   version,
   effect: 'alert',
   priority: 'critical',
@@ -407,9 +472,114 @@ export const headacheAlerts = [
     'احمرار العين مع هالات وصداع قد يشير لمشكلة عينية طارئة.',
   ),
 ]
+const eventAlerts = [
+  alert(
+    'recoveryConcern',
+    { op: 'any', terms: [is('recoveryState', 'incomplete'), is('weaknessAfter')] },
+    'fainting',
+    'Incomplete recovery or weakness after a possible blackout may indicate an ongoing emergency.',
+    'عدم اكتمال التعافي أو الضعف بعد احتمال فقدان الوعي قد يدل على حالة طارئة مستمرة.',
+  ),
+  alert(
+    'eventInjury',
+    is('injury'),
+    'blackouts',
+    'Assess the extent and urgency of injury during a possible blackout.',
+    'قيّم شدة الإصابة أثناء نوبة فقدان الوعي المحتملة ومدى الحاجة لتدخل عاجل.',
+  ),
+  alert(
+    'eventMovements',
+    is('jerking'),
+    ['fainting', 'blackouts'],
+    'Clarify ongoing movements, duration and recovery promptly. Brief jerking alone does not establish epilepsy.',
+    'استوضح فورًا استمرار النفضات ومدتها والتعافي. النفضات القصيرة وحدها لا تثبت الصرع.',
+  ),
+  alert(
+    'eventFeatures',
+    { op: 'any', terms: [is('tongueBite'), is('headTurn'), is('confusionAfter')] },
+    'blackouts',
+    'These features can occur with a seizure. Review the sequence and witness history with a supervisor.',
+    'قد تصاحب هذه السمات نوبة صرعية. راجع تسلسل الأحداث وإفادة الشاهد مع المشرف.',
+  ),
+  alert(
+    'blackoutHistory',
+    {
+      op: 'all',
+      terms: [
+        is('loss'),
+        { op: 'any', terms: [is('heartFailure'), is('youngCardiacDeath'), is('inheritedHeart')] },
+      ],
+    },
+    'blackouts',
+    'Loss of consciousness with this cardiac history warrants urgent cardiovascular assessment.',
+    'فقدان الوعي مع هذا التاريخ القلبي يستدعي تقييمًا قلبيًا وعائيًا عاجلًا.',
+  ),
+]
+const palpitationAlerts = [
+  alert(
+    'persistentPalpitations',
+    { op: 'all', terms: [is('palNow'), is('palPersistent')] },
+    'palpitationsNhs',
+    'Ongoing palpitations that do not settle need immediate assessment.',
+    'الخفقان المستمر الذي لا يهدأ يحتاج إلى تقييم فوري.',
+  ),
+  alert(
+    'palAccompanying',
+    { op: 'any', terms: [is('episodePain'), is('palBreath'), is('palFaint'), is('loss')] },
+    ['palpitations', 'palpitationsNhs'],
+    'These symptoms around palpitations can indicate a serious problem. Clarify whether they are still present.',
+    'قد تشير هذه الأعراض المصاحبة للخفقان إلى مشكلة خطيرة. استوضح إن كانت ما زالت مستمرة.',
+  ),
+  alert(
+    'palExercise',
+    is('episodeExercise', 'during'),
+    'palpitations',
+    'Palpitations during exertion can accompany a serious rhythm disturbance.',
+    'قد يصاحب الخفقان أثناء المجهود اضطراب خطير في نظم القلب.',
+  ),
+  alert(
+    'palHistory',
+    { op: 'any', terms: [is('suddenDeath'), is('familyFaints'), is('heartFailure')] },
+    'palpitations',
+    'With palpitations, this personal or family history raises concern for a cardiac cause.',
+    'مع الخفقان يثير هذا التاريخ الشخصي أو العائلي القلق من سبب قلبي.',
+  ),
+]
+const syncopeAlerts = [
+  alert(
+    'olderWithoutProdrome',
+    { op: 'all', terms: [is('loss'), { op: 'gt', key: 'age', value: 65 }, is('prodrome', false)] },
+    'blackouts',
+    'In an adult over 65, loss of consciousness without warning symptoms merits discussion of urgent cardiovascular assessment.',
+    'لمن تجاوز عمره ٦٥ عامًا، يستدعي فقدان الوعي دون أعراض منذرة مناقشة الحاجة إلى تقييم قلبي وعائي عاجل.',
+  ),
+  alert(
+    'eventCardiac',
+    { op: 'any', terms: [is('episodeExercise', 'during'), is('newBreath')] },
+    'blackouts',
+    'These features with a possible blackout need urgent review for a cardiovascular cause.',
+    'هذه السمات مع احتمال فقدان الوعي تتطلب مراجعة عاجلة لاحتمال وجود سبب قلبي وعائي.',
+  ),
+  alert(
+    'eventPosition',
+    { op: 'any', terms: [is('eventPosture', 'lying'), is('episodePain'), is('eventPalpitations')] },
+    ['fainting', 'syncope'],
+    'A possible blackout while lying down or with cardiac symptoms may have a serious cause.',
+    'قد يكون لفقدان الوعي المحتمل أثناء الاستلقاء أو مع أعراض قلبية سبب خطير.',
+  ),
+  alert(
+    'eventCluster',
+    is('closeRecurrences'),
+    'syncope',
+    'Several blackouts in a short time warrant prompt assessment for serious causes.',
+    'تكرار فقدان الوعي خلال وقت قصير يستدعي تقييمًا عاجلًا للأسباب الخطيرة.',
+  ),
+]
 // Each alert is indexed only for the pathways with applicable trigger questions.
 export const pathwayAlerts = {
   chest: chestAlerts,
+  palpitations: [...palpitationAlerts, ...eventAlerts],
+  syncope: [...syncopeAlerts, ...eventAlerts],
   dyspnoea: respiratoryAlerts.filter((r) =>
     ['speech', 'dyspRest', 'dyspPain', 'respBlood'].includes(r.id),
   ),
@@ -424,12 +594,21 @@ export const alerts = [
   ...respiratoryAlerts,
   ...abdominalAlerts,
   ...headacheAlerts,
+  ...palpitationAlerts,
+  ...syncopeAlerts,
+  ...eventAlerts,
   concurrent,
 ]
 
 // Keep the explanation aligned to the current episode when reusing a prompt.
 export function referenceFor(q: Question, symptom?: Symptom): Source {
   if (!symptom || !q.also?.includes(symptom) || q.ref === 'practice') return q.ref
+  if (
+    symptom === 'palpitations' &&
+    q.section === 'urgent' &&
+    (q.ref === 'syncope' || q.key === 'episodeExercise')
+  )
+    return 'palpitations'
   if (
     symptom === 'cough' ||
     symptom === 'dyspnoea' ||

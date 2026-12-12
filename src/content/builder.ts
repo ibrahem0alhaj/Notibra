@@ -27,6 +27,8 @@ type Options = {
   ref?: Source
   shared?: boolean
   also?: Symptom[]
+  relevantTo?: Symptom[]
+  witness?: boolean
 }
 export function group(
   section: Section,
@@ -55,6 +57,8 @@ export function group(
       scope: shared ? 'encounter' : 'complaint',
       symptom: shared ? 'shared' : section === 'other' ? 'other' : symptom,
       also: opt.also,
+      relevantTo: opt.relevantTo,
+      witness: opt.witness,
       field: opt.field ?? binary,
       gate: opt.when
         ? {

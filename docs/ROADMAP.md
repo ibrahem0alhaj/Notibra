@@ -6,7 +6,7 @@ Section 0A of the root specification governs sequencing. All §§1–35 remain i
 |---|---|---|
 | M01 · §§0–4, 6, 8, 12–13, 16, 18, 20–22, 26–34 | Tested vertical slice | One complaint in UI, adult chest-pain interview, live gaps, warnings, provenance, independent EN/AR settings, RTL, theme, memory clear, Cloud scripts. All medical content draft. |
 | M02 · §§1–4, 6, 8–12, 27–30 | Implemented initial scope, clinical review pending | Shared context, sources, manual order and reported timing, split/merge, disagreement review, joint queue, coverage, warning history and five additional adult pathways. Broader chronology and histories continue below. |
-| M03 · §§4–8, 21–22, 29–30 | Next after M02 review | Complete expanded SOCRATES/OPQRST, multi-select and custom descriptors, prior tests/therapy and all symptom-specific histories. Build the complete inventory below with evidence and differential teaching. |
+| M03 · §§4–8, 21–22, 29–30 | M03-01 in progress. First adult cardiac batch implemented | Complete expanded SOCRATES/OPQRST, multi-select and custom descriptors, prior tests/therapy and all symptom-specific histories. Build the complete inventory below with evidence and differential teaching. |
 | M04 · §§11, 13, 28, 32 | Partial | One factual report today. Add editable approximate timeline, validation and all seven outputs (brief, standard, long, clerking, one-liner, problems, separate reasoning), stale edit diffs, controlled terminology, paragraph/list, selection, privacy-confirmed copy, print, PDF and DOCX including RTL. |
 | M05 · §§2, 9–10, 15, 29–30 | Partial | Expand PMH, surgery, procedures, medicines including adherence, allergy vs intolerance, family tree, social and occupational risks, ICE, full deduplicated ROS and specific bulk negatives. Add chronic disease modules, conditional reproductive, development, immunization, psychiatric, cognitive and functional histories. Referenced BMI, pack-years, alcohol, obstetric notation, gestation, functional classes and only eligible validated scores. |
 | M06 · §§7, 14, 16–21, 28–32 | Partial | Guided, fast, comprehensive, scripted OSCE and confirmation-only free documentation, explanations, differentials with competing evidence and consultant rehearsal. Bilingual medical/simple/Saudi and paired wording, body map with list alternative, full mobile and accessibility polish, PWA offline assets and safe updates. |
@@ -15,6 +15,19 @@ Section 0A of the root specification governs sequencing. All §§1–35 remain i
 
 ## Required inventory beyond the slice
 
-Track each §5 item individually as modules are authored. Six draft pathways are listed in CLINICAL_CONTENT.md. Associated questions alone do not constitute dedicated coverage. Outstanding work includes cardiovascular (palpitations, syncope, orthopnoea, oedema, claudication, cyanosis, exercise tolerance), further respiratory and sleep, deeper location-specific GI and bleeding, further neurology, renal/GU, endocrine, rheumatology/MSK, haematology/oncology, infection/exposure and psychiatry including self-harm all require dedicated coverage.
+Eight dedicated adult drafts are listed in CLINICAL_CONTENT.md. M03-01a covers palpitations and a possible blackout in the syncope pathway. A witness branch does not complete the neurological loss-of-consciousness or seizure pathways. Associated prompts alone do not count as dedicated pathways.
+
+| §5 system | Dedicated adult drafts | Remaining dedicated histories or extensions |
+|---|---|---|
+| Cardiovascular | Chest pain, palpitations, syncope, dyspnoea | Orthopnoea and peripheral oedema proposed for M03-01b, then claudication, cyanosis, reduced exercise tolerance |
+| Respiratory | Cough, dyspnoea (same pathway as above) | Sputum, haemoptysis, wheeze, pleuritic pain, snoring, sleep-related breathing symptoms |
+| Gastrointestinal | Abdominal pain | Deeper location-specific histories, nausea, vomiting, haematemesis, melaena, rectal bleeding, diarrhoea, constipation, dysphagia, odynophagia, heartburn, jaundice, distension, bowel habit changes |
+| Neurology | Headache | Dizziness, vertigo, seizures, broader loss of consciousness, weakness, numbness, tremor, gait, memory, speech, visual symptoms, altered mental status |
+| Renal and GU | — | Dysuria, haematuria, frequency, urgency, nocturia, retention, incontinence, flank pain, reduced output, polyuria, frothy urine |
+| Endocrine | — | Weight gain and loss, heat and cold intolerance, thirst, excessive urination, increased appetite, fatigue, neck swelling, sweating, menstrual changes |
+| MSK and rheumatology | — | Joint pain and swelling, morning stiffness, back pain, muscle weakness and pain, restricted movement, skin findings, Raynaud phenomenon, oral ulcers |
+| Haematology and oncology | — | Bruising, bleeding, fatigue, pallor, lymphadenopathy, night sweats, unintentional weight loss, recurrent infections |
+| Infection | Fever | Chills, rigors, travel, exposures, contacts, vaccination, animals, food and water |
+| Psychiatry | — | Depression, anxiety, panic, hallucinations, delusions, mania, sleep, substance use, behaviour, self-harm and suicide history, functional impact |
 
 Also retain surgery, emergency care, paediatrics, obstetrics, gynaecology, dermatology, ENT, ophthalmology, orthopaedics and geriatrics. Include rash/pruritus, wounds, hearing, nasal and visual symptoms, eye pain, neck masses, trauma, limb swelling, breast and reproductive presentations, pregnancy/postpartum, growth, feeding, falls, frailty, cognition, function and safeguarding. Include immunosuppression, cancer therapy, anticoagulation, chronic disease, perioperative and exposure modifiers. Model relevant anatomy and consent without demographic assumptions. Every module requires its own reference register, review status, branches, safety coverage, mappings and fictional regression cases.

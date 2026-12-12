@@ -167,8 +167,11 @@ describe('chest history and report', () => {
   test('every authored branch activates, retains evidence, and then requires confirmation', () => {
     for (const q of questions) {
       if (!q.gate) continue
-      const { view, set, answer } = setup(q.symptom === 'shared' ? 'chest' : q.symptom)
-      function activate(p: Predicate) {
+      const { view, set, answer } = setup(
+        q.symptom === 'shared' ? (q.relevantTo?.[0] ?? 'chest') : q.symptom,
+      )
+      function activate(p: Predicate): void {
+        if (p.op === 'any') return activate(p.terms[0])
         if (p.op === 'not' && p.term.op === 'eq' && p.term.key === 'coughType') {
           set('coughType', 'wet')
           return
@@ -195,7 +198,8 @@ describe('chest history and report', () => {
               ? Object.keys(q.field.options)[0]
               : true,
       )
-      answer(keys(q.gate.when)[0], { status: 'unknown' })
+      // A possible blackout is still explored on explicit uncertainty.
+      answer(keys(q.gate.when)[0], { status: q.gate.when.op === 'any' ? 'unasked' : 'unknown' })
       expect(view().visible).not.toContain(q)
       expect(view().read(q.key)).toBeUndefined()
       expect(view().stale).toContain(q)

@@ -103,10 +103,14 @@ export function QuestionCard({
       </p>
       <div className="accounts">
         <small>
+          {q.witness && L('Direct witness', 'شاهد مباشر')[ui] + ' · '}
           {q.scope === 'encounter' && labels.shared[ui] + ' · '}
           {labels.sourceLabel[ui]} · {informants[source][ui]} {a && ' · r' + a.revision}
         </small>
-        <details open={conflict || entries.length > 1 ? true : undefined}>
+        <details
+          hidden={q.witness && entries.length < 2}
+          open={conflict || entries.length > 1 ? true : undefined}
+        >
           <summary>{labels.reviewSources[ui]}</summary>
           <small>
             {
@@ -148,7 +152,7 @@ export function QuestionCard({
               </div>
             ))}
             {(Object.keys(informants) as Informant[])
-              .filter((s) => !entries.some((x) => x.source === s))
+              .filter((s) => !q.witness && !entries.some((x) => x.source === s))
               .map((s) => (
                 <button
                   className="option"
