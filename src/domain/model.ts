@@ -1,4 +1,4 @@
-export const version = '0.1.0'
+export const version = '0.2.0'
 export type Lang = 'en' | 'ar'
 export type Label = Record<Lang, string>
 export const L = (en: string, ar: string): Label => ({ en, ar })
@@ -7,10 +7,17 @@ export const sections = {
   urgent: L('Initial assessment', 'التقييم الأولي'),
   effort: L('Exertional pattern', 'العلاقة بالمجهود'),
   pain: L('Pain profile', 'خصائص الألم'),
+  respiratory: L('Breathing history', 'تاريخ التنفس'),
+  sputum: L('Cough and sputum', 'السعال والبلغم'),
+  infection: L('Fever history', 'تاريخ الحمى'),
   associated: L('Associated symptoms', 'الأعراض المصاحبة'),
   other: L('Symptom history', 'تاريخ العرض'),
   risk: L('Risk factors', 'عوامل الخطورة'),
   history: L('Medical history', 'التاريخ الطبي'),
+  medicines: L('Medicines', 'الأدوية'),
+  allergies: L('Allergies', 'الحساسية'),
+  family: L('Family history', 'تاريخ العائلة'),
+  social: L('Social history', 'التاريخ الاجتماعي'),
   ice: L('Patient perspective', 'وجهة نظر المريض'),
 }
 export type Section = keyof typeof sections
@@ -18,22 +25,45 @@ export type Priority = 'critical' | 'important' | 'optional'
 export type Value = boolean | number | string
 export type Status = 'unasked' | 'answered' | 'unknown' | 'unsure' | 'declined' | 'na'
 export type Input = { status: 'answered'; value: Value } | { status: Exclude<Status, 'answered'> }
+export const informants = {
+  patient: L('Patient', 'المريض'),
+  collateral: L('Collateral', 'مرافق'),
+  student: L('Student', 'الطالب'),
+}
+export type Informant = keyof typeof informants
 export type Answer = Input & {
   id: string
   key: string
   scope: string
-  source: 'patient' | 'student'
+  source: Informant
+  origin?: number
   revision: number
   stale: boolean
 }
-export type Symptom = 'chest' | 'other'
-export type Complaint = { id: string; symptom: Symptom; wording: string }
+export type Symptom = 'chest' | 'other' | 'dyspnoea' | 'cough' | 'fever' | 'abdomen' | 'headache'
+export type Complaint = {
+  id: string
+  episode: number
+  symptom: Symptom
+  wording: string
+  merged: { episode: number; wording: string }[]
+}
+export type Accounts = { entries: Answer[]; selected?: string }
+export type Acknowledgement = {
+  fingerprint: string
+  ruleId: string
+  episodes: number[]
+  triggers: { key: string; answer: Answer }[]
+  revision: number
+}
 export type Encounter = {
   id: string
   version: string
   revision: number
   complaints: Complaint[]
-  facts: Record<string, Answer>
+  facts: Record<string, Accounts>
+  nextEpisode: number
+  seen: Acknowledgement[]
 }
 export type Predicate =
   | { op: 'eq'; key: string; value: Value }
@@ -41,7 +71,23 @@ export type Predicate =
   | { op: 'state'; key: string; value: Status }
   | { op: 'not'; term: Predicate }
   | { op: 'any' | 'all'; terms: Predicate[] }
-export type Source = 'acute' | 'stable' | 'pe' | 'msd' | 'nhs' | 'practice'
+export type Source =
+  | 'acute'
+  | 'stable'
+  | 'pe'
+  | 'msd'
+  | 'nhs'
+  | 'medicines'
+  | 'drug'
+  | 'dyspnoea'
+  | 'breathing'
+  | 'cough'
+  | 'fever'
+  | 'abdomen'
+  | 'stomach'
+  | 'head'
+  | 'headache'
+  | 'practice'
 export type Rule = {
   id: string
   version: string
@@ -69,6 +115,8 @@ export type Question = {
   ref: Source
   review: 'draft'
   version: string
+  // Additional pathways using this exact question, still scoped to each instance.
+  also?: Symptom[]
   // A boolean object phrase, or a statement with one value slot
   report: Label
 }
@@ -81,6 +129,7 @@ export type Statement = {
   sources: string[]
   version: string
   templateVersion: string
+  complaintId?: string
 }
 export type Citation = {
   publisher: string

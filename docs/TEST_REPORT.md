@@ -1,3 +1,31 @@
+# M02 verification · 2026-12-12
+
+Cloud VM with Node 24.22.3, npm 11.19.1, Git 2.56.1 and Chromium 156.0.8078.79. All cases are fictional. The private checkout started on clean M01 head 22b845a. The fetched main merge dda1e0a contains that head, with no tree difference. [Main Actions run](https://github.com/ibrahem0alhaj/Notibra/actions/runs/48980487507) succeeded for the base. Check the M02 PR head and its own Actions run separately.
+
+| Gate | Result |
+|---|---|
+| npm ci --prefer-offline | Clean install of 168 packages. No dependency changes. |
+| npm run check | Strict typecheck, ESLint with zero warnings, content validation, 21/21 Vitest and production Vite build passed. |
+| npm run validate:content | 170 unique bilingual question IDs, 40 conditional prompts and 25 warning rules. Per-pathway inventory and reference IDs printed. |
+| npm run test:e2e | 12/12 passed in production preview on loopback port 4173, one worker with zero retries. Desktop Chromium and Pixel 7 emulation at 360 × 800. |
+| npm audit --audit-level=high | Registry returned zero known vulnerabilities at check time. |
+
+Engine fixtures cover §23 scenarios 1–4 and 10 in part. Tests exercise all gates, all warning triggers and reversals, explicit negatives, unknown states and zero, source disagreement, stable episode order and duration text, same-source merge collisions, split transfer, stale descendants, priority, one shared smoking history, active-only report evidence in both languages and independent session memory. See tests/engine.test.ts, encounter.test.ts and pathways.test.ts.
+
+Production browser exercises cover all six paths, editing and returning to linked evidence, current chest pain plus current breathlessness, independent alarms, acknowledgement without clearance, split and merge, source selection, conflicting answers, EN/AR direction, dark theme, keyboard navigation and tablet overflow at 125% root size. Reviewed production captures at 1440 × 960 and 360 × 800 in Cloud. One desktop loopback navigation measured 235 ms using PerformanceNavigationTiming. This is a single sample.
+
+Privacy probes observed same-origin static loading, no requests or console messages on the tested answer/report and multi-complaint clear paths, empty cookies, local and session storage, IndexedDB and Cache Storage. The synthetic marker stayed out of the title and URL. The loaded session worked while offline. Clear and reload discarded encounter data. No installed offline reload, persistence, manual edits, export, real devices, other engines, screen reader or formal accessibility/security audit. No clinical validity is inferred.
+
+## Corrected during M02
+
+- Moved the reusable duration question out of chest-only content following a fallback regression. Removed an unused builder import.
+- Scoped the Arabic presentation test to tab navigation to avoid matching a section name.
+- Clearing the mounted case initially re-requested the local logo without data. Bundled the header graphic and retained the zero-request assertion.
+- A one-question wheeze section interrupted the cough-to-sputum flow and timed out the new walkthrough. Moved wheeze into associated symptoms and reran both viewports.
+- The compact selector now puts the episode number first and uses a shorter add label. See CLINICAL_CONTENT.md for unavailable sources and review boundaries.
+
+---
+
 # M01 verification · 2026-12-12
 
 Ran in the managed Cloud VM with fictional data only. Tool versions and startup in [CLOUD.md](CLOUD.md).

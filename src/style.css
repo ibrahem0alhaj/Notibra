@@ -937,3 +937,116 @@ dialog .entry {
     min-height: 0;
   }
 }
+.episodebar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 4px 0 8px;
+}
+.episodebar select {
+  flex: 1;
+  font-weight: 650;
+  min-width: min(100%, 150px);
+  color: var(--teal);
+}
+.episode {
+  border-bottom: 1px solid var(--line);
+  padding-block: 5px;
+}
+.episode button[aria-current='true'] {
+  font-weight: 750;
+  background: var(--light);
+  padding-inline: 10px;
+}
+.episodes label,
+summary {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+summary {
+  font-weight: 600;
+  color: var(--teal);
+}
+summary::before {
+  content: '+';
+}
+details[open] > summary::before {
+  content: '−';
+}
+.episodes input {
+  flex: none;
+  width: 18px;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.accounts {
+  margin-block: 4px 10px;
+  font-size: 0.8rem;
+}
+.accounts summary {
+  min-height: 34px;
+}
+.accounts small {
+  display: block;
+}
+.accounts details[open] {
+  padding: 0 10px 12px;
+  background: var(--bg);
+  border-radius: 9px;
+}
+.accounts .chips > div {
+  max-width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.coverage span {
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 0.8rem;
+  padding: 6px 9px;
+  border-radius: 7px;
+}
+.scope {
+  border-block-start: 1px solid var(--line);
+  padding-block-start: 12px;
+}
+main > small.subtitle {
+  display: block;
+}
+.pathChoices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 182px), 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+.pathChoice {
+  justify-content: space-between;
+  background: var(--pale);
+  border: 1px solid var(--line);
+  padding: 11px 13px;
+}
+.pathChoice svg {
+  color: var(--teal);
+  width: 16px;
+}
+.pathChoice small {
+  display: block;
+}
+.episodebar .shortLabel {
+  display: none;
+}
+@media (max-width: 460px) {
+  .episodebar .longLabel {
+    display: none;
+  }
+  .episodebar .shortLabel {
+    display: inline;
+  }
+}

@@ -1,0 +1,124 @@
+import { L, type Symptom, type Lang, type Complaint } from '../domain/model.ts'
+export const chest = {
+  id: 'chest' as const,
+  label: L('Chest pain', 'ألم الصدر'),
+  aliases: [
+    'chest pain',
+    'chest discomfort',
+    'chest tightness',
+    'chest pressure',
+    'cp',
+    'ألم في الصدر',
+    'وجع الصدر',
+    'ألم الصدر',
+    'صدري يعورني',
+    'كتمة بالصدر',
+    'الم صدري',
+  ],
+}
+const normalize = (s: string) =>
+  s
+    .toLowerCase()
+    .normalize('NFKC')
+    .replace(/[أآإ]/g, 'ا')
+    .replace(/[\u064B-\u065Fـ]/g, '')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim()
+
+export const catalog = {
+  chest,
+  dyspnoea: {
+    id: 'dyspnoea',
+    label: L('Shortness of breath', 'ضيق النفس'),
+    aliases: [
+      'SOB',
+      'dyspnoea',
+      'dyspnea',
+      'difficulty breathing',
+      'breathless',
+      'short of breath',
+      'ضيق التنفس',
+      'كتمة',
+      'نفسي ضيق',
+      'ما اقدر اتنفس',
+    ],
+  },
+  cough: {
+    id: 'cough',
+    label: L('Cough', 'السعال'),
+    aliases: ['coughing', 'productive cough', 'dry cough', 'كحة', 'كحه', 'اسعل', 'أكح'],
+  },
+  fever: {
+    id: 'fever',
+    label: L('Fever', 'الحمى'),
+    aliases: ['high temperature', 'feverish', 'حمى', 'حرارة', 'سخونة', 'حرارتي مرتفعة'],
+  },
+  abdomen: {
+    id: 'abdomen',
+    label: L('Abdominal pain', 'ألم البطن'),
+    aliases: [
+      'stomach ache',
+      'stomachache',
+      'belly pain',
+      'abdominal cramps',
+      'tummy ache',
+      'مغص',
+      'الم في البطن',
+      'بطني يعورني',
+    ],
+  },
+  headache: {
+    id: 'headache',
+    label: L('Headache', 'صداع'),
+    aliases: ['head pain', 'head ache', 'head hurts', 'ألم الرأس', 'راسي يعورني', 'وجع راس', 'الصداع'],
+  },
+} as const
+// Allow one insertion, deletion or substitution in long terms. Never auto-select.
+function near(a: string, b: string) {
+  if (Math.min(a.length, b.length) < 5 || Math.abs(a.length - b.length) > 1 || a[0] !== b[0])
+    return false
+  if (a.length > b.length) return near(b, a)
+  let i = 0
+  while (i < a.length && a[i] === b[i]) i++
+  return a.slice(i + Number(a.length === b.length)) === b.slice(i + 1)
+}
+const index = Object.values(catalog).map((path) => ({
+  path,
+  terms: [...path.aliases, path.label.en, path.label.ar].map(normalize),
+}))
+export function suggest(input: string) {
+  const s = normalize(input)
+  const exact = index.filter(({ terms }) => terms.includes(s))
+  if (exact.length) return exact.map((x) => x.path)
+  const words = s.split(' ')
+  return index
+    .filter(
+      ({ terms }) =>
+        !s ||
+        terms.some(
+          (a) =>
+            a.startsWith(s) ||
+            words.some(
+              (t) => t.length >= 3 && a.split(' ').some((token) => token === t || near(t, token)),
+            ),
+        ),
+    )
+    .map((x) => x.path)
+}
+export function suggestsChest(input: string) {
+  return suggest(input).some((x) => x.id === 'chest')
+}
+function label(c: Complaint, lang: Lang) {
+  return (
+    c.symptom === 'other' ? L('Unclassified complaint', 'شكوى غير مصنفة') : catalog[c.symptom].label
+  )[lang]
+}
+export function complaintName(c: Complaint, lang: Lang) {
+  return label(c, lang) + ' · #' + c.episode
+}
+export function episodeOption(c: Complaint, lang: Lang) {
+  return '#' + c.episode + ' · ' + label(c, lang)
+}
+export function sectionFor(id: Symptom) {
+  return id === 'other' ? 'other' : 'urgent'
+}

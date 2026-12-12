@@ -3,13 +3,13 @@ import { blank, addComplaint, assess, record, project } from '../src/engine/sess
 import { evaluate, keys } from '../src/engine/rules'
 import { present, display } from '../src/presentation/report'
 import { questions, byKey, suggestsChest } from '../src/content/questions'
-import { alerts, is } from '../src/content/sources'
+import { chestAlerts as alerts, is } from '../src/content/sources'
 import { validate } from '../src/content/validate'
-import type { Input, Value, Predicate, Lang } from '../src/domain/model'
+import type { Input, Value, Predicate, Lang, Symptom } from '../src/domain/model'
 
 const yes: Input = { status: 'answered', value: true }
-function setup() {
-  let e = addComplaint(blank(), 'chest')
+function setup(symptom: Symptom = 'chest') {
+  let e = addComplaint(blank(), symptom)
   const c = e.complaints[0]
   const view = () => assess(e, c)
   const answer = (key: string, input: Input) => {
@@ -167,8 +167,16 @@ describe('chest history and report', () => {
   test('every authored branch activates, retains evidence, and then requires confirmation', () => {
     for (const q of questions) {
       if (!q.gate) continue
-      const { view, set, answer } = setup()
+      const { view, set, answer } = setup(q.symptom === 'shared' ? 'chest' : q.symptom)
       function activate(p: Predicate) {
+        if (p.op === 'not' && p.term.op === 'eq' && p.term.key === 'coughType') {
+          set('coughType', 'wet')
+          return
+        }
+        if (p.op === 'state' && p.value === 'answered') {
+          set(p.key, 'fictional')
+          return
+        }
         if (p.op !== 'eq') throw Error('Add a dedicated activation fixture')
         const parent = byKey.get(p.key)!
         if (parent.gate) activate(parent.gate.when)
@@ -177,7 +185,16 @@ describe('chest history and report', () => {
       expect(view().visible).not.toContain(q)
       activate(q.gate.when)
       expect(view().visible).toContain(q)
-      set(q.key, q.field.type === 'number' ? 3 : q.field.type === 'text' ? 'fictional' : true)
+      set(
+        q.key,
+        q.field.type === 'number'
+          ? 3
+          : q.field.type === 'text'
+            ? 'fictional'
+            : q.field.type === 'choice'
+              ? Object.keys(q.field.options)[0]
+              : true,
+      )
       answer(keys(q.gate.when)[0], { status: 'unknown' })
       expect(view().visible).not.toContain(q)
       expect(view().read(q.key)).toBeUndefined()

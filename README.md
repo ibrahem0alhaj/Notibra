@@ -1,6 +1,6 @@
 # Notibra
 
-A browser-local medical history workspace for **fictional adult practice only**. M01 implements one focused chest-pain pathway. No clinical validation, triage, diagnosis, treatment advice or real-patient approval. Never wait for a form to finish before involving appropriate supervising or emergency staff.
+A browser-local medical history workspace for **fictional adult practice only**. M02 supports concurrent chest pain, breathlessness, cough, fever, abdominal pain and headache histories in English and Arabic. No clinical validation, triage, diagnosis, treatment advice or real-patient approval. Never wait for a form to finish before involving appropriate supervising or emergency staff.
 
 ## In Codex Cloud
 
@@ -34,6 +34,14 @@ Skip installation when the environment has already restored matching dependencie
 4. Change exertional pain to **No**. The threshold warning and dependent statements leave the active view. Review retains the prior values. Choose **Yes** again. Confirm each still-relevant value before reuse, including nested relief time.
 5. Set the interface, patient questions and report independently under **Languages**. Use **Clear session** to start over. Closing or reloading also loses this case. Never enter real details.
 
-The browser needs the static assets on first load. The loaded interview runs without external requests. No installed offline reload, saves, exports or other dedicated complaint pathways yet. The general fallback has no symptom-specific safety rules. An authorized future HTTPS static host could serve the contents of dist at a directory URL with a trailing slash. Relative asset paths and a single document require no API or router. Review CSP, caching, permissions and framing headers first. No deployment is authorized.
+## Try multiple complaints
+
+Choose **Add complaint** from the interview to return to the picker. Record current chest pain in one episode and current breathlessness in another. Review the two linked triggers. Mark the warning as seen, change a trigger and check the session history in Review. Acknowledgement never means clinical clearance.
+
+Record smoking once under Social history. Add abdominal pain and headache with different locations and peak scores. Use Presentation to jump back to the exact episode. Under **Review accounts**, add a different collateral answer to a recorded question. Check that the disagreement is withheld from the report until explicitly resolved.
+
+Under **Chief complaint**, order episodes manually and enter approximate durations in Symptom history. Split moves selected response groups with their follow-ups. Merge is for duplicate episodes of the same pathway only. Inspect the preview, then verify competing accounts and inactive children in Review. Enter no real data.
+
+The browser needs the static assets on first load. The loaded interview runs without external requests. No installed offline reload, saves or exports yet. The general fallback has no symptom-specific safety rules. An authorized future HTTPS static host could serve the contents of dist at a directory URL with a trailing slash. Relative asset paths and a single document require no API or router. Review CSP, caching, permissions and framing headers first. No deployment is authorized.
 
 [Architecture](docs/ARCHITECTURE.md) · [Content and references](docs/CLINICAL_CONTENT.md) · [Safety and privacy](docs/SAFETY_PRIVACY.md) · [Tests](docs/TEST_REPORT.md) · [Roadmap](docs/ROADMAP.md) · [Tasks](docs/TASKS.md) · [Handover](docs/HANDOVER.md)

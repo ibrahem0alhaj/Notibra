@@ -1,7 +1,10 @@
+import { catalog } from '../content/catalog.ts'
 import { byKey, questions } from '../content/questions.ts'
-import { alerts } from '../content/sources.ts'
+import { pathwayAlerts } from '../content/sources.ts'
 import {
   version,
+  informants,
+  type Accounts,
   type Answer,
   type Encounter,
   type Complaint,
@@ -10,17 +13,35 @@ import {
   type Value,
   type Priority,
   type Symptom,
+  type Informant,
 } from '../domain/model.ts'
 import { evaluate, keys, evidence, type Lookup } from './rules.ts'
 export function blank(): Encounter {
-  return { id: crypto.randomUUID(), revision: 0, facts: {}, version, complaints: [] }
+  return {
+    id: crypto.randomUUID(),
+    revision: 0,
+    facts: {},
+    version,
+    complaints: [],
+    nextEpisode: 1,
+    seen: [],
+  }
 }
 export function addComplaint(e: Encounter, symptom: Symptom, wording = ''): Encounter {
-  if (wording.length > 200 || (!wording.trim() && symptom === 'other')) throw Error('Invalid complaint')
+  if (
+    typeof wording !== 'string' ||
+    wording.length > 200 ||
+    (symptom === 'other' ? !wording.trim() : !Object.hasOwn(catalog, symptom))
+  )
+    throw Error('Invalid complaint')
   return {
     ...e,
     revision: e.revision + 1,
-    complaints: [...e.complaints, { id: crypto.randomUUID(), symptom, wording }],
+    nextEpisode: e.nextEpisode + 1,
+    complaints: [
+      ...e.complaints,
+      { id: crypto.randomUUID(), episode: e.nextEpisode, symptom, wording, merged: [] },
+    ],
   }
 }
 export function address(q: Question, c?: Complaint) {
@@ -40,89 +61,157 @@ export function accepts(q: Question, value: Value) {
   }
 }
 export const priority: Record<Priority, number> = { critical: 0, important: 1, optional: 2 }
-const dependencies = new Map(questions.map((q) => [q.key, q.gate ? keys(q.gate.when) : []]))
-// Definitions are validated in topological order. Build a bounded active projection.
+export const dependencies = new Map(questions.map((q) => [q.key, q.gate ? keys(q.gate.when) : []]))
+export function applies(q: Question, symptom?: Symptom) {
+  return q.symptom === 'shared' || q.symptom === symptom || !!(symptom && q.also?.includes(symptom))
+}
+function same(a: Answer, b: Input) {
+  return (
+    a.status === b.status &&
+    (a.status !== 'answered' || (b.status === 'answered' && a.value === b.value))
+  )
+}
+function agreed(accounts?: Accounts) {
+  if (!accounts) return
+  const { entries, selected } = accounts
+  if (selected) return entries.find((a) => a.id === selected)
+  const reported = entries.filter((a) => a.status !== 'unasked')
+  if (!reported.length) return entries[0]
+  if (reported.every((a) => same(a, reported[0]))) return reported.find((a) => !a.stale) ?? reported[0]
+}
+// Definitions are validated in topological order. No disputed source enters the active map.
 export function project(e: Encounter, c?: Complaint) {
+  if (c && !e.complaints.includes(c)) throw Error('Unknown episode')
   const active = new Map<string, Answer>()
   const read: Lookup = (k) => active.get(k)
   const visible: Question[] = []
   const stale: Question[] = []
-  const raw = (q: Question) => e.facts[address(q, c)] as Answer | undefined
+  const disputes = new Set<string>()
+  const accounts = (q: Question): Accounts | undefined => e.facts[address(q, c)]
+  const raw = (q: Question) => agreed(accounts(q))
   for (const q of questions) {
-    if (q.symptom !== 'shared' && c?.symptom !== q.symptom) continue
+    if (!applies(q, c?.symptom)) continue
     const fact = raw(q)
-    if (fact?.stale) stale.push(q)
+    if (accounts(q)?.entries.some((a) => a.stale)) stale.push(q)
     if (q.gate && evaluate(q.gate.when, read) !== true) continue
     visible.push(q)
+    if (!fact && accounts(q)) disputes.add(q.key)
     if (fact && !fact.stale) active.set(q.key, fact)
   }
-  return { visible, read, stale, raw }
+  return { visible, read, stale, raw, accounts, disputes }
 }
-export function record(e: Encounter, c: Complaint | undefined, key: string, input: Input): Encounter {
+// Invalidate the entire dependency subtree, including currently hidden branches.
+export function invalidate(facts: Encounter['facts'], affected: Set<string>, c?: Complaint) {
+  for (const q of questions) {
+    if (!dependencies.get(q.key)?.some((k) => affected.has(k))) continue
+    affected.add(q.key)
+    const id = address(q, c)
+    if (!facts[id]) continue
+    facts[id] = {
+      entries: facts[id].entries.map((a) => (a.status === 'unasked' ? a : { ...a, stale: true })),
+    }
+  }
+}
+function change(e: Encounter, c: Complaint | undefined, q: Question, accounts: Accounts) {
+  const facts = { ...e.facts, [address(q, c)]: accounts }
+  if (q.scope === 'encounter') {
+    invalidate(facts, new Set([q.key]))
+    for (const episode of e.complaints) invalidate(facts, new Set([q.key]), episode)
+  } else invalidate(facts, new Set([q.key]), c)
+  return { ...e, revision: e.revision + 1, facts }
+}
+export function defaultSource(q: Question, historySource?: Answer): Informant {
+  if (q.section === 'profile') return 'student'
+  return historySource?.status === 'answered' && historySource.value === 'collateral'
+    ? 'collateral'
+    : 'patient'
+}
+export function record(
+  e: Encounter,
+  c: Complaint | undefined,
+  key: string,
+  input: Input,
+  source?: Informant,
+  editId?: string,
+): Encounter {
   const q = byKey.get(key)
-  if (!q || (c && !e.complaints.includes(c)) || !project(e, c).visible.includes(q))
-    throw Error('Inactive question')
+  if (!q || !project(e, c).visible.includes(q)) throw Error('Inactive question')
   if (
     input.status === 'answered'
       ? !accepts(q, input.value)
       : !['unknown', 'unsure', 'na', 'unasked', 'declined'].includes(input.status)
   )
     throw Error('Invalid answer')
-  const id = address(q, c),
-    revision = e.revision + 1
-  const old = e.facts[id]
-  if (
-    old &&
-    !old.stale &&
-    old.status === input.status &&
-    (input.status !== 'answered' || (old.status === 'answered' && old.value === input.value))
-  )
-    return e
-  const facts = {
-    ...e.facts,
-    [id]: {
-      ...input,
-      id,
-      key,
-      revision,
-      scope: q.scope === 'encounter' ? e.id : c!.id,
-      source: q.section === 'profile' ? 'student' : 'patient',
-      stale: false,
-    } as Answer,
+  source ??= defaultSource(q, project(e).read('informant'))
+  if (!Object.hasOwn(informants, source)) throw Error('Unknown informant')
+  const entries = e.facts[address(q, c)]?.entries ?? []
+  const matching = entries.filter((a) => a.source === source && (!editId || a.id === editId))
+  if (matching.length > 1 || (editId && !matching.length)) throw Error('Select an account first')
+  const old = matching[0]
+  if (old && !old.stale && same(old, input)) return e
+  const revision = e.revision + 1
+  const scoped = q.scope === 'complaint'
+  const data: Input =
+    input.status === 'answered' ? { status: input.status, value: input.value } : { status: input.status }
+  const answer: Answer = {
+    ...data,
+    id: e.id + '@' + revision,
+    key,
+    revision,
+    scope: scoped ? c!.id : e.id,
+    origin: old?.origin ?? (scoped ? c!.episode : undefined),
+    source,
+    stale: false,
   }
-  // Even true -> true changes in a parent's context require confirmation.
-  const affected = new Set([key])
-  for (const item of questions) {
-    if (!dependencies.get(item.key)?.some((k) => affected.has(k))) continue
-    affected.add(item.key)
-    for (const a of Object.values(facts)) {
-      if (a.key === item.key && a.status !== 'unasked' && (q.scope === 'encounter' || a.scope === c?.id))
-        facts[a.id] = { ...a, stale: true }
-    }
-  }
-  return { ...e, revision, facts }
+  return change(e, c, q, {
+    entries: old ? entries.map((a) => (a === old ? answer : a)) : [...entries, answer],
+  })
+}
+export function resolve(e: Encounter, c: Complaint | undefined, q: Question, id: string) {
+  const view = project(e, c),
+    entries = view.accounts(q)?.entries
+  const a = entries?.find((x) => x.id === id)
+  if (!view.visible.includes(q) || !entries || !a || a.status === 'unasked')
+    throw Error('Invalid selection')
+  // Choosing a stale account also explicitly reconfirms that single value.
+  const confirmed = a.stale
+    ? { ...a, stale: false, id: e.id + '@' + (e.revision + 1), revision: e.revision + 1 }
+    : a
+  return change(e, c, q, {
+    entries: entries.map((x) => (x === a ? confirmed : x)),
+    selected: confirmed.id,
+  })
 }
 export function assess(e: Encounter, c?: Complaint) {
   const view = project(e, c),
     { visible, read } = view
-  const warnings =
-    c?.symptom === 'chest'
-      ? alerts
-          .filter((r) => evaluate(r.when, read) === true)
-          .map((rule) => ({ rule, triggers: evidence(rule.when, read) }))
-      : []
+  const bank = c ? pathwayAlerts[c.symptom] : []
+  const warnings = bank
+    .filter((r) => evaluate(r.when, read) === true)
+    .map((rule) => ({ rule, triggers: evidence(rule.when, read) }))
   const value = (k: string) => {
     const a = read(k)
     return a?.status === 'answered' ? a.value : undefined
   }
   const peak = value('peak'),
     current = value('current')
-  const conflicts = new Set<string>()
+  const conflicts = new Set(view.disputes)
   if (typeof current === 'number' && typeof peak === 'number' && current > peak) {
     conflicts.add('peak')
     conflicts.add('current')
   }
-  if (current === 0 && value('now') === true) conflicts.add('current')
+  if (current === 0 && value('now') === true) {
+    conflicts.add('current')
+    conflicts.add('now')
+  }
+  if (peak === 0 && (value('now') === true || value('severeAbd') === true)) {
+    conflicts.add('peak')
+    conflicts.add(c?.symptom === 'chest' ? 'now' : 'severeAbd')
+  }
+  if (value('vomitBlood') === true && value('abdVomiting') === false) {
+    conflicts.add('vomitBlood')
+    conflicts.add('abdVomiting')
+  }
   const gaps = visible
     .filter((q) => read(q.key)?.status !== 'answered' || conflicts.has(q.key))
     .sort((a, b) => priority[a.priority] - priority[b.priority] || Number(!!b.gate) - Number(!!a.gate))
