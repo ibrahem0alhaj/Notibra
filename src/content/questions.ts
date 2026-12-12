@@ -2,6 +2,7 @@ import { L, type Question } from '../domain/model.ts'
 import { group, choice, free, number } from './builder.ts'
 import { is } from './sources.ts'
 import { painPathways } from './pain.ts'
+import { cardiac } from './cardiac.ts'
 import { respiratory } from './respiratory.ts'
 export { chest, suggestsChest } from './catalog.ts'
 const context = group('profile', 'practice'),
@@ -116,6 +117,7 @@ export const questions: Question[] = [
     L('Reported nationality is {}.', 'الجنسية المذكورة {}.'),
     { field: free, priority: 'optional' },
   ),
+  ...cardiac,
   ...respiratory,
   ...painPathways,
   first(

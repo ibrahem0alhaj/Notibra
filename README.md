@@ -1,6 +1,6 @@
 # Notibra
 
-A browser-local medical history workspace for **fictional adult practice only**. M02 supports concurrent chest pain, breathlessness, cough, fever, abdominal pain and headache histories in English and Arabic. No clinical validation, triage, diagnosis, treatment advice or real-patient approval. Never wait for a form to finish before involving appropriate supervising or emergency staff.
+A browser-local medical history workspace for **fictional adult practice only**. M03-01 adds palpitations and possible blackouts to concurrent chest pain, breathlessness, cough, fever, abdominal pain and headache histories in English and Arabic. No clinical validation, triage, diagnosis, treatment advice or real-patient approval. Never wait for a form to finish before involving appropriate supervising or emergency staff.
 
 ## In Codex Cloud
 
@@ -34,13 +34,20 @@ Skip installation when the environment has already restored matching dependencie
 4. Change exertional pain to **No**. The threshold warning and dependent statements leave the active view. Review retains the prior values. Choose **Yes** again. Confirm each still-relevant value before reuse, including nested relief time.
 5. Set the interface, patient questions and report independently under **Languages**. Use **Clear session** to start over. Closing or reloading also loses this case. Never enter real details.
 
+## Try a fictional blackout history
+
+1. Choose **Palpitations** or search for خفقان. Record current, persistent palpitations. Inspect both supporting answers in the presentation. Change current symptoms to **No** and look under **Heartbeat pattern** for how the episode ended.
+2. Add **Syncope / blackout** or search for إغماء. Record **Unknown** for loss of consciousness. Open **Witness account**. Confirm someone saw the event and a direct account is available. Enter a fictional description without names. Record jerking and its estimated duration.
+3. Open **Recovery** and review any confusion or weakness. The unconscious interval requires explicit loss. Under **Initial assessment**, change recovery from incomplete to complete. Confirm the question about remaining changes gives way to time to recovery.
+4. Change witness availability to **No**. Inspect the inactive findings in Review. The presentation excludes the witness description and jerking duration. Returning to **Yes** requires reconfirmation. Clear the session.
+
 ## Try multiple complaints
 
 Choose **Add complaint** from the interview to return to the picker. Record current chest pain in one episode and current breathlessness in another. Review the two linked triggers. Mark the warning as seen, change a trigger and check the session history in Review. Acknowledgement never means clinical clearance.
 
 Record smoking once under Social history. Add abdominal pain and headache with different locations and peak scores. Use Presentation to jump back to the exact episode. Under **Review accounts**, add a different collateral answer to a recorded question. Check that the disagreement is withheld from the report until explicitly resolved.
 
-Under **Chief complaint**, order episodes manually and enter approximate durations in Symptom history. Split moves selected response groups with their follow-ups. Merge is for duplicate episodes of the same pathway only. Inspect the preview, then verify competing accounts and inactive children in Review. Enter no real data.
+Under **Chief complaint**, order episodes manually. Use the applicable symptom section for timing. Split moves selected response groups with their follow-ups. Merge is for duplicate episodes of the same pathway only. Inspect the preview, then verify competing accounts and inactive children in Review. Enter no real data.
 
 The browser needs the static assets on first load. The loaded interview runs without external requests. No installed offline reload, saves or exports yet. The general fallback has no symptom-specific safety rules. An authorized future HTTPS static host could serve the contents of dist at a directory URL with a trailing slash. Relative asset paths and a single document require no API or router. Review CSP, caching, permissions and framing headers first. No deployment is authorized.
 

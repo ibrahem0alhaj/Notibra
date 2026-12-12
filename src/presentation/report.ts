@@ -44,16 +44,18 @@ export function present(v: View, c: Complaint | undefined, lang: Lang, scopedOnl
       text,
       sources,
       version,
-      templateVersion: '2',
+      templateVersion: '3',
       complaintId: c?.id,
       kind: 'reported',
     })
   }
   if (c) {
     const name =
-      c.symptom !== 'other'
-        ? catalog[c.symptom].label[lang].toLowerCase()
-        : '«\u2068' + c.wording + '\u2069»'
+      c.symptom === 'syncope'
+        ? L('a concern about possible loss of consciousness', 'اشتباه بفقدان الوعي')[lang]
+        : c.symptom !== 'other'
+          ? catalog[c.symptom].label[lang].toLowerCase()
+          : '«\u2068' + c.wording + '\u2069»'
     add('chief', ar ? 'الشكوى الرئيسية هي ' + name + '.' : 'The patient presents with ' + name + '.', [
       c.id,
     ])
@@ -70,6 +72,10 @@ export function present(v: View, c: Complaint | undefined, lang: Lang, scopedOnl
     'urgent',
     'pain',
     'effort',
+    'rhythm',
+    'before',
+    'witness',
+    'recovery',
     'respiratory',
     'sputum',
     'infection',
@@ -84,6 +90,30 @@ export function present(v: View, c: Complaint | undefined, lang: Lang, scopedOnl
     'ice',
   ]
   for (const section of groups) {
+    // Keep the two observations linked only if they describe the same source account.
+    if (section === 'urgent') {
+      const now = answer('palNow')
+      const persistent = answer('palPersistent')
+      if (now?.value === true && persistent?.value === true && now.source === persistent.source) {
+        const phrase = {
+          patient: L(
+            'The patient reports ongoing palpitations that have not settled.',
+            'تفيد القصة باستمرار الخفقان حتى الآن دون أن يهدأ.',
+          ),
+          collateral: L(
+            'The informant reports ongoing palpitations that have not settled.',
+            'يذكر المرافق استمرار الخفقان حتى الآن دون أن يهدأ.',
+          ),
+          student: L(
+            'The student records ongoing palpitations that have not settled.',
+            'وثّق الطالب استمرار الخفقان حتى الآن دون أن يهدأ.',
+          ),
+        }
+        add(section, phrase[now.source][lang], [now.id, persistent.id])
+        consumed.add(now.key)
+        consumed.add(persistent.key)
+      }
+    }
     if (
       section === 'effort' &&
       answer('exertion')?.value === true &&

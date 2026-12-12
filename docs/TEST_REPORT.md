@@ -1,3 +1,26 @@
+# M03-01a verification · 2026-12-13
+
+Private main at f23e372 matched clean work HEAD and the merge of [M02 PR #2](https://github.com/ibrahem0alhaj/Notibra/pull/2). Its tree matched b739cea. The [M02 PR run](https://github.com/ibrahem0alhaj/Notibra/actions/runs/48983140617) and [main push run](https://github.com/ibrahem0alhaj/Notibra/actions/runs/48983396714) succeeded. The following results are for the M03-01a branch in Cloud. Check remote CI for its final head separately.
+
+| Gate | Observed result |
+|---|---|
+| Environment | Node 24.22.3, npm 11.19.1, Git 2.56.1, Chromium 156.0.8078.79 |
+| `npm ci --prefer-offline` | 168 packages, no dependency changes |
+| `npm run check` | Strict typecheck, zero-warning lint, content validation, 30/30 Vitest and production build passed |
+| `npm run validate:content` | 232 distinct bilingual questions, 69 conditional prompts, 38 draft alerts. M03-01a adds 62 definitions, 29 gates and 13 alerts |
+| `npm run test:e2e` | 16/16 passed on the production build at 127.0.0.1 port 4173, desktop and emulated 360 × 800 Chromium, one worker, zero retries. One loopback desktop load sample was 292 ms |
+| `npm audit --audit-level=high` | Zero known vulnerabilities reported at check time |
+
+The original fixtures remain. New tests in cardiac.test.ts cover all warning alternatives, threshold and denial semantics, patient and collateral disagreements, active source IDs, confirmation after edits, separate episodes, split/merge, conditional coverage and missing answers. The branch sweep includes the new definitions. The first full run after adding age to syncope safety coverage failed one queue-order assertion. The episode queue now gives complaint questions priority over equally ranked shared questions, consistent with the combined queue. All gates subsequently passed.
+
+Production walkthroughs exercised search, exertion, ongoing palpitations, a second possible blackout, shared family evidence, gap and report links, witness availability, recovery edits, Arabic direction and English prompts. Inspected screenshots at 1440 × 960 and 360 × 800. No horizontal page overflow on inspected screens. Combined a repeated current/persistent phrase and checked both evidence links in tests. Separately checked the age 66 denial banner and return navigation after an edit removed the witness section at both widths.
+
+On the fictional Arabic witness path, assets loaded from loopback. After fonts were ready, no requests, console messages or page errors were observed through data entry, report, reversal and offline clear. URL and title excluded the marker. Cookies, local/session storage, IndexedDB, Cache Storage and service worker registrations were empty before and after clear. Existing reload and second-session isolation checks passed.
+
+No real device, other browser engine, assistive technology, formal security audit, export, offline installation or clinical validation. §§23 and 34 remain open beyond tested scope. Review [clinical limits](CLINICAL_CONTENT.md) before interpreting any warning.
+
+---
+
 # M02 verification · 2026-12-12
 
 Cloud VM with Node 24.22.3, npm 11.19.1, Git 2.56.1 and Chromium 156.0.8078.79. All cases are fictional. The private checkout started on clean M01 head 22b845a. The fetched main merge dda1e0a contains that head, with no tree difference. [Main Actions run](https://github.com/ibrahem0alhaj/Notibra/actions/runs/48980487507) succeeded for the base. Check the M02 PR head and its own Actions run separately.

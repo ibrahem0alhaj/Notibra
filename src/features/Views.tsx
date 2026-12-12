@@ -177,7 +177,8 @@ export function Warnings({
         <div className="warning" key={fingerprint}>
           {triggers.map(({ q, c, answer }) => (
             <button key={answer.id} className="link" onClick={() => jump(q, c)}>
-              {scope(c, ui)} · {q.label[ui]} · {display(q, answer, ui)} · {informants[answer.source][ui]}
+              {scope(c, ui)} · {q.scope === 'encounter' && t.shared[ui] + ' · '}
+              {q.label[ui]} · {display(q, answer, ui)} · {informants[answer.source][ui]}
             </button>
           ))}
           <p>
@@ -230,7 +231,7 @@ export function Warnings({
   )
 }
 export function Gaps({ ui, all, jump }: Props) {
-  const critical = all.items.filter((x) => x.q.priority === 'critical').length
+  const critical = all.items.filter(({ q, view }) => view.rank(q) === 'critical').length
   const associated = all.items.filter(({ q }) => q.section === 'associated')
   return (
     <>
@@ -317,8 +318,8 @@ export function Gaps({ ui, all, jump }: Props) {
         {all.gaps.map(({ q, c, id, view }) => (
           <button key={id} className="row" onClick={() => jump(q, c)}>
             <span>
-              <small className={q.priority === 'critical' ? 'amber' : ''}>
-                {ranks[q.priority][ui]} · {scope(c, ui)}
+              <small className={view.rank(q) === 'critical' ? 'amber' : ''}>
+                {ranks[view.rank(q)][ui]} · {scope(c, ui)}
               </small>
               {q.label[ui]}
             </span>
@@ -429,7 +430,13 @@ export function WarningStrip({ ui, all, review }: { ui: Lang; all: Overview; rev
                         '#' +
                         c.episode +
                         ' ' +
-                        (q.field.type === 'binary' ? q.label[ui] : display(q, answer, ui)),
+                        (q.scope === 'encounter' ? t.shared[ui] + ' · ' : '') +
+                        q.label[ui] +
+                        (q.field.type === 'binary' &&
+                        answer.status === 'answered' &&
+                        answer.value === true
+                          ? ''
+                          : ' · ' + display(q, answer, ui)),
                     )
                     .join(' + ')
                 : t.conflict[ui]}

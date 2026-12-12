@@ -31,19 +31,19 @@ export function validate(bank = questions, warnings = alerts) {
     )
     label(s.rationale, s.title)
   }
+  function availableTo(parent: Question, child: Question) {
+    const paths = child.symptom === 'shared' ? child.relevantTo : [child.symptom, ...(child.also ?? [])]
+    if (parent.symptom === 'shared') {
+      const required = parent.relevantTo
+      return !required || paths?.every((path) => required.includes(path))
+    }
+    return child.symptom !== 'shared' && paths?.every((path) => applies(parent, path))
+  }
   function predicate(p: Predicate, q?: Question, depth = 0) {
     check(depth < 10, 'depth')
     if ('key' in p) {
       const parent = seen.get(p.key)
-      check(
-        parent &&
-          (!q ||
-            parent.symptom === 'shared' ||
-            (q.symptom !== 'shared' &&
-              applies(parent, q.symptom) &&
-              q.also?.every((id) => applies(parent, id)) !== false)),
-        p.key,
-      )
+      check(parent && (!q || availableTo(parent, q)), p.key)
       if (p.op === 'eq') check(accepts(parent!, p.value), p.key)
       else if (p.op === 'gt') check(parent!.field.type === 'number' && Number.isFinite(p.value), p.key)
       else
@@ -93,6 +93,11 @@ export function validate(bank = questions, warnings = alerts) {
         q.review === 'draft' &&
         q.version === version &&
         [...pathways, 'shared', 'other'].includes(q.symptom) &&
+        (!q.relevantTo ||
+          (q.scope === 'encounter' &&
+            q.relevantTo.length &&
+            q.relevantTo.every((id) => pathways.includes(id)))) &&
+        (!q.witness || (q.section === 'witness' && q.scope === 'complaint' && q.gate)) &&
         (!q.also ||
           (q.scope === 'complaint' &&
             q.also.every((id) => pathways.includes(id) && id !== q.symptom))) &&
@@ -124,7 +129,10 @@ export function validate(bank = questions, warnings = alerts) {
         ids.has(r.id) &&
           keys(r.when).every((k) => {
             const q = seen.get(k)
-            return q && q.scope === 'complaint' && applies(q, path.id)
+            return (
+              q &&
+              (q.scope === 'complaint' ? applies(q, path.id) : (q.relevantTo?.includes(path.id) ?? true))
+            )
           }),
         r.id,
       )
@@ -154,6 +162,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       path ?? 'shared',
       scoped.length,
       'questions',
+      'conditional shared',
+      path ? questions.filter((q) => q.relevantTo?.includes(path)).map((q) => q.key) : [],
       scoped.filter((q) => q.gate).length,
       'gates',
       path ? pathwayAlerts[path].map((r) => r.id) : [],

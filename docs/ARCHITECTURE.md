@@ -1,4 +1,4 @@
-# Architecture · M02
+# Architecture · M03-01
 
 React renders a single static workspace. Vite builds relative assets with Tailwind CSS and local fonts. No runtime backend. The only canonical clinical state is the immutable Encounter held by Workspace. Navigation, language settings, theme, search text and incomplete numeric input are transient UI state. Clearing unmounts the entire workspace and assigns new random IDs. Theme and language can survive clear, never case data.
 
@@ -11,6 +11,12 @@ React renders a single static workspace. Vite builds relative assets with Tailwi
 5. The overview assembles shared items once plus eligible per-episode items. Priority, conflict, conditional relevance, complaint before general context, then stable manual episode and authored order control suggestions. Deferred states stay in review. Coverage counts a selected complaint per episode and eligible nonconflicting answered items. No-complaint state reserves one missing slot. Review of systems is an associated-symptom view of the same entries. Changing eligibility changes the denominator.
 6. Each complaint evaluates only its applicable warning rules. A separate rule requires positive current chest pain and current breathlessness from distinct applicable pathways. It makes no causal inference. Critical source disputes stay visible for urgent clarification. Structured inconsistencies such as a current severity above peak or incompatible vomiting answers withhold conflicting statements while direct positive safety prompts remain visible. Acknowledging a rule records the trigger versions and episode numbers in memory. It never hides the prompt or implies clearance.
 7. The presentation groups shared context, each complaint in user order and the remaining shared history. Every statement links to current observation IDs or the confirmed complaint ID, with language and template version. It excludes disputed, stale and missing facts. Quoted original text is never parsed as a fact. Human review is necessary for prose, timing and contradictions across different questions or contexts. No import, persistence, manual report editing or export.
+
+## Cardiac history and attribution
+
+In src/content/cardiac.ts, `relevantTo` activates encounter-level definitions once when at least one applicable complaint exists. Shared observations use the existing encounter address. `also` reuses a definition at separate episode addresses. The validator checks parent availability across all eligible paths and checks each alert route. Shared inputs to an applicable warning, such as age in a blackout history, enter safety coverage once. Each warning identifies its episode context and flags shared inputs. Each episode keeps its own acknowledgement.
+
+Explicit unknown or unsure loss permits witness, recovery and injury questions. This is a visibility rule only. The reported interval of unconsciousness and loss-dependent alerts require a positive answer. Changing loss invalidates dependent answers even when the new state would still allow the same prompts. A direct witness prompt requires a collateral source. Other accounts can disagree about the event, recovery and witness availability. A single witness role cannot represent multiple independent observers of an event. Template v3 links current and persistent palpitations in one sentence only for the same source.
 
 ## Extensions and limits
 
