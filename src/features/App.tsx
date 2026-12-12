@@ -255,7 +255,7 @@ function Workspace({
             {t.safety[ui]}
             <small>
               {v.safety.length} {L('unassessed', 'غير محسومة')[ui]} · {v.warnings.length}{' '}
-              {L('alerts', 'تنبيهات')[ui]}
+              {v.warnings.length === 1 ? L('alert', 'تنبيه')[ui] : L('alerts', 'تنبيهات')[ui]}
             </small>
           </span>
           <ChevronRight className="forward" />

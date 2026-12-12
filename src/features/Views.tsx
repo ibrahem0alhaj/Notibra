@@ -283,7 +283,14 @@ export function WarningStrip({ ui, v, review }: { ui: Lang; v: View; review: () 
           <AlertTriangle />
           <span>
             <strong>
-              {v.warnings.length} · {t.safety[ui]} — {byKey.get(v.warnings[0].triggers[0])!.label[ui]}
+              {v.warnings.length} · {t.safety[ui]} —{' '}
+              {v.warnings[0].triggers
+                .map((key) => {
+                  const q = byKey.get(key)!
+                  return q.field.type === 'binary' ? q.label[ui] : display(q, v.read(key), ui)
+                })
+                .join(' + ')}
+              .
             </strong>{' '}
             {t.escalate[ui]}
           </span>

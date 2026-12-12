@@ -23,5 +23,6 @@ export default defineConfig({
     command: 'npm run preview -- --host 127.0.0.1 --port ' + port + ' --strictPort',
     url,
     timeout: 20000,
+    gracefulShutdown: { signal: 'SIGTERM', timeout: 3000 },
   },
 })

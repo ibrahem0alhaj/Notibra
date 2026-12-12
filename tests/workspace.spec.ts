@@ -32,6 +32,7 @@ test('fictional adult, exercise threshold, safety, stale evidence and correction
   await page.locator('#q-restTime input').fill('4')
   await page.locator('#q-walk input').fill('350')
   await expect(page.locator('.strip')).toContainText('immediately')
+  await expect(page.locator('.strip')).toContainText('Change in threshold')
   await tab(page, 'Presentation').click()
   const narrative = page.locator('.narrative')
   await expect(narrative).toContainText('56 years old')
