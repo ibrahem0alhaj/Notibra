@@ -17,6 +17,110 @@ const nice = {
   accessed,
 }
 export const sources: Record<Exclude<Source, 'practice'>, Citation> = {
+  tbSaudi: {
+    publisher: 'Saudi Ministry of Health',
+    title: 'Tuberculosis',
+    date: '2026-09-29',
+    part: 'Symptoms and People at a higher risk of TB',
+    url: 'https://www.moh.gov.sa/en/healthawareness/educationalcontent/diseases/infectious/pages/tuberculosis.aspx',
+    accessed: '2026-12-13',
+    setting: 'Public education, adapted for adults. No screening or escalation protocol.',
+    rationale: L(
+      'Ask about close contact, cough, blood in mucus, weight loss and night sweats. A history of contact or symptoms cannot establish infection.',
+      'اسأل عن المخالطة القريبة والسعال والدم في البلغم ونقص الوزن والتعرّق الليلي. لا تثبت العدوى بمجرد المخالطة أو الأعراض.',
+    ),
+  },
+  bloodNhs: {
+    publisher: 'NHS',
+    title: 'Coughing up blood (blood in phlegm)',
+    date: '2024-06-13',
+    part: 'Urgent advice and Immediate action required',
+    url: 'https://www.nhs.uk/symptoms/coughing-up-blood/',
+    accessed: '2026-12-13',
+    setting: 'UK public guidance applied to adult histories',
+    rationale: L(
+      'Even a few streaks need urgent attention. Ask about more than a few spots or streaks, difficulty breathing, chest or upper back pain and very fast heartbeat.',
+      'حتى الخطوط القليلة تستدعي اهتمامًا عاجلًا. اسأل عمّا يزيد على بضع نقاط أو خطوط، وصعوبة التنفس وألم الصدر أو أعلى الظهر والتسارع الشديد لضربات القلب.',
+    ),
+  },
+  bloodHistory: {
+    publisher: 'MSD Manual Professional',
+    title: 'Hemoptysis',
+    date: '2025-11',
+    part: 'Evaluation, History and Red flags',
+    url: 'https://www.msdmanuals.com/professional/pulmonary-disorders/symptoms-of-pulmonary-disorders/hemoptysis',
+    accessed: '2026-12-13',
+    setting: 'Professional evaluation adapted for adult history',
+    rationale: L(
+      'Clarify onset, recurrence, appearance, possible sources, medications and exposures. Blood noticed with cough can also have come from the nose or mouth.',
+      'استوضح البداية والتكرار والمظهر والمصادر المحتملة والأدوية والتعرّضات. قد يكون مصدر الدم الملحوظ مع السعال الأنف أو الفم أيضًا.',
+    ),
+  },
+  bloodReview: {
+    publisher: 'American Family Physician',
+    title: 'Hemoptysis: Evaluation and Management',
+    date: '2022-02',
+    part: '105(2), 144–151. Tables 1, 3, 4 and Initial Evaluation including History and Physical Examination',
+    url: 'https://www.aafp.org/pubs/afp/issues/2022/0200/p144.html',
+    accessed: '2026-12-13',
+    setting: 'US review adapted for adult history and reported warning features',
+    rationale: L(
+      'Blood amount is hard to estimate. Ask about rate, breathing and ability to clear the airway immediately. Clarify other possible sources and recent procedures.',
+      'يصعب تقدير كمية الدم. اسأل فورًا عن وتيرة النزف والتنفس والقدرة على تنظيف مجرى التنفس. استوضح المصادر الأخرى المحتملة والإجراءات الحديثة.',
+    ),
+  },
+  vomitingBlood: {
+    publisher: 'NHS',
+    title: 'Vomiting blood',
+    date: '2025-08-18',
+    part: 'Opening description, Causes and Immediate action required',
+    url: 'https://www.nhs.uk/symptoms/vomiting-blood/',
+    accessed: '2026-12-13',
+    setting: 'UK public guidance, adult subset',
+    rationale: L(
+      'Ask separately about vomiting blood or coffee-ground material. This needs urgent assessment even if the original source is unclear.',
+      'اسأل بشكل مستقل عن تقيؤ الدم أو مادة تشبه تفل القهوة. يستدعي ذلك تقييمًا عاجلًا حتى لو لم يتضح المصدر.',
+    ),
+  },
+  phlegmNhs: {
+    publisher: 'NHS',
+    title: 'Bronchiectasis',
+    date: '2025-06-11',
+    part: 'Symptoms, Urgent advice, Immediate action required, How bronchiectasis is diagnosed and Treatment to clear your chest',
+    url: 'https://www.nhs.uk/conditions/bronchiectasis/',
+    accessed: '2026-12-13',
+    setting: 'UK public guidance. Symptom prompts extended to adults without a known diagnosis.',
+    rationale: L(
+      'Ask about recurrent infections, changes in cough and breathlessness, blood and difficulty bringing up phlegm. These features have several possible causes.',
+      'اسأل عن تكرار الالتهابات وتغيّر السعال وضيق النفس والدم وصعوبة إخراج البلغم. لهذه الأعراض أسباب محتملة متعددة.',
+    ),
+  },
+  phlegmChanges: {
+    publisher: 'MSD Manual Professional',
+    title: 'Bronchiectasis',
+    date: '2026-10',
+    part: 'Symptoms and Signs, Diagnosis and changes during exacerbations',
+    url: 'https://www.msdmanuals.com/professional/pulmonary-disorders/bronchiectasis-and-atelectasis/bronchiectasis',
+    accessed: '2026-12-13',
+    setting: 'Descriptive features adapted to adult sputum histories',
+    rationale: L(
+      'Compare amount, consistency and appearance with the usual pattern. A change is worth documenting but cannot establish a cause.',
+      'قارن الكمية والقوام والمظهر بالمعتاد. يُفيد توثيق التغيّر لكنه لا يحدّد السبب.',
+    ),
+  },
+  odour: {
+    publisher: 'MSD Manual Professional',
+    title: 'Lung Abscess',
+    date: '2025-03',
+    part: 'Symptoms and Signs, sputum description',
+    url: 'https://www.msdmanuals.com/professional/pulmonary-disorders/lung-abscess/lung-abscess',
+    accessed: '2026-12-13',
+    setting: 'Descriptive feature only, extended to adult sputum histories',
+    rationale: L(
+      'Record any unusual smell as described. Odour alone cannot establish a diagnosis.',
+      'وثّق أي رائحة غير معتادة حسب الوصف. لا تكفي الرائحة وحدها للتشخيص.',
+    ),
+  },
   blueGrey: {
     publisher: 'NHS',
     title: 'Blue or grey skin or lips (cyanosis)',
@@ -919,7 +1023,89 @@ const currentColourChest = alert(
   'A blue or grey change and chest pain are both reported now. This can be an emergency. Seek emergency assessment immediately.',
   'ورد تغيّر إلى الأزرق أو الرمادي وألم في الصدر حاليًا. قد تكون هذه حالة طارئة. اطلب تقييمًا طارئًا فورًا.',
 )
+const currentBloodPairs = [
+  alert(
+    'currentBloodBreath',
+    { op: 'all', terms: [is('bloodNow'), is('dyspNow')] },
+    'bloodNhs',
+    'Possible blood with coughing and breathing difficulty are both reported now. Seek emergency assessment immediately.',
+    'ورد خروج ما يشبه الدم مع السعال وصعوبة التنفس حاليًا. اطلب تقييمًا طارئًا فورًا.',
+  ),
+  alert(
+    'currentBloodChest',
+    { op: 'all', terms: [is('bloodNow'), is('now')] },
+    'bloodNhs',
+    'Possible blood with coughing and chest pain are both reported now. Seek emergency assessment immediately.',
+    'ورد خروج ما يشبه الدم مع السعال وألم الصدر حاليًا. اطلب تقييمًا طارئًا فورًا.',
+  ),
+  alert(
+    'currentBloodColour',
+    { op: 'all', terms: [is('bloodNow'), is('blueNow')] },
+    ['bloodReview', 'blueGrey'],
+    'Possible blood with coughing and a blue or grey change are both reported now. Breathing may be compromised. Seek emergency assessment immediately.',
+    'ورد خروج ما يشبه الدم مع السعال وتغيّر اللون للأزرق أو الرمادي حاليًا. قد يكون التنفس مهدّدًا. اطلب تقييمًا طارئًا فورًا.',
+  ),
+]
+const expectorationAlerts = [
+  alert(
+    'possibleBlood',
+    { op: 'any', terms: [is('bloodNow'), is('bloodOther')] },
+    ['bloodNhs', 'bloodHistory'],
+    'Even spots of possible blood can be serious. Clarify the source, timing, amount and breathing urgently.',
+    'حتى نقاط الدم المحتمل قد تكون خطيرة. استوضح المصدر والتوقيت والكمية والتنفس عاجلًا.',
+  ),
+  alert(
+    'bleedingChange',
+    { op: 'any', terms: [is('bloodBeyond'), is('bloodFaster')] },
+    ['bloodNhs', 'bloodReview'],
+    'More than a few spots or streaks, or increasing bleeding, can threaten the airway. Seek emergency assessment immediately. Do not wait to estimate an amount.',
+    'قد يهدّد مجرى التنفس نزف متزايد أو يزيد على بضع نقاط أو خطوط. اطلب تقييمًا طارئًا فورًا دون انتظار تقدير الكمية.',
+  ),
+  alert(
+    'bloodOverlap',
+    { op: 'any', terms: [is('bloodBreath'), is('bloodPain'), is('bloodRapid')] },
+    'bloodNhs',
+    'Breathing difficulty, chest or upper back pain or very fast heartbeat around possible bleeding can signal an emergency. Seek emergency assessment immediately.',
+    'صعوبة التنفس أو ألم الصدر أو أعلى الظهر أو التسارع الشديد للنبض مع النزف المحتمل قد يشير إلى حالة طارئة. اطلب تقييمًا طارئًا فورًا.',
+  ),
+  alert(
+    'clearAirway',
+    is('clearAirway'),
+    'bloodReview',
+    'Inability to clear an obstruction may threaten breathing. Seek emergency assessment immediately.',
+    'تعذّر إزالة ما يسد مجرى الهواء قد يهدّد التنفس. اطلب تقييمًا طارئًا فورًا.',
+  ),
+  alert(
+    'possibleVomitBlood',
+    is('vomitBlood'),
+    'vomitingBlood',
+    'Blood or coffee-ground material in vomit needs urgent assessment. Seek emergency help immediately if unwell, faint, confused or breathing rapidly.',
+    'الدم أو ما يشبه تفل القهوة في القيء يستدعي تقييمًا عاجلًا. اطلب مساعدة طارئة فورًا عند التوعّك أو الشعور بالإغماء أو التشوش أو سرعة التنفس.',
+  ),
+  alert(
+    'respiratoryChange',
+    { op: 'any', terms: [is('coughWorse'), is('breathWorse')] },
+    'phlegmNhs',
+    'Severe or rapidly worsening cough or new or worse breathlessness warrants urgent assessment. Check breathing now.',
+    'السعال الشديد أو سريع التفاقم أو ضيق النفس الجديد أو المتزايد يستدعي تقييمًا عاجلًا. تحقّق من التنفس الآن.',
+  ),
+  alert(
+    'respiratoryWeight',
+    is('weightLoss'),
+    ['bloodHistory', 'cough'],
+    'Unintended weight loss with respiratory concerns can accompany serious illness. Clarify the course and associated symptoms promptly.',
+    'قد يصاحب نقص الوزن دون قصد مع شكاوى تنفسية مرضًا خطيرًا. استوضح المسار والأعراض المصاحبة سريعًا.',
+  ),
+]
+const deviceAlert = alert(
+  'bloodDevice',
+  is('bloodDevice'),
+  'bloodHistory',
+  'A tracheostomy or pulmonary artery catheter with concern about bleeding can signal a dangerous complication. Seek emergency assessment immediately.',
+  'قد يشير احتمال النزف مع فغر الرغامى أو قسطرة الشريان الرئوي إلى مضاعفة خطيرة. اطلب تقييمًا طارئًا فورًا.',
+)
 export const concurrentAlerts = [
+  ...currentBloodPairs,
   concurrent,
   currentSwellingBreath,
   currentColourBreath,
@@ -1088,10 +1274,21 @@ const currentChecks = [
   // Current reports may also be documented within one episode.
   concurrent,
 ]
+const expectorationChecks = [
+  ...expectorationAlerts,
+  ...currentChecks,
+  ...colourAlerts.filter((r) => ['airwayNow', 'blueNow'].includes(r.id)),
+  ...breathingAlerts.filter((r) => r.id === 'pinkFroth'),
+  currentColourBreath,
+  currentColourChest,
+  ...currentBloodPairs,
+]
 const exertionalAlerts = [...activityAlerts, ...currentChecks]
 // Each alert is indexed only for the pathways with applicable trigger questions.
 export const pathwayAlerts = {
   chest: chestAlerts,
+  sputum: expectorationChecks,
+  haemoptysis: [...expectorationChecks, deviceAlert],
   cyanosis: [...colourAlerts, ...currentChecks, currentColourBreath, currentColourChest],
   claudication: [...limbAlerts, ...exertionalAlerts],
   exercise: [...exertionalAlerts, ...exerciseAlerts],
@@ -1122,12 +1319,20 @@ export const alerts = [
   ...activityAlerts,
   ...exerciseAlerts,
   ...colourAlerts,
+  ...expectorationAlerts,
+  deviceAlert,
   ...concurrentAlerts,
 ]
 
 // Keep the explanation aligned to the current episode when reusing a prompt.
 export function referenceFor(q: Question, symptom?: Symptom): Source {
   if (!symptom) return q.ref
+  if (symptom === 'sputum' || symptom === 'haemoptysis') {
+    if (q.key === 'vomitBlood') return 'vomitingBlood'
+    if (['activeCancer', 'heartFailure'].includes(q.key)) return 'bloodHistory'
+    if (['cough', 'fever', 'duration', 'respOnset'].includes(q.key))
+      return symptom === 'haemoptysis' ? 'bloodHistory' : 'cough'
+  }
   if (symptom === 'cyanosis' && ['duration', 'heartFailure'].includes(q.key)) return 'blueGrey'
   if (symptom === 'claudication' || symptom === 'exercise') {
     if (q.key === 'duration') return symptom === 'claudication' ? 'limbReview' : 'fatigue'

@@ -26,7 +26,7 @@ export const painPathways = [
     L('Blood in vomit', 'دم في القيء'),
     L('Have you vomited blood or material like coffee grounds?', 'هل تقيأت دم أو شيء يشبه تفل القهوة؟'),
     L('bloody or coffee-ground vomit', 'قيء دموي أو يشبه تفل القهوة'),
-    { ref: 'stomach' },
+    { ref: 'stomach', also: ['sputum', 'haemoptysis'] },
   ),
   abdomen(
     'blackStool',

@@ -25,7 +25,7 @@ const affected = (key: string): Predicate => ({
   op: 'any',
   terms: [is(key, 'left'), is(key, 'right'), is(key, 'both')],
 })
-const relevantTo: Symptom[] = ['orthopnoea', 'oedema', 'dyspnoea']
+const relevantTo: Symptom[] = ['orthopnoea', 'oedema', 'dyspnoea', 'sputum', 'haemoptysis']
 
 export const oedemaInitial = [
   initial(
@@ -118,7 +118,7 @@ export const fluidHistory = [
       'طلع معك بلغم وردي فيه رغوة مع هالنوبة؟',
     ),
     L('pink frothy sputum during the episode', 'بلغم وردي رغوي أثناء النوبة'),
-    { also },
+    { also: [...also, 'sputum', 'haemoptysis'] },
   ),
   breathing(
     'colourChange',

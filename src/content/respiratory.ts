@@ -4,7 +4,14 @@ import { is } from './sources.ts'
 
 // The same question may be asked about a different breathing episode.
 const positional: Symptom[] = ['orthopnoea']
-const breathingChecks: Symptom[] = [...positional, 'claudication', 'exercise', 'cyanosis']
+const breathingChecks: Symptom[] = [
+  ...positional,
+  'claudication',
+  'exercise',
+  'cyanosis',
+  'sputum',
+  'haemoptysis',
+]
 const dy = group('urgent', 'dyspnoea', 'critical', 'dyspnoea'),
   breath = group('respiratory', 'dyspnoea', 'important', 'dyspnoea'),
   cough = group('urgent', 'cough', 'important', 'cough'),
@@ -46,7 +53,11 @@ export const respiratory = [
     L('Onset and progression', 'البداية والتطور'),
     L('When and how did this start and how has it changed?', 'متى وكيف بدأت المشكلة وكيف تغيّرت؟'),
     L('Reported onset and course were {}.', 'بداية الشكوى ومسارها حسب الإفادة {}.'),
-    { field: free, also: ['cough', 'fever', ...positional], priority: 'important' },
+    {
+      field: free,
+      also: ['cough', 'fever', ...positional, 'sputum', 'haemoptysis'],
+      priority: 'important',
+    },
   ),
   breath(
     'abruptBreath',
@@ -113,7 +124,7 @@ export const respiratory = [
     L('Wheeze', 'صفير'),
     L('Have you heard a whistling sound when breathing?', 'هل تسمع صفير مع النفس؟'),
     L('wheezing', 'صفير مع التنفس'),
-    { also: ['cough', ...positional] },
+    { also: ['cough', ...positional, 'sputum', 'haemoptysis'] },
   ),
   breath(
     'breathTriggers',
@@ -163,7 +174,7 @@ export const respiratory = [
     L('Sputum volume', 'كمية البلغم'),
     L('Roughly how much comes up each day?', 'تقريبًا كم كمية البلغم في اليوم؟'),
     L('Estimated daily sputum amount was {}.', 'كمية البلغم اليومية المقدرة {}.'),
-    { ...phlegm, ref: 'practice' },
+    { ...phlegm, ref: 'phlegmChanges' },
   ),
   sputum(
     'texture',
@@ -177,14 +188,14 @@ export const respiratory = [
     L('Sputum odour', 'رائحة البلغم'),
     L('Have you noticed an unusual smell?', 'هل لاحظت رائحة غير معتادة للبلغم؟'),
     L('unusual sputum odour', 'رائحة غير معتادة للبلغم'),
-    { when: phlegm.when, ref: 'practice' },
+    { when: phlegm.when, ref: 'odour' },
   ),
   sputum(
     'sputumChange',
     L('Sputum timing and changes', 'توقيت البلغم وتغيّره'),
     L('When do you bring it up, and what has changed?', 'متى يطلع البلغم وكيف تغيّر؟'),
     L('Sputum timing and course were {}.', 'توقيت البلغم وتغيره {}.'),
-    { ...phlegm, ref: 'practice' },
+    { ...phlegm, ref: 'phlegmChanges' },
   ),
   sputum(
     'coughTiming',

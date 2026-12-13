@@ -1,6 +1,6 @@
 import { catalog } from '../content/catalog.ts'
 import { byKey, questions } from '../content/questions.ts'
-import { pathwayAlerts } from '../content/sources.ts'
+import { concurrentAlerts, pathwayAlerts } from '../content/sources.ts'
 import {
   version,
   informants,
@@ -197,9 +197,6 @@ export function assess(e: Encounter, c?: Complaint) {
   const view = project(e, c),
     { visible, read } = view
   const bank = c ? pathwayAlerts[c.symptom] : []
-  const warnings = bank
-    .filter((r) => evaluate(r.when, read) === true)
-    .map((rule) => ({ rule, triggers: evidence(rule.when, read) }))
   const value = (k: string) => {
     const a = read(k)
     return a?.status === 'answered' ? a.value : undefined
@@ -228,12 +225,16 @@ export function assess(e: Encounter, c?: Complaint) {
     }
   }
   // Withhold contradictory statements, but keep direct positive safety signals.
-  if (value('pinkFroth') === true) {
-    for (const key of ['cough', 'productive']) {
-      if (value(key) === false) {
-        conflicts.add('pinkFroth')
-        conflicts.add(key)
-      }
+  for (const [positive, denied] of [
+    ['pinkFroth', 'cough'],
+    ['pinkFroth', 'productive'],
+    ['pinkFroth', 'phlegmRaised'],
+    ['bloodNow', 'cough'],
+    ['coughWorse', 'cough'],
+  ]) {
+    if (value(positive) === true && value(denied) === false) {
+      conflicts.add(positive)
+      conflicts.add(denied)
     }
   }
   if (value('speech') === true && value('dyspNow') === false) {
@@ -253,11 +254,19 @@ export function assess(e: Encounter, c?: Complaint) {
     conflicts.add('abdVomiting')
   }
   // A detail such as waking with rest pain cannot substantiate a report
-  // while its parent is disputed. Keep direct safety triggers above.
+  // while its parent is disputed. Preserve direct safety triggers even when statements conflict.
   for (const q of visible) {
     if (read(q.key)?.status === 'answered' && dependencies.get(q.key)?.some((key) => conflicts.has(key)))
       conflicts.add(q.key)
   }
+  // Match the cross-episode policy for pairs within one episode.
+  const warnings = bank
+    .filter((r) => evaluate(r.when, read) === true)
+    .map((rule) => ({ rule, triggers: evidence(rule.when, read) }))
+    .filter(
+      ({ rule, triggers }) =>
+        !concurrentAlerts.includes(rule) || !triggers.some((key) => conflicts.has(key)),
+    )
   const rank = (q: Question): Priority => {
     const safetyInput =
       q.scope === 'encounter'

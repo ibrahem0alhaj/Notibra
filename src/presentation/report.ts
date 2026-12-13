@@ -37,6 +37,11 @@ function join(list: string[], lang: Lang) {
 }
 // A selected history may still be denied or uncertain on questioning.
 const concerns: Partial<Record<Symptom, Label>> = {
+  sputum: L('a concern about phlegm', 'شكوى تتعلق بالبلغم'),
+  haemoptysis: L(
+    'a concern about possibly bringing up blood',
+    'شكوى تتعلق باحتمال خروج دم عن طريق الفم',
+  ),
   cyanosis: L('a concern about a possible colour change', 'شكوى تتعلق باحتمال تغيّر اللون'),
   claudication: L(
     'a concern about leg symptoms on activity',
@@ -58,7 +63,7 @@ export function present(v: View, c: Complaint | undefined, lang: Lang, scopedOnl
       text,
       sources,
       version,
-      templateVersion: '6',
+      templateVersion: '7',
       complaintId: c?.id,
       kind: 'reported',
     })
@@ -82,6 +87,7 @@ export function present(v: View, c: Complaint | undefined, lang: Lang, scopedOnl
   const groups: Section[] = [
     'profile',
     'urgent',
+    'bleeding',
     'colour',
     'exposures',
     'pain',
