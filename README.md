@@ -1,6 +1,6 @@
 # Notibra
 
-A browser-local medical history workspace for **fictional adult practice only**. M03-01b adds orthopnoea and peripheral oedema. The ten English and Arabic histories also cover chest pain, palpitations, possible blackouts, breathlessness, cough, fever, abdominal pain and headache. No clinical validation, triage, diagnosis, treatment advice or real-patient approval. Never wait for a form to finish before involving appropriate supervising or emergency staff.
+A browser-local medical history workspace for **fictional adult practice only**. M03-01c adds claudication and reduced exercise tolerance. The twelve English and Arabic histories also cover orthopnoea, peripheral oedema, chest pain, palpitations, possible blackouts, breathlessness, cough, fever, abdominal pain and headache. No clinical validation, triage, diagnosis, treatment advice or real-patient approval. Never wait for a form to finish before involving appropriate supervising or emergency staff.
 
 ## In Codex Cloud
 
@@ -47,6 +47,12 @@ Skip installation when the environment has already restored matching dependencie
 2. Change the lying-flat answer to **No**. Check that the pillow count leaves Presentation while the waking history remains. Open a sentence to trace its source.
 3. Return to **Interview**, add **Peripheral oedema** or search for تورم الساقين and record swelling now. Review the warning linking the two current reports. Check **Swelling distribution** for a left-sided tender leg. Change to both sides and compare them. Earlier one-sided details now require review.
 4. Under **Swelling over time**, record a fluctuating course with swelling-free intervals and describe recurrence. Check the report in both languages, then clear the session.
+
+## Try a fictional walking history
+
+1. Search for **Claudication** or العرج المتقطع. Try sudden coldness in one leg, inspect the warning and correct the answer. In **Pain profile**, record both sides, worse on the right.
+2. Under **Exertional pattern**, record symptoms during activity and level walking, starting at 120 m. Record relief after two minutes of rest. Change the exertion answer and check that dependent details leave the presentation.
+3. Add **Reduced exercise tolerance** or search for أتعب بسرعة. Under **Daily function**, record a walking limit, previously 850 m before stopping and now 220 m. Under **Recovery**, try partial relief with persistent fatigue. Check the supporting answers in both languages and clear the session.
 
 ## Try multiple complaints
 

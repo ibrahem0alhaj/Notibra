@@ -207,9 +207,25 @@ export function assess(e: Encounter, c?: Complaint) {
   const peak = value('peak'),
     current = value('current')
   const conflicts = new Set(view.disputes)
-  if (typeof current === 'number' && typeof peak === 'number' && current > peak) {
-    conflicts.add('peak')
-    conflicts.add('current')
+  const legPeak = value('legPeak')
+  for (const [maximum, present] of [
+    ['peak', 'current'],
+    ['legPeak', 'legCurrent'],
+  ]) {
+    const worst = value(maximum),
+      now = value(present)
+    if (typeof now === 'number' && typeof worst === 'number' && now > worst) {
+      conflicts.add(maximum)
+      conflicts.add(present)
+    }
+  }
+  if (legPeak === 0) {
+    for (const key of ['suddenLegPain', 'legRestPain']) {
+      if (value(key) === true) {
+        conflicts.add('legPeak')
+        conflicts.add(key)
+      }
+    }
   }
   // Withhold contradictory statements, but keep direct positive safety signals.
   if (value('pinkFroth') === true) {
@@ -235,6 +251,12 @@ export function assess(e: Encounter, c?: Complaint) {
   if (value('vomitBlood') === true && value('abdVomiting') === false) {
     conflicts.add('vomitBlood')
     conflicts.add('abdVomiting')
+  }
+  // A detail such as waking with rest pain cannot substantiate a report
+  // while its parent is disputed. Keep direct safety triggers above.
+  for (const q of visible) {
+    if (read(q.key)?.status === 'answered' && dependencies.get(q.key)?.some((key) => conflicts.has(key)))
+      conflicts.add(q.key)
   }
   const rank = (q: Question): Priority => {
     const safetyInput =

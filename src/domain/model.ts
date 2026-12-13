@@ -1,10 +1,11 @@
-export const version = '0.3.1'
+export const version = '0.3.2'
 export type Lang = 'en' | 'ar'
 export type Label = Record<Lang, string>
 export const L = (en: string, ar: string): Label => ({ en, ar })
 export const sections = {
   profile: L('Patient context', 'بيانات الحالة'),
   urgent: L('Initial assessment', 'التقييم الأولي'),
+  function: L('Daily function', 'القدرة على النشاط اليومي'),
   effort: L('Exertional pattern', 'العلاقة بالمجهود'),
   pain: L('Pain profile', 'خصائص الألم'),
   rhythm: L('Heartbeat pattern', 'نمط الخفقان'),
@@ -52,6 +53,8 @@ export type Symptom =
   | 'other'
   | 'orthopnoea'
   | 'oedema'
+  | 'claudication'
+  | 'exercise'
   | 'dyspnoea'
   | 'cough'
   | 'fever'
@@ -116,6 +119,12 @@ export type Source =
   | 'oedema'
   | 'oedemaNhs'
   | 'peripheral'
+  | 'artery'
+  | 'legNhs'
+  | 'acuteLimb'
+  | 'limbReview'
+  | 'activity'
+  | 'fatigue'
   | 'practice'
 export type Rule = {
   id: string

@@ -1,3 +1,24 @@
+# M03-01c verification · 2026-12-13
+
+The Cloud checkout started clean on `work`. GitHub identified public ibrahem0alhaj/Notibra, default branch main. The local tracking ref was stale. Fetched main and verified local HEAD, remote HEAD and main at 550a5b4. Confirmed [PR #4](https://github.com/ibrahem0alhaj/Notibra/pull/4) merged, second parent 8228f23 and identical tree, [PR workflow](https://github.com/ibrahem0alhaj/Notibra/actions/runs/49042801269) and [main push workflow](https://github.com/ibrahem0alhaj/Notibra/actions/runs/49043908115) successful before branching. Results below apply to `codex/m03-claudication-exercise` in Cloud. Verify remote CI separately.
+
+| Gate | Observed result |
+|---|---|
+| Toolchain | Node 24.22.3, npm 11.19.1, Git 2.56.1, Chromium 156.0.8078.79 |
+| `npm ci --prefer-offline` | 168 packages installed cleanly. Lockfile changes limited to project version |
+| `npm run check` | Strict typecheck, zero-warning lint, validation, 44/44 Vitest tests in six files and production build passed |
+| Content inventory | 12 dedicated bilingual histories, one fallback, 360 definitions, 131 gates, 61 draft warnings. The batch adds 73 definitions, 35 gates and 10 warnings |
+| `npm run test:e2e` | 24/24 production Chromium tests passed with one worker and zero retries in 39.8 s. Temporary loopback preview on port 4173 |
+| `npm audit --audit-level=high` | Zero known vulnerabilities reported at check time |
+
+The initial typecheck exposed a missing icon in the section map. Added the Daily function entry. Focused Vitest and Playwright checks passed. The full run includes earlier milestones, the all-branch sweep, and tests/exertional.test.ts for episode boundaries, shared history, changing completeness, unavailable answers, zero and invalid distances, rest and recovery branches, warning alternatives and acknowledgements, conflicts and sentence provenance. A final refinement added a direct question about chest symptoms during swelling and tested both alternatives before the clean run.
+
+Inspected production captures at 1280 × 720 and 360 × 800 (Pixel 7 emulation) in English and Arabic. Checked warning visibility, first symptoms at 120 m, stopping distances of 850 m previously and 220 m now in another episode, direction, and clickable report evidence. The bilingual flows tested corrections and navigation back to the right episode. No horizontal page overflow at measured steps. Captures stayed outside the repository.
+
+Both languages loaded loopback assets only. After fonts were ready the new flows observed no requests, console messages or page errors during fictional entry, review, correction or offline clear. The probe stayed out of the URL and title. Local and session storage, IndexedDB, Cache Storage, cookies and service worker registrations were empty before and after clear. Existing reload and isolation tests passed. No physical device, other browser engine, assistive technology, installed offline reload, export, formal security audit or clinical validation. Wider §§23 and 34 remain open.
+
+---
+
 # M03-01b verification · 2026-12-13
 
 The private checkout was clean but behind on `work` at f23e372. Remote HEAD and fetched main matched 27ccd3c. Confirmed [merged M03-01a PR #3](https://github.com/ibrahem0alhaj/Notibra/pull/3), identical tree to 956e80b, successful [PR checks](https://github.com/ibrahem0alhaj/Notibra/actions/runs/49040652903) and [main push checks](https://github.com/ibrahem0alhaj/Notibra/actions/runs/49040886537). The following results apply to `codex/m03-orthopnoea-oedema` in Cloud. Verify the PR head workflow separately on GitHub.

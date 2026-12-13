@@ -4,6 +4,7 @@ import { is } from './sources.ts'
 import { painPathways } from './pain.ts'
 import { cardiac } from './cardiac.ts'
 import { fluidHistory, oedemaInitial } from './fluidHistory.ts'
+import { exertional, limbChecks } from './exertional.ts'
 import { respiratory } from './respiratory.ts'
 export { chest, suggestsChest } from './catalog.ts'
 const context = group('profile', 'practice'),
@@ -119,6 +120,7 @@ export const questions: Question[] = [
     { field: free, priority: 'optional' },
   ),
   ...cardiac,
+  ...limbChecks,
   ...respiratory,
   ...oedemaInitial,
   ...painPathways,
@@ -127,7 +129,9 @@ export const questions: Question[] = [
     L('Current chest pain', 'ألم الصدر الحالي'),
     L('Are you having chest pain right now?', 'هل تحس بألم في صدرك الآن؟'),
     L('ongoing chest pain', 'ألم في الصدر حاليًا'),
+    { also: ['claudication', 'exercise'] },
   ),
+  ...exertional,
   first(
     'last',
     L('Last episode', 'آخر نوبة'),
@@ -727,7 +731,18 @@ export const questions: Question[] = [
     L('Reported overall duration is {}.', 'مدة الشكوى المذكورة {}.'),
     {
       field: free,
-      also: ['chest', 'dyspnoea', 'cough', 'fever', 'headache', 'abdomen', 'orthopnoea', 'oedema'],
+      also: [
+        'chest',
+        'dyspnoea',
+        'cough',
+        'fever',
+        'headache',
+        'abdomen',
+        'orthopnoea',
+        'oedema',
+        'claudication',
+        'exercise',
+      ],
       ref: 'practice',
     },
   ),

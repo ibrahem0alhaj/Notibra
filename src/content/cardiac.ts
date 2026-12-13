@@ -537,7 +537,10 @@ export const cardiac = [
       'سبق قال لك طبيب إن عندك قصور في القلب؟',
     ),
     L('a history of heart failure', 'تاريخ مرضي لقصور القلب'),
-    { relevantTo: [...relevantTo, 'dyspnoea', 'orthopnoea', 'oedema'], ref: 'chronicHF' },
+    {
+      relevantTo: [...relevantTo, 'dyspnoea', 'orthopnoea', 'oedema', 'claudication', 'exercise'],
+      ref: 'chronicHF',
+    },
   ),
   history(
     'knownRhythm',
