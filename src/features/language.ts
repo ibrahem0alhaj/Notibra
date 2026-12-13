@@ -21,6 +21,10 @@ export const labels = {
   missing: L('Needs clarification', 'بحاجة إلى توضيح'),
   coverage: L('Documentation', 'التوثيق'),
   safety: L('Safety review', 'مراجعة علامات الخطر'),
+  supervisor: L(
+    'Review with the supervising clinician now. Check for any immediate danger.',
+    'راجع الحالة مع الطبيب المشرف الآن وتحقّق من أي خطر فوري.',
+  ),
   escalate: L(
     'Involve a supervising clinician or local emergency team immediately. Do not wait to finish.',
     'أشرك الطبيب المشرف أو فريق الطوارئ المحلي فورًا. لا تنتظر إكمال الأسئلة.',

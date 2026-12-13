@@ -29,6 +29,7 @@ type Options = {
   also?: Symptom[]
   relevantTo?: Symptom[]
   witness?: boolean
+  observerOnly?: boolean
 }
 export function group(
   section: Section,
@@ -59,6 +60,7 @@ export function group(
       also: opt.also,
       relevantTo: opt.relevantTo,
       witness: opt.witness,
+      observerOnly: opt.observerOnly,
       field: opt.field ?? binary,
       gate: opt.when
         ? {

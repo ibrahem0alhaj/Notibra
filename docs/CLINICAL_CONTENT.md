@@ -1,6 +1,6 @@
-# Content register · 0.3.5
+# Content register · 0.3.6
 
-**Fictional adult practice only. All content and translations remain unreviewed clinical drafts.** The checked-in bank has 511 distinct bilingual question IDs, 202 conditional prompts and 96 warning rules. Every question has an English and Arabic prompt, label and report mapping. The release has seventeen dedicated pathways and one generic fallback. No differential bank, validated score or completed specialty. The command `npm run validate:content` prints per-pathway question IDs and references, sections, gate IDs, warning predicates, sources and review state. Counts below overlap where a definition is reused by different complaints.
+**Fictional adult practice only. All content and translations remain unreviewed clinical drafts.** The checked-in bank has 567 distinct bilingual question IDs, 229 conditional prompts and 102 warning rules. Every question has an English and Arabic prompt, label and report mapping. The release has nineteen dedicated pathways and one generic fallback. No differential bank, validated score or completed specialty. The command `npm run validate:content` prints per-pathway question IDs and references, sections, gate IDs, warning predicates, sources and review state. Counts below overlap where a definition is reused by different complaints.
 
 | Pathway | Episode questions | Conditional | Draft warnings | Focus |
 |---|---:|---:|---:|---|
@@ -18,13 +18,44 @@
 | Haemoptysis | 56 | 30 | 20 | Possible blood, origin, timing, amount uncertainty, previous events, procedures, airway and concurrent symptoms |
 | Wheeze or noisy breathing | 61 | 22 | 27 | Current and earlier sounds, phase, observer, variation, prior care, activity, exposures and airway changes |
 | Pleuritic pain | 87 | 28 | 30 | Breathing phases, cough, avoided breaths, onset, recurrence, pain profile, chest, airway and leg changes |
+| Snoring | 69 | 31 | 17 | Usual sounds, variability, observer limits, interruptions, disruption and daytime effects |
+| Breathing during sleep | 70 | 29 | 19 | Effort, pauses, recovery, waking symptoms, positional overlap and safety-sensitive activity |
 | Fever | 17 | 4 | 3 | Measurement history, rigors, exposures, immune suppression and associated symptoms |
 | Abdominal pain | 25 | 3 | 3 | Distribution, upper and lower follow-ups, character, transit, bleeding and optional private pregnancy question |
 | Headache | 25 | 2 | 5 | Time to peak, changed pattern, neurologic, visual, systemic and sensory features |
 | Unclassified | 4 | 0 | 0 | Original wording, onset, duration, course and other symptoms |
-| Shared encounter | 70 | 16 | 0 standalone | Context, risk, medical, surgical, medicines, allergies, family, social and patient perspective |
+| Shared encounter | 76 | 18 | 0 standalone | Context, risk, medical, surgical, medicines, allergies, family, social and patient perspective |
 
 The alert column counts episode rules. The same definition can apply in several interviews. Nine rules can join explicit current observations across episodes. Breathlessness can pair with chest pain, swelling or a blue or grey change. Chest pain can also pair with a blue or grey change. Coughing up possible blood now can pair with current breathlessness, chest pain or a blue or grey change. Whistling now can pair with current breathlessness or a blue or grey change. Programme totals count each ID once across all languages, pathways and repeated uses.
+
+## M03-02c · adult snoring and breathing during sleep
+
+Inspected these passages in Cloud on 2026-12-13. All seven new references returned HTTP 200. The bank now has 61 citation records across 59 distinct URLs. The 56 additional prompts and six new rules have subject references. The 31 earlier general `practice` definitions remain. All translations, routing, time comparisons, review priorities and prompts are authored educational adaptations.
+
+| Source and checked passages | Use and limits |
+|---|---|
+| `snoringHistory` · MSD Manual Professional [Snoring](https://www.msdmanuals.com/professional/neurologic-disorders/sleep-and-wakefulness-disorders/snoring), full review July 2026. Opening, Risk factors, Evaluation including History, Red flags and Interpretation, general measures | Frequency, duration, loudness, effects on others, sleep observations, nasal blockage, sedating substances and alcohol timing. Position is an interview adaptation. Loudness or a quiet interval cannot establish a diagnosis. |
+| `sleepHistory` · NICE [NG202 chapter 1](https://www.nice.org.uk/guidance/ng202/chapter/1-Obstructive-sleep-apnoeahypopnoea-syndrome), 2021-08-20, §§1.1.1–4, 1.2.1–2 and 1.3.1–2 | Sleep fragmentation, waking symptoms, daytime effects, cardiac history and vigilance at work. NICE rapid assessment priorities apply to a UK sleep service. No imported referral threshold, driving rule or questionnaire. |
+| `sleepOverlap` · NICE [NG202 chapter 3](https://www.nice.org.uk/guidance/ng202/chapter/3-COPDOSAHS-overlap-syndrome), 2021-08-20, §§3.1.1–3 | Confirmed COPD context for waking headache and peripheral swelling. Used to explore associated history only. No inference of COPD, hypoventilation or low oxygen. |
+| `sleepSymptoms` · NHLBI [Sleep Apnea Symptoms](https://www.nhlbi.nih.gov/health/sleep-apnea/symptoms), updated 2025-01-09, symptoms during sleep and while awake | Relayed observations, gasping, dry mouth, fatigue, focus and nocturia. Adult subset only. |
+| `sleepNhs` · NHS [Sleep apnoea](https://www.nhs.uk/conditions/sleep-apnoea/), reviewed 2026-05-11, Symptoms, Non-urgent advice, Getting tested and Causes | Pauses, choking, sleep position and prior assessment. Reported study history is unverified. No measured event counts, severity grading or management. |
+| `sleepDriving` · [American Thoracic Society guideline on sleepiness and driving](https://pmc.ncbi.nlm.nih.gov/articles/PMC5446185/), 2013-06-01, recommendations and Question 1 | Older US guidance on suspected or confirmed sleep apnoea in noncommercial drivers. Ask directly about unintentional sleep, recent crashes or near misses. Extension to other hazardous activities draws on NG202. No licensing, risk classification or fitness decision. |
+| `response` · Resuscitation Council UK [Adult basic life support](https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines), 2025-10-27, three steps and Recognising cardiac arrest | Current unresponsiveness requires immediate emergency help. Apparent absent breathing is an independent conservative prompt. No arrest diagnosis, UK contact number or intervention. |
+
+Arabic terminology cross-check only, [Mayo Clinic Arabic](https://www.mayoclinic.org/ar/diseases-conditions/sleep-apnea/symptoms-causes/syc-20377631), dated 2026-11-17, symptoms and complications, HTTP 200. No Saudi escalation, driving or occupational protocol verified. A candidate NHS first-aid page returned 404 and supplied no evidence. Rechecked NICE CG95 §1.2.1.1, MSD Dyspnea and Wheezing red flags, MSD professional and home heart failure symptom descriptions and NHS adult Shortness of breath, Heart failure, Blue or grey skin or lips, Anaphylaxis and Pulmonary embolism passages (HTTP 200). The colour and anaphylaxis pages are past their listed review dates.
+
+### Sleep warning evidence
+
+| Rule | Explicit active evidence | References and limits |
+|---|---|---|
+| sleepEmergency | Currently unresponsive or breathing appears stopped now. Student or collateral source only. | response. Either report prompts immediate escalation independent of any sleep history. |
+| constantSnoring | Both very loud and constant snoring in the same episode. | snoringHistory, Red flags. Subjective descriptions prompt supervisor review only. |
+| sleepEvents | Told of apparent pauses, or direct witness reports a pause or choking/gasping in sleep. | snoringHistory, sleepNhs, sleepHistory. Supervisor review and current clarification. No minimum duration or inferred diagnosis. |
+| sleepSafety | Difficulty staying awake during a hazardous task or a recent driving incident possibly involving impaired alertness. | sleepDriving, sleepHistory. Supervisor review even without general daytime sleepiness. Broader than the ATS high-risk definition. Occupation alone supplies no trigger. |
+| nightChest | Chest discomfort waking the person. | acute, sleepHistory. Broad immediate clarification of recurrence, timing and current symptoms. Does not establish angina or ongoing pain. |
+| wakingChoke | Waking with a choking sensation. | sleepNhs, sleepHistory. Supervisor review. Gasping now is a separate emergency prompt. |
+
+Both histories retain prompts for immediate breathing difficulty, altered alertness, chest symptoms, colour change, worsening breathlessness when lying flat and gasping on waking. Only explicit current facts may form pairs. An observer's estimate is a description. Missing access to an observer cannot exclude events. No screening score, differential or diagnosis. Sleep, respiratory, cardiovascular, emergency, occupational, bilingual, Saudi protocol, documentation, human-factors, institutional and privacy reviews remain open.
 
 ## M03-02b · adult wheeze and breathing-related chest pain
 

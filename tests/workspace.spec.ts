@@ -985,3 +985,101 @@ for (const lang of ['en', 'ar'] as const) {
     },
   )
 }
+
+for (const lang of ['en', 'ar'] as const) {
+  test(
+    'sleep history, observer evidence, alert priority and local clear in ' + lang,
+    async ({ page, context }) => {
+      const ar = lang === 'ar',
+        yes = ar ? 'نعم' : 'Yes',
+        no = ar ? 'لا' : 'No'
+      const requests: string[] = [],
+        logs: string[] = []
+      context.on('request', (r) => requests.push(r.url()))
+      page.on('console', (m) => logs.push(m.text()))
+      page.on('pageerror', (error) => logs.push(error.message))
+      await page.goto('/')
+      await page.getByRole('button', { name: 'Languages' }).click()
+      const settings = page.locator('dialog .langrow')
+      if (ar) {
+        await settings.nth(2).getByText('العربية').click()
+        await settings.nth(0).getByText('العربية').click()
+      } else await settings.nth(1).getByText('English').click()
+      await page.keyboard.press('Escape')
+      await page.locator('#complaint').fill(ar ? 'أشخر' : 'snoring')
+      await page.locator('[data-path=snoring]').click()
+      await expect(page.locator('#q-unresponsiveNow .prompt')).toHaveAttribute('lang', lang)
+      await expect(page.locator('#q-unresponsiveNow .accounts')).toContainText(ar ? 'الطالب' : 'Student')
+      await page.evaluate(() => document.fonts.ready)
+      expect(requests.every((url) => url.startsWith('http://127.0.0.1:4173/'))).toBe(true)
+      requests.length = 0
+      await section(page, ar ? 'الوضعية والنوم' : 'Position and sleep')
+      await choice(page, 'snoreReport', yes).click()
+      const baseline = ar ? 'أعلى من الصيف الماضي' : 'louder than last summer'
+      await page.locator('#q-snoreChange input').fill(baseline)
+      await choice(page, 'positionEffect', ar ? 'أوضح على الظهر' : 'more noticeable on the back').click()
+      await choice(page, 'sleepWitness', yes).click()
+      await section(page, ar ? 'إفادة الشاهد' : 'Witness account')
+      await expect(page.locator('#q-sawPause .accounts')).toContainText(
+        ar ? 'شاهد مباشر' : 'Direct witness',
+      )
+      await choice(page, 'sawPause', yes).click()
+      const marker = 'Fictional-Pause-12'
+      await page.locator('#q-pauseSequence input').fill(marker)
+      const strip = page.locator('.strip')
+      const review = ar ? 'راجع الحالة' : 'Review with'
+      await expect(strip).toContainText(review)
+      await expect(strip).not.toContainText(/emergency|الطوارئ/)
+      await width(page)
+      await page.getByRole('button', { name: ar ? 'إضافة شكوى' : 'Add complaint' }).click()
+      await page.locator('#complaint').fill(ar ? 'ينقطع نفسي وأنا نايم' : 'breathing pauses')
+      await page.locator('[data-path=sleepBreathing]').click()
+      await choice(page, 'unresponsiveNow', yes).click()
+      await expect(strip).toContainText(ar ? 'الطوارئ' : 'emergency')
+      await expect(strip).toContainText(ar ? 'عدم الاستجابة الآن' : 'Unresponsive now')
+      await choice(page, 'unresponsiveNow', no).click()
+      await expect(strip).toContainText(review)
+      await section(page, ar ? 'تاريخ التنفس' : 'Breathing history')
+      await choice(page, 'wakingChoke', yes).click()
+      await expect(page.locator('#q-chokeCourse .prompt')).toHaveAttribute('lang', lang)
+      await choice(page, 'wakingChoke', no).click()
+      await section(page, ar ? 'القدرة على النشاط اليومي' : 'Daily function')
+      await choice(page, 'unsafeSleepiness', yes).click()
+      await expect(page.locator('#q-unsafeTask')).toBeVisible()
+      await choice(page, 'unsafeSleepiness', no).click()
+      const presentation = tab(page, ar ? 'العرض' : 'Presentation')
+      await presentation.click()
+      const report = page.locator('.narrative')
+      await expect(report).toHaveAttribute('dir', ar ? 'rtl' : 'ltr')
+      await expect(report).toContainText(baseline)
+      await expect(report).toContainText(ar ? 'أوضح على الظهر' : 'more noticeable on the back')
+      await expect(report).toContainText(ar ? 'بحسب المرافق' : 'Collateral account')
+      await expect(report).not.toContainText(
+        /apn[o]?ea|diagnos|oxygen|AHI|emergency|انقطاع النفس النومي|تشخيص|أكسجين|الطوارئ/i,
+      )
+      await expect(page.locator('.safety')).toContainText(ar ? 'من لاحظها' : 'who observed')
+      await report.getByText(new RegExp(marker)).click()
+      await expect(report.locator('.evidence')).toContainText('pauseSequence')
+      await width(page)
+      await report.locator('.evidence button').click()
+      await expect(page.locator('#q-pauseSequence')).toBeFocused()
+      await section(page, ar ? 'الوضعية والنوم' : 'Position and sleep')
+      await choice(page, 'sleepWitness', no).click()
+      await expect(strip).toHaveCount(0)
+      await presentation.click()
+      await expect(report).not.toContainText(marker)
+      await expect(report).toContainText(baseline)
+      expect(page.url()).not.toContain(marker)
+      expect(await page.title()).not.toContain(marker)
+      expect(await stores(page)).toEqual([0, 0, 0, 0, 0, ''])
+      await context.setOffline(true)
+      await page.getByRole('button', { name: ar ? 'مسح الجلسة' : 'Clear session' }).click()
+      await expect(page.locator('.episodebar,.strip,.log,.narrative')).toHaveCount(0)
+      await expect(page.locator('body')).not.toContainText(baseline)
+      expect(await stores(page)).toEqual([0, 0, 0, 0, 0, ''])
+      expect(await context.cookies()).toEqual([])
+      expect(requests).toEqual([])
+      expect(logs).toEqual([])
+    },
+  )
+}

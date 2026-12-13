@@ -1,3 +1,4 @@
+import { sleepPaths } from './catalog.ts'
 import { L, type Predicate, type Symptom } from '../domain/model.ts'
 import { choice, free, group, number } from './builder.ts'
 import { is, oneLeg } from './sources.ts'
@@ -14,7 +15,8 @@ const history = group('history', 'oedema')
 // are independent: waking short of breath does not establish a positional trigger.
 const also: Symptom[] = ['dyspnoea']
 const flat = { also, when: is('flat') }
-const waking = { also, when: is('wake') }
+const sleepOverlap: Symptom[] = [...also, ...sleepPaths]
+const waking = { also: sleepOverlap, when: is('wake') }
 const side = choice({
   left: L('left only', 'اليسرى فقط'),
   right: L('right only', 'اليمنى فقط'),
@@ -161,7 +163,7 @@ export const fluidHistory = [
       'ضيق النفس إذا انسدحت جديد عليك أو قاعد يزيد؟',
     ),
     L('new or worsening breathlessness when lying flat', 'ضيق نفس جديد أو متفاقم عند الاستلقاء'),
-    flat,
+    { ...flat, also: sleepOverlap },
   ),
   sleep(
     'sleepPosition',
@@ -171,7 +173,7 @@ export const fluidHistory = [
       'وش وضعية نومك المعتادة؟ وهل تغيّرت؟',
     ),
     L('The account of sleeping position was {}.', 'وضعية النوم حسب الإفادة {}.'),
-    { field: free, ref: 'sleepSupport' },
+    { field: free, ref: 'sleepSupport', also: sleepPaths },
   ),
   sleep(
     'flatDelay',
@@ -270,7 +272,7 @@ export const fluidHistory = [
       'يوم صحيت على ضيق النفس، كنت تلهث وتحاول تاخذ نفس؟',
     ),
     L('gasping for air on waking', 'لهاث عند الاستيقاظ'),
-    { when: is('wake'), ref: 'breathing', priority: 'critical' },
+    { also: sleepPaths, when: is('wake'), ref: 'breathing', priority: 'critical' },
   ),
   sleep(
     'wakeRelief',
@@ -290,7 +292,7 @@ export const fluidHistory = [
       'After waking, comfortable breathing returned after sitting up for {}.',
       'بعد الاستيقاظ عاد التنفس مريحًا بعد الجلوس لمدة {}.',
     ),
-    { also, when: is('wakeRelief'), field: free },
+    { also: waking.also, when: is('wakeRelief'), field: free },
   ),
   group('associated', 'chronicHF', 'important', 'orthopnoea')(
     'nightCough',
@@ -541,7 +543,7 @@ export const fluidHistory = [
       'سبق قال لك طبيب إن عندك انقطاع نفس أثناء النوم؟',
     ),
     L('a history of sleep apnoea', 'تاريخ مرضي لانقطاع النفس أثناء النوم'),
-    { relevantTo: ['orthopnoea', 'dyspnoea'], ref: 'chronicHF' },
+    { relevantTo: ['orthopnoea', 'dyspnoea', ...sleepPaths], ref: 'chronicHF' },
   ),
   history(
     'kidneyDisease',

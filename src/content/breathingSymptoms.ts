@@ -1,3 +1,4 @@
+import { sleepPaths } from './catalog.ts'
 import { L, type Symptom } from '../domain/model.ts'
 import { choice, free, group } from './builder.ts'
 import { is, possible } from './sources.ts'
@@ -10,6 +11,7 @@ const pain = group('pain', 'pleuriticHistory', 'important', 'pleuritic')
 const urgentPain = group('urgent', 'embolism', 'critical', 'pleuritic')
 const text = { field: free }
 const pleuriticAlso: Symptom[] = ['pleuritic']
+const sleepAlso: Symptom[] = [...pleuriticAlso, ...sleepPaths]
 const wheezeOnly: Symptom[] = ['wheeze']
 const possibleWhistle = possible('wheezeNow', 'wheezeEarlier')
 
@@ -46,7 +48,7 @@ export const airwayChecks = [
       'الحين تحس إنك منهك لدرجة يصعب عليك تواصل التنفس؟',
     ),
     L('exhaustion making it hard to keep breathing now', 'إنهاك يصعّب مواصلة التنفس حاليًا'),
-    { also: pleuriticAlso },
+    { also: sleepAlso },
   ),
   airway(
     'alertnessChange',
@@ -59,14 +61,14 @@ export const airwayChecks = [
       'sudden confusion or unusual drowsiness during this episode',
       'تشوّش مفاجئ أو نعاس مفاجئ غير معتاد خلال النوبة',
     ),
-    { also: pleuriticAlso, ref: 'allergicEmergency' },
+    { also: sleepAlso, ref: 'allergicEmergency' },
   ),
   airway(
     'chestHeavy',
     L('Chest tightness or heaviness now', 'ضيق أو ثقل في الصدر الآن'),
     L('Does your chest feel tight or heavy right now?', 'هل تحس الآن بضيق أو ثقل في صدرك؟'),
     L('current chest tightness or heaviness', 'ضيق أو ثقل في الصدر حاليًا'),
-    { also: pleuriticAlso, ref: 'breathing' },
+    { also: sleepAlso, ref: 'breathing' },
   ),
   airway(
     'wheezeNow',
@@ -104,7 +106,7 @@ export const airwayChecks = [
       'في أي وقت خلال هالنوبة، جاك ضيق نفس فجأة؟',
     ),
     L('sudden breathlessness during this episode', 'ضيق نفس مفاجئ خلال النوبة'),
-    { also: wheezeOnly },
+    { also: [...wheezeOnly, ...sleepPaths] },
   ),
   urgentPain(
     'veryFastHeart',

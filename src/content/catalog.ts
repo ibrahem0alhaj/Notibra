@@ -25,6 +25,7 @@ const normalize = (s: string) =>
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim()
 
+export const sleepPaths: Symptom[] = ['snoring', 'sleepBreathing']
 export const catalog = {
   chest,
   palpitations: {
@@ -242,6 +243,42 @@ export const catalog = {
       'أزيز',
       'أزيز الصدر',
       'صدري يصفر',
+    ],
+  },
+  snoring: {
+    id: 'snoring',
+    label: L('Snoring', 'الشخير'),
+    aliases: [
+      'snore',
+      'snores',
+      'loud snoring',
+      'noisy sleep',
+      'شخير',
+      'شخير عالي',
+      'أشخر',
+      'أشخر وأنا نايم',
+      'صوت وأنا نايم',
+    ],
+  },
+  sleepBreathing: {
+    id: 'sleepBreathing',
+    label: L('Breathing during sleep', 'التنفس أثناء النوم'),
+    aliases: [
+      'sleep breathing',
+      'sleep apnoea',
+      'sleep apnea',
+      'breathing pauses',
+      'stops breathing at night',
+      'wake up gasping',
+      'wake up breathless',
+      'choking in sleep',
+      'noisy sleep',
+      'توقف التنفس أثناء النوم',
+      'انقطاع النفس النومي',
+      'ينقطع نفسي وأنا نايم',
+      'أصحى من النوم مخنوق',
+      'أصحى ألهث',
+      'اختناق أثناء النوم',
     ],
   },
   pleuritic: {

@@ -1,6 +1,6 @@
 # Notibra
 
-A browser-local medical history workspace for **fictional adult practice only**. M03-02b adds wheeze and breathing-related chest pain. The seventeen English and Arabic histories also cover sputum, haemoptysis, reported blue or grey colour change, claudication, reduced exercise tolerance, orthopnoea, peripheral oedema, chest pain, palpitations, possible blackouts, breathlessness, cough, fever, abdominal pain and headache. No clinical validation, triage, diagnosis, treatment advice or real-patient approval. Never wait for a form to finish before involving appropriate supervising or emergency staff.
+A browser-local medical history workspace for **fictional adult practice only**. M03-02c adds snoring and sleep-related breathing concerns. The nineteen English and Arabic histories also cover wheeze, breathing-related chest pain, sputum, haemoptysis, reported blue or grey colour change, claudication, reduced exercise tolerance, orthopnoea, peripheral oedema, chest pain, palpitations, possible blackouts, breathlessness, cough, fever, abdominal pain and headache. No clinical validation, triage, diagnosis, treatment advice or real-patient approval. Never wait for a form to finish before involving appropriate supervising or emergency staff.
 
 ## In Codex Cloud
 
@@ -71,6 +71,12 @@ Skip installation when the environment has already restored matching dependencie
 1. Search for **wheezing** or صدري يصفر. Choose **Wheeze or noisy breathing**. Record whistling now. In **Breathing history**, describe an uncertain sound, choose the breathing phase and compare with a previous winter spell. In **Exposures**, record whether it changes with activity.
 2. Add **Chest pain with breathing** using **pleuritic pain** or ألم مع الشهيق. Record current breathlessness. Inspect the warning linking the two episodes. In **Pain profile**, record worsening with deep inspiration and no worsening during ordinary breaths. Add the fictional detail “only at the end of a deep breath”.
 3. In **Presentation**, follow the quoted detail to its source. Correct the deep inspiration answer to **No**. The detail leaves the active report. Current whistling and breathlessness still need review until the underlying answers change. Clear the session.
+
+## Try a fictional sleep history
+
+1. Search for **أشخر** and choose **Snoring**. In **Position and sleep**, describe the usual pattern and select a direct observer as available.
+2. Open **Witness account**. Record a pause seen during sleep. Inspect the supervisor prompt and the collateral evidence in **Presentation**.
+3. Add **Breathing during sleep**. Record current unresponsiveness to see immediate escalation. Correct the answer and verify the earlier witness prompt remains. Removing observer availability on the first episode withdraws that evidence until reconfirmed.
 
 ## Try multiple complaints
 

@@ -167,7 +167,7 @@ export function Warnings({
       <h3>
         <ShieldAlert className="inline" /> {t.safety[ui]}
       </h3>
-      {!!urgent && <strong>{t.escalate[ui]}</strong>}
+      {!!urgent && <strong>{(all.immediate ? t.escalate : t.supervisor)[ui]}</strong>}
       {all.disputedSafety.map(({ q, c, id }) => (
         <button key={id} className="row" onClick={() => jump(q, c)}>
           {scope(c, ui)} · {q.label[ui]} · {t.conflict[ui]}
@@ -414,7 +414,8 @@ export function Report({ ui, all, lines, lang, jump }: { lines: Statement[]; lan
 export function WarningStrip({ ui, all, review }: { ui: Lang; all: Overview; review: () => void }) {
   const count = all.alertCount
   const first =
-    all.warnings.find((w) => new Set(w.triggers.map((t) => t.c.id)).size > 1) ?? all.warnings[0]
+    all.warnings.find((w) => new Set(w.triggers.map((t) => t.c.id)).size > 1) ??
+    (all.immediate ? all.warnings.find((w) => w.rule.priority === 'critical') : all.warnings[0])
   return (
     <div role="alert">
       {!!count && (
@@ -442,7 +443,7 @@ export function WarningStrip({ ui, all, review }: { ui: Lang; all: Overview; rev
                 : t.conflict[ui]}
               .
             </strong>{' '}
-            {t.escalate[ui]}
+            {(all.immediate ? t.escalate : t.supervisor)[ui]}
           </span>
           <ChevronRight className="forward" />
         </button>

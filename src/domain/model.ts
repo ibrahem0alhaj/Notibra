@@ -1,4 +1,4 @@
-export const version = '0.3.5'
+export const version = '0.3.6'
 export type Lang = 'en' | 'ar'
 export type Label = Record<Lang, string>
 export const L = (en: string, ar: string): Label => ({ en, ar })
@@ -64,6 +64,8 @@ export type Symptom =
   | 'haemoptysis'
   | 'wheeze'
   | 'pleuritic'
+  | 'snoring'
+  | 'sleepBreathing'
   | 'cough'
   | 'fever'
   | 'abdomen'
@@ -155,6 +157,13 @@ export type Source =
   | 'pleuriticHistory'
   | 'pleurisy'
   | 'embolism'
+  | 'snoringHistory'
+  | 'sleepHistory'
+  | 'sleepOverlap'
+  | 'sleepSymptoms'
+  | 'sleepDriving'
+  | 'sleepNhs'
+  | 'response'
   | 'practice'
 export type Rule = {
   id: string
@@ -189,6 +198,7 @@ export type Question = {
   relevantTo?: Symptom[]
   // A direct witness prompt starts a collateral account, even in a patient-led history.
   witness?: boolean
+  observerOnly?: boolean
   // A boolean object phrase, or a statement with one value slot
   report: Label
 }
