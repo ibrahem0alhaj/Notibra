@@ -66,6 +66,12 @@ Template v11 keeps each new complaint tentative. The bowel section follows sympt
 
 In diarrhoea.ts, duration bands open early or long-course prompts. A zero count in the last 24 hours can coexist with earlier loose stools. A positive count or duration can conflict with formed-only stool. Direct positive warning evidence remains visible for contradictions between questions while contradictory statements and their dependent details are withheld. Disputed source accounts require separate reconciliation. No natural-language inference or automatic chronology.
 
+## Bowel habit and abdominal size
+
+Template v12 introduces all three concerns tentatively. The new modules reuse question definitions through `also`. Baseline is relative to each episode. Seven-day bowel movement count, 24-hour loose stool count, last stool or gas and current inability to pass either have distinct keys. A zero count never supplies an inability answer. `giOperation` and its description remain shared. Editing that history invalidates each dependent `surgerySequence` separately.
+
+An alternating pattern conflicts with an exclusively hard, soft formed or loose account. Incompatible shape and change answers, or a direct report of bloody diarrhoea with uniformly formed or hard stool, require review. Positive direct concerns remain visible. `visibleNow`, `noGasNow` and `noStoolNow` can each pair with `abdNow` across or within episodes. Earlier visible change, a broad swelling answer from another history or a sensation of fullness cannot supply current size evidence. The bloating overlap rule requires reports in the same episode and asks the user to check their sequence.
+
 ## Extensions and limits
 
 Language choices are independent. Codes stay constant while prompts, choices and grammar change. Direction is set at document, question and narrative level with bidirectional isolation of free text. Question content lives outside React. A development-only inspector displays rule IDs, never logged values. Pure functions are exercised by tests/engine.test.ts. End-to-end tests target the production bundle.

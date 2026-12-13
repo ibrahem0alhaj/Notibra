@@ -26,7 +26,9 @@ const normalize = (s: string) =>
     .trim()
 
 export const stoolPaths: Symptom[] = ['melaena', 'rectalBleeding']
-export const bowelPaths: Symptom[] = [...stoolPaths, 'diarrhoea']
+export const habitPaths: Symptom[] = ['constipation', 'bowelHabit']
+export const transitPaths: Symptom[] = [...habitPaths, 'distension']
+export const bowelPaths: Symptom[] = [...stoolPaths, 'diarrhoea', ...transitPaths]
 export const emesisPaths: Symptom[] = ['nausea', 'vomiting']
 export const sleepPaths: Symptom[] = ['snoring', 'sleepBreathing']
 export const catalog = {
@@ -453,6 +455,8 @@ export const catalog = {
       'watery stool',
       'watery stools',
       'runs',
+      'alternating constipation and diarrhoea',
+      'إمساك وإسهال بالتناوب',
       'chronic diarrhea',
       'chronic diarrhoea',
       'bloody diarrhea',
@@ -464,6 +468,70 @@ export const catalog = {
       'براز مائي',
       'بطني يمشي',
       'بطني تمشي',
+    ],
+  },
+  constipation: {
+    id: 'constipation',
+    label: L('Constipation', 'إمساك'),
+    aliases: [
+      'constipated',
+      'hard stool',
+      'hard stools',
+      'difficulty passing stool',
+      'straining',
+      'infrequent stools',
+      'cannot poo',
+      'alternating constipation and diarrhoea',
+      'الإمساك',
+      'صعوبة التبرز',
+      'براز قاسي',
+      'براز صلب',
+      'ما أقدر أتبرز',
+      'إمساك وإسهال بالتناوب',
+    ],
+  },
+  bowelHabit: {
+    id: 'bowelHabit',
+    label: L('Change in bowel habit', 'تغيّر عادات التبرّز'),
+    aliases: [
+      'change in bowel habits',
+      'changed bowel habit',
+      'bowel changes',
+      'stool changes',
+      'alternating stools',
+      'alternating constipation and diarrhoea',
+      'bowel urgency',
+      'stool leakage',
+      'تغير في التبرز',
+      'تغير عادات الإخراج',
+      'تغير البراز',
+      'تغير في عادات التبرز',
+      'إمساك وإسهال بالتناوب',
+      'تسرب البراز',
+      'إلحاح للتبرز',
+    ],
+  },
+  distension: {
+    id: 'distension',
+    label: L('Abdominal distension or bloating', 'انتفاخ البطن أو زيادة حجمه'),
+    aliases: [
+      'abdominal distension',
+      'abdominal distention',
+      'distended abdomen',
+      'abdominal swelling',
+      'swollen belly',
+      'bloating',
+      'bloated',
+      'abdominal bloating',
+      'feeling bloated',
+      'swollen abdomen',
+      'انتفاخ البطن',
+      'انتفاخ بالبطن',
+      'نفخة',
+      'بطني منفوخ',
+      'بطني منتفخ',
+      'زيادة حجم البطن',
+      'كبر البطن',
     ],
   },
   headache: {

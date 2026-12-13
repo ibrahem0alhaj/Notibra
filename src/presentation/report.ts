@@ -37,6 +37,15 @@ function join(list: string[], lang: Lang) {
 }
 // A selected history may still be denied or uncertain on questioning.
 const concerns: Partial<Record<Symptom, Label>> = {
+  distension: L(
+    'a concern about bloating or a possible change in abdominal size',
+    'شكوى تتعلق بالانتفاخ أو احتمال تغيّر حجم البطن',
+  ),
+  constipation: L('a concern about possible constipation', 'شكوى تتعلق باحتمال وجود إمساك'),
+  bowelHabit: L(
+    'a concern about a possible change in bowel habit',
+    'شكوى تتعلق باحتمال تغيّر عادات التبرّز',
+  ),
   diarrhoea: L('a concern about possible diarrhoea', 'شكوى تتعلق باحتمال وجود إسهال'),
   melaena: L('a concern about stool colour or texture', 'شكوى تتعلق بلون البراز أو قوامه'),
   rectalBleeding: L('a concern about possible rectal bleeding', 'شكوى تتعلق باحتمال نزف من الشرج'),
@@ -76,7 +85,7 @@ export function present(v: View, c: Complaint | undefined, lang: Lang, scopedOnl
       text,
       sources,
       version,
-      templateVersion: '11',
+      templateVersion: '12',
       complaintId: c?.id,
       kind: 'reported',
     })
@@ -100,6 +109,7 @@ export function present(v: View, c: Complaint | undefined, lang: Lang, scopedOnl
   const groups: Section[] = [
     'profile',
     'urgent',
+    'distension',
     'bowel',
     'digestive',
     'intake',

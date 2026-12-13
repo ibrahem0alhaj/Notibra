@@ -152,6 +152,9 @@ export function validate(bank = questions, warnings = alerts) {
     'rectalNow',
     'haemNow',
     'abdNow',
+    'noGasNow',
+    'noStoolNow',
+    'visibleNow',
   ])
   for (const r of concurrentAlerts) {
     const [first, second] = keys(r.when).map((key) => seen.get(key))

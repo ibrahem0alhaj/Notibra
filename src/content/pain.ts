@@ -1,4 +1,4 @@
-import { bowelPaths, emesisPaths } from './catalog.ts'
+import { stoolPaths, bowelPaths, emesisPaths } from './catalog.ts'
 import { L } from '../domain/model.ts'
 import { group, free, choice } from './builder.ts'
 import { is } from './sources.ts'
@@ -22,7 +22,10 @@ export const painPathways = [
     L('Abdominal distension', 'انتفاخ البطن'),
     L('Has your abdomen become swollen or distended?', 'هل لاحظت انتفاخ في بطنك؟'),
     L('abdominal distension', 'انتفاخ البطن'),
-    { also: [...emesisPaths, 'haematemesis', ...bowelPaths] },
+    {
+      // The newer bowel interviews ask separately about visible changes now and earlier.
+      also: [...emesisPaths, 'haematemesis', ...stoolPaths, 'diarrhoea'],
+    },
   ),
   abdomen(
     'vomitBlood',
