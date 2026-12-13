@@ -17,6 +17,111 @@ const nice = {
   accessed,
 }
 export const sources: Record<Exclude<Source, 'practice'>, Citation> = {
+  wheezing: {
+    publisher: 'MSD Manual Professional',
+    title: 'Wheezing',
+    date: '2026-09',
+    part: 'Opening, Some Causes of Wheezing, Evaluation (History, Physical examination, Red flags and Interpretation of findings)',
+    url: 'https://www.msdmanuals.com/professional/pulmonary-disorders/symptoms-of-pulmonary-disorders/wheezing',
+    accessed: '2026-12-13',
+    setting: 'Adult subset. Sound phase and tiring adapted to reported observations only.',
+    rationale: L(
+      'Ask what was heard, when it started, how it differs from prior spells and what came with it. Tiring or altered alertness can indicate serious breathing difficulty.',
+      'اسأل عن وصف الصوت وبدايته واختلافه عن النوبات السابقة والأعراض المصاحبة. قد يدل الإنهاك أو تغيّر الوعي على صعوبة تنفس شديدة.',
+    ),
+  },
+  asthmaHistory: {
+    publisher: 'BTS, NICE and SIGN',
+    title: 'Asthma: diagnosis, monitoring and chronic asthma management (NG245)',
+    date: '2024-11-27',
+    part: '1.1.1–2 Clinical history, 1.4.1 Diagnosing occupational asthma, 1.5.1 Monitoring asthma control',
+    url: 'https://www.nice.org.uk/guidance/ng245/chapter/Recommendations',
+    accessed: '2026-12-13',
+    setting: 'Adult history prompts extended to undifferentiated noisy breathing',
+    rationale: L(
+      'Ask about variation at night and away from work, possible triggers, family history and previous care. Reported sounds alone cannot confirm asthma.',
+      'اسأل عن التغيّر ليلًا وبعيدًا عن العمل والمحفزات المحتملة والتاريخ العائلي والرعاية السابقة. وصف الصوت وحده لا يثبت الربو.',
+    ),
+  },
+  asthmaSymptoms: {
+    publisher: 'NHS',
+    title: 'Asthma',
+    date: '2025-04-07',
+    part: 'Symptoms of asthma and Non-urgent advice',
+    url: 'https://www.nhs.uk/conditions/asthma/',
+    accessed: '2026-12-13',
+    setting: 'UK public education adapted to adult symptom history',
+    rationale: L(
+      'Ask about possible triggers, night waking, limits on activity and any change in inhaler use. Do not assume the cause of noisy breathing.',
+      'اسأل عن المحفزات المحتملة والاستيقاظ ليلًا وتأثر النشاط وأي تغيّر في استعمال البخاخ. لا تفترض سبب صوت التنفس.',
+    ),
+  },
+  copdSaudi: {
+    publisher: 'Saudi Ministry of Health',
+    title: 'Chronic Obstructive Pulmonary Disease (COPD)',
+    date: '2023-05-25',
+    part: 'Causes, Symptoms and When to see a doctor',
+    url: 'https://www.moh.gov.sa/en/healthawareness/educationalcontent/diseases/chest/pages/002.aspx',
+    accessed: '2026-12-13',
+    setting: 'Saudi public education, exposure history in adults',
+    rationale: L(
+      'Ask about secondhand smoke separately from smoking and workplace fumes. Symptoms and exposures alone cannot identify a specific lung disease.',
+      'اسأل عن التدخين السلبي بشكل منفصل عن التدخين والأبخرة في العمل. لا تحدّد الأعراض والتعرّضات وحدها مرضًا رئويًا بعينه.',
+    ),
+  },
+  allergicEmergency: {
+    publisher: 'NHS',
+    title: 'Anaphylaxis',
+    date: '2023-06-21',
+    part: 'Symptoms of anaphylaxis and Immediate action required',
+    url: 'https://www.nhs.uk/conditions/anaphylaxis/',
+    accessed: '2026-12-13',
+    setting: 'UK public guidance, adult subset. Review due 2026-06-21 has passed.',
+    rationale: L(
+      'Sudden mouth or throat swelling, trouble swallowing or a change in alertness can be emergencies. Clarify exposures without waiting for a rash.',
+      'قد يكون تورّم الفم أو الحلق المفاجئ أو صعوبة البلع أو تغيّر الوعي حالة طارئة. استوضح التعرّضات دون انتظار ظهور طفح.',
+    ),
+  },
+  pleuriticHistory: {
+    publisher: 'American Academy of Family Physicians',
+    title:
+      'Reamy, Williams and Odom. Pleuritic Chest Pain: Sorting Through the Differential Diagnosis. Am Fam Physician 96(5), 306–312',
+    date: '2017-09-01',
+    part: 'Opening description, Medical History and Table 3',
+    url: 'https://www.aafp.org/pubs/afp/issues/2017/0901/p306.html',
+    accessed: '2026-12-13',
+    setting: 'Older clinical review used for descriptive adult history and concerning features',
+    rationale: L(
+      'Distinguish avoiding a painful breath from feeling short of breath. Ask about speed of onset, posture and associated symptoms. Pain with breathing can have serious causes.',
+      'ميّز بين تجنّب النفس المؤلم والشعور بضيق النفس. اسأل عن سرعة البداية والوضعية والأعراض المصاحبة. قد يكون للألم مع التنفس أسباب خطيرة.',
+    ),
+  },
+  pleurisy: {
+    publisher: 'NHS',
+    title: 'Pleurisy',
+    date: '2026-09-16',
+    part: 'Symptoms, Urgent advice and Immediate action required',
+    url: 'https://www.nhs.uk/conditions/pleurisy/',
+    accessed: '2026-12-13',
+    setting: 'UK public guidance adapted to possible breathing-related chest pain in adults',
+    rationale: L(
+      'Ask how breathing, coughing and movement affect pain and where it spreads. Sudden pain, breathing difficulty or coughing up blood need prompt attention.',
+      'اسأل عن أثر التنفس والسعال والحركة على الألم وأماكن انتشاره. يستدعي الألم المفاجئ أو صعوبة التنفس أو خروج الدم مع السعال اهتمامًا عاجلًا.',
+    ),
+  },
+  embolism: {
+    publisher: 'NHS',
+    title: 'Pulmonary embolism',
+    date: '2026-10-15',
+    part: 'Symptoms, Immediate action required and Urgent advice',
+    url: 'https://www.nhs.uk/conditions/pulmonary-embolism/',
+    accessed: '2026-12-13',
+    setting: 'UK public guidance, symptom prompts only for adults',
+    rationale: L(
+      'Sudden breathlessness, pain with inspiration, very fast heartbeat or passing out may signal serious illness. Clarify leg symptoms and any blood with coughing.',
+      'قد يشير ضيق النفس المفاجئ أو الألم مع الشهيق أو التسارع الشديد للنبض أو الإغماء إلى مرض خطير. استوضح أعراض الساق وخروج الدم مع السعال.',
+    ),
+  },
   tbSaudi: {
     publisher: 'Saudi Ministry of Health',
     title: 'Tuberculosis',
@@ -151,13 +256,14 @@ export const sources: Record<Exclude<Source, 'practice'>, Citation> = {
     publisher: 'NICE',
     title: 'Transient loss of consciousness (blackouts) in over 16s (CG109)',
     date: '2023-11-21',
-    part: '1.1.1.2, witness description of appearance and colour',
+    part: '1.1.1.2, direct witness description before, during and after the event',
     url: 'https://www.nice.org.uk/guidance/cg109/chapter/Recommendations',
     accessed: '2026-12-13',
-    setting: 'Witness history method extrapolated from suspected blackouts to reported colour changes',
+    setting:
+      'Witness history method extrapolated from suspected blackouts to reported colour changes and breathing sounds',
     rationale: L(
-      'Separate what the person noticed from what someone else saw. Ask a direct observer about timing and uncertainty without assuming a blackout.',
-      'افصل ملاحظة الشخص عما رآه الآخرون. اسأل الشاهد المباشر عن التوقيت ومدى التأكد دون افتراض فقدان الوعي.',
+      'Separate what the person noticed from what someone else noticed. Ask a direct observer about timing and uncertainty without assuming a blackout.',
+      'افصل ملاحظة الشخص عما لاحظه الآخرون. اسأل الشاهد المباشر عن التوقيت ومدى التأكد دون افتراض فقدان الوعي.',
     ),
   },
   digits: {
@@ -617,6 +723,15 @@ export function rationale(ref: Source) {
     : sources[ref].rationale
 }
 export const is = (key: string, value: boolean | string = true): Predicate => ({ op: 'eq', key, value })
+// An uncertain account can still be explored. It cannot establish a positive warning.
+export const possible = (...keys: string[]): Predicate => ({
+  op: 'any',
+  terms: keys.flatMap((key): Predicate[] => [
+    is(key),
+    { op: 'state', key, value: 'unknown' },
+    { op: 'state', key, value: 'unsure' },
+  ]),
+})
 const alert = (id: string, when: Predicate, ref: Source | Source[], en: string, ar: string): Rule => ({
   id,
   when,
@@ -1104,7 +1219,123 @@ const deviceAlert = alert(
   'A tracheostomy or pulmonary artery catheter with concern about bleeding can signal a dangerous complication. Seek emergency assessment immediately.',
   'قد يشير احتمال النزف مع فغر الرغامى أو قسطرة الشريان الرئوي إلى مضاعفة خطيرة. اطلب تقييمًا طارئًا فورًا.',
 )
+const breathingChangeAlerts = [
+  alert(
+    'respExhaustion',
+    { op: 'any', terms: [is('breathingTired'), is('alertnessChange')] },
+    ['wheezing', 'allergicEmergency', 'dyspnoea'],
+    'Exhaustion from breathing or a sudden change in alertness may signal respiratory compromise. Seek emergency assessment immediately.',
+    'قد يدل الإنهاك من التنفس أو تغيّر الوعي المفاجئ على تدهور التنفس. اطلب تقييمًا طارئًا فورًا.',
+  ),
+  alert(
+    'chestHeavy',
+    is('chestHeavy'),
+    'breathing',
+    'Current chest tightness or heaviness can signal a serious heart or breathing problem. Seek emergency assessment immediately.',
+    'قد يشير ضيق الصدر أو ثقله حاليًا إلى مشكلة خطيرة في القلب أو التنفس. اطلب تقييمًا طارئًا فورًا.',
+  ),
+  alert(
+    'suddenDysp',
+    is('suddenDysp'),
+    'embolism',
+    'Sudden breathlessness can signal a serious heart or lung problem. Seek emergency assessment immediately.',
+    'قد يدل ضيق النفس المفاجئ على مشكلة خطيرة في القلب أو الرئة. اطلب تقييمًا طارئًا فورًا.',
+  ),
+]
+const wheezeAlerts = [
+  alert(
+    'throatWarning',
+    { op: 'any', terms: [is('throatChange'), is('mouthSwelling')] },
+    ['allergicEmergency', 'wheezing'],
+    'Throat tightness, trouble swallowing or sudden swelling can threaten the airway. Seek emergency assessment immediately, even without a rash.',
+    'قد يهدّد ضيق الحلق أو صعوبة البلع أو التورّم المفاجئ مجرى التنفس. اطلب تقييمًا طارئًا فورًا حتى دون طفح.',
+  ),
+  alert(
+    'chokingOnset',
+    is('chokingOnset'),
+    'wheezing',
+    'Choking at onset raises concern about an airway obstruction. Check breathing and seek emergency assessment immediately.',
+    'الشرقة عند البداية تثير القلق من احتمال انسداد مجرى التنفس. تحقّق من التنفس واطلب تقييمًا طارئًا فورًا.',
+  ),
+  alert(
+    'suddenNoise',
+    is('soundAbrupt'),
+    ['wheezing', 'allergicEmergency'],
+    'A sudden change in breathing sound can accompany airway obstruction or a serious reaction. Clarify current breathing, swelling and exposures urgently.',
+    'قد يصاحب تغيّر صوت التنفس المفاجئ انسداد مجرى التنفس أو تفاعلًا شديدًا. استوضح فورًا حالة التنفس والتورّم والتعرّضات.',
+  ),
+  alert(
+    'continuousNoise',
+    { op: 'all', terms: [is('soundPhase', 'both'), is('soundContinuous')] },
+    'wheezing',
+    'A continuous sound on both breathing in and out needs urgent assessment for possible airway narrowing. A reported sound cannot confirm the finding.',
+    'يحتاج الصوت المستمر مع الشهيق والزفير إلى تقييم عاجل لاحتمال تضيّق مجرى التنفس. وصف الصوت وحده لا يثبت ذلك.',
+  ),
+  alert(
+    'noiseBreath',
+    is('noiseBreath'),
+    ['wheezing', 'allergicEmergency'],
+    'Difficulty breathing with a possible whistle may be serious. Clarify timing immediately and seek emergency help for current distress.',
+    'قد تكون صعوبة التنفس مع صوت يشبه الصفير خطيرة. استوضح التوقيت فورًا واطلب مساعدة طارئة عند وجود ضائقة تنفسية حاليًا.',
+  ),
+]
+const painBreathingAlerts = [
+  alert(
+    'painOnBreathing',
+    {
+      op: 'any',
+      terms: [
+        is('pleuritic'),
+        is('painCough'),
+        is('painPhase', 'in'),
+        is('painPhase', 'out'),
+        is('painPhase', 'both'),
+      ],
+    },
+    ['pleurisy', 'pleuriticHistory'],
+    'Pain on breathing or coughing can have serious causes. Clarify onset, spread, breathlessness and any blood urgently.',
+    'قد يكون للألم مع التنفس أو السعال أسباب خطيرة. استوضح عاجلًا البداية والانتشار وضيق النفس وخروج أي دم.',
+  ),
+  alert(
+    'acutePainPattern',
+    { op: 'any', terms: [is('sudden'), is('painPeakOnset')] },
+    ['pleuriticHistory', 'pleurisy'],
+    'Sudden pain or pain worst at onset may signal a chest emergency. Seek immediate assessment and clarify duration and spread.',
+    'قد يشير الألم المفاجئ أو البالغ أقصى شدته عند البداية إلى حالة صدرية طارئة. اطلب تقييمًا فوريًا واستوضح المدة والانتشار.',
+  ),
+  alert(
+    'veryFastHeart',
+    is('veryFastHeart'),
+    'embolism',
+    'A very fast heartbeat with chest symptoms can indicate a serious problem. Seek emergency assessment immediately.',
+    'قد يدل تسارع النبض الشديد مع أعراض الصدر على مشكلة خطيرة. اطلب تقييمًا طارئًا فورًا.',
+  ),
+  alert(
+    'oneLegChange',
+    is('oneLegChange'),
+    ['pleuriticHistory', 'embolism'],
+    'One-sided leg swelling in a chest pain history warrants urgent assessment for possible clot-related illness. Clarify timing and breathing.',
+    'يستدعي تورّم ساق واحدة مع شكوى ألم الصدر تقييمًا عاجلًا لاحتمال وجود جلطة. استوضح التوقيت والتنفس.',
+  ),
+]
+const currentWheezePairs = [
+  alert(
+    'currentWheezeBreath',
+    { op: 'all', terms: [is('wheezeNow'), is('dyspNow')] },
+    ['wheezing', 'breathing'],
+    'Whistling and breathlessness are both reported now. Check for severe breathing difficulty immediately and seek emergency help for distress.',
+    'ورد صفير وضيق نفس حاليًا. تحقّق فورًا من شدة صعوبة التنفس واطلب مساعدة طارئة عند وجود ضائقة تنفسية.',
+  ),
+  alert(
+    'currentWheezeColour',
+    { op: 'all', terms: [is('wheezeNow'), is('blueNow')] },
+    ['wheezing', 'blueGrey', 'breathing'],
+    'Whistling and a blue or grey change are both reported now. Breathing may be compromised. Seek emergency assessment immediately.',
+    'ورد صفير وتغيّر إلى اللون الأزرق أو الرمادي حاليًا. قد يكون التنفس مهدّدًا. اطلب تقييمًا طارئًا فورًا.',
+  ),
+]
 export const concurrentAlerts = [
+  ...currentWheezePairs,
   ...currentBloodPairs,
   concurrent,
   currentSwellingBreath,
@@ -1283,10 +1514,21 @@ const expectorationChecks = [
   currentColourChest,
   ...currentBloodPairs,
 ]
+const respiratoryChecks = expectorationChecks.filter(
+  (r) => !['possibleVomitBlood', 'pinkFroth'].includes(r.id),
+)
 const exertionalAlerts = [...activityAlerts, ...currentChecks]
 // Each alert is indexed only for the pathways with applicable trigger questions.
 export const pathwayAlerts = {
   chest: chestAlerts,
+  wheeze: [...breathingChangeAlerts, ...wheezeAlerts, ...respiratoryChecks, ...currentWheezePairs],
+  pleuritic: [
+    ...breathingChangeAlerts,
+    ...painBreathingAlerts,
+    ...respiratoryChecks,
+    // Ongoing pain is in currentChecks. Use timed possible blood questions here.
+    ...chestAlerts.filter((r) => !['ongoing', 'blood'].includes(r.id)),
+  ],
   sputum: expectorationChecks,
   haemoptysis: [...expectorationChecks, deviceAlert],
   cyanosis: [...colourAlerts, ...currentChecks, currentColourBreath, currentColourChest],
@@ -1320,6 +1562,9 @@ export const alerts = [
   ...exerciseAlerts,
   ...colourAlerts,
   ...expectorationAlerts,
+  ...breathingChangeAlerts,
+  ...wheezeAlerts,
+  ...painBreathingAlerts,
   deviceAlert,
   ...concurrentAlerts,
 ]
@@ -1327,6 +1572,40 @@ export const alerts = [
 // Keep the explanation aligned to the current episode when reusing a prompt.
 export function referenceFor(q: Question, symptom?: Symptom): Source {
   if (!symptom) return q.ref
+  if (
+    symptom === 'wheeze' &&
+    [
+      'duration',
+      'respOnset',
+      'heartFailure',
+      'cough',
+      'fever',
+      'nightSweats',
+      'weightLoss',
+      'airIrritant',
+      'airTiming',
+    ].includes(q.key)
+  )
+    return 'wheezing'
+  if (symptom === 'pleuritic') {
+    if (
+      [
+        'duration',
+        'pleuritic',
+        'legSymptoms',
+        'bloodLegPattern',
+        'activeCancer',
+        'nightSweats',
+        'weightLoss',
+        'cough',
+        'fever',
+        'breathingBaseline',
+        'respImpact',
+      ].includes(q.key)
+    )
+      return 'pleuriticHistory'
+    if (q.key === 'wheeze') return 'wheezing'
+  }
   if (symptom === 'sputum' || symptom === 'haemoptysis') {
     if (q.key === 'vomitBlood') return 'vomitingBlood'
     if (['activeCancer', 'heartFailure'].includes(q.key)) return 'bloodHistory'

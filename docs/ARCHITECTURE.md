@@ -1,4 +1,4 @@
-# Architecture · M03-02a
+# Architecture · M03-02b
 
 React renders a single static workspace. Vite builds relative assets with Tailwind CSS and local fonts. The content and domain modules form an eagerly preloaded local chunk. No runtime backend. The only canonical clinical state is the immutable Encounter held by Workspace. Navigation, language settings, theme, search text and incomplete numeric input are transient UI state. Clearing unmounts the entire workspace and assigns new random IDs. Theme and language can survive clear, never case data.
 
@@ -41,6 +41,12 @@ The validator checks concurrent rules against an explicit set of current binary 
 Template v7 frames both histories as concerns. In src/content/expectoration.ts the current cough question `bloodNow` and `bloodOther` cover different settings. A positive, unknown or unsure answer to either opens questions about possible bleeding. Editing either parent invalidates those details even when the other still opens the branch. A positive direct warning can come from an answer to a follow-up. Only explicit current findings without conflict can complete a concurrent pair, within one episode or across episodes. The older `blood` prompt does not specify current timing.
 
 Reported phlegm, difficulty clearing it, usual pattern and previous episodes are distinct. Each complaint has its own amounts, timing and exposure context. Encounter-wide contact and drug history are shared. Editing `antithrombotic` invalidates medicine timing in every dependent episode. Denied cough conflicts with current coughing up possible blood or severe or worsening cough. Denied phlegm conflicts with reported pink frothy sputum. Direct positive alerts remain even when contradictory statements are withheld.
+
+## Wheeze and breathing-related chest pain
+
+Template v8 frames both pathways as concerns. In src/content/breathingSymptoms.ts the shared `possible` predicate allows clarification after a positive, unknown or unsure answer. A dependent answer may itself be a safety trigger. Only `wheezeNow` can supply current whistling in a pair. The untimed `wheeze` answer on other pathways and `wheezeEarlier` cannot. Changing either sound parent requires renewed confirmation of dependent evidence. Witness descriptions require a collateral source.
+
+The pleuritic interview reuses the chest pain profile and exertional branches at its own episode address. Ordinary breathing, deep inspiration, pain on coughing, avoiding deep breaths and breathlessness have separate keys. Peak zero with current chest pain conflicts with `now` in either pain pathway. Reported inhaler use, triggers and pain at onset stay episode-specific. Secondhand smoke, family history and previous urgent care are encounter facts. No symptom or treatment is inferred from a free-text response.
 
 ## Extensions and limits
 

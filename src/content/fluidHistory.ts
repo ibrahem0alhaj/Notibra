@@ -25,7 +25,7 @@ const affected = (key: string): Predicate => ({
   op: 'any',
   terms: [is(key, 'left'), is(key, 'right'), is(key, 'both')],
 })
-const relevantTo: Symptom[] = ['orthopnoea', 'oedema', 'dyspnoea', 'sputum', 'haemoptysis']
+const relevantTo: Symptom[] = ['orthopnoea', 'oedema', 'dyspnoea', 'sputum', 'haemoptysis', 'pleuritic']
 
 export const oedemaInitial = [
   initial(

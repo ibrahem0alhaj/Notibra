@@ -1,6 +1,6 @@
 # Notibra
 
-A browser-local medical history workspace for **fictional adult practice only**. M03-02a adds sputum and haemoptysis histories. The fifteen English and Arabic histories also cover reported blue or grey colour change, claudication, reduced exercise tolerance, orthopnoea, peripheral oedema, chest pain, palpitations, possible blackouts, breathlessness, cough, fever, abdominal pain and headache. No clinical validation, triage, diagnosis, treatment advice or real-patient approval. Never wait for a form to finish before involving appropriate supervising or emergency staff.
+A browser-local medical history workspace for **fictional adult practice only**. M03-02b adds wheeze and breathing-related chest pain. The seventeen English and Arabic histories also cover sputum, haemoptysis, reported blue or grey colour change, claudication, reduced exercise tolerance, orthopnoea, peripheral oedema, chest pain, palpitations, possible blackouts, breathlessness, cough, fever, abdominal pain and headache. No clinical validation, triage, diagnosis, treatment advice or real-patient approval. Never wait for a form to finish before involving appropriate supervising or emergency staff.
 
 ## In Codex Cloud
 
@@ -65,6 +65,12 @@ Skip installation when the environment has already restored matching dependencie
 1. Search for **phlegm** or بلغم. Record current breathlessness. Under **Cough and sputum**, record possible phlegm, an unclear source and a daily amount. Compare with the usual pattern.
 2. Add **Coughing up blood** or search for أكح دم. Record possible blood with coughing now and answer the separate question about other times. Open **Possible blood** and describe the appearance, uncertain origin and amount in the speaker’s words.
 3. Inspect the two current reports in the warning. In **Presentation**, select the amount to see its source. Correct both possible blood answers to **No**. The dependent detail leaves the active report. The first episode’s phlegm amount stays separate. Clear the session.
+
+## Try a fictional breathing history
+
+1. Search for **wheezing** or صدري يصفر. Choose **Wheeze or noisy breathing**. Record whistling now. In **Breathing history**, describe an uncertain sound, choose the breathing phase and compare with a previous winter spell. In **Exposures**, record whether it changes with activity.
+2. Add **Chest pain with breathing** using **pleuritic pain** or ألم مع الشهيق. Record current breathlessness. Inspect the warning linking the two episodes. In **Pain profile**, record worsening with deep inspiration and no worsening during ordinary breaths. Add the fictional detail “only at the end of a deep breath”.
+3. In **Presentation**, follow the quoted detail to its source. Correct the deep inspiration answer to **No**. The detail leaves the active report. Current whistling and breathlessness still need review until the underlying answers change. Clear the session.
 
 ## Try multiple complaints
 
