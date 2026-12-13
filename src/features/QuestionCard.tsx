@@ -152,7 +152,12 @@ export function QuestionCard({
               </div>
             ))}
             {(Object.keys(informants) as Informant[])
-              .filter((s) => !q.witness && !entries.some((x) => x.source === s))
+              .filter(
+                (s) =>
+                  !q.witness &&
+                  !(q.observerOnly && s === 'patient') &&
+                  !entries.some((x) => x.source === s),
+              )
               .map((s) => (
                 <button
                   className="option"

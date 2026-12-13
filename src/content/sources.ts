@@ -17,6 +17,100 @@ const nice = {
   accessed,
 }
 export const sources: Record<Exclude<Source, 'practice'>, Citation> = {
+  snoringHistory: {
+    publisher: 'MSD Manual Professional',
+    title: 'Snoring',
+    date: '2026-07',
+    accessed: '2026-12-13',
+    url: 'https://www.msdmanuals.com/professional/neurologic-disorders/sleep-and-wakefulness-disorders/snoring',
+    part: 'Opening, risk factors, Evaluation (History, Red flags, Interpretation), general measures',
+    setting: 'Adult history. Position and observer limits adapted to interview questions.',
+    rationale: L(
+      'Ask about loudness, variation and effects on others. An observer may notice interruptions that the person cannot recall. Sound alone cannot establish the cause.',
+      'اسأل عن علو الصوت وتفاوت الشخير وتأثيره على الآخرين. قد يلاحظ الشاهد توقفات لا يتذكرها الشخص. الصوت وحده لا يحدّد السبب.',
+    ),
+  },
+  sleepHistory: {
+    publisher: 'NICE',
+    title:
+      'Obstructive sleep apnoea/hypopnoea syndrome and obesity hypoventilation syndrome in over 16s (NG202)',
+    date: '2021-08-20',
+    accessed: '2026-12-13',
+    part: '1.1.1–4 Initial assessment, 1.2.1–2 Rapid assessment, 1.3.1–2 Diagnostic tests',
+    url: 'https://www.nice.org.uk/guidance/ng202/chapter/1-Obstructive-sleep-apnoeahypopnoea-syndrome',
+    setting:
+      'Adults. Sleep history and context only. UK sleep service priorities are not local triage criteria.',
+    rationale: L(
+      'Ask about sleep quality, waking symptoms, daytime function, cardiac history and work requiring vigilance. Lack of sleepiness does not exclude a breathing problem.',
+      'اسأل عن جودة النوم وأعراض الاستيقاظ والقدرة نهارًا وتاريخ القلب والعمل الذي يتطلب اليقظة. غياب النعاس لا يستبعد مشكلة في التنفس.',
+    ),
+  },
+  sleepOverlap: {
+    publisher: 'NICE',
+    title: 'COPD–OSAHS overlap syndrome (NG202)',
+    date: '2021-08-20',
+    accessed: '2026-12-13',
+    part: '3.1.1–3 Initial assessment',
+    url: 'https://www.nice.org.uk/guidance/ng202/chapter/3-COPDOSAHS-overlap-syndrome',
+    setting: 'Confirmed COPD in over 16s. Context extended to adult histories without assuming COPD.',
+    rationale: L(
+      'Clarify prior lung disease, waking headaches and leg swelling. These reports cannot establish impaired ventilation or an overlap syndrome.',
+      'استوضح أمراض الرئة السابقة والصداع عند الاستيقاظ وتورّم الساقين. لا تثبت الإفادات ضعف التهوية أو تداخل متلازمتين.',
+    ),
+  },
+  sleepSymptoms: {
+    publisher: 'NHLBI',
+    title: 'Sleep Apnea Symptoms',
+    date: '2025-01-09',
+    accessed: '2026-12-13',
+    url: 'https://www.nhlbi.nih.gov/health/sleep-apnea/symptoms',
+    part: 'Symptoms during sleep and while awake',
+    setting: 'Adult symptom descriptions only',
+    rationale: L(
+      'Distinguish what others report from personal experiences such as dry mouth or fatigue.',
+      'ميّز بين ما ينقله الآخرون وما يشعر به الشخص مثل جفاف الفم أو التعب.',
+    ),
+  },
+  sleepDriving: {
+    publisher: 'American Thoracic Society',
+    title: 'Sleep Apnea, Sleepiness, and Driving Risk in Noncommercial Drivers',
+    date: '2013-06-01',
+    accessed: '2026-12-13',
+    part: 'Summary of recommendations and Question 1',
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5446185/',
+    setting:
+      'Older US guideline for noncommercial drivers with suspected or confirmed sleep apnoea. Adapted with NG202 for hazard history only.',
+    rationale: L(
+      'Ask directly about unintended sleep and recent crashes or near misses. Clarify other contributors and immediate risks. This history cannot determine fitness to drive.',
+      'اسأل مباشرة عن الغفوة دون قصد والحوادث أو شبه الحوادث الأخيرة. استوضح العوامل الأخرى والخطر الحالي. لا تحدّد القصة أهلية القيادة.',
+    ),
+  },
+  sleepNhs: {
+    publisher: 'NHS',
+    title: 'Sleep apnoea',
+    date: '2026-05-11',
+    accessed: '2026-12-13',
+    part: 'Symptoms, Non-urgent advice and Getting tested',
+    url: 'https://www.nhs.uk/conditions/sleep-apnoea/',
+    setting: 'Adult symptom and prior test history only',
+    rationale: L(
+      'Ask about pauses, gasping, awakenings and previous assessment. A description cannot measure event frequency on a sleep study.',
+      'اسأل عن التوقفات واللهاث والاستيقاظ والتقييم السابق. الوصف لا يقيس تكرار الأحداث في دراسة النوم.',
+    ),
+  },
+  response: {
+    publisher: 'Resuscitation Council UK',
+    title: 'Adult basic life support Guidelines',
+    date: '2025-10-27',
+    accessed: '2026-12-13',
+    part: 'Three steps to save a life and recognition of cardiac arrest',
+    url: 'https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines',
+    setting: 'Adult community emergency recognition. Observation prompts only.',
+    rationale: L(
+      'Distinguish present unresponsiveness or apparent absence of breathing from an earlier pause during sleep. Current danger requires immediate emergency involvement.',
+      'ميّز بين عدم الاستجابة أو توقّف التنفس الظاهر الآن وتوقّف سابق أثناء النوم. الخطر الحالي يستدعي إشراك فريق الطوارئ فورًا.',
+    ),
+  },
   wheezing: {
     publisher: 'MSD Manual Professional',
     title: 'Wheezing',
@@ -732,13 +826,20 @@ export const possible = (...keys: string[]): Predicate => ({
     { op: 'state', key, value: 'unsure' },
   ]),
 })
-const alert = (id: string, when: Predicate, ref: Source | Source[], en: string, ar: string): Rule => ({
+const alert = (
+  id: string,
+  when: Predicate,
+  ref: Source | Source[],
+  en: string,
+  ar: string,
+  priority: 'critical' | 'important' = 'critical',
+): Rule => ({
   id,
   when,
   refs: Array.isArray(ref) ? ref : [ref],
   version,
   effect: 'alert',
-  priority: 'critical',
+  priority,
   review: 'draft',
   reason: L(en, ar),
 })
@@ -1517,10 +1618,73 @@ const expectorationChecks = [
 const respiratoryChecks = expectorationChecks.filter(
   (r) => !['possibleVomitBlood', 'pinkFroth'].includes(r.id),
 )
+// A sleep history warrants review without equating a previous pause to an ongoing emergency.
+const sleepAlerts = [
+  alert(
+    'sleepEmergency',
+    { op: 'any', terms: [is('unresponsiveNow'), is('breathingStoppedNow')] },
+    'response',
+    'Current unresponsiveness or apparent absence of breathing can be life-threatening. Involve the local emergency team immediately.',
+    'عدم الاستجابة أو توقّف التنفس الظاهر الآن قد يهدد الحياة. أشرك فريق الطوارئ المحلي فورًا.',
+  ),
+  alert(
+    'constantSnoring',
+    { op: 'all', terms: [is('snoreVolume', 'veryLoud'), is('snoreContinuity', 'constant')] },
+    'snoringHistory',
+    'Very loud, constant snoring warrants review. Clarify breathing interruptions and daytime effects with the supervising clinician.',
+    'يستدعي الشخير المرتفع جدًا والمستمر مراجعة الطبيب المشرف. استوضح توقفات التنفس والتأثير خلال النهار.',
+    'important',
+  ),
+  alert(
+    'sleepEvents',
+    { op: 'any', terms: [is('pauseReport'), is('sawPause'), is('sawChoking')] },
+    ['snoringHistory', 'sleepNhs', 'sleepHistory'],
+    'Reported pauses, gasping or choking during sleep warrant clinical review. Clarify who observed the event, recovery and breathing now.',
+    'تستدعي التوقفات أو اللهاث أو الاختناق أثناء النوم مراجعة سريرية. استوضح من لاحظها وكيف كان التعافي والتنفس الآن.',
+    'important',
+  ),
+  alert(
+    'sleepSafety',
+    { op: 'any', terms: [is('unsafeSleepiness'), is('drivingIncident')] },
+    ['sleepDriving', 'sleepHistory'],
+    'A lapse in alertness may put people at risk. Involve the supervisor now to clarify the incident and any upcoming driving or hazardous tasks.',
+    'قد يعرّض تراجع اليقظة الآخرين للخطر. أشرك المشرف الآن لتوضيح ما حدث وأي قيادة أو مهام خطرة مقبلة.',
+    'important',
+  ),
+]
+const nightAlerts = [
+  alert(
+    'nightChest',
+    is('nightChest'),
+    ['acute', 'sleepHistory'],
+    'Chest symptoms that wake someone may have a serious cause. Clarify timing, duration and current symptoms immediately.',
+    'قد يكون لأعراض الصدر التي توقظ الشخص سبب خطير. استوضح التوقيت والمدة والأعراض الحالية فورًا.',
+  ),
+  alert(
+    'wakingChoke',
+    is('wakingChoke'),
+    ['sleepNhs', 'sleepHistory'],
+    'Waking with a choking sensation warrants review. Check whether breathing difficulty continues now.',
+    'الاستيقاظ مع إحساس بالاختناق يستدعي المراجعة. تحقّق من استمرار صعوبة التنفس الآن.',
+    'important',
+  ),
+]
+const sleepChecks = [
+  ...sleepAlerts,
+  ...breathingChangeAlerts,
+  ...currentChecks,
+  ...colourAlerts.filter((r) => ['airwayNow', 'blueNow'].includes(r.id)),
+  currentColourBreath,
+  currentColourChest,
+  ...breathingAlerts.filter((r) => r.id === 'flatChange'),
+  gaspingAlert,
+]
 const exertionalAlerts = [...activityAlerts, ...currentChecks]
 // Each alert is indexed only for the pathways with applicable trigger questions.
 export const pathwayAlerts = {
   chest: chestAlerts,
+  snoring: sleepChecks,
+  sleepBreathing: [...sleepChecks, ...nightAlerts],
   wheeze: [...breathingChangeAlerts, ...wheezeAlerts, ...respiratoryChecks, ...currentWheezePairs],
   pleuritic: [
     ...breathingChangeAlerts,
@@ -1546,6 +1710,8 @@ export const pathwayAlerts = {
   other: [],
 }
 export const alerts = [
+  ...sleepAlerts,
+  ...nightAlerts,
   ...chestAlerts,
   ...respiratoryAlerts,
   ...abdominalAlerts,
@@ -1572,6 +1738,13 @@ export const alerts = [
 // Keep the explanation aligned to the current episode when reusing a prompt.
 export function referenceFor(q: Question, symptom?: Symptom): Source {
   if (!symptom) return q.ref
+  if (symptom === 'snoring' || symptom === 'sleepBreathing') {
+    if (['duration', 'respOnset', 'sleepPosition'].includes(q.key)) return 'snoringHistory'
+    if (['swelling', 'lungDisease', 'lungDetails'].includes(q.key)) return 'sleepOverlap'
+    if (['heartFailure', 'knownRhythm', 'rhythmDetails', 'sleepApnoea', 'hypertension'].includes(q.key))
+      return 'sleepHistory'
+    if (q.key === 'wheeze') return 'wheezing'
+  }
   if (
     symptom === 'wheeze' &&
     [

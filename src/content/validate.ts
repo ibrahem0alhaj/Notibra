@@ -66,6 +66,7 @@ export function validate(bank = questions, warnings = alerts) {
         r.review === 'draft' &&
         r.version === version &&
         r.priority in priority &&
+        (q || r.priority !== 'optional') &&
         r.refs.length &&
         r.refs.every((ref) => refs.has(ref) && (q || ref !== 'practice')),
       r.id,
@@ -97,6 +98,7 @@ export function validate(bank = questions, warnings = alerts) {
           (q.scope === 'encounter' &&
             q.relevantTo.length &&
             q.relevantTo.every((id) => pathways.includes(id)))) &&
+        (!q.observerOnly || (!q.witness && q.section === 'urgent' && q.scope === 'complaint')) &&
         (!q.witness || (q.section === 'witness' && q.scope === 'complaint' && q.gate)) &&
         (!q.also ||
           (q.scope === 'complaint' &&
@@ -193,5 +195,5 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
         .map((q) => q.key + (q.gate ? ' (' + q.gate.id + ')' : ''))
         .join(', '),
     )
-  for (const r of alerts) console.log(r.id, keys(r.when), r.refs, r.review)
+  for (const r of alerts) console.log(r.id, keys(r.when), r.refs, r.review, r.priority)
 }

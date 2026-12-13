@@ -1,5 +1,5 @@
 import type { Encounter, Complaint, Question, Rule, Answer } from '../domain/model.ts'
-import { concurrentAlerts } from '../content/sources.ts'
+import { concurrentAlerts, pathwayAlerts } from '../content/sources.ts'
 import { evaluate, keys } from './rules.ts'
 import { assess, address, priority, type View } from './session.ts'
 
@@ -76,6 +76,15 @@ export function overview(e: Encounter) {
   const queue = gaps.filter(({ q, view }) => view.queue.includes(q))
   const safety = gaps.filter(({ q, view }) => view.rank(q) === 'critical')
   const disputedSafety = safety.filter(({ q, view }) => view.disputes.has(q.key))
+  // A historical sleep concern must never hide an immediate warning in another episode.
+  warnings.sort((a, b) => priority[a.rule.priority] - priority[b.rule.priority])
+  const immediate =
+    warnings.some((w) => w.rule.priority === 'critical') ||
+    disputedSafety.some(({ q, c }) => {
+      if (!c) return true
+      const rules = pathwayAlerts[c.symptom].filter((r) => keys(r.when).includes(q.key))
+      return !rules.length || rules.some((r) => r.priority === 'critical')
+    })
   const total = items.length + Math.max(1, episodes.length)
   const done = total - gaps.length - Number(!episodes.length)
   return {
@@ -88,6 +97,7 @@ export function overview(e: Encounter) {
     queue,
     safety,
     disputedSafety,
+    immediate,
     alertCount: warnings.length + disputedSafety.length,
     warnings,
     total,

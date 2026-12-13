@@ -1,4 +1,4 @@
-# Architecture · M03-02b
+# Architecture · M03-02c
 
 React renders a single static workspace. Vite builds relative assets with Tailwind CSS and local fonts. The content and domain modules form an eagerly preloaded local chunk. No runtime backend. The only canonical clinical state is the immutable Encounter held by Workspace. Navigation, language settings, theme, search text and incomplete numeric input are transient UI state. Clearing unmounts the entire workspace and assigns new random IDs. Theme and language can survive clear, never case data.
 
@@ -47,6 +47,12 @@ Reported phlegm, difficulty clearing it, usual pattern and previous episodes are
 Template v8 frames both pathways as concerns. In src/content/breathingSymptoms.ts the shared `possible` predicate allows clarification after a positive, unknown or unsure answer. A dependent answer may itself be a safety trigger. Only `wheezeNow` can supply current whistling in a pair. The untimed `wheeze` answer on other pathways and `wheezeEarlier` cannot. Changing either sound parent requires renewed confirmation of dependent evidence. Witness descriptions require a collateral source.
 
 The pleuritic interview reuses the chest pain profile and exertional branches at its own episode address. Ordinary breathing, deep inspiration, pain on coughing, avoiding deep breaths and breathlessness have separate keys. Peak zero with current chest pain conflicts with `now` in either pain pathway. Reported inhaler use, triggers and pain at onset stay episode-specific. Secondhand smoke, family history and previous urgent care are encounter facts. No symptom or treatment is inferred from a free-text response.
+
+## Sleep accounts and priorities
+
+Template v9 introduces each sleep complaint as a concern. In src/content/sleepHistory.ts the patient can relay a description without a direct witness. Direct observations require availability and collateral attribution. The two current danger questions use `observerOnly` to allow a student or collateral entry. A student is the default unless a sole collateral source was selected. Neither question waits for the sleep observer. Prior sleep assessment, vigilance at work and sedating substance history are shared. Episode timing, changes, waking and daytime effects remain separate.
+
+Safety questions can be critical to ask even when a positive answer only prompts supervisor review. Alert priority controls the action. The overview sorts immediate warnings first, preserves current pairs and treats disputes as immediate unless confined to supervisor-only rules. The strip and review panel use the same action. Correcting one event leaves other active warnings intact. These educational prompts do not classify patients.
 
 ## Extensions and limits
 

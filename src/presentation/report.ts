@@ -37,6 +37,8 @@ function join(list: string[], lang: Lang) {
 }
 // A selected history may still be denied or uncertain on questioning.
 const concerns: Partial<Record<Symptom, Label>> = {
+  snoring: L('a concern about possible snoring', 'شكوى تتعلق باحتمال وجود شخير'),
+  sleepBreathing: L('a concern about breathing during sleep', 'شكوى تتعلق بالتنفس أثناء النوم'),
   wheeze: L('a concern about a possible breathing sound', 'شكوى تتعلق باحتمال وجود صوت مع التنفس'),
   pleuritic: L(
     'a concern about chest pain and its possible relation to breathing',
@@ -68,7 +70,7 @@ export function present(v: View, c: Complaint | undefined, lang: Lang, scopedOnl
       text,
       sources,
       version,
-      templateVersion: '8',
+      templateVersion: '9',
       complaintId: c?.id,
       kind: 'reported',
     })

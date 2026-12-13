@@ -1,3 +1,4 @@
+import { sleepPaths } from './catalog.ts'
 import { L, type Symptom } from '../domain/model.ts'
 import { group, number, free, choice } from './builder.ts'
 import { is } from './sources.ts'
@@ -13,6 +14,7 @@ const breathingChecks: Symptom[] = [
   'haemoptysis',
   'wheeze',
   'pleuritic',
+  ...sleepPaths,
 ]
 const dy = group('urgent', 'dyspnoea', 'critical', 'dyspnoea'),
   breath = group('respiratory', 'dyspnoea', 'important', 'dyspnoea'),
@@ -57,7 +59,7 @@ export const respiratory = [
     L('Reported onset and course were {}.', 'بداية الشكوى ومسارها حسب الإفادة {}.'),
     {
       field: free,
-      also: ['cough', 'fever', ...positional, 'sputum', 'haemoptysis', 'wheeze'],
+      also: ['cough', 'fever', ...positional, 'sputum', 'haemoptysis', 'wheeze', ...sleepPaths],
       priority: 'important',
     },
   ),
@@ -97,7 +99,7 @@ export const respiratory = [
     L('Breathing lying flat', 'التنفس عند الاستلقاء'),
     L('Is breathing harder when you lie flat?', 'هل يزيد ضيق النفس إذا انسدحت على ظهرك؟'),
     L('worse breathing when lying flat', 'زيادة ضيق النفس عند الاستلقاء'),
-    { ref: 'chronicHF', also: positional, priority: 'critical' },
+    { ref: 'chronicHF', also: [...positional, ...sleepPaths], priority: 'critical' },
   ),
   breath(
     'pillows',
@@ -111,7 +113,7 @@ export const respiratory = [
       field: number(0, 30, 'pillows', 'وسادة'),
       when: is('flat'),
       ref: 'sleepSupport',
-      also: positional,
+      also: [...positional, ...sleepPaths],
     },
   ),
   breath(
@@ -119,14 +121,16 @@ export const respiratory = [
     L('Waking breathless', 'استيقاظ بسبب ضيق النفس'),
     L('Do you wake up from sleep short of breath?', 'تصحى من النوم على ضيق نفس؟'),
     L('waking from sleep breathless', 'استيقاظ من النوم بسبب ضيق النفس'),
-    { ref: 'chronicHF', also: positional },
+    { ref: 'chronicHF', also: [...positional, ...sleepPaths] },
   ),
   group('associated', 'dyspnoea', 'important', 'dyspnoea')(
     'wheeze',
     L('Wheeze', 'صفير'),
     L('Have you heard a whistling sound when breathing?', 'هل تسمع صفير مع النفس؟'),
     L('wheezing', 'صفير مع التنفس'),
-    { also: ['cough', ...positional, 'sputum', 'haemoptysis', 'pleuritic'] },
+    {
+      also: ['cough', ...positional, 'sputum', 'haemoptysis', 'pleuritic', ...sleepPaths],
+    },
   ),
   breath(
     'breathTriggers',

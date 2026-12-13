@@ -1,3 +1,4 @@
+import { sleepPaths } from './catalog.ts'
 import { L, type Question } from '../domain/model.ts'
 import { group, choice, free, number } from './builder.ts'
 import { is } from './sources.ts'
@@ -8,6 +9,7 @@ import { exertional, limbChecks } from './exertional.ts'
 import { cyanosis, colourInitial } from './cyanosis.ts'
 import { expectoration, bleedingChecks } from './expectoration.ts'
 import { airwayChecks, breathingPain, breathingSymptoms } from './breathingSymptoms.ts'
+import { sleepChecks, sleepHistory } from './sleepHistory.ts'
 import { respiratory } from './respiratory.ts'
 export { chest, suggestsChest } from './catalog.ts'
 const context = group('profile', 'practice'),
@@ -125,6 +127,7 @@ export const questions: Question[] = [
   ),
   ...cardiac,
   ...limbChecks,
+  ...sleepChecks,
   ...airwayChecks,
   ...bleedingChecks,
   ...colourInitial,
@@ -136,7 +139,18 @@ export const questions: Question[] = [
     L('Current chest pain', 'ألم الصدر الحالي'),
     L('Are you having chest pain right now?', 'هل تحس بألم في صدرك الآن؟'),
     L('ongoing chest pain', 'ألم في الصدر حاليًا'),
-    { also: ['claudication', 'exercise', 'cyanosis', 'sputum', 'haemoptysis', 'wheeze', 'pleuritic'] },
+    {
+      also: [
+        'claudication',
+        'exercise',
+        'cyanosis',
+        'sputum',
+        'haemoptysis',
+        'wheeze',
+        'pleuritic',
+        ...sleepPaths,
+      ],
+    },
   ),
   ...cyanosis,
   ...exertional,
@@ -453,11 +467,12 @@ export const questions: Question[] = [
     L('Leg swelling', 'تورم الساق'),
     L('Have you noticed swelling in either leg?', 'لاحظت تورّم في أي من الساقين؟'),
     L('leg swelling', 'تورم الساق'),
-    { also: ['dyspnoea', 'orthopnoea'] },
+    { also: ['dyspnoea', 'orthopnoea', ...sleepPaths] },
   ),
   ...fluidHistory,
   ...expectoration,
   ...breathingSymptoms,
+  ...sleepHistory,
   assoc(
     'reflux',
     L('Acid regurgitation', 'الارتجاع'),
@@ -771,6 +786,7 @@ export const questions: Question[] = [
         'haemoptysis',
         'wheeze',
         'pleuritic',
+        ...sleepPaths,
         'exercise',
       ],
       ref: 'practice',

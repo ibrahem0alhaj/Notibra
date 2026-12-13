@@ -1,3 +1,4 @@
+import { sleepPaths } from './catalog.ts'
 import { L, type Predicate, type Symptom } from '../domain/model.ts'
 import { group, choice, free } from './builder.ts'
 import { is } from './sources.ts'
@@ -549,6 +550,7 @@ export const cardiac = [
         'sputum',
         'haemoptysis',
         'wheeze',
+        ...sleepPaths,
       ],
       ref: 'chronicHF',
     },
@@ -561,14 +563,14 @@ export const cardiac = [
       'سبق شخّص لك طبيب اضطراب في نظم القلب؟',
     ),
     L('a previous diagnosis of a heart rhythm disorder', 'تشخيص سابق باضطراب نظم القلب'),
-    { relevantTo },
+    { relevantTo: [...relevantTo, ...sleepPaths] },
   ),
   history(
     'rhythmDetails',
     L('Reported rhythm history', 'تفاصيل اضطراب النظم'),
     L('What were you told about the rhythm problem?', 'وش قالوا لك عن اضطراب النظم؟'),
     L('The previous rhythm problem was described as {}.', 'تفاصيل اضطراب النظم السابق حسب الإفادة {}.'),
-    { relevantTo, when: is('knownRhythm'), field: free },
+    { relevantTo: [...relevantTo, ...sleepPaths], when: is('knownRhythm'), field: free },
   ),
   history(
     'thyroidHistory',

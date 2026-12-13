@@ -125,9 +125,8 @@ function change(e: Encounter, c: Complaint | undefined, q: Question, accounts: A
 export function defaultSource(q: Question, historySource?: Answer): Informant {
   if (q.witness) return 'collateral'
   if (q.section === 'profile') return 'student'
-  return historySource?.status === 'answered' && historySource.value === 'collateral'
-    ? 'collateral'
-    : 'patient'
+  if (historySource?.status === 'answered' && historySource.value === 'collateral') return 'collateral'
+  return q.observerOnly ? 'student' : 'patient'
 }
 export function record(
   e: Encounter,
@@ -146,6 +145,7 @@ export function record(
   )
     throw Error('Invalid answer')
   source ??= defaultSource(q, project(e).read('informant'))
+  if (q.observerOnly && source === 'patient') throw Error('Observer account required')
   if (q.witness && source !== 'collateral') throw Error('Witness account required')
   if (!Object.hasOwn(informants, source)) throw Error('Unknown informant')
   const entries = e.facts[address(q, c)]?.entries ?? []

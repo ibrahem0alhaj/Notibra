@@ -1,3 +1,24 @@
+# M03-02c verification · 2026-12-13
+
+GitHub confirmed public ibrahem0alhaj/Notibra, default branch main. Cloud started on a clean `work` at 881ae48. At first remote HEAD and main were faf383c with #8 open. Preliminary source work and testing used an isolated export of 4eb8065 without branching. Rechecked [PR #8](https://github.com/ibrahem0alhaj/Notibra/pull/8) after merge, verified main and remote HEAD at 648f8c3 with second parent and matching tree at 4eb8065, then verified successful [PR checks](https://github.com/ibrahem0alhaj/Notibra/actions/runs/49110044114) and [main checks](https://github.com/ibrahem0alhaj/Notibra/actions/runs/49112019878) before creating `codex/m03-snoring-sleep-breathing`. Results below are for the Cloud branch. Remote PR CI is separate.
+
+| Gate | Outcome |
+|---|---|
+| Toolchain | Node 24.22.3, npm 11.19.1, Git 2.56.1, Chromium 156.0.8078.79 |
+| `npm ci --prefer-offline` | Clean install, 168 packages. Only the project version changed in the lockfile |
+| `npm run check` | Strict typecheck, zero-warning lint, content validation, 77/77 Vitest tests across ten files and production build passed |
+| Inventory | 19 bilingual adult drafts and a fallback. 567 questions, 229 gates and 102 warnings. This batch adds 56 questions, 27 gates and six warnings |
+| `npm run test:e2e` | 40/40 on the production build at 127.0.0.1 port 4173 in 2.8 minutes, one worker and zero retries |
+| `npm audit --audit-level=high` | Zero known vulnerabilities reported at check time |
+
+Ten tests in tests/sleepHistory.test.ts exercise bilingual search, uncertainty, conflicting accounts, student and direct observer restrictions, inactive evidence, shared risks, separate complaints, active completeness, all routed warnings and their reversals, and report inclusions and exclusions. An initial focused run caught a recovery prompt limited to snoring. Both histories now include that witness prompt. The existing global gate sweep also runs on the new content.
+
+Inspected English and Arabic interview and evidence views at 1280 × 720 and 360 × 800. Checked RTL, quoted mixed-direction text, direct witness attribution, links back to source questions, mobile navigation and persistent warning wording. Separately exercised the production loudness and continuity choices on both viewports in both languages. The supervisor prompt required both explicit answers and withdrew on correction to intermittent snoring. Verified all 61 reference entries, translated rationales and six new rule descriptions in the local reference panel. No horizontal overflow observed at sampled steps. Captures stayed outside Git.
+
+The four new flows in tests/workspace.spec.ts use fictional markers. They check the transition from supervisor review to immediate escalation and back across complaints, source links, cancellation of dependent statements, network, console, URL, title, browser stores and clear with networking disabled. Initial requests were loopback-only. No requests after font readiness, page errors or browser console messages during the sampled flows. Local and session storage, IndexedDB, Cache Storage, service worker registrations and cookies were empty at the checked points. No physical device, other browser engine, assistive technology, installed offline reload, export, compliance or secure-erasure claim. See [source limitations](CLINICAL_CONTENT.md) and [remaining scope](ROADMAP.md).
+
+---
+
 # M03-02b verification · 2026-12-13
 
 GitHub confirmed public ibrahem0alhaj/Notibra. Cloud started clean on `work` at 881ae48. Fetched main and matched its tip to remote HEAD at faf383c. [PR #7](https://github.com/ibrahem0alhaj/Notibra/pull/7) was merged, its head 6cb878b was the second parent and both trees matched. Verified successful [PR checks](https://github.com/ibrahem0alhaj/Notibra/actions/runs/49071532348) and [main checks](https://github.com/ibrahem0alhaj/Notibra/actions/runs/49108302567) before creating `codex/m03-wheeze-pleuritic-pain`. The following are Cloud results on the new branch. Its PR workflow is separate.
