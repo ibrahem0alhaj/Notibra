@@ -4,7 +4,7 @@ import { is } from './sources.ts'
 
 // The same question may be asked about a different breathing episode.
 const positional: Symptom[] = ['orthopnoea']
-const breathingChecks: Symptom[] = [...positional, 'claudication', 'exercise']
+const breathingChecks: Symptom[] = [...positional, 'claudication', 'exercise', 'cyanosis']
 const dy = group('urgent', 'dyspnoea', 'critical', 'dyspnoea'),
   breath = group('respiratory', 'dyspnoea', 'important', 'dyspnoea'),
   cough = group('urgent', 'cough', 'important', 'cough'),

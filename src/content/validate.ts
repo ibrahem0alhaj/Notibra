@@ -139,6 +139,7 @@ export function validate(bank = questions, warnings = alerts) {
       routed.add(r.id)
     }
   }
+  const currentKeys = new Set(['now', 'dyspNow', 'oedemaNow', 'blueNow'])
   for (const r of concurrentAlerts) {
     const [first, second] = keys(r.when).map((key) => seen.get(key))
     // Pair matching in overview requires two distinct, positive episode facts.
@@ -146,9 +147,11 @@ export function validate(bank = questions, warnings = alerts) {
       ids.has(r.id) &&
         r.when.op === 'all' &&
         r.when.terms.length === 2 &&
-        first?.symptom === (r.id === 'currentChestBreath' ? 'chest' : 'oedema') &&
-        second?.symptom === 'dyspnoea' &&
-        applies(second, 'orthopnoea') &&
+        first &&
+        second &&
+        first !== second &&
+        currentKeys.has(first.key) &&
+        currentKeys.has(second.key) &&
         r.when.terms.every(
           (term) => term.op === 'eq' && term.value === true && seen.get(term.key)?.scope === 'complaint',
         ),

@@ -668,3 +668,105 @@ for (const lang of ['en', 'ar'] as const) {
     },
   )
 }
+
+for (const lang of ['en', 'ar'] as const) {
+  test(
+    'cyanosis observation, warning, evidence and offline clear in ' + lang,
+    async ({ page, context }) => {
+      const ar = lang === 'ar'
+      const yes = ar ? 'نعم' : 'Yes',
+        no = ar ? 'لا' : 'No'
+      const requests: string[] = [],
+        logs: string[] = []
+      context.on('request', (r) => requests.push(r.url()))
+      page.on('console', (m) => logs.push(m.text()))
+      page.on('pageerror', (e) => logs.push(e.message))
+      await page.goto('/')
+      await page.getByRole('button', { name: 'Languages' }).click()
+      const settings = page.locator('dialog .langrow')
+      if (ar) {
+        await settings.nth(2).getByText('العربية').click()
+        await settings.nth(0).getByText('العربية').click()
+      } else await settings.nth(1).getByText('English').click()
+      await page.keyboard.press('Escape')
+      await page.locator('#complaint').fill(ar ? 'زرقة الشفاه' : 'gray lips')
+      await page.locator('[data-path=cyanosis]').click()
+      await expect(page.locator('#q-blueNow .prompt')).toHaveAttribute('lang', lang)
+      await page.evaluate(() => document.fonts.ready)
+      expect(requests.every((r) => r.startsWith('http://127.0.0.1:4173/'))).toBe(true)
+      requests.length = 0
+      await choice(page, 'blueNow', ar ? 'غير معروف' : 'Unknown').click()
+      await choice(page, 'blueSudden', yes).click()
+      await expect(page.locator('.strip')).toContainText(ar ? 'تغيّر مفاجئ' : 'Sudden colour change')
+      const timing = page.locator('#q-blueLastUsual input')
+      await timing.fill(ar ? 'الشفتان قبل ساعة' : 'lips an hour ago')
+      if (await page.locator('nav.bottom').isVisible()) {
+        const tabsTop = await page.locator('nav.bottom').evaluate((el) => el.getBoundingClientRect().top)
+        expect(await timing.evaluate((el) => el.getBoundingClientRect().bottom)).toBeLessThanOrEqual(
+          tabsTop,
+        )
+      }
+      await width(page)
+      await choice(page, 'blueSudden', no).click()
+      await expect(page.locator('.strip')).toHaveCount(0)
+      await choice(page, 'colourDistal', yes).click()
+      const colourSection = ar ? 'تاريخ تغيّر اللون' : 'Colour history'
+      await section(page, colourSection)
+      await expect(page.locator('#q-colourVisibility .prompt')).toContainText(
+        ar ? 'البشرة البنية أو السوداء' : 'brown or black skin',
+      )
+      await choice(page, 'colourConfidence', ar ? 'صعبة' : 'difficult').click()
+      const limit = ar ? 'إضاءة خافتة' : 'dim light'
+      await page.locator('#q-colourLimits input').fill(limit)
+      await choice(page, 'colourObserver', ar ? 'شخص آخر' : 'someone else').click()
+      await choice(page, 'colourWitnessAvailable', yes).click()
+      await width(page)
+      await section(page, ar ? 'إفادة الشاهد' : 'Witness account')
+      await expect(page.locator('#q-colourWitness .accounts')).toContainText(
+        ar ? 'شاهد مباشر' : 'Direct witness',
+      )
+      const marker = 'Fictional-Colour-04'
+      await page.locator('#q-colourWitness input').fill(marker)
+      await section(page, ar ? 'التعرّضات' : 'Exposures')
+      await choice(page, 'colourCold', yes).click()
+      await page.locator('#q-colourColdCourse input').fill(ar ? 'بعد السباحة' : 'after swimming')
+      const presentation = tab(page, ar ? 'العرض' : 'Presentation')
+      await presentation.click()
+      const report = page.locator('.narrative')
+      await expect(report).toHaveAttribute('dir', ar ? 'rtl' : 'ltr')
+      await expect(report).toContainText(limit)
+      await expect(report).toContainText(ar ? 'بعد السباحة' : 'after swimming')
+      await expect(report).toContainText(ar ? 'بحسب المرافق' : 'Collateral account')
+      await expect(report).not.toContainText(
+        /lips an hour ago|الشفتان قبل ساعة|hypox|oxygen|أكسجين|تشخيص/i,
+      )
+      await expect(page.locator('.strip')).toContainText(
+        ar ? 'في اليدين أو القدمين' : 'Blue or grey hands or feet',
+      )
+      await expect(page.locator('.safety')).toContainText(
+        ar ? 'لون أزرق أو رمادي الآن' : 'Blue or grey now',
+      )
+      await report.getByText(new RegExp(marker)).click()
+      await expect(report.locator('.evidence')).toContainText(ar ? 'مرافق' : 'Collateral')
+      await width(page)
+      await report.locator('.evidence button').click()
+      await expect(page.locator('#q-colourWitness')).toBeFocused()
+      await section(page, colourSection)
+      await choice(page, 'colourWitnessAvailable', no).click()
+      await presentation.click()
+      await expect(report).not.toContainText(marker)
+      await expect(report).toContainText(limit)
+      expect(page.url()).not.toContain(marker)
+      expect(await page.title()).not.toContain(marker)
+      expect(await stores(page)).toEqual([0, 0, 0, 0, 0, ''])
+      await context.setOffline(true)
+      await page.getByRole('button', { name: ar ? 'مسح الجلسة' : 'Clear session' }).click()
+      await expect(page.locator('.episodebar,.strip,.log,.narrative')).toHaveCount(0)
+      await expect(page.locator('body')).not.toContainText(marker)
+      expect(await stores(page)).toEqual([0, 0, 0, 0, 0, ''])
+      expect(await context.cookies()).toEqual([])
+      expect(requests).toEqual([])
+      expect(logs).toEqual([])
+    },
+  )
+}

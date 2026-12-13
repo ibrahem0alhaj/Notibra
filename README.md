@@ -1,10 +1,10 @@
 # Notibra
 
-A browser-local medical history workspace for **fictional adult practice only**. M03-01c adds claudication and reduced exercise tolerance. The twelve English and Arabic histories also cover orthopnoea, peripheral oedema, chest pain, palpitations, possible blackouts, breathlessness, cough, fever, abdominal pain and headache. No clinical validation, triage, diagnosis, treatment advice or real-patient approval. Never wait for a form to finish before involving appropriate supervising or emergency staff.
+A browser-local medical history workspace for **fictional adult practice only**. M03-01d adds a history of reported blue or grey colour change (cyanosis). The thirteen English and Arabic histories also cover claudication, reduced exercise tolerance, orthopnoea, peripheral oedema, chest pain, palpitations, possible blackouts, breathlessness, cough, fever, abdominal pain and headache. No clinical validation, triage, diagnosis, treatment advice or real-patient approval. Never wait for a form to finish before involving appropriate supervising or emergency staff.
 
 ## In Codex Cloud
 
-Use the existing private checkout at `/workspace/Notibra`, Node 24 LTS and npm. No account, API key, remote database or personal installation is needed to run the application.
+Use the existing Cloud checkout at `/workspace/Notibra`, Node 24 LTS and npm. No account, API key, remote database or personal installation is needed to run the application.
 
 ```sh
 cd /workspace/Notibra
@@ -53,6 +53,12 @@ Skip installation when the environment has already restored matching dependencie
 1. Search for **Claudication** or العرج المتقطع. Try sudden coldness in one leg, inspect the warning and correct the answer. In **Pain profile**, record both sides, worse on the right.
 2. Under **Exertional pattern**, record symptoms during activity and level walking, starting at 120 m. Record relief after two minutes of rest. Change the exertion answer and check that dependent details leave the presentation.
 3. Add **Reduced exercise tolerance** or search for أتعب بسرعة. Under **Daily function**, record a walking limit, previously 850 m before stopping and now 220 m. Under **Recovery**, try partial relief with persistent fatigue. Check the supporting answers in both languages and clear the session.
+
+## Try a fictional colour history
+
+1. Search for **blue lips** or زرقة الشفاه. Select the colour pathway. Leave current colour **Unknown**. Record a sudden change, check the warning and describe the last usual appearance. Correct the sudden change to **No** and check that the earlier detail leaves Presentation.
+2. Under **Colour history**, describe usual appearance and any limits on visibility. Select **someone else**, confirm a direct account is available and record the observer’s uncertainty under **Witness account**. Inspect the collateral source in Presentation.
+3. Under **Exposures**, record cold air and the sequence of events. Add a separate breathing episode. Current breathlessness pairs with current blue or grey change only when both are explicitly reported. Clear the session.
 
 ## Try multiple complaints
 

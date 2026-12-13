@@ -780,6 +780,8 @@ dialog .entry {
   :root {
     --bar: 60px;
     --edge: 16px;
+    /* Leave room for the fixed tabs when the browser focuses a field. */
+    scroll-padding-block-end: calc(5rem + env(safe-area-inset-bottom));
   }
   .layout {
     display: block;

@@ -17,6 +17,84 @@ const nice = {
   accessed,
 }
 export const sources: Record<Exclude<Source, 'practice'>, Citation> = {
+  blueGrey: {
+    publisher: 'NHS',
+    title: 'Blue or grey skin or lips (cyanosis)',
+    date: '2023-10-04',
+    part: 'How to tell, When and where to get medical help (immediate and urgent), Causes',
+    url: 'https://www.nhs.uk/symptoms/blue-skin-or-lips-cyanosis/',
+    accessed: '2026-12-13',
+    setting: 'UK public guidance, adult subset. Listed review due 2026-10-04.',
+    rationale: L(
+      'Ask about change from usual colour, the exact sites and any breathing, chest or alertness changes. Visibility varies across skin tones. Difficulty seeing a change cannot exclude danger.',
+      'اسأل عن الاختلاف عن اللون المعتاد والمواضع وأي تغيّر في التنفس أو أعراض الصدر أو الانتباه. يختلف وضوح التغيّر باختلاف لون البشرة، وصعوبة ملاحظته لا تستبعد الخطر.',
+    ),
+  },
+  colourLimits: {
+    publisher: 'MSD Manual Consumer',
+    title: 'Cyanosis',
+    date: '2026-09',
+    part: 'Opening description and paragraph on estimating or measuring blood oxygen',
+    url: 'https://www.msdmanuals.com/home/lung-and-airway-disorders/symptoms-of-lung-disorders/cyanosis',
+    accessed: '2026-12-13',
+    setting: 'Public overview, applied to adult history only',
+    rationale: L(
+      'Record the person’s description and what is uncertain. Colour alone cannot measure oxygen levels or establish the cause.',
+      'وثّق وصف الشخص وما يكتنفه من شك. لا يمكن قياس مستوى الأكسجين أو تحديد السبب من اللون وحده.',
+    ),
+  },
+  observer: {
+    publisher: 'NICE',
+    title: 'Transient loss of consciousness (blackouts) in over 16s (CG109)',
+    date: '2023-11-21',
+    part: '1.1.1.2, witness description of appearance and colour',
+    url: 'https://www.nice.org.uk/guidance/cg109/chapter/Recommendations',
+    accessed: '2026-12-13',
+    setting: 'Witness history method extrapolated from suspected blackouts to reported colour changes',
+    rationale: L(
+      'Separate what the person noticed from what someone else saw. Ask a direct observer about timing and uncertainty without assuming a blackout.',
+      'افصل ملاحظة الشخص عما رآه الآخرون. اسأل الشاهد المباشر عن التوقيت ومدى التأكد دون افتراض فقدان الوعي.',
+    ),
+  },
+  digits: {
+    publisher: 'DermNet',
+    title: 'Acrocyanosis',
+    date: '2015-10',
+    part: 'Causes, Clinical features (primary and secondary), Diagnosis',
+    url: 'https://dermnetnz.org/topics/acrocyanosis',
+    accessed: '2026-12-13',
+    setting: 'Dermatology overview of peripheral changes, descriptive history only',
+    rationale: L(
+      'Clarify persistence, symmetry, pain and skin changes. A pattern in the hands or feet does not establish a cause.',
+      'استوضح استمرار التغيّر وتماثله ووجود ألم أو تغيّرات جلدية. نمط التغيّر في اليدين أو القدمين وحده لا يحدّد السبب.',
+    ),
+  },
+  poisoning: {
+    publisher: 'NHS',
+    title: 'Poisoning',
+    date: '2025-06-12',
+    part: 'Immediate action required, Symptoms, Causes',
+    url: 'https://www.nhs.uk/conditions/poisoning/',
+    accessed: '2026-12-13',
+    setting: 'UK public guidance on suspected harmful exposure, adult subset',
+    rationale: L(
+      'Possible harmful exposure needs immediate assessment even if symptoms are delayed. Ask about the substance, route and time without delaying help.',
+      'يستدعي احتمال التعرّض لمادة ضارة تقييمًا فوريًا حتى لو تأخرت الأعراض. اسأل عن المادة وطريقة التعرّض وتوقيته دون تأخير المساعدة.',
+    ),
+  },
+  altitude: {
+    publisher: 'NHS',
+    title: 'Altitude sickness',
+    date: '2023-07-31',
+    part: 'Check if you’re at risk, Symptoms, Urgent advice at high altitude',
+    url: 'https://www.nhs.uk/conditions/altitude-sickness/',
+    accessed: '2026-12-13',
+    setting: 'UK public travel guidance for high altitude. Listed review due 2026-07-31.',
+    rationale: L(
+      'Clarify the timing of ascent and any blue or grey change at altitude. This can be serious. Avoid inferring a cause from travel.',
+      'استوضح توقيت الصعود وأي تغيّر إلى الأزرق أو الرمادي في المرتفعات فقد يكون خطيرًا. لا تستنتج السبب من السفر.',
+    ),
+  },
   artery: {
     publisher: 'MSD Manual Professional',
     title: 'Peripheral Artery Disease',
@@ -827,7 +905,95 @@ const currentSwellingBreath = alert(
   'Swelling and breathlessness are both reported now. Clarify the timing urgently as serious heart or lung problems are possible.',
   'ورد وجود التورّم وضيق النفس حاليًا. استوضح التوقيت فورًا لاحتمال وجود مشكلة قلبية أو رئوية خطيرة.',
 )
-export const concurrentAlerts = [concurrent, currentSwellingBreath]
+const currentColourBreath = alert(
+  'currentColourBreath',
+  { op: 'all', terms: [is('blueNow'), is('dyspNow')] },
+  ['blueGrey', 'breathing'],
+  'A blue or grey change and breathing difficulty are both reported now. This can be an emergency. Seek emergency assessment immediately.',
+  'ورد تغيّر إلى الأزرق أو الرمادي وضيق في التنفس حاليًا. قد تكون هذه حالة طارئة. اطلب تقييمًا طارئًا فورًا.',
+)
+const currentColourChest = alert(
+  'currentColourChest',
+  { op: 'all', terms: [is('blueNow'), is('now')] },
+  ['blueGrey', 'acute'],
+  'A blue or grey change and chest pain are both reported now. This can be an emergency. Seek emergency assessment immediately.',
+  'ورد تغيّر إلى الأزرق أو الرمادي وألم في الصدر حاليًا. قد تكون هذه حالة طارئة. اطلب تقييمًا طارئًا فورًا.',
+)
+export const concurrentAlerts = [
+  concurrent,
+  currentSwellingBreath,
+  currentColourBreath,
+  currentColourChest,
+]
+
+export const colourLimbChange: Predicate = {
+  op: 'any',
+  terms: ['colourLimbPain', 'colourLimbPale', 'colourLimbCold', 'colourLimbNumb', 'colourLimbWeak'].map(
+    (key) => is(key),
+  ),
+}
+const colourAlerts = [
+  alert(
+    'airwayNow',
+    is('airwayNow'),
+    'breathing',
+    'Gasping or choking may mean severe breathing difficulty. Seek emergency assessment immediately.',
+    'قد يشير اللهاث أو الاختناق إلى صعوبة شديدة في التنفس. اطلب تقييمًا طارئًا فورًا.',
+  ),
+  alert(
+    'blueNow',
+    is('blueNow'),
+    'blueGrey',
+    'A current blue or grey change can be serious. Clarify site, onset and associated symptoms immediately, even if visibility is limited.',
+    'قد يكون التغيّر الحالي إلى الأزرق أو الرمادي خطيرًا. استوضح الموضع والبداية والأعراض المصاحبة فورًا حتى لو صعب تمييز اللون.',
+  ),
+  alert(
+    'blueSudden',
+    is('blueSudden'),
+    'blueGrey',
+    'A sudden blue or grey change can be an emergency, especially on the lips, tongue or face. Seek emergency assessment immediately.',
+    'قد يكون التغيّر المفاجئ إلى الأزرق أو الرمادي حالة طارئة، خصوصًا في الشفتين أو اللسان أو الوجه. اطلب تقييمًا طارئًا فورًا.',
+  ),
+  alert(
+    'colourSites',
+    { op: 'any', terms: [is('colourFace'), is('colourDistal')] },
+    'blueGrey',
+    'A blue or grey change at these sites needs urgent review. Establish when it happened and whether it is still visible. Sudden lip, tongue or face changes need emergency assessment.',
+    'يستدعي تغيّر اللون إلى الأزرق أو الرمادي في هذه المواضع مراجعة عاجلة. استوضح التوقيت والاستمرار. التغيّر المفاجئ في الشفتين أو اللسان أو الوجه يحتاج إلى تقييم طارئ.',
+  ),
+  alert(
+    'colourAssociated',
+    {
+      op: 'any',
+      terms: [is('colourBreath'), is('colourChest'), is('colourConfusion'), is('colourDizzy')],
+    },
+    'blueGrey',
+    'These symptoms around a possible colour change can signal an emergency. Seek immediate assessment and clarify what is happening now.',
+    'قد تشير هذه الأعراض مع احتمال تغيّر اللون إلى حالة طارئة. اطلب تقييمًا فوريًا واستوضح ما يحدث الآن.',
+  ),
+  alert(
+    'colourLimbChange',
+    colourLimbChange,
+    'acuteLimb',
+    'A sudden limb symptom may threaten limb function. Seek emergency assessment immediately and clarify the side and timing.',
+    'قد يهدّد العرض المفاجئ وظيفة الطرف. اطلب تقييمًا طارئًا فورًا واستوضح الجهة والتوقيت.',
+  ),
+  alert(
+    'harmfulExposure',
+    is('harmfulExposure'),
+    'poisoning',
+    'A possible harmful exposure can have serious delayed effects. Seek emergency assessment immediately without waiting for symptoms or exposure details.',
+    'قد يتأخر ظهور آثار خطيرة بعد التعرّض المحتمل لمادة ضارة. اطلب تقييمًا طارئًا فورًا دون انتظار الأعراض أو تفاصيل التعرّض.',
+  ),
+  alert(
+    'colourAtAltitude',
+    is('colourAtAltitude'),
+    'altitude',
+    'A blue or grey change at high altitude can signal a serious problem. Seek immediate assessment and clarify current symptoms and altitude.',
+    'قد يدل التغيّر إلى الأزرق أو الرمادي في المرتفعات على مشكلة خطيرة. اطلب تقييمًا فوريًا واستوضح الأعراض والارتفاع الحاليين.',
+  ),
+]
+
 const breathlessness = [
   ...respiratoryAlerts.filter((r) => ['speech', 'dyspRest', 'dyspPain', 'respBlood'].includes(r.id)),
   ...breathingAlerts,
@@ -916,16 +1082,17 @@ const exerciseAlerts = [
     'يستدعي ضعف القوة العضلية تقييمًا عاجلًا. استوضح البداية والتوزيع وخصوصًا أي تغيّر مفاجئ.',
   ),
 ]
-const exertionalAlerts = [
-  ...activityAlerts,
+const currentChecks = [
   ...chestAlerts.filter((r) => r.id === 'ongoing'),
   ...respiratoryAlerts.filter((r) => ['speech', 'dyspRest'].includes(r.id)),
-  // Both current reports may also be documented in one activity interview.
+  // Current reports may also be documented within one episode.
   concurrent,
 ]
+const exertionalAlerts = [...activityAlerts, ...currentChecks]
 // Each alert is indexed only for the pathways with applicable trigger questions.
 export const pathwayAlerts = {
   chest: chestAlerts,
+  cyanosis: [...colourAlerts, ...currentChecks, currentColourBreath, currentColourChest],
   claudication: [...limbAlerts, ...exertionalAlerts],
   exercise: [...exertionalAlerts, ...exerciseAlerts],
   palpitations: [...palpitationAlerts, ...eventAlerts],
@@ -954,12 +1121,14 @@ export const alerts = [
   ...limbAlerts,
   ...activityAlerts,
   ...exerciseAlerts,
+  ...colourAlerts,
   ...concurrentAlerts,
 ]
 
 // Keep the explanation aligned to the current episode when reusing a prompt.
 export function referenceFor(q: Question, symptom?: Symptom): Source {
   if (!symptom) return q.ref
+  if (symptom === 'cyanosis' && ['duration', 'heartFailure'].includes(q.key)) return 'blueGrey'
   if (symptom === 'claudication' || symptom === 'exercise') {
     if (q.key === 'duration') return symptom === 'claudication' ? 'limbReview' : 'fatigue'
     if (q.key === 'kidneyDisease') return 'limbReview'
