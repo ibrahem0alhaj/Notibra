@@ -12,6 +12,16 @@ function tab(page: Page, name: string) {
 function choice(page: Page, key: string, name: string) {
   return page.locator('#q-' + key).getByRole('button', { name, exact: true })
 }
+function stores(page: Page) {
+  return page.evaluate(async () => [
+    localStorage.length,
+    sessionStorage.length,
+    (await indexedDB.databases()).length,
+    (await caches.keys()).length,
+    (await navigator.serviceWorker.getRegistrations()).length,
+    document.cookie,
+  ])
+}
 async function width(page: Page) {
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
 }
@@ -422,21 +432,145 @@ test('direct witness evidence, unavailable account, Arabic reversals and private
   await width(page)
   expect(page.url()).not.toContain(marker)
   expect(await page.title()).not.toContain(marker)
-  const stores = () =>
-    page.evaluate(async () => [
-      localStorage.length,
-      sessionStorage.length,
-      (await indexedDB.databases()).length,
-      (await caches.keys()).length,
-      (await navigator.serviceWorker.getRegistrations()).length,
-      document.cookie,
-    ])
-  expect(await stores()).toEqual([0, 0, 0, 0, 0, ''])
+  expect(await stores(page)).toEqual([0, 0, 0, 0, 0, ''])
   await context.setOffline(true)
   await page.getByRole('button', { name: 'مسح الجلسة' }).click()
   await expect(page.locator('body')).not.toContainText(marker)
   await expect(page.locator('.episodebar,.strip,.log,.narrative')).toHaveCount(0)
-  expect(await stores()).toEqual([0, 0, 0, 0, 0, ''])
+  expect(await stores(page)).toEqual([0, 0, 0, 0, 0, ''])
+  expect(await context.cookies()).toEqual([])
+  expect(requests).toEqual([])
+  expect(logs).toEqual([])
+})
+
+test('positional and nocturnal symptoms, report provenance and separate current complaints', async ({
+  page,
+}) => {
+  await page.goto('/')
+  await page.locator('#complaint').fill('orthopnea')
+  await page.locator('[data-path=orthopnoea]').click()
+  await choice(page, 'dyspNow', 'Yes').click()
+  await section(page, 'Breathing history')
+  await expect(page.locator('#q-flat .prompt')).toHaveAttribute('lang', 'ar')
+  await choice(page, 'flat', 'Yes').click()
+  await page.locator('#q-pillows input').fill('0')
+  await choice(page, 'wake', 'Yes').click()
+  await choice(page, 'flatWorse', 'Yes').click()
+  await expect(page.locator('.strip')).toContainText('New or worsening')
+  await section(page, 'Position and sleep')
+  await choice(page, 'sitRelief', 'Yes').click()
+  await page.locator('#q-sitDelay input').fill('a few moments')
+  await page.locator('#q-wakeDelay input').fill('about two hours')
+  await width(page)
+  await tab(page, 'Presentation').click()
+  const report = page.locator('.narrative')
+  await expect(report).toContainText('about two hours')
+  await expect(report).toContainText('a few moments')
+  await report.getByText(/comfort was 0/).click()
+  await expect(report.locator('.evidence')).toContainText('Orthopnoea · #1')
+  await report.locator('.evidence button').click()
+  await expect(page.locator('#q-pillows')).toBeFocused()
+  await choice(page, 'flat', 'No').click()
+  await expect(page.locator('.strip')).toHaveCount(0)
+  await tab(page, 'Presentation').click()
+  await expect(report).not.toContainText('comfort was')
+  await expect(report).not.toContainText('a few moments')
+  await expect(report).toContainText('about two hours')
+  await tab(page, 'Interview').click()
+  await page.getByRole('button', { name: 'Add complaint' }).click()
+  await page.locator('[data-path=dyspnoea]').click()
+  await expect(choice(page, 'dyspNow', 'Yes')).toHaveAttribute('aria-pressed', 'false')
+  await page.getByRole('button', { name: 'Add complaint' }).click()
+  await page.locator('[data-path=oedema]').click()
+  await choice(page, 'oedemaNow', 'Yes').click()
+  await page.locator('.strip').click()
+  const joint = page.locator('.warning').filter({ hasText: 'both reported now' })
+  await expect(joint).toContainText('Peripheral oedema · #3')
+  await expect(joint).toContainText('Orthopnoea · #1')
+  await expect(joint).not.toContainText('#2')
+  await joint.getByText('Mark as seen').click()
+  await joint.getByText(/Current breathlessness/).click()
+  await expect(page.locator('#q-dyspNow')).toBeFocused()
+  await choice(page, 'dyspNow', 'Unknown').click()
+  await expect(page.locator('.strip')).toHaveCount(0)
+  await tab(page, 'Review').click()
+  await expect(page.locator('.log')).toContainText('Seen this session')
+  await expect(page.locator('.safety .chips')).toContainText('#1 · Current breathlessness')
+  await width(page)
+})
+
+test('Arabic swelling distribution, timing, breathing overlap and offline private clear', async ({
+  page,
+  context,
+}) => {
+  const requests: string[] = [],
+    logs: string[] = []
+  context.on('request', (r) => requests.push(r.url()))
+  page.on('console', (m) => logs.push(m.text()))
+  page.on('pageerror', (e) => logs.push(e.message))
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Languages' }).click()
+  const settings = page.locator('dialog .langrow')
+  await settings.nth(1).getByText('English').click()
+  await settings.nth(2).getByText('العربية').click()
+  await settings.nth(0).getByText('العربية').click()
+  await page.keyboard.press('Escape')
+  await page.locator('#complaint').fill('تورم الساقين')
+  await page.locator('[data-path=oedema]').click()
+  await expect(page.locator('#q-oedemaBreath .prompt')).toHaveAttribute('lang', 'en')
+  await page.evaluate(() => document.fonts.ready)
+  expect(requests.every((r) => r.startsWith('http://127.0.0.1:4173/'))).toBe(true)
+  requests.length = 0
+  const marker = 'Fictional-Oedema-03'
+  await choice(page, 'oedemaBreath', 'نعم').click()
+  await page.locator('#q-oedemaBreathPattern input').fill(marker)
+  await expect(page.locator('.strip')).toContainText('ضيق النفس مع التورّم')
+  await section(page, 'توزّع التورّم')
+  await choice(page, 'legSide', 'اليسرى فقط').click()
+  await choice(page, 'legTender', 'نعم').click()
+  await page.locator('#q-legExtent input').fill('إلى الركبة')
+  await width(page)
+  await section(page, 'تغيّر التورّم مع الوقت')
+  await choice(page, 'oedemaCourse', 'متقلّب').click()
+  await choice(page, 'oedemaIntervals', 'نعم').click()
+  await page.locator('#q-oedemaFrequency input').fill('مرتين في الأسبوع')
+  await tab(page, 'العرض').click()
+  const report = page.locator('.narrative')
+  await expect(report).toHaveAttribute('dir', 'rtl')
+  await expect(report).toContainText(marker)
+  await expect(report).toContainText('مرتين في الأسبوع')
+  await report.getByText(/إلى الركبة/).click()
+  await report.locator('.evidence button').click()
+  await choice(page, 'legSide', 'الجهتان').click()
+  await expect(page.locator('#q-legTender')).toHaveCount(0)
+  await expect(page.locator('#q-legExtent input')).toHaveValue('')
+  await choice(page, 'legDifference', 'أشد في الجهة اليمنى').click()
+  await section(page, 'التقييم الأولي')
+  await choice(page, 'oedemaBreath', 'لا').click()
+  await expect(page.locator('.strip')).toHaveCount(0)
+  await page.getByRole('button', { name: 'إضافة شكوى' }).click()
+  await page.locator('#complaint').fill('يضيق نفسي إذا انسدحت')
+  await page.locator('[data-path=orthopnoea]').click()
+  await section(page, 'تاريخ التنفس')
+  await choice(page, 'wake', 'نعم').click()
+  await section(page, 'الوضعية والنوم')
+  await choice(page, 'wakeGasping', 'نعم').click()
+  await expect(page.locator('.strip')).toContainText('اللهاث')
+  await tab(page, 'العرض').click()
+  await expect(report).toContainText('أشد في الجهة اليمنى')
+  await expect(report).toContainText('لهاث عند الاستيقاظ')
+  await expect(report).not.toContainText('إلى الركبة')
+  await expect(report).not.toContainText(marker)
+  await expect(report).not.toContainText('قصور القلب')
+  await width(page)
+  expect(page.url()).not.toContain(marker)
+  expect(await page.title()).not.toContain(marker)
+  expect(await stores(page)).toEqual([0, 0, 0, 0, 0, ''])
+  await context.setOffline(true)
+  await page.getByRole('button', { name: 'مسح الجلسة' }).click()
+  await expect(page.locator('body')).not.toContainText(marker)
+  await expect(page.locator('.episodebar,.strip,.log,.narrative')).toHaveCount(0)
+  expect(await stores(page)).toEqual([0, 0, 0, 0, 0, ''])
   expect(await context.cookies()).toEqual([])
   expect(requests).toEqual([])
   expect(logs).toEqual([])

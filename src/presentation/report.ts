@@ -7,6 +7,8 @@ import {
   type Status,
   type Complaint,
   type Section,
+  type Symptom,
+  type Label,
   version,
 } from '../domain/model.ts'
 import { catalog } from '../content/catalog.ts'
@@ -33,6 +35,12 @@ function join(list: string[], lang: Lang) {
   if (lang === 'ar') return list.join('، و')
   return list.slice(0, -1).join(', ') + ' and ' + list.at(-1)
 }
+// A selected history may still be denied or uncertain on questioning.
+const concerns: Partial<Record<Symptom, Label>> = {
+  syncope: L('a concern about possible loss of consciousness', 'اشتباه بفقدان الوعي'),
+  orthopnoea: L('a concern about breathing when lying down', 'شكوى تتعلق بالتنفس عند الاستلقاء'),
+  oedema: L('a concern about possible limb swelling', 'اشتباه بتورّم الأطراف'),
+}
 export function present(v: View, c: Complaint | undefined, lang: Lang, scopedOnly = false) {
   const lines: Statement[] = []
   const ar = lang === 'ar'
@@ -44,18 +52,16 @@ export function present(v: View, c: Complaint | undefined, lang: Lang, scopedOnl
       text,
       sources,
       version,
-      templateVersion: '3',
+      templateVersion: '4',
       complaintId: c?.id,
       kind: 'reported',
     })
   }
   if (c) {
     const name =
-      c.symptom === 'syncope'
-        ? L('a concern about possible loss of consciousness', 'اشتباه بفقدان الوعي')[lang]
-        : c.symptom !== 'other'
-          ? catalog[c.symptom].label[lang].toLowerCase()
-          : '«\u2068' + c.wording + '\u2069»'
+      c.symptom === 'other'
+        ? '«\u2068' + c.wording + '\u2069»'
+        : (concerns[c.symptom]?.[lang] ?? catalog[c.symptom].label[lang].toLowerCase())
     add('chief', ar ? 'الشكوى الرئيسية هي ' + name + '.' : 'The patient presents with ' + name + '.', [
       c.id,
     ])
@@ -77,6 +83,9 @@ export function present(v: View, c: Complaint | undefined, lang: Lang, scopedOnl
     'witness',
     'recovery',
     'respiratory',
+    'sleep',
+    'distribution',
+    'course',
     'sputum',
     'infection',
     'associated',

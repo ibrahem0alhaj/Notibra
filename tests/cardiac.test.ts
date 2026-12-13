@@ -4,31 +4,13 @@ import { cardiac } from '../src/content/cardiac'
 import { byKey, questions } from '../src/content/questions'
 import { pathwayAlerts } from '../src/content/sources'
 import { validate } from '../src/content/validate'
-import type { Encounter, Informant, Input, Lang, Symptom, Value } from '../src/domain/model'
+import type { Encounter } from '../src/domain/model'
 import { merge, split } from '../src/engine/episodes'
 import { acknowledge, overview } from '../src/engine/overview'
 import { keys } from '../src/engine/rules'
-import { addComplaint, assess, blank, record, resolve } from '../src/engine/session'
+import { record, resolve } from '../src/engine/session'
 import { presentAll } from '../src/presentation/report'
-
-const answered = (value: Value): Input => ({ status: 'answered', value })
-function history(...paths: Symptom[]) {
-  let e = paths.reduce((e, path) => addComplaint(e, path), blank())
-  const at = (index: number) => e.complaints[index]
-  const all = () => overview(e)
-  const view = (i = 0) => assess(e, at(i))
-  const write = (key: string, input: Input, i = 0, source?: Informant) => {
-    e = record(e, at(i), key, input, source)
-  }
-  const set = (key: string, value: Value, i = 0, source?: Informant) =>
-    write(key, answered(value), i, source)
-  const lines = (lang: Lang = 'en') => presentAll(all(), lang)
-  const text = (lang: Lang = 'en') =>
-    lines(lang)
-      .map((l) => l.text)
-      .join(' ')
-  return { all, view, write, set, lines, text, encounter: () => e }
-}
+import { answered, history } from './history'
 
 test('confirm a complaint without inferring loss, a rhythm diagnosis or a witness', () => {
   for (const term of ['heart racing', 'palpitations', 'قلبي يدق بسرعة', 'خفقان'])

@@ -17,6 +17,84 @@ const nice = {
   accessed,
 }
 export const sources: Record<Exclude<Source, 'practice'>, Citation> = {
+  chronicHF: {
+    publisher: 'MSD Manual Professional',
+    title: 'Chronic Heart Failure',
+    date: '2026-07',
+    part: 'Symptoms and Signs of Chronic Heart Failure',
+    url: 'https://www.msdmanuals.com/professional/cardiovascular-disorders/heart-failure/chronic-heart-failure',
+    accessed: '2026-12-13',
+    setting: 'Adult history, symptom patterns described in chronic heart failure',
+    rationale: L(
+      'Distinguish difficulty soon after lying down from waking later short of breath. Ask when sitting up helps. Neither pattern establishes a cause.',
+      'ميّز ضيق النفس بعد الاستلقاء مباشرة عن الاستيقاظ لاحقًا بسببه. اسأل عن توقيت التحسّن بالجلوس. لا يحدّد أي نمط السبب بمفرده.',
+    ),
+  },
+  sleepSupport: {
+    publisher: 'MSD Manual Consumer',
+    title: 'Heart Failure (HF)',
+    date: '2026-09',
+    part: 'Symptoms of Heart Failure, Lifestyle changes',
+    url: 'https://www.msdmanuals.com/home/heart-and-blood-vessel-disorders/heart-failure/heart-failure-hf',
+    accessed: '2026-12-13',
+    setting: 'Adult sleep position in heart failure, adapted for history only',
+    rationale: L(
+      'Clarify the support used for breathing during sleep and how this has changed. There is no diagnostic pillow threshold here.',
+      'استوضح ما يُستخدم لرفع الرأس لتسهيل التنفس أثناء النوم وكيف تغيّر ذلك. لا توجد هنا عتبة تشخيصية لعدد الوسائد.',
+    ),
+  },
+  heartNhs: {
+    publisher: 'NHS',
+    title: 'Heart failure',
+    date: '2026-06-26',
+    part: 'Symptoms of heart failure, When and where to get medical help, Causes, Things you can do yourself',
+    url: 'https://www.nhs.uk/conditions/heart-failure/',
+    accessed: '2026-12-13',
+    setting: 'UK public guidance, adult symptom history',
+    rationale: L(
+      'Clarify breathing when lying down, sudden weight gain and pink frothy sputum promptly. These symptoms can have serious causes.',
+      'استوضح مبكرًا ضيق النفس عند الاستلقاء وزيادة الوزن المفاجئة والبلغم الوردي الرغوي لاحتمال وجود أسباب خطيرة.',
+    ),
+  },
+  oedema: {
+    publisher: 'MSD Manual Professional',
+    title: 'Edema',
+    date: '2026-10',
+    part: 'Opening description, Some Causes of Edema, Evaluation – History, Red flags and Interpretation of findings',
+    url: 'https://www.msdmanuals.com/professional/cardiovascular-disorders/symptoms-of-cardiovascular-disorders/edema',
+    accessed: '2026-12-13',
+    setting: 'Clinical evaluation of local and generalised swelling, adult history',
+    rationale: L(
+      'Clarify distribution, time course, pain and associated symptoms. Heart, kidney or liver history can help distinguish systemic from local causes.',
+      'استوضح التوزّع والتوقيت والألم والأعراض المصاحبة. قد يساعد تاريخ أمراض القلب أو الكلى أو الكبد في التمييز بين الأسباب العامة والموضعية.',
+    ),
+  },
+  oedemaNhs: {
+    publisher: 'NHS',
+    title: 'Swollen ankles, feet and legs (oedema)',
+    date: '2026-02-26',
+    part: 'Common causes, Symptoms, Urgent advice, Immediate action required, Things that may ease swelling',
+    url: 'https://www.nhs.uk/conditions/oedema/',
+    accessed: '2026-12-13',
+    setting: 'UK public guidance on lower limb swelling, adult subset',
+    rationale: L(
+      'Ask about changes in the swollen area and other symptoms. Chest symptoms or breathlessness with leg swelling can signal an emergency.',
+      'اسأل عن تغيّرات المنطقة المتورّمة والأعراض المصاحبة. قد تشير أعراض الصدر أو ضيق النفس مع تورّم الساق إلى حالة طارئة.',
+    ),
+  },
+  peripheral: {
+    publisher: 'American Academy of Family Physicians',
+    title: 'Peripheral Edema: Evaluation and Management in Primary Care',
+    date: '2022-11',
+    part: 'American Family Physician 106(5), 557–564. History and Physical Examination, Diagnosis – Acute/Subacute Unilateral Edema',
+    url: 'https://www.aafp.org/pubs/afp/issues/2022/1100/peripheral-edema.html',
+    accessed: '2026-12-13',
+    setting: 'Adult primary care, predominantly lower limb swelling',
+    rationale: L(
+      'Compare sides and timing. Ask about standing, prior procedures, clot risk and medicines. Acute one-sided leg swelling needs prompt assessment.',
+      'قارن الجهتين واستوضح التوقيت والوقوف والإجراءات السابقة وعوامل خطر الجلطات والأدوية. يحتاج تورّم الساق الحاد في جهة واحدة إلى تقييم عاجل.',
+    ),
+  },
   palpitations: {
     publisher: 'MSD Manual Professional',
     title: 'Palpitations',
@@ -140,7 +218,7 @@ export const sources: Record<Exclude<Source, 'practice'>, Citation> = {
     date: '2025-11',
     part: 'Evaluation of Dyspnea – History, Red flags',
     url: 'https://www.msdmanuals.com/professional/pulmonary-disorders/symptoms-of-pulmonary-disorders/dyspnea',
-    accessed,
+    accessed: '2026-12-13',
     setting: 'Clinical evaluation of breathlessness',
     rationale: L(
       'Compare usual activity with current limitations and ask about rest, position and associated symptoms.',
@@ -153,7 +231,7 @@ export const sources: Record<Exclude<Source, 'practice'>, Citation> = {
     date: '2024-01-30',
     part: 'Immediate action required (adult), Urgent advice',
     url: 'https://www.nhs.uk/symptoms/shortness-of-breath/',
-    accessed,
+    accessed: '2026-12-13',
     setting: 'UK public symptom guidance for adults',
     rationale: L(
       'Severe difficulty speaking due to breathlessness or sudden confusion needs immediate attention.',
@@ -379,7 +457,7 @@ export const respiratoryAlerts = [
   alert(
     'respBlood',
     is('blood'),
-    'cough',
+    ['cough', 'breathing', 'oedema'],
     'Coughing up blood warrants prompt assessment.',
     'نفث الدم يحتاج إلى تقييم عاجل.',
   ),
@@ -575,14 +653,116 @@ const syncopeAlerts = [
     'تكرار فقدان الوعي خلال وقت قصير يستدعي تقييمًا عاجلًا للأسباب الخطيرة.',
   ),
 ]
+export const oneLeg: Predicate = { op: 'any', terms: [is('legSide', 'left'), is('legSide', 'right')] }
+const breathingAlerts = [
+  alert(
+    'flatChange',
+    { op: 'all', terms: [is('flat'), is('flatWorse')] },
+    ['heartNhs', 'chronicHF'],
+    'New or worsening breathlessness lying flat can accompany a serious change in heart function.',
+    'ضيق النفس الجديد أو المتفاقم عند الاستلقاء قد يعكس تغيّرًا خطيرًا في وظيفة القلب.',
+  ),
+  alert(
+    'pinkFroth',
+    is('pinkFroth'),
+    'heartNhs',
+    'Pink frothy sputum may accompany a serious heart problem. Clarify current breathing urgently.',
+    'قد يصاحب البلغم الوردي الرغوي مشكلة قلبية خطيرة. استوضح حالة التنفس الحالية فورًا.',
+  ),
+  alert(
+    'colourChange',
+    is('colourChange'),
+    'breathing',
+    'A marked change in lip or skin colour with breathing difficulty may signal an emergency.',
+    'قد يدل تغيّر لون الشفتين أو الجلد بوضوح مع صعوبة التنفس على حالة طارئة.',
+  ),
+  alert(
+    'breathSingleLeg',
+    { op: 'all', terms: [is('swelling'), is('singleLeg')] },
+    ['breathing', 'dyspnoea'],
+    'One-sided leg swelling in a breathing history raises concern for a clot. Clarify timing urgently.',
+    'يثير تورّم ساق واحدة في قصة ضيق النفس احتمال وجود جلطة. استوضح التوقيت فورًا.',
+  ),
+]
+const gaspingAlert = alert(
+  'wakeGasping',
+  { op: 'all', terms: [is('wake'), is('wakeGasping')] },
+  ['sleepSupport', 'breathing'],
+  'Gasping on waking may reflect severe breathing difficulty. Clarify immediately whether it is still happening.',
+  'قد يدل اللهاث عند الاستيقاظ على صعوبة شديدة في التنفس. استوضح فورًا إن كان مستمرًا الآن.',
+)
+const gainAlert = alert(
+  'suddenGain',
+  is('suddenGain'),
+  'heartNhs',
+  'Sudden weight gain can reflect fluid retention. Clarify the interval and breathing symptoms promptly.',
+  'قد تعكس زيادة الوزن المفاجئة احتباس السوائل. استوضح المدة وأعراض التنفس عاجلًا.',
+)
+const oedemaAlerts = [
+  alert(
+    'oedemaCardiopulmonary',
+    { op: 'any', terms: [is('oedemaBreath'), is('oedemaChest')] },
+    ['oedemaNhs', 'oedema'],
+    'Breathlessness or chest symptoms with swelling may signal a heart or lung emergency.',
+    'قد يدل ضيق النفس أو أعراض الصدر المصاحبة للتورّم على حالة قلبية أو رئوية طارئة.',
+  ),
+  alert(
+    'oedemaAcute',
+    { op: 'any', terms: [is('oedemaSudden'), is('oedemaPain'), is('oedemaSevere')] },
+    ['oedema', 'oedemaNhs'],
+    'Sudden, painful or severe swelling needs urgent assessment for serious causes, including obstruction or infection.',
+    'يحتاج التورّم المفاجئ أو المؤلم أو الشديد إلى تقييم عاجل لاحتمال وجود أسباب خطيرة منها الانسداد أو العدوى.',
+  ),
+  alert(
+    'oedemaInflammation',
+    { op: 'any', terms: [is('oedemaHot'), is('oedemaFever')] },
+    ['oedemaNhs', 'oedema'],
+    'Heat, redness or fever with swelling may indicate infection. Clarify spread and timing promptly.',
+    'قد تشير السخونة أو الاحمرار أو الحمى مع التورّم إلى عدوى. استوضح الانتشار والتوقيت عاجلًا.',
+  ),
+  alert(
+    'oedemaUnilateral',
+    { op: 'all', terms: [oneLeg, { op: 'any', terms: [is('legTender'), is('legUnexplained')] }] },
+    ['oedema', 'oedemaNhs', 'peripheral'],
+    'Tender or unexplained one-sided leg swelling needs urgent review for possible venous obstruction.',
+    'يستدعي تورّم ساق واحدة مع إيلام أو دون سبب واضح مراجعة عاجلة لاحتمال انسداد وريدي.',
+  ),
+  alert(
+    'oedemaSpread',
+    is('extraSwelling'),
+    ['oedemaNhs', 'oedema'],
+    'Swelling beyond the limbs may have a systemic cause. Clarify the sites and breathing symptoms urgently.',
+    'قد يكون للتورّم خارج الأطراف سبب عام. استوضح المواضع وأعراض التنفس عاجلًا.',
+  ),
+  alert(
+    'oedemaHistory',
+    { op: 'all', terms: [is('oedemaNow'), is('heartFailure')] },
+    'oedema',
+    'Current swelling with a history of heart failure needs prompt review for a change in cardiac status.',
+    'التورّم الحالي مع تاريخ قصور القلب يستدعي مراجعة عاجلة لاحتمال تغيّر حالة القلب.',
+  ),
+]
+const currentSwellingBreath = alert(
+  'currentSwellingBreath',
+  { op: 'all', terms: [is('oedemaNow'), is('dyspNow')] },
+  ['oedema', 'oedemaNhs'],
+  'Swelling and breathlessness are both reported now. Clarify the timing urgently as serious heart or lung problems are possible.',
+  'ورد وجود التورّم وضيق النفس حاليًا. استوضح التوقيت فورًا لاحتمال وجود مشكلة قلبية أو رئوية خطيرة.',
+)
+export const concurrentAlerts = [concurrent, currentSwellingBreath]
+const breathlessness = [
+  ...respiratoryAlerts.filter((r) => ['speech', 'dyspRest', 'dyspPain', 'respBlood'].includes(r.id)),
+  ...breathingAlerts,
+  gainAlert,
+]
 // Each alert is indexed only for the pathways with applicable trigger questions.
 export const pathwayAlerts = {
   chest: chestAlerts,
   palpitations: [...palpitationAlerts, ...eventAlerts],
   syncope: [...syncopeAlerts, ...eventAlerts],
-  dyspnoea: respiratoryAlerts.filter((r) =>
-    ['speech', 'dyspRest', 'dyspPain', 'respBlood'].includes(r.id),
-  ),
+  dyspnoea: breathlessness,
+  orthopnoea: [...breathlessness, gaspingAlert],
+  oedema: [...oedemaAlerts, gainAlert, ...respiratoryAlerts.filter((r) => r.id === 'respBlood')],
   cough: respiratoryAlerts.filter((r) => ['coughBreath', 'respBlood'].includes(r.id)),
   fever: respiratoryAlerts.filter((r) => r.id.startsWith('fever')),
   abdomen: abdominalAlerts,
@@ -597,12 +777,29 @@ export const alerts = [
   ...palpitationAlerts,
   ...syncopeAlerts,
   ...eventAlerts,
-  concurrent,
+  ...breathingAlerts,
+  gainAlert,
+  ...oedemaAlerts,
+  gaspingAlert,
+  ...concurrentAlerts,
 ]
 
 // Keep the explanation aligned to the current episode when reusing a prompt.
 export function referenceFor(q: Question, symptom?: Symptom): Source {
-  if (!symptom || !q.also?.includes(symptom) || q.ref === 'practice') return q.ref
+  if (!symptom) return q.ref
+  if (q.key === 'activeCancer' && ['dyspnoea', 'orthopnoea'].includes(symptom)) return 'dyspnoea'
+  if (q.key === 'kidneyDisease' && symptom === 'orthopnoea') return 'heartNhs'
+  if (q.key === 'heartFailure') {
+    if (symptom === 'syncope') return 'blackouts'
+    if (symptom === 'palpitations') return 'palpitations'
+    return symptom === 'oedema' ? 'oedema' : 'dyspnoea'
+  }
+  if (!q.also?.includes(symptom)) return q.ref
+  if (q.key === 'blood' && ['orthopnoea', 'dyspnoea'].includes(symptom)) return 'breathing'
+  if (symptom === 'oedema' && ['blood', 'duration'].includes(q.key)) return 'oedema'
+  if (symptom === 'orthopnoea' && ['duration', 'cough', 'productive', 'swelling'].includes(q.key))
+    return 'dyspnoea'
+  if (q.ref === 'practice' || q.symptom === 'orthopnoea') return q.ref
   if (
     symptom === 'palpitations' &&
     q.section === 'urgent' &&

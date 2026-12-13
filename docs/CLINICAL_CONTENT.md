@@ -1,25 +1,64 @@
-# Content register · 0.3.0
+# Content register · 0.3.1
 
-**Fictional adult practice only. All content and translations remain unreviewed clinical drafts.** The checked-in bank has 232 distinct bilingual question IDs, 69 conditional prompts and 38 warning rules. Every question has an English and Arabic prompt, label and report mapping. The release has eight dedicated pathways and one generic fallback. No differential bank, validated score or completed specialty. The command `npm run validate:content` prints per-pathway question IDs and references, sections, gate IDs, warning predicates, sources and review state. Counts below overlap where a definition is reused by different complaints.
+**Fictional adult practice only. All content and translations remain unreviewed clinical drafts.** The checked-in bank has 287 distinct bilingual question IDs, 96 conditional prompts and 51 warning rules. Every question has an English and Arabic prompt, label and report mapping. The release has ten dedicated pathways and one generic fallback. No differential bank, validated score or completed specialty. The command `npm run validate:content` prints per-pathway question IDs and references, sections, gate IDs, warning predicates, sources and review state. Counts below overlap where a definition is reused by different complaints.
 
 | Pathway | Episode questions | Conditional | Draft warnings | Focus |
 |---|---:|---:|---:|---|
 | Chest pain | 43 | 13 | 8 | M01 interview plus overall duration. Five risk questions are now shared. |
 | Palpitations | 42 | 23 | 9 | Current symptoms, rhythm, exposures, recurrence, accompanying symptoms and possible blackout |
 | Syncope / blackout | 34 | 23 | 9 | Circumstances, exertion, posture, prodrome, prior events, witness and recovery |
-| Dyspnoea | 20 | 4 | 4 | Current and resting symptoms, activity limits, orthopnoea, pillows, nocturnal symptoms and associated features |
+| Dyspnoea | 33 | 14 | 9 | Current and resting symptoms, activity limits, positional and waking patterns, associated features |
+| Orthopnoea | 39 | 19 | 10 | Position, support, nocturnal timing, recovery, impact on sleep and breathing overlap |
+| Peripheral oedema | 35 | 13 | 8 | Leg and arm distribution, symmetry, other sites, course, risk and concurrent symptoms |
 | Cough | 17 | 5 | 2 | Dry, productive and mixed patterns, sputum details, triggers, choking, medication and associated features |
 | Fever | 17 | 4 | 3 | Measurement history, rigors, exposures, immune suppression and associated symptoms |
 | Abdominal pain | 25 | 3 | 3 | Distribution, upper and lower follow-ups, character, transit, bleeding and optional private pregnancy question |
 | Headache | 25 | 2 | 5 | Time to peak, changed pattern, neurologic, visual, systemic and sensory features |
 | Unclassified | 4 | 0 | 0 | Original wording, onset, duration, course and other symptoms |
-| Shared encounter | 55 | 13 | 0 standalone | Context, risk, medical, surgical, medicines, allergies, family, social and patient perspective |
+| Shared encounter | 59 | 13 | 0 standalone | Context, risk, medical, surgical, medicines, allergies, family, social and patient perspective |
 
-The haemoptysis rule is reused in dyspnoea and cough. One additional rule spans chest pain and dyspnoea. The original 46 shared definitions remain available. Nine more are pathway-specific, including seven common to both new pathways. Each uses eight of those nine. The new pathways overlap on 23 episode definitions and five warning rules. Reuse does not imply identical symptoms, times or sources. Programme-wide counts exclude translations and duplicate uses. See tests/engine.test.ts for all gates and original warnings, tests/encounter.test.ts for source/episode operations, tests/pathways.test.ts for new warning and narrative fixtures, and tests/workspace.spec.ts for production workflows.
+The alert column counts episode rules. The same definition can apply in several interviews. Two further rules pair current breathlessness with current chest pain or swelling across episodes. Programme totals count each ID once across all languages, pathways and repeated uses.
 
-## M03-01 · adult palpitations and possible blackout
+## M03-01b · breathlessness when lying down and peripheral swelling
 
-On 2026-12-13 (Riyadh) the five documents below returned HTTP 200 in Cloud. The listed passages were inspected and paraphrased. This brings the bank to 20 citation records across 19 documents. All 62 new definitions have a source for their subject. Prompt wording, branching, priority, combinations, translation and escalation text are local educational adaptations. The same 36 earlier definitions still use `practice`.
+On 2026-12-13 (Riyadh) the eight URLs below returned HTTP 200 in Cloud, including the redirected AFP article. The listed passages were inspected. Six new records bring the total to 26 citations across 25 documents. Two earlier references were rechecked. Authoring, routing, priority, bilingual wording, input limits and escalation are local educational adaptations. All 55 new question definitions and 13 new warnings have references. The 36 earlier definitions tagged `practice` remain, including the generic duration prompt. Its use in these two interviews is linked to the corresponding MSD history section.
+
+| Checked source and date | Passage and scope |
+|---|---|
+| [MSD Manual Professional, Chronic Heart Failure](https://www.msdmanuals.com/professional/cardiovascular-disorders/heart-failure/chronic-heart-failure), updated July 2026 | Symptoms and Signs. Distinguish symptoms soon after lying down from waking breathless later. Elicit time to relief separately, cough, sleep apnoea and activity limits. These patterns alone do not establish heart failure or paroxysmal nocturnal dyspnoea. |
+| [MSD Manual Consumer, Heart Failure](https://www.msdmanuals.com/home/heart-and-blood-vessel-disorders/heart-failure/heart-failure-hf), updated September 2026 | Symptoms of Heart Failure and Lifestyle changes. Gasping on waking and use of head support. Ask about actual sleep position and previous and current pillow use. Zero is valid. The 0–30 input range is a software limit. No threshold or advice. |
+| [NHS Heart failure](https://www.nhs.uk/conditions/heart-failure/), reviewed 2026-06-26 | Symptoms, When and where to get medical help, Causes and Things you can do yourself. Positional symptoms, pink frothy sputum, abrupt weight gain and kidney history. No inferred fluid gain or diagnosis. |
+| [MSD Manual Professional, Edema](https://www.msdmanuals.com/professional/cardiovascular-disorders/symptoms-of-cardiovascular-disorders/edema), updated October 2026 | Opening description, Some Causes of Edema, Evaluation including History, Red flags and Interpretation. Distribution, course, morning and evening differences, discomfort, injury, heart, kidney and liver history, breathing symptoms, fever and haemoptysis. Tenderness and skin changes are reported observations only. |
+| [NHS Swollen ankles, feet and legs](https://www.nhs.uk/conditions/oedema/), reviewed 2026-02-26 | Common causes, Symptoms, Urgent advice, Immediate action required and Things that may ease swelling. Lower limb guidance. Ask about prior elevation without advising it. Applying general symptom prompts to other sites is an extrapolation. |
+| [Patel, Skok and DeMarco, American Family Physician 106(5), 557–564](https://www.aafp.org/pubs/afp/issues/2022/1100/peripheral-edema.html), November 2022 | History and Physical Examination and Diagnosis, Acute/Subacute Unilateral Edema. Laterality, duration, prolonged standing, medication exposure, active cancer, surgery, radiotherapy and venous risk. No automatic acute/chronic category or Wells score. |
+| [MSD Manual Professional, Dyspnea](https://www.msdmanuals.com/professional/pulmonary-disorders/symptoms-of-pulmonary-disorders/dyspnea), November 2025 | Evaluation, History and Red flags. Rechecked activity, posture, relieving factors, cardiopulmonary history, clot risk, chest pain and symptoms at rest. |
+| [NHS Shortness of breath](https://www.nhs.uk/symptoms/shortness-of-breath/), reviewed 2024-01-30 | Adult Immediate action required and Urgent advice. Rechecked gasping, speech limitation, changes in colour, unilateral leg symptoms and haemoptysis. |
+
+The AHA warning-signs page and two Cleveland Clinic requests returned 403. An initial NHS symptoms URL returned 404. Only the working NHS conditions page above was used for swelling. No inaccessible page is counted. No Saudi protocol comparison or independent clinical, translation, human-factors, institutional or privacy approval.
+
+### Draft warning map for this batch
+
+| Rule | Required active reports and limits | Citation IDs |
+|---|---|---|
+| flatChange | Worse breathing lying flat **and** new or worsening positional difficulty. A narrower trigger than NHS advice. Pillow count alone never triggers. | heartNhs, chronicHF |
+| wakeGasping | Waking breathless **and** gasping on waking in the orthopnoea interview. Clarify current severity immediately. Past gasping does not establish ongoing distress. | sleepSupport, breathing |
+| pinkFroth, colourChange | Separate direct reports of pink frothy sputum or a current marked lip/skin colour change | heartNhs, breathing respectively |
+| breathSingleLeg | Leg swelling and explicit confirmation that only one leg is affected in the same breathing episode | breathing, dyspnoea |
+| suddenGain | Explicit sudden weight gain. No quantity inferred from text | heartNhs |
+| oedemaCardiopulmonary | Breathlessness or chest symptoms reported with swelling | oedemaNhs, oedema |
+| oedemaAcute | Sudden onset, pain or severe swelling. The prompt does not require a laterality answer | oedema, oedemaNhs |
+| oedemaInflammation, oedemaSpread | Heat/redness or fever. Separate rule for swelling beyond the limbs | oedemaNhs, oedema |
+| oedemaUnilateral | Left or right alone plus reported tenderness or unexplained swelling. Bilateral asymmetry is kept distinct | oedema, oedemaNhs, peripheral |
+| oedemaHistory | Current swelling with shared reported heart failure, a subset of cardiac history | oedema |
+| currentSwellingBreath | Separate positive current swelling and current breathlessness records. Clarify timing. No automatic association in the narrative | oedema, oedemaNhs |
+
+The speech, resting breathlessness, chest discomfort and haemoptysis alerts also run in orthopnoea. Haemoptysis extends to oedema. Current chest pain can pair with explicitly current breathlessness from either breathing pathway. See the M02 sources below. A source dispute keeps an unresolved safety item visible. An explicit conflict between speech limitation and denied current breathlessness, or pink frothy sputum and denied cough or sputum, withholds the conflicting statements while preserving the direct warning.
+
+This is a subset of the guidance. The common supervisor banner does not encode different referral times or UK contact instructions. Upper limb assessment is limited. No examination, pitting grade, complete clot, airway, renal, pregnancy or sleep-disorder assessment, functional class or probability estimate. See `tests/fluidHistory.test.ts` for branch, safety, coverage, source and narrative fixtures, `tests/engine.test.ts` for the full gate sweep and `tests/workspace.spec.ts` for production flows.
+
+## M03-01a · adult palpitations and possible blackout
+
+On 2026-12-13 (Riyadh) the five documents below returned HTTP 200 in Cloud. The listed passages were inspected and paraphrased. This brought the bank to 20 citation records across 19 documents. All 62 new definitions have a source for their subject. Prompt wording, branching, priority, combinations, translation and escalation text are local educational adaptations. The same 36 earlier definitions still use `practice`.
 
 | Source and checked passages | Use and limits |
 |---|---|
@@ -94,6 +133,6 @@ Each row is an unvalidated local educational rule. Source inspection does not ve
 
 ## Authoring
 
-Use src/content/respiratory.ts and src/content/cardiac.ts as examples. Set relevantTo on a shared prompt to limit eligibility to encounters containing one of those symptoms. Use witness only for gated, direct collateral questions in the witness section. Register a symptom in the domain model and bilingual catalog. Use group from builder.ts, register the bank in questions.ts and route each applicable warning in sources.ts. Keep shared semantic keys only for identical questions. The also list shares definitions across pathways while preserving separate answers. Check new sections in workspace and report. Reuse the shared profile only if source, subject and time match. Add sections in dependency order, and include them in the presentation order. Add citation metadata only after reading the source. Declare bilingual labels, patient prompts, coded fields and report object phrases or one value slot. For example `rest` uses `is('exertion')` and `restTime` uses `is('rest')` with minute bounds. Their combined sentence preserves each supporting ID. Add typed predicates and a separate warning with references, trigger evidence and draft rationale if warranted. No scripts or raw HTML in data.
+See src/content/respiratory.ts, src/content/cardiac.ts and src/content/fluidHistory.ts. Register paired current findings in concurrentAlerts and test both episodes, including reversals. Set relevantTo on a shared prompt to limit eligibility to encounters containing one of those symptoms. Use witness only for gated, direct collateral questions in the witness section. Register a symptom in the domain model and bilingual catalog. Use group from builder.ts, register the bank in questions.ts and route each applicable warning in sources.ts. Keep shared semantic keys only for identical questions. The also list shares definitions across pathways while preserving separate answers. Check new sections in workspace and report. Reuse the shared profile only if source, subject and time match. Add sections in dependency order, and include them in the presentation order. Add citation metadata only after reading the source. Declare bilingual labels, patient prompts, coded fields and report object phrases or one value slot. For example `rest` uses `is('exertion')` and `restTime` uses `is('rest')` with minute bounds. Their combined sentence preserves each supporting ID. Add typed predicates and a separate warning with references, trigger evidence and draft rationale if warranted. No scripts or raw HTML in data.
 
 Increment the content version when assumptions change. Test reachable positive and negative branches, unknowns, stale context, report evidence and both languages. Run validation, engine and browser regression. Review content with a qualified specialty clinician and bilingual reviewer, record date, reviewer, limitations and approval scope only when supplied. The current schema only allows drafts. No import or migration path exists yet. Do not silently reinterpret historic facts.

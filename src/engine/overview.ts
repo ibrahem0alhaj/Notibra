@@ -1,5 +1,5 @@
 import type { Encounter, Complaint, Question, Rule, Answer } from '../domain/model.ts'
-import { concurrent } from '../content/sources.ts'
+import { concurrentAlerts } from '../content/sources.ts'
 import { evaluate, keys } from './rules.ts'
 import { assess, address, priority, type View } from './session.ts'
 
@@ -44,23 +44,25 @@ export function overview(e: Encounter) {
       )
   }
   // Require positive, current evidence from both pathways, never just two complaint labels.
-  const crossKeys = keys(concurrent.when)
-  const eligible = crossKeys.map((key) =>
-    items.filter(
-      ({ q, c, view }) =>
-        c && q.key === key && !view.conflicts.has(key) && view.read(key)?.status === 'answered',
-    ),
-  )
-  for (const first of eligible[0])
-    for (const second of eligible[1]) {
-      const pair = [first, second]
-      const read = (key: string) => pair.find((x) => x.q.key === key)?.view.read(key)
-      if (evaluate(concurrent.when, read) === true)
-        warn(
-          concurrent,
-          pair.map(({ c, q }) => ({ c: c!, q, answer: read(q.key)! })),
-        )
-    }
+  for (const rule of concurrentAlerts) {
+    const [left, right] = keys(rule.when).map((key) =>
+      items.filter(
+        ({ q, c, view }) =>
+          c && q.key === key && !view.conflicts.has(key) && view.read(key)?.status === 'answered',
+      ),
+    )
+    for (const first of left)
+      for (const second of right) {
+        if (first.c === second.c) continue
+        const pair = [first, second]
+        const read = (key: string) => pair.find((x) => x.q.key === key)?.view.read(key)
+        if (evaluate(rule.when, read) === true)
+          warn(
+            rule,
+            pair.map(({ c, q }) => ({ c: c!, q, answer: read(q.key)! })),
+          )
+      }
+  }
   const conflicts = items.filter(({ q, view }) => view.conflicts.has(q.key))
   const gaps = items
     .filter(({ q, view }) => view.gaps.includes(q))

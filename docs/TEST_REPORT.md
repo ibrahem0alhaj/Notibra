@@ -1,3 +1,26 @@
+# M03-01b verification · 2026-12-13
+
+The private checkout was clean but behind on `work` at f23e372. Remote HEAD and fetched main matched 27ccd3c. Confirmed [merged M03-01a PR #3](https://github.com/ibrahem0alhaj/Notibra/pull/3), identical tree to 956e80b, successful [PR checks](https://github.com/ibrahem0alhaj/Notibra/actions/runs/49040652903) and [main push checks](https://github.com/ibrahem0alhaj/Notibra/actions/runs/49040886537). The following results apply to `codex/m03-orthopnoea-oedema` in Cloud. Verify the PR head workflow separately on GitHub.
+
+| Gate | Observed result |
+|---|---|
+| Environment | Node 24.22.3, npm 11.19.1, Git 2.56.1, Chromium 156.0.8078.79 |
+| `npm ci --prefer-offline` | Clean install of 168 packages. Only the project version changed in the lockfile |
+| `npm run check` | Strict typecheck, zero-warning lint, content validation, 37/37 Vitest tests across five files and production build passed |
+| `npm run validate:content` | 287 distinct bilingual definitions, 96 conditional prompts and 51 draft warnings. M03-01b adds 55 definitions, 27 conditions and 13 warnings |
+| `npm run test:e2e` | 20/20 passed on a temporary loopback production preview at port 4173, desktop and Pixel 7 emulation at 360 × 800, one worker and zero retries. One desktop navigation-to-load sample was 436 ms |
+| `npm audit --audit-level=high` | Zero known vulnerabilities reported at check time |
+
+The new Vitest fixtures exercise both independent breathing branches, missing and declined inputs, zero and invalid pillow counts, changes between affected sides, asymmetry, fluctuation, stale evidence and source conflicts. They check bilingual inclusions, exclusions, completeness, shared history, each routed alert alternative, concurrent evidence and acknowledgement revisions. The earlier all-branch sweep and M01 through M03-01a cases still run.
+
+During focused browser testing the English test tried to add a complaint while on Presentation and timed out on both widths. Returned to Interview before using Add complaint and reran both successfully. Inspected production Chromium captures in English and Arabic at 1280 × 720 and 360 × 800, including independent prompt language, positional history, swelling side and timing, warning visibility, evidence and report screens. Checked keyboard and enlarged tablet regressions in the full suite. No horizontal page overflow on the measured views.
+
+In the Arabic swelling and orthopnoea flow only loopback assets loaded. After fonts were ready, no requests, console messages or page errors were observed through fictional entry, cross-episode navigation, reversal, report and offline clear. The probe stayed out of the URL and title. Local storage, session storage, IndexedDB, Cache Storage, cookies and service worker registrations were empty before and after clear. The existing reload and new-session checks passed. Captures and temporary source material stayed outside Git.
+
+No physical device, other browser engine, assistive technology, installed offline reload, export, formal security audit or clinical approval was tested. The [source register](CLINICAL_CONTENT.md) describes clinical gaps. Wider §§23 and 34 gates remain open.
+
+---
+
 # M03-01a verification · 2026-12-13
 
 Private main at f23e372 matched clean work HEAD and the merge of [M02 PR #2](https://github.com/ibrahem0alhaj/Notibra/pull/2). Its tree matched b739cea. The [M02 PR run](https://github.com/ibrahem0alhaj/Notibra/actions/runs/48983140617) and [main push run](https://github.com/ibrahem0alhaj/Notibra/actions/runs/48983396714) succeeded. The following results are for the M03-01a branch in Cloud. Check remote CI for its final head separately.

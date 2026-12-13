@@ -1,7 +1,9 @@
-import { L } from '../domain/model.ts'
+import { L, type Symptom } from '../domain/model.ts'
 import { group, number, free, choice } from './builder.ts'
 import { is } from './sources.ts'
 
+// The same question may be asked about a different breathing episode.
+const positional: Symptom[] = ['orthopnoea']
 const dy = group('urgent', 'dyspnoea', 'critical', 'dyspnoea'),
   breath = group('respiratory', 'dyspnoea', 'important', 'dyspnoea'),
   cough = group('urgent', 'cough', 'important', 'cough'),
@@ -15,52 +17,56 @@ export const respiratory = [
     L('Unable to speak from breathlessness', 'تعذّر الكلام بسبب ضيق النفس'),
     L('Is breathing so difficult you cannot get words out?', 'هل النفس صعب لدرجة ما تقدر تتكلم؟'),
     L('breathlessness preventing speech', 'ضيق نفس يمنع الكلام'),
-    { ref: 'breathing' },
+    { ref: 'breathing', also: positional },
   ),
   dy(
     'dyspNow',
     L('Current breathlessness', 'ضيق النفس الحالي'),
     L('Are you short of breath right now?', 'هل نفسك ضيق الآن؟'),
     L('current breathlessness', 'ضيق نفس حاليًا'),
+    { also: positional },
   ),
   dy(
     'dyspRest',
     L('Breathless at rest now', 'ضيق النفس في الراحة الآن'),
     L('Are you short of breath even at rest now?', 'هل يضيق نفسك الآن حتى وأنت مرتاح؟'),
     L('current breathlessness at rest', 'ضيق نفس حالي أثناء الراحة'),
-    { when: is('dyspNow') },
+    { when: is('dyspNow'), also: positional },
   ),
   dy(
     'dyspPain',
     L('Chest discomfort with dyspnoea', 'ألم الصدر مع ضيق النفس'),
     L('Do you get pain or pressure in your chest with this?', 'هل مع ضيق النفس ألم أو ضغط بالصدر؟'),
     L('chest discomfort with breathlessness', 'انزعاج في الصدر مع ضيق النفس'),
+    { also: positional },
   ),
   dy(
     'respOnset',
     L('Onset and progression', 'البداية والتطور'),
     L('When and how did this start and how has it changed?', 'متى وكيف بدأت المشكلة وكيف تغيّرت؟'),
     L('Reported onset and course were {}.', 'بداية الشكوى ومسارها حسب الإفادة {}.'),
-    { field: free, also: ['cough', 'fever'], priority: 'important' },
+    { field: free, also: ['cough', 'fever', ...positional], priority: 'important' },
   ),
   breath(
     'abruptBreath',
     L('Sudden breathlessness', 'ضيق نفس مفاجئ'),
     L('Did the breathlessness come on suddenly?', 'هل بدأ ضيق النفس فجأة؟'),
     L('sudden onset of breathlessness', 'بدء ضيق النفس فجأة'),
+    { also: positional },
   ),
   breath(
     'breathEffort',
     L('Exertional dyspnoea', 'ضيق النفس عند المجهود'),
     L('Does activity bring on breathlessness?', 'هل يضيق نفسك مع المجهود؟'),
     L('exertional breathlessness', 'ضيق نفس عند المجهود'),
+    { also: positional },
   ),
   breath(
     'usualEffort',
     L('Usual exercise tolerance', 'تحمل المجهود المعتاد'),
     L('What activity could you manage before this?', 'وش كان المجهود اللي تقدر تسويه قبل؟'),
     L('Usual exercise tolerance was {}.', 'القدرة المعتادة على المجهود {}.'),
-    { field: free },
+    { field: free, also: positional },
   ),
   breath(
     'limitedEffort',
@@ -70,13 +76,14 @@ export const respiratory = [
       'وش المجهود اللي يخليك توقف عشان تتنفس، مثل المشي أو الدرج؟',
     ),
     L('Breathlessness now limits activity at {}.', 'يحدّ ضيق النفس من النشاط الآن عند {}.'),
-    { field: free, when: is('breathEffort') },
+    { field: free, when: is('breathEffort'), also: positional },
   ),
   breath(
     'flat',
     L('Breathing lying flat', 'التنفس عند الاستلقاء'),
     L('Is breathing harder when you lie flat?', 'هل يزيد ضيق النفس إذا انسدحت على ظهرك؟'),
     L('worse breathing when lying flat', 'زيادة ضيق النفس عند الاستلقاء'),
+    { ref: 'chronicHF', also: positional, priority: 'critical' },
   ),
   breath(
     'pillows',
@@ -86,27 +93,33 @@ export const respiratory = [
       'كم مخدة تحتاج عشان تتنفس وأنت مستلقي؟',
     ),
     L('Pillow count for breathing comfort was {}.', 'عدد الوسائد لتسهيل التنفس {}.'),
-    { field: number(0, 30, 'pillows', 'وسادة'), when: is('flat') },
+    {
+      field: number(0, 30, 'pillows', 'وسادة'),
+      when: is('flat'),
+      ref: 'sleepSupport',
+      also: positional,
+    },
   ),
   breath(
     'wake',
     L('Waking breathless', 'استيقاظ بسبب ضيق النفس'),
     L('Do you wake up from sleep short of breath?', 'تصحى من النوم على ضيق نفس؟'),
     L('waking from sleep breathless', 'استيقاظ من النوم بسبب ضيق النفس'),
+    { ref: 'chronicHF', also: positional },
   ),
   group('associated', 'dyspnoea', 'important', 'dyspnoea')(
     'wheeze',
     L('Wheeze', 'صفير'),
     L('Have you heard a whistling sound when breathing?', 'هل تسمع صفير مع النفس؟'),
     L('wheezing', 'صفير مع التنفس'),
-    { also: ['cough'] },
+    { also: ['cough', ...positional] },
   ),
   breath(
     'breathTriggers',
     L('Triggers and relief', 'المحفزات وما يخفف الأعراض'),
     L('What else brings it on or helps it settle?', 'وش الأشياء الثانية اللي تزيد ضيق النفس أو تخففه؟'),
     L('Reported triggers and relief were {}.', 'المحفزات وما يخفف الأعراض حسب الإفادة {}.'),
-    { field: free },
+    { field: free, also: positional },
   ),
   cough(
     'coughBreath',
