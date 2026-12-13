@@ -235,6 +235,9 @@ export function assess(e: Encounter, c?: Complaint) {
     ['vomitAfterInjury', 'giVomit'],
     ['vomitBlood', 'giVomit'],
     ['severeAbd', 'giPain'],
+    ['suddenBellyPain', 'giPain'],
+    ['noUrineNow', 'lessUrine'],
+    ['constantBellyPain', 'giPain'],
     ['abdNow', 'giPain'],
     ['severeAbd', 'abdNow'],
     ['pinkFroth', 'cough'],
@@ -247,6 +250,21 @@ export function assess(e: Encounter, c?: Complaint) {
       conflicts.add(positive)
       conflicts.add(denied)
     }
+  }
+  // A completely uniform account cannot also alternate between hard and loose.
+  // A zero count this week says nothing about earlier weeks or current ability.
+  const bowelForm = value('bowelForm')
+  if (value('alternating') === true && ['hard', 'formed', 'loose'].includes(String(bowelForm))) {
+    conflicts.add('alternating')
+    conflicts.add('bowelForm')
+  }
+  if (value('bloodyLoose') === true && (bowelForm === 'hard' || bowelForm === 'formed')) {
+    conflicts.add('bloodyLoose')
+    conflicts.add('bowelForm')
+  }
+  if (value('habitCourse') === 'unchanged' && value('calibreChange') === true) {
+    conflicts.add('habitCourse')
+    conflicts.add('calibreChange')
   }
   const count = value('looseCount')
   // A formed-only account conflicts with a positive loose-stool observation.

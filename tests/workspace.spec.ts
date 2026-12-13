@@ -1325,3 +1325,130 @@ for (const lang of ['en', 'ar'] as const) {
     },
   )
 }
+
+for (const lang of ['en', 'ar'] as const) {
+  test(
+    'constipation, bowel habit and distension evidence with offline clear in ' + lang,
+    async ({ page, context }) => {
+      const ar = lang === 'ar',
+        yes = ar ? 'نعم' : 'Yes',
+        no = ar ? 'لا' : 'No'
+      const requests: string[] = [],
+        logs: string[] = []
+      context.on('request', (r) => requests.push(r.url()))
+      page.on('console', (m) => logs.push(m.text()))
+      page.on('pageerror', (e) => logs.push(e.message))
+      await page.goto('/')
+      await page.getByRole('button', { name: 'Languages' }).click()
+      const settings = page.locator('dialog .langrow')
+      if (ar) {
+        await settings.nth(2).getByText('العربية').click()
+        await settings.nth(0).getByText('العربية').click()
+      } else await settings.nth(1).getByText('English').click()
+      await page.keyboard.press('Escape')
+      const choose = async (query: string, path: string) => {
+        await page.locator('#complaint').fill(query)
+        await page.locator('[data-path=' + path + ']').click()
+      }
+      const add = page.getByRole('button', { name: ar ? 'إضافة شكوى' : 'Add complaint' })
+      const initial = ar ? 'التقييم الأولي' : 'Initial assessment'
+      const bowel = ar ? 'تاريخ التبرّز' : 'Bowel history'
+      const present = tab(page, ar ? 'العرض' : 'Presentation')
+      const report = page.locator('.narrative')
+      const strip = page.locator('.strip')
+      const dir = ar ? 'rtl' : 'ltr'
+      const marker = 'Fictional-39'
+      await choose(ar ? 'إمساك' : 'hard stools', 'constipation')
+      await expect(page.locator('html')).toHaveAttribute('dir', dir)
+      await expect(page.locator('#q-noGasNow .prompt')).toHaveAttribute('lang', lang)
+      await page.evaluate(() => document.fonts.ready)
+      expect(requests.every((url) => url.startsWith('http://127.0.0.1:4173/'))).toBe(true)
+      requests.length = 0
+      await choice(page, 'noGasNow', yes).click()
+      await section(page, bowel)
+      await page.locator('#q-stoolsWeek input').fill('0')
+      await page.locator('#q-lastStool input').fill(ar ? 'قبل أسبوع' : 'one week ago')
+      await choice(page, 'strain', yes).click()
+      await page.locator('#q-strainDetail input').fill(marker + ' effort')
+      await expect(strip).toContainText(ar ? 'الطوارئ' : 'emergency')
+      await width(page)
+      await add.click()
+      await choose(ar ? 'تغير في التبرز' : 'bowel changes', 'bowelHabit')
+      await choice(page, 'abdNow', yes).click()
+      await section(page, bowel)
+      await expect(page.locator('#q-strainDetail')).toHaveCount(0)
+      await expect(page.locator('#q-habitCourse .prompt')).toHaveAttribute('lang', lang)
+      await choice(
+        page,
+        'habitCourse',
+        ar ? 'متغيّر على فترات مع عودة للمعتاد' : 'intermittently different with returns to usual',
+      ).click()
+      await page.locator('#q-habitGaps input').fill(marker + ' intervals')
+      await choice(page, 'alternating', yes).click()
+      await page.locator('#q-alternatingDetail input').fill(ar ? 'صلب ثم رخو' : 'hard then loose')
+      await width(page)
+      await present.click()
+      const pair = page
+        .locator('.safety .warning')
+        .filter({ hasText: ar ? 'ورد تعذّر إخراج الغازات' : 'Inability to pass gas and abdominal pain' })
+      await expect(pair.locator('button.link')).toHaveCount(2)
+      await expect(pair).toContainText('#1')
+      await expect(pair).toContainText('#2')
+      await expect(report).toHaveAttribute('dir', dir)
+      await expect(report).toContainText(marker + ' intervals')
+      await pair.locator('button.link').first().click()
+      await expect(page.locator('#q-noGasNow')).toBeFocused()
+      await choice(page, 'noGasNow', no).click()
+      await present.click()
+      await expect(pair).toHaveCount(0)
+      const trace = async (word: string, key: string) => {
+        await report.getByText(marker + ' ' + word, { exact: false }).click()
+        await expect(report.locator('.evidence')).toContainText(key)
+        await report.locator('.evidence button').click()
+        await expect(page.locator('#q-' + key)).toBeFocused()
+      }
+      await trace('intervals', 'habitGaps')
+      await choice(page, 'habitCourse', ar ? 'دون تغيّر عن المعتاد' : 'unchanged from usual').click()
+      await expect(strip).toHaveCount(0)
+      await add.click()
+      await choose(ar ? 'بطني منتفخ' : 'bloating', 'distension')
+      await expect(page.locator('#q-feltBloat .prompt')).toHaveAttribute('lang', lang)
+      await choice(page, 'feltBloat', yes).click()
+      await choice(page, 'visibleNow', no).click()
+      await expect(strip).toHaveCount(0)
+      await choice(page, 'visibleNow', yes).click()
+      await section(page, ar ? 'الإحساس بالانتفاخ والحجم' : 'Bloating and size')
+      await page.locator('#q-sizeCourse input').fill(marker + ' larger')
+      await choice(page, 'mealChange', yes).click()
+      await page.locator('#q-mealDetail input').fill(ar ? 'بعد الغداء' : 'after lunch')
+      await width(page)
+      await present.click()
+      await expect(report).not.toContainText(marker + ' intervals')
+      await expect(report).toContainText(marker + ' effort')
+      await expect(report).not.toContainText(
+        /obstruct|diagnos|dehydrat|examination|انسداد|تشخيص|جفاف|الفحص/i,
+      )
+      await width(page)
+      await trace('larger', 'sizeCourse')
+      await section(page, initial)
+      await choice(page, 'visibleNow', no).click()
+      await expect(strip).toHaveCount(0)
+      await present.click()
+      await expect(report).not.toContainText(marker + ' larger')
+      await expect(report).toContainText(ar ? 'بعد الغداء' : 'after lunch')
+      await expect(report).toContainText(ar ? 'إحساس بالامتلاء' : 'a feeling of abdominal fullness')
+      expect(page.url()).not.toContain(marker)
+      expect(await page.title()).not.toContain(marker)
+      expect(await stores(page)).toEqual([0, 0, 0, 0, 0, ''])
+      expect(await context.cookies()).toEqual([])
+      await context.setOffline(true)
+      await page.getByRole('button', { name: ar ? 'مسح الجلسة' : 'Clear session' }).click()
+      await expect(page.locator('.episodebar,.strip,.log,.narrative')).toHaveCount(0)
+      await expect(page.locator('body')).not.toContainText(marker)
+      expect(await stores(page)).toEqual([0, 0, 0, 0, 0, ''])
+      expect(await context.cookies()).toEqual([])
+      expect(requests).toEqual([])
+      expect(logs).toEqual([])
+    },
+  )
+}

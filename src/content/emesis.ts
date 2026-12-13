@@ -1,5 +1,5 @@
 import { L, type Symptom } from '../domain/model.ts'
-import { bowelPaths, stoolPaths, emesisPaths } from './catalog.ts'
+import { transitPaths, bowelPaths, stoolPaths, emesisPaths } from './catalog.ts'
 import { choice, free, group } from './builder.ts'
 import { is, possible } from './sources.ts'
 
@@ -12,9 +12,9 @@ const exposure = group('exposures', 'emesis', 'important', 'vomiting')
 const also: Symptom[] = ['nausea']
 const both = { also }
 const withBleeding: Symptom[] = [...also, 'haematemesis']
-const withStool: Symptom[] = [...also, ...stoolPaths]
+const withStool: Symptom[] = [...also, ...stoolPaths, ...transitPaths]
 const withBowel: Symptom[] = [...withBleeding, ...bowelPaths]
-const withLoose: Symptom[] = [...also, 'diarrhoea']
+const withLoose: Symptom[] = [...also, 'diarrhoea', ...transitPaths]
 const detail = { also, field: free }
 const vomitingPath: Symptom[] = ['vomiting']
 const withNausea = { also: vomitingPath, when: is('giNausea') }
@@ -580,13 +580,17 @@ export const emesisHistory = [
     L('Past abdominal surgery', 'جراحة سابقة في البطن'),
     L('Have you ever had an operation on your abdomen?', 'سبق أجريت عملية في البطن؟'),
     L('prior abdominal surgery', 'جراحة سابقة في البطن'),
-    { relevantTo: [...emesisPaths, 'abdomen', 'diarrhoea'] },
+    { relevantTo: [...emesisPaths, 'abdomen', 'diarrhoea', ...transitPaths] },
   ),
   group('history', 'emesis')(
     'giOperationDetails',
     L('Abdominal procedures and dates', 'عمليات البطن وتواريخها'),
     L('What operation or operations and roughly when?', 'وش كانت العمليات ومتى تقريبًا؟'),
     L('The abdominal operation history was described as {}.', 'وصف تاريخ عمليات البطن {}.'),
-    { field: free, when: is('giOperation'), relevantTo: [...emesisPaths, 'abdomen', 'diarrhoea'] },
+    {
+      field: free,
+      when: is('giOperation'),
+      relevantTo: [...emesisPaths, 'abdomen', 'diarrhoea', ...transitPaths],
+    },
   ),
 ]

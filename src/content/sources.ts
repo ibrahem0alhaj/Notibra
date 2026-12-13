@@ -17,6 +17,116 @@ const nice = {
   accessed,
 }
 export const sources: Record<Exclude<Source, 'practice'>, Citation> = {
+  gasSymptoms: {
+    publisher: 'National Institute of Diabetes and Digestive and Kidney Diseases',
+    title: 'Symptoms & Causes of Gas in the Digestive Tract',
+    date: '2021-06',
+    accessed: '2026-12-14',
+    url: 'https://www.niddk.nih.gov/health-information/digestive-diseases/gas-digestive-tract/symptoms-causes',
+    part: 'What are the symptoms of gas? including Bloating and distention, and When should I talk with a doctor about my gas symptoms?',
+    setting:
+      'US public information. Sensation and perceived size are distinct reports. Neither measures gas or abdominal girth.',
+    rationale: L(
+      'Ask separately about a feeling of fullness and any visible increase in size. Clarify pain, changes in stool or gas and effects on daily life.',
+      'اسأل بشكل منفصل عن الإحساس بالامتلاء وأي زيادة ظاهرة في حجم البطن. استوضح الألم وتغيّر البراز أو الغازات والأثر على الحياة اليومية.',
+    ),
+  },
+  bloatingNhs: {
+    publisher: 'NHS',
+    title: 'Bloating',
+    date: '2026-01-21',
+    accessed: '2026-12-14',
+    url: 'https://www.nhs.uk/symptoms/bloating/',
+    part: 'Symptoms, Causes, Non-urgent advice, Urgent advice and Immediate action required',
+    setting:
+      'UK public information adapted for adult interview prompts. No local triage or treatment protocol.',
+    rationale: L(
+      'Check accompanying pain, vomiting, fever and difficulty passing urine, stool or gas. Sudden severe pain, possible blood in vomit or severe breathing difficulty can need emergency help.',
+      'استوضح الألم والقيء والحمّى وصعوبة إخراج البول أو البراز أو الغازات. قد يستدعي الألم الشديد المفاجئ أو احتمال وجود دم في القيء أو صعوبة التنفس الشديدة مساعدة طارئة.',
+    ),
+  },
+  bloatingReview: {
+    publisher: 'American Family Physician',
+    title: 'Gas, Bloating, and Belching: Approach to Evaluation and Management',
+    date: '2019-03-01',
+    accessed: '2026-12-14',
+    url: 'https://www.aafp.org/afp/2019/0301/p301',
+    part: '99(5), 301–309. Evaluation including Alarm Symptoms, Dietary History, Tables 1–2 and the bloating and distention entries in the testing table',
+    setting:
+      'Older US clinical review. History and alarm features only. No diagnosis or testing recommendation.',
+    rationale: L(
+      'Clarify the course, daily variation, meals, early fullness, bowel movements and previous surgery. Check for associated warning symptoms.',
+      'استوضح مسار الأعراض وتغيّرها خلال اليوم وعلاقتها بالوجبات والشبع المبكر والتبرّز والجراحة السابقة. تحقّق من الأعراض التحذيرية المصاحبة.',
+    ),
+  },
+  constipationHistory: {
+    publisher: 'MSD Manual Professional',
+    title: 'Constipation',
+    date: '2026-10',
+    accessed: '2026-12-14',
+    url: 'https://www.msdmanuals.com/professional/gastrointestinal-disorders/symptoms-of-gastrointestinal-disorders/constipation',
+    part: 'Evaluation, History and Red flags',
+    setting:
+      'Adult clinical review. Severe new difficulty is explored across ages. No age cut-off, examination or diagnosis.',
+    rationale: L(
+      'Compare frequency, form, effort and emptying with the usual pattern. Ask about medicines, prior surgery, bleeding, vomiting and worsening symptoms.',
+      'قارن عدد مرات التبرّز وقوام البراز والجهد والإفراغ بالمعتاد. اسأل عن الأدوية والجراحة السابقة والنزف والقيء وتفاقم الأعراض.',
+    ),
+  },
+  constipationNiddk: {
+    publisher: 'National Institute of Diabetes and Digestive and Kidney Diseases',
+    title: 'Symptoms & Causes of Constipation',
+    date: '2018-05',
+    accessed: '2026-12-14',
+    url: 'https://www.niddk.nih.gov/health-information/digestive-diseases/constipation/symptoms-causes',
+    part: 'Symptoms, When should I see a doctor? and What causes constipation?',
+    setting: 'Older US public guidance. Adult history only. Associations do not establish cause.',
+    rationale: L(
+      'Ask about painful passage, changes in diet, drinks, activity and medicines. Clarify inability to pass gas, constant pain, bleeding, fever, vomiting, lower back pain and unintended weight loss promptly.',
+      'اسأل عن ألم التبرّز وتغيّر الغذاء والسوائل والنشاط والأدوية. استوضح سريعًا تعذّر إخراج الغازات والألم المستمر والنزف والحمّى والقيء وألم أسفل الظهر ونقص الوزن دون قصد.',
+    ),
+  },
+  bowelRoutine: {
+    publisher: 'National Institute of Diabetes and Digestive and Kidney Diseases',
+    title: 'Diagnosis of Constipation',
+    date: '2018-05',
+    accessed: '2026-12-14',
+    url: 'https://www.niddk.nih.gov/health-information/digestive-diseases/constipation/diagnosis',
+    part: 'Medical and family history',
+    setting: 'Older US patient information. Adult interview topics only.',
+    rationale: L(
+      'Check changes in frequency, weight and activity, medicines, previous operations and family history. Ask where any possible blood was seen.',
+      'استوضح التغيّر في عدد مرات التبرّز والوزن والنشاط والأدوية والعمليات السابقة والتاريخ العائلي وموضع ما يشبه الدم.',
+    ),
+  },
+  bowelSymptoms: {
+    publisher: 'NHS',
+    title: 'Symptoms of bowel cancer',
+    date: '2026-09-04',
+    accessed: '2026-12-14',
+    url: 'https://www.nhs.uk/conditions/bowel-cancer/symptoms/',
+    part: 'Main symptoms, When and where to get medical help',
+    setting:
+      'UK public information. Symptoms are nonspecific. No cancer attribution, waiting period or referral algorithm.',
+    rationale: L(
+      'Explore changes from usual stool form and frequency, persistent urges, blood, abdominal symptoms and unintended weight loss. Changes deserve review even if intermittent.',
+      'استوضح تغيّر قوام البراز وعدد المرات عن المعتاد واستمرار الإلحاح والدم وأعراض البطن ونقص الوزن دون قصد. تستحق التغيّرات المراجعة حتى لو كانت متقطّعة.',
+    ),
+  },
+  habitHistory: {
+    publisher: 'NICE',
+    title: 'Irritable bowel syndrome in adults (CG61)',
+    date: '2017-04-04',
+    accessed: '2026-12-14',
+    url: 'https://www.nice.org.uk/guidance/cg61/chapter/Recommendations',
+    part: '1.1 opening and 1.1.1.1, 1.1.1.2 and 1.1.1.4',
+    setting:
+      'Adults with possible IBS. History topics adapted to general bowel concerns. No criteria, score or diagnostic inference.',
+    rationale: L(
+      'Ask sensitively about form, urgency, leakage, incomplete emptying, mucus, relation to meals or defecation and effects on daily activities.',
+      'اسأل بلطف عن القوام والإلحاح والتسرّب وعدم اكتمال الإخراج والمخاط وعلاقة الأعراض بالوجبات أو التبرّز وتأثيرها في النشاط اليومي.',
+    ),
+  },
   looseHistory: {
     publisher: 'MSD Manual Professional',
     title: 'Diarrhea',
@@ -1686,7 +1796,31 @@ const stoolPairs = [
     'ورد احتمال خروج دم من الشرج ووجود دم في القيء الآن. اطلب تقييمًا طارئًا فورًا. المصدر غير مؤكد.',
   ),
 ]
+const passagePairs = [
+  alert(
+    'visiblePainNow',
+    { op: 'all', terms: [is('visibleNow'), is('abdNow')] },
+    ['bloatingNhs', 'abdomen'],
+    'A visible increase in abdominal size and pain are both reported now. Seek urgent assessment and check for sudden severe pain, vomiting and breathing difficulty immediately.',
+    'وردت زيادة ظاهرة في حجم البطن مع ألم حاليًا. اطلب تقييمًا عاجلًا واستوضح فورًا الألم الشديد المفاجئ والقيء وصعوبة التنفس.',
+  ),
+  alert(
+    'gasPainNow',
+    { op: 'all', terms: [is('noGasNow'), is('abdNow')] },
+    ['stomach', 'constipationNiddk'],
+    'Inability to pass gas and abdominal pain are both reported now. Seek emergency assessment immediately and check the timing of the last stool.',
+    'ورد تعذّر إخراج الغازات مع ألم في البطن حاليًا. اطلب تقييمًا طارئًا فورًا واستوضح توقيت آخر تبرّز.',
+  ),
+  alert(
+    'stoolPainNow',
+    { op: 'all', terms: [is('noStoolNow'), is('abdNow')] },
+    'stomach',
+    'Inability to pass stool and abdominal pain are both reported now. Seek emergency assessment immediately and clarify gas passage.',
+    'ورد تعذّر التبرّز مع ألم في البطن حاليًا. اطلب تقييمًا طارئًا فورًا واستوضح خروج الغازات.',
+  ),
+]
 export const concurrentAlerts = [
+  ...passagePairs,
   ...stoolPairs,
   currentAbdBlood,
   ...currentWheezePairs,
@@ -2211,9 +2345,148 @@ const looseAlerts = [
     'important',
   ),
 ]
+const transitAlerts = [
+  alert(
+    'passageFailure',
+    { op: 'any', terms: [is('noGasNow'), is('noStoolNow')] },
+    ['constipationNiddk', 'stomach', 'bloatingNhs'],
+    'A reported inability to pass gas or stool needs urgent assessment. Check current pain, vomiting and any visible change in abdominal size.',
+    'يحتاج تعذّر إخراج الغازات أو البراز إلى تقييم عاجل. استوضح ألم البطن الآن والقيء وأي تغيّر ظاهر في حجم البطن.',
+  ),
+  alert(
+    'bowelPain',
+    { op: 'any', terms: [is('severeAbd'), is('constantBellyPain')] },
+    ['abdomen', 'constipationHistory'],
+    'Severe or continuous abdominal pain can accompany serious illness. Check onset and current severity urgently. Seek emergency help for sudden severe pain.',
+    'قد يصاحب ألم البطن الشديد أو المستمر حالة خطيرة. استوضح البداية والشدّة الحالية عاجلًا واطلب مساعدة طارئة للألم الشديد المفاجئ.',
+  ),
+  alert(
+    'bowelSwelling',
+    { op: 'any', terms: [is('visibleNow'), is('visibleEarlier')] },
+    ['abdomen', 'bloatingNhs'],
+    'A reported visible increase in abdominal size warrants prompt assessment. Clarify progression, pain, vomiting and passage of gas now.',
+    'تستدعي الزيادة الظاهرة في حجم البطن حسب الإفادة تقييمًا سريعًا. استوضح الآن تطوّرها والألم والقيء وخروج الغازات.',
+  ),
+  alert(
+    'bowelIllness',
+    { op: 'any', terms: [is('giVomit'), is('giFever')] },
+    ['constipationNiddk', 'looseHistory', 'bloatingNhs'],
+    'Vomiting or feverishness with a bowel concern warrants urgent review. Clarify timing, fluid intake and current condition.',
+    'يستدعي القيء أو الشعور بالحمّى مع شكوى تتعلق بالتبرّز مراجعة عاجلة. استوضح التوقيت وتناول السوائل والحالة الآن.',
+  ),
+  alert(
+    'bowelCollapse',
+    is('haemLoss'),
+    'fainting',
+    'Reported loss of consciousness needs immediate assessment. Seek emergency help now for collapse or incomplete recovery.',
+    'يحتاج فقدان الوعي حسب الإفادة إلى تقييم فوري. اطلب مساعدة طارئة الآن عند الانهيار أو عدم اكتمال الإفاقة.',
+  ),
+]
+const distensionAlerts = [
+  alert(
+    'suddenBellyPain',
+    is('suddenBellyPain'),
+    ['stomach', 'bloatingNhs'],
+    'Sudden severe abdominal pain needs emergency assessment immediately. Clarify when it began and whether it is still present.',
+    'يحتاج ألم البطن الشديد المفاجئ إلى تقييم طارئ فورًا. استوضح وقت بدايته وهل ما زال موجودًا.',
+  ),
+  alert(
+    'distensionChange',
+    { op: 'any', terms: [is('noUrineNow'), is('reportedLump')] },
+    ['bloatingNhs', 'stomach'],
+    'Inability to pass urine or a reported lump warrants urgent assessment. Seek emergency help now for inability to pass urine with abdominal pain.',
+    'يستدعي تعذّر التبوّل أو الإبلاغ عن كتلة تقييمًا عاجلًا. اطلب مساعدة طارئة الآن عند تعذّر التبوّل مع ألم في البطن.',
+  ),
+  alert(
+    'bloatingOverlap',
+    {
+      op: 'all',
+      terms: [
+        is('feltBloat'),
+        { op: 'any', terms: [is('giPain'), is('abdNow'), is('giLoose'), is('difficultStool')] },
+      ],
+    },
+    'bloatingNhs',
+    'Bloating and pain or bowel symptoms were reported during this episode. Review urgently and check whether they occurred together.',
+    'ورد إحساس بالانتفاخ وألم أو أعراض تتعلّق بالتبرّز خلال هذه النوبة. اطلب مراجعة عاجلة واستوضح هل تزامنت الأعراض.',
+  ),
+  alert(
+    'bloatingCourse',
+    { op: 'any', terms: [is('bloatCourse', 'persistent'), is('bloatCourse', 'recurrent')] },
+    ['bloatingNhs', 'bloatingReview'],
+    'Persistent or recurring bloating warrants supervisor review. Clarify progression, appetite, weight and previous surgery.',
+    'يستدعي الإحساس بالانتفاخ المستمر أو المتكرّر مراجعة المشرف. استوضح تطوّره والشهية والوزن والجراحة السابقة.',
+    'important',
+  ),
+]
+const habitAlerts = [
+  alert(
+    'bowelWaking',
+    is('bowelNight'),
+    'looseHistory',
+    'Discuss waking to pass stool with the supervisor. Clarify whether there is diarrhoea, blood or weight loss.',
+    'ناقش الاستيقاظ للتبرّز مع المشرف واستوضح وجود إسهال أو دم أو نقص في الوزن.',
+    'important',
+  ),
+  alert(
+    'bowelDifficulty',
+    is('severeDifficulty'),
+    'constipationHistory',
+    'New or worsening severe difficulty passing stool warrants prompt review, especially in older adults. Check pain, vomiting and gas passage.',
+    'تستدعي صعوبة التبرّز الشديدة الجديدة أو المتزايدة مراجعة سريعة، خصوصًا لدى كبار السن. استوضح الألم والقيء وخروج الغازات.',
+    'important',
+  ),
+]
+const backPainAlert = alert(
+  'bowelBack',
+  is('lowBackBowel'),
+  'constipationNiddk',
+  'Lower back pain with a constipation concern needs prompt assessment. Clarify onset and associated changes now.',
+  'يحتاج ألم أسفل الظهر مع شكوى الإمساك إلى تقييم سريع. استوضح البداية والأعراض المصاحبة الآن.',
+)
+const constipationWeight = alert(
+  'constipationWeight',
+  is('weightLoss'),
+  'constipationNiddk',
+  'Unintended weight loss with a constipation concern needs prompt assessment. Check timing and amount without waiting for a measurement.',
+  'يستدعي نقص الوزن دون قصد مع شكوى الإمساك تقييمًا سريعًا. استوضح التوقيت والمقدار دون انتظار قياس الوزن.',
+)
+const changedHabitAlert = alert(
+  'changedHabit',
+  {
+    op: 'any',
+    terms: [
+      is('habitCourse', 'persistent'),
+      is('habitCourse', 'intermittent'),
+      is('habitCourse', 'ended'),
+      is('calibreChange'),
+    ],
+  },
+  ['bowelSymptoms', 'constipationHistory'],
+  'Review the change in bowel habit or stool shape with the supervisor, even if it has settled. Check bleeding, pain and weight change.',
+  'راجع تغيّر عادات التبرّز أو شكل البراز مع المشرف حتى إن انتهى. استوضح النزف والألم وتغيّر الوزن.',
+  'important',
+)
+const transitRules = [
+  ...transitAlerts,
+  ...passagePairs,
+  ...stoolAlerts,
+  ...stoolPairs,
+  currentAbdBlood,
+  ...giDangerAlerts,
+  ...emesisAlerts.filter((r) => ['bloodyLoose', 'greenVomit', 'giIntake', 'giLoss'].includes(r.id)),
+]
 const exertionalAlerts = [...activityAlerts, ...currentChecks]
 // Each alert is indexed only for the pathways with applicable trigger questions.
 export const pathwayAlerts = {
+  distension: [...transitRules, ...distensionAlerts],
+  constipation: [
+    ...transitRules.filter((r) => r.id !== 'bowelWeight'),
+    ...habitAlerts,
+    backPainAlert,
+    constipationWeight,
+  ],
+  bowelHabit: [...transitRules, ...habitAlerts, changedHabitAlert],
   diarrhoea: [
     ...looseAlerts,
     ...giDangerAlerts,
@@ -2256,6 +2529,12 @@ export const pathwayAlerts = {
   other: [],
 }
 export const alerts = [
+  ...distensionAlerts,
+  ...transitAlerts,
+  ...habitAlerts,
+  backPainAlert,
+  constipationWeight,
+  changedHabitAlert,
   ...looseAlerts,
   ...stoolAlerts,
   bowelProcedure,
@@ -2290,6 +2569,64 @@ export const alerts = [
 // Keep the explanation aligned to the current episode when reusing a prompt.
 export function referenceFor(q: Question, symptom?: Symptom): Source {
   if (!symptom) return q.ref
+  if (symptom === 'distension') {
+    if (
+      [
+        'duration',
+        'giOperation',
+        'giOperationDetails',
+        'giDrugTiming',
+        'weightLoss',
+        'weightLossDetail',
+      ].includes(q.key)
+    )
+      return 'bloatingReview'
+    if (
+      ['giPain', 'giVomit', 'giFever', 'noGasNow', 'noStoolNow', 'giLoose', 'giLooseCourse'].includes(
+        q.key,
+      )
+    )
+      return 'bloatingNhs'
+    if (['looseImpact', 'loosePainRelation'].includes(q.key)) return 'gasSymptoms'
+  }
+  if (symptom === 'constipation' || symptom === 'bowelHabit') {
+    if (
+      [
+        'weightLoss',
+        'weightLossDetail',
+        'looseWeight',
+        'giOperation',
+        'giOperationDetails',
+        'stoolsWeek',
+        'familyBowelCancer',
+      ].includes(q.key)
+    )
+      return 'bowelRoutine'
+    if (['stoolIron', 'ironTiming', 'giFever'].includes(q.key)) return 'constipationNiddk'
+    if (
+      [
+        'looseImpact',
+        'loosePainRelation',
+        'looseControl',
+        'looseUrgency',
+        'stoolMucus',
+        'looseTriggers',
+      ].includes(q.key)
+    )
+      return 'habitHistory'
+    if (
+      [
+        'usualFrequency',
+        'usualForm',
+        'looseOnset',
+        'looseTenesmus',
+        'giLoose',
+        'giLooseCourse',
+      ].includes(q.key)
+    )
+      return 'bowelSymptoms'
+    if (['duration', 'giDrugTiming', 'giPain', 'giVomit'].includes(q.key)) return 'constipationHistory'
+  }
   if (symptom === 'diarrhoea') {
     if (['weightLoss', 'weightLossDetail'].includes(q.key)) return 'chronicDiarrhoea'
     if (['feverImmune', 'giFever', 'haemLoss'].includes(q.key)) return 'acuteDiarrhoea'

@@ -1,3 +1,4 @@
+import { habitPaths, transitPaths } from './catalog.ts'
 import { L } from '../domain/model.ts'
 import { choice, free, group, number } from './builder.ts'
 import { is, possible } from './sources.ts'
@@ -98,7 +99,7 @@ export const looseHistory = [
       'قبل هالتغيّر، كم مرة كنت تتبرّز عادة في اليوم أو الأسبوع؟',
     ),
     L('Usual bowel frequency was described as {}.', 'عدد مرات التبرّز المعتاد حسب الإفادة {}.'),
-    text,
+    { ...text, also: habitPaths },
   ),
   bowel(
     'usualForm',
@@ -108,7 +109,7 @@ export const looseHistory = [
       'قبل هالنوبة، كيف كان قوام البراز عادة؟',
     ),
     L('The usual stool consistency was described as {}.', 'وصف قوام البراز المعتاد {}.'),
-    text,
+    { ...text, also: habitPaths },
   ),
   bowel(
     'looseOnset',
@@ -118,7 +119,7 @@ export const looseHistory = [
       'متى تغيّرت عادتك في التبرّز وبأي سرعة؟ ووش كان يصير وقتها؟',
     ),
     L('The onset and circumstances were described as {}.', 'وصف بداية التغيّر وظروفه {}.'),
-    text,
+    { ...text, also: habitPaths },
   ),
   bowel(
     'looseForm',
@@ -239,6 +240,7 @@ export const looseHistory = [
     L('Urgent need to go', 'إلحاح للتبرّز'),
     L('Do you suddenly need to rush to the toilet?', 'تجيك فجأة حاجة ملحّة تروح الحمام؟'),
     L('an urgent need to pass stool', 'حاجة ملحّة للتبرّز'),
+    { also: habitPaths },
   ),
   bowel(
     'looseTenesmus',
@@ -248,6 +250,7 @@ export const looseHistory = [
       'تبقى عندك رغبة في التبرّز حتى بعد ما تخلّص؟',
     ),
     L('a persistent urge after passing stool', 'استمرار الرغبة بعد التبرّز'),
+    { also: habitPaths },
   ),
   bowel(
     'looseControl',
@@ -257,6 +260,7 @@ export const looseHistory = [
       'على انفراد وإذا يناسبك تجاوب، صار معك تسرّب براز بدون قصد؟',
     ),
     L('unintended stool leakage', 'تسرّب براز دون قصد'),
+    { also: habitPaths },
   ),
   bowel(
     'looseAppearance',
@@ -292,7 +296,7 @@ export const looseHistory = [
       'The reported weight comparison and basis were {}.',
       'الإفادة عن مقارنة الوزن بالمعتاد وأساسها {}.',
     ),
-    text,
+    { ...text, also: habitPaths },
   ),
   related(
     'looseAppetite',
@@ -312,7 +316,7 @@ export const looseHistory = [
       'Reported fever timing and any recalled measurement were {}.',
       'الإفادة عن توقيت الحمّى وأي قياس يُذكر {}.',
     ),
-    { ...text, when: is('giFever'), ref: 'acuteDiarrhoea' },
+    { ...text, also: transitPaths, when: is('giFever'), ref: 'acuteDiarrhoea' },
   ),
   related(
     'loosePainRelation',
@@ -322,7 +326,7 @@ export const looseHistory = [
       'كيف تغيّر الألم قبل التبرّز أو أثناءه أو بعده؟',
     ),
     L('Pain in relation to bowel movements was described as {}.', 'وصف علاقة الألم بالتبرّز {}.'),
-    { ...text, when: is('giPain') },
+    { ...text, also: transitPaths, when: is('giPain') },
   ),
   related(
     'looseImpact',
@@ -332,7 +336,7 @@ export const looseHistory = [
       'كيف أثّر هالشيء على يومك وقدرتك تطلع من البيت؟',
     ),
     L('The impact on daily life was described as {}.', 'وصف التأثير على الحياة اليومية {}.'),
-    { ...text, ref: 'chronicDiarrhoea' },
+    { ...text, also: transitPaths, ref: 'chronicDiarrhoea' },
   ),
   related(
     'looseJoints',
@@ -452,7 +456,7 @@ export const looseHistory = [
       'The account of food or drink triggers was {}.',
       'الإفادة عن ارتباط الأعراض بأطعمة أو مشروبات {}.',
     ),
-    { ...text, ref: 'chronicDiarrhoea' },
+    { ...text, also: habitPaths, ref: 'chronicDiarrhoea' },
   ),
   group('family', 'bowelFamily')(
     'familyDigestive',

@@ -1,6 +1,6 @@
 import { L, type Symptom } from '../domain/model.ts'
 import { group, choice, free } from './builder.ts'
-import { bowelPaths, stoolPaths } from './catalog.ts'
+import { habitPaths, transitPaths, bowelPaths, stoolPaths } from './catalog.ts'
 import { is, possible } from './sources.ts'
 
 const dark = group('urgent', 'stoolNhs', 'critical', 'melaena')
@@ -12,6 +12,8 @@ const related = group('associated', 'stoolNhs', 'important', 'rectalBleeding')
 const context = group('history', 'lowerBleeding')
 const withRed: Symptom[] = ['rectalBleeding']
 const withDark: Symptom[] = ['melaena']
+const redOverlap = [...withDark, ...transitPaths]
+const darkOverlap: Symptom[] = [...withRed, 'diarrhoea', ...transitPaths]
 const text = { field: free }
 const colour = { also: withRed, when: possible('blackNow', 'blackEarlier', 'tarStool', 'stickyStool') }
 const material = {
@@ -36,7 +38,7 @@ export const stoolChecks = [
       'هل يخرج معك الآن براز أسود، مختلف عن البني الغامق؟',
     ),
     L('black stool being passed now', 'خروج براز أسود الآن'),
-    { also: [...withRed, 'diarrhoea'] },
+    { also: darkOverlap },
   ),
   red(
     'rectalNow',
@@ -46,7 +48,7 @@ export const stoolChecks = [
       'هل ينزل الآن من فتحة الشرج شيء يشبه الدم؟',
     ),
     L('possible blood passing from the anus now', 'خروج ما يشبه الدم من الشرج الآن'),
-    { also: withDark },
+    { also: redOverlap },
   ),
   red(
     'rectalOngoing',
@@ -59,7 +61,7 @@ export const stoolChecks = [
       'continuous passage of possible blood from the anus now',
       'استمرار خروج ما يشبه الدم من الشرج الآن دون توقّف',
     ),
-    { also: withDark },
+    { also: redOverlap },
   ),
   red(
     'rectalHeavy',
@@ -72,7 +74,7 @@ export const stoolChecks = [
       'a large amount resembling blood when using the toilet during this episode',
       'كمية كبيرة تشبه الدم عند استخدام الحمام خلال النوبة',
     ),
-    { also: withDark },
+    { also: redOverlap },
   ),
   red(
     'rectalClots',
@@ -86,7 +88,7 @@ export const stoolChecks = [
       'الإفادة عن الكتل التي قد تشبه الدم المتخثّر في البراز أو المرحاض هي {}.',
     ),
     {
-      also: withDark,
+      also: redOverlap,
       field: choice({
         large: L('large clot-like pieces', 'كتل كبيرة تشبه الدم المتخثّر'),
         small: L('small clot-like pieces only', 'كتل صغيرة فقط تشبه الدم المتخثّر'),
@@ -103,7 +105,7 @@ export const stoolChecks = [
       'في وقت سابق من هالنوبة، كان البراز أسود ومختلف عن البني الغامق ولو مرة؟',
     ),
     L('black stool earlier this episode', 'براز أسود في وقت سابق من النوبة'),
-    { also: [...withRed, 'diarrhoea'] },
+    { also: darkOverlap },
   ),
   dark(
     'tarStool',
@@ -113,7 +115,7 @@ export const stoolChecks = [
       'هل كان شكل البراز مثل القطران في أي مرة خلال هالنوبة؟',
     ),
     L('tar-like stool during this episode', 'براز شبيه بالقطران خلال النوبة'),
-    { also: [...withRed, 'diarrhoea'], ref: 'giBleeding' },
+    { also: darkOverlap, ref: 'giBleeding' },
   ),
   dark(
     'stickyStool',
@@ -136,7 +138,7 @@ export const stoolChecks = [
       'possible blood from the anus earlier this episode',
       'خروج ما يشبه الدم من الشرج في وقت سابق من النوبة',
     ),
-    { also: withDark },
+    { also: redOverlap },
   ),
   red(
     'rectalUnclear',
@@ -149,7 +151,7 @@ export const stoolChecks = [
       'possible blood of unclear origin when using the toilet',
       'ما يشبه الدم من مصدر غير واضح عند استخدام الحمام',
     ),
-    { also: withDark },
+    { also: redOverlap },
   ),
   dark(
     'darkRedStool',
@@ -159,7 +161,7 @@ export const stoolChecks = [
       'خلال هالنوبة، كان البراز أحمر غامق أو عنّابي في أي مرة؟',
     ),
     L('dark red or maroon stool during this episode', 'براز أحمر داكن أو عنّابي خلال النوبة'),
-    { also: [...withRed, 'diarrhoea'] },
+    { also: darkOverlap },
   ),
 ]
 
@@ -317,7 +319,7 @@ export const stoolHistory = [
       'أخذت حبوب حديد أو مكمّلات فيها حديد حول وقت هالنوبة؟',
     ),
     L('iron supplement use around this episode', 'استخدام مكمّلات الحديد حول وقت النوبة'),
-    { also: withRed },
+    { also: [...withRed, ...habitPaths] },
   ),
   exposure(
     'ironTiming',
@@ -327,7 +329,7 @@ export const stoolHistory = [
       'وش نوع الحديد ومتى بدأت فيه أو غيّرته بالنسبة لتغيّر البراز؟',
     ),
     L('The iron product and timing were described as {}.', 'وصف مستحضر الحديد وتوقيت استخدامه {}.'),
-    { ...text, also: withRed, when: possible('stoolIron') },
+    { ...text, also: [...withRed, ...habitPaths], when: possible('stoolIron') },
   ),
   exposure(
     'stoolOtherMeds',
@@ -365,6 +367,7 @@ export const stoolHistory = [
     ),
     {
       ...material,
+      also: redOverlap,
       priority: 'critical',
       ref: 'stoolNhs',
       field: choice({
@@ -387,7 +390,7 @@ export const stoolHistory = [
       'The estimated amount resembling blood on each visit to the toilet was {}.',
       'الكمية التقديرية لما يشبه الدم في كل زيارة للحمام {}.',
     ),
-    describe,
+    { ...describe, also: redOverlap },
   ),
   blood(
     'rectalLimits',
@@ -412,6 +415,7 @@ export const stoolHistory = [
     ),
     {
       ...material,
+      also: redOverlap,
       field: choice({
         paper: L('on wiping only', 'على المنديل فقط'),
         surface: L('on the stool surface', 'على سطح البراز'),
@@ -565,7 +569,7 @@ export const stoolHistory = [
     L('Mucus with stool', 'مخاط مع البراز'),
     L('Have you noticed mucus or slime with your stool?', 'لاحظت مخاط أو مادة هلامية مع البراز؟'),
     L('mucus with stool', 'مخاط مع البراز'),
-    { also: [...withDark, 'diarrhoea'] },
+    { also: [...withDark, 'diarrhoea', ...habitPaths] },
   ),
   related(
     'bowelPattern',
@@ -585,7 +589,7 @@ export const stoolHistory = [
       'كم نقص وزنك وخلال كم من الوقت؟ وكيف لاحظت؟',
     ),
     L('Reported weight loss and timing were {}.', 'الإفادة عن مقدار نقص الوزن وتوقيته {}.'),
-    { ...text, also: [...withDark, 'diarrhoea'], when: is('weightLoss') },
+    { ...text, also: [...withDark, 'diarrhoea', ...transitPaths], when: is('weightLoss') },
   ),
   related(
     'stoolPrior',
@@ -625,6 +629,6 @@ export const stoolHistory = [
       'سبق صار عند أحد في العائلة سرطان الأمعاء؟ بدون ذكر أسماء.',
     ),
     L('a family history of bowel cancer', 'تاريخ عائلي لسرطان الأمعاء'),
-    { relevantTo: stoolPaths },
+    { relevantTo: [...stoolPaths, ...transitPaths] },
   ),
 ]

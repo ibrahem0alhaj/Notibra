@@ -1,3 +1,35 @@
+# M03-03f–h verification · 2026-12-14
+
+Confirmed public ibrahem0alhaj/Notibra, default main and both origin URLs at `https://github.com/ibrahem0alhaj/Notibra.git`. Cloud opened on clean `work` at `f20e3b40a319c3e1c879be7123bd91c6d1b97169`. Fetched the stale origin/main from 11feca3. Verified these merged PRs, main ancestry, second parents, matching head and merge trees and all eight successful GitHub Actions runs before branching.
+
+| Checkpoint | PR head and successful run | Main merge and successful run |
+|---|---|---|
+| [#9](https://github.com/ibrahem0alhaj/Notibra/pull/9) M03-02c | [6ac2e4c361acb4217073d3ca3026dc98eaeca5ce](https://github.com/ibrahem0alhaj/Notibra/actions/runs/49112694981) | [6735353434c3be2d018ac471c231897634dbe132](https://github.com/ibrahem0alhaj/Notibra/actions/runs/49114572068) |
+| [#10](https://github.com/ibrahem0alhaj/Notibra/pull/10) codex/notibra-master-continuity, five documentation files only | [ca7a719ebc2be0567f52e23b1dfaf83ddcd40b0a](https://github.com/ibrahem0alhaj/Notibra/actions/runs/49116837246) | [3989b6305fa0b83fd9619a1108d0c0b26565704f](https://github.com/ibrahem0alhaj/Notibra/actions/runs/49117100425) |
+| [#11](https://github.com/ibrahem0alhaj/Notibra/pull/11) codex/m03-gi-vomiting-haematemesis | [1569fc411100d1db69153d57b315a6fa9bc1b407](https://github.com/ibrahem0alhaj/Notibra/actions/runs/49142493573) | [f20e3b40a319c3e1c879be7123bd91c6d1b97169](https://github.com/ibrahem0alhaj/Notibra/actions/runs/49142859588) |
+| [#12](https://github.com/ibrahem0alhaj/Notibra/pull/12) codex/m03-gi-stool-bleeding-diarrhoea | [3aa8b72b35b7a16ded10d7b128431243e41b1bea](https://github.com/ibrahem0alhaj/Notibra/actions/runs/49145272734) | [5d68eb6ee74dbea26068ce38a540e6ca70f56d8a](https://github.com/ibrahem0alhaj/Notibra/actions/runs/49166310587) |
+
+The #12 head and merge shared tree `9a23516de565491ed541e28b15d3a5b9c4e9abfd`. Checked the 32-file change on main including version 0.3.8, possible melaena, rectal bleeding, diarrhoea, bilingual prompts, warnings, reporting, sources, documentation and tests. The fictional seven-week diarrhoea case with a collateral estimate of four kilograms lost remains in README and the test suite. Rechecked symbolic remote HEAD and main at 5d68eb6 and branched `codex/m03-gi-bowel-habit-distension` there. This report precedes the milestone PR. Check its head and workflow separately and verify the resulting main workflow after user merge.
+
+| Gate | Observed result |
+|---|---|
+| Cloud toolchain | Node 24.22.3 LTS, npm 11.19.1, Git 2.56.1, Playwright 1.62.1, Chromium 156.0.8078.79 |
+| `npm ci --prefer-offline` | 168 packages installed. Only the project version changed in the lockfile |
+| M03-03f/g | Two question keys collided with existing sleep and respiratory keys. Assigned distinct IDs. Fixed a fictional fixture that supplied a boolean to a text medication field. 47/47 focused tests in bowelHabit, diarrhoea, stoolBleeding, haematemesis, emesis, engine and pathways. 796 questions, 324 gates, 147 warnings |
+| M03-03h | A test tried to record details while patient and collateral accounts of earlier visible change disagreed. Asserted the conflict, then withdrew the denial before documenting details. 52/52 with distension added. Extended coverage for disputed habit evidence and current pain before the full run. Four focused browser flows passed |
+| `npm run check` | Strict typecheck, lint with zero warnings, content validation, 114/114 Vitest tests across 16 files and production build passed |
+| Final inventory | 28 dedicated bilingual adult drafts plus fallback. 819 distinct questions, 334 conditional prompts, 152 warning rules including 17 current pairs and 85 citations across 83 URLs. Added 67 questions, 25 gates, 17 rules and eight citations |
+| `npm run test:e2e` | 52/52 against the production build on loopback port 4173 in 2.9 minutes. One worker, zero retries |
+| `npm audit --audit-level=high` | Zero known vulnerabilities reported at check time |
+
+Checked zero, last passage, effort, alternating and uniform accounts, sensitivity of leakage questions, earlier versus current changes and independent urgency triggers. Exercised shared risks and surgery, separate episode timing, stale descendants, conflict resolution, unknowns, completeness, evidence attribution, three new current combinations, corrections and exclusion of unsupported statements in both languages. See [clinical evidence and limitations](CLINICAL_CONTENT.md).
+
+Inspected English and Arabic on 1280 × 720 desktop and emulated Pixel 7 at 360 × 800. Checked RTL, mixed text, mobile tabs, persistent warnings, both links in a current pair, report evidence, focus return and reversal. No horizontal overflow at sampled steps. Only local assets loaded. No requests, page errors or browser console messages from font readiness through offline clearing in the four new flows. Markers stayed out of the URL and title. Local and session storage, cookies, IndexedDB, Cache Storage and service worker registrations were empty at sampled points. Temporary screenshots stayed outside Git.
+
+Node printed a terminal colour warning during Playwright runs. The private Cloud port returned the same index as the production build with the configured host. Checked v0.3.9, 85 references with bilingual rationales, 152 rules, the sensation and recurrence history, linked evidence and reversal on that listener in all four layouts. An unauthenticated portal request returned HTTP 401. No authenticated external session, physical device, cross-engine, assistive technology, installed offline reload, export, secure erasure, privacy compliance or clinical approval verification. Wider §§23 and 34 gates remain open.
+
+---
+
 # M03-03c–e verification · 2026-12-13
 
 GitHub reported public ibrahem0alhaj/Notibra, default main. Origin fetch and push both pointed to `https://github.com/ibrahem0alhaj/Notibra.git`. Cloud started clean on `work` at `3989b6305fa0b83fd9619a1108d0c0b26565704f`. Fetched the stale tracking ref from 11feca3. Verified the three merged PRs, main ancestry, second parents and matching head and merge trees. Checked the six successful Actions runs before branching, including waiting for #11 on main.
