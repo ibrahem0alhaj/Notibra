@@ -4,6 +4,7 @@ import { is } from './sources.ts'
 
 // The same question may be asked about a different breathing episode.
 const positional: Symptom[] = ['orthopnoea']
+const breathingChecks: Symptom[] = [...positional, 'claudication', 'exercise']
 const dy = group('urgent', 'dyspnoea', 'critical', 'dyspnoea'),
   breath = group('respiratory', 'dyspnoea', 'important', 'dyspnoea'),
   cough = group('urgent', 'cough', 'important', 'cough'),
@@ -17,21 +18,21 @@ export const respiratory = [
     L('Unable to speak from breathlessness', 'تعذّر الكلام بسبب ضيق النفس'),
     L('Is breathing so difficult you cannot get words out?', 'هل النفس صعب لدرجة ما تقدر تتكلم؟'),
     L('breathlessness preventing speech', 'ضيق نفس يمنع الكلام'),
-    { ref: 'breathing', also: positional },
+    { ref: 'breathing', also: breathingChecks },
   ),
   dy(
     'dyspNow',
     L('Current breathlessness', 'ضيق النفس الحالي'),
     L('Are you short of breath right now?', 'هل نفسك ضيق الآن؟'),
     L('current breathlessness', 'ضيق نفس حاليًا'),
-    { also: positional },
+    { also: breathingChecks },
   ),
   dy(
     'dyspRest',
     L('Breathless at rest now', 'ضيق النفس في الراحة الآن'),
     L('Are you short of breath even at rest now?', 'هل يضيق نفسك الآن حتى وأنت مرتاح؟'),
     L('current breathlessness at rest', 'ضيق نفس حالي أثناء الراحة'),
-    { when: is('dyspNow'), also: positional },
+    { when: is('dyspNow'), also: breathingChecks },
   ),
   dy(
     'dyspPain',

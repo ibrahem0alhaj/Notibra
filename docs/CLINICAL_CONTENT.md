@@ -1,6 +1,6 @@
-# Content register · 0.3.1
+# Content register · 0.3.2
 
-**Fictional adult practice only. All content and translations remain unreviewed clinical drafts.** The checked-in bank has 287 distinct bilingual question IDs, 96 conditional prompts and 51 warning rules. Every question has an English and Arabic prompt, label and report mapping. The release has ten dedicated pathways and one generic fallback. No differential bank, validated score or completed specialty. The command `npm run validate:content` prints per-pathway question IDs and references, sections, gate IDs, warning predicates, sources and review state. Counts below overlap where a definition is reused by different complaints.
+**Fictional adult practice only. All content and translations remain unreviewed clinical drafts.** The checked-in bank has 360 distinct bilingual question IDs, 131 conditional prompts and 61 warning rules. Every question has an English and Arabic prompt, label and report mapping. The release has twelve dedicated pathways and one generic fallback. No differential bank, validated score or completed specialty. The command `npm run validate:content` prints per-pathway question IDs and references, sections, gate IDs, warning predicates, sources and review state. Counts below overlap where a definition is reused by different complaints.
 
 | Pathway | Episode questions | Conditional | Draft warnings | Focus |
 |---|---:|---:|---:|---|
@@ -10,14 +10,48 @@
 | Dyspnoea | 33 | 14 | 9 | Current and resting symptoms, activity limits, positional and waking patterns, associated features |
 | Orthopnoea | 39 | 19 | 10 | Position, support, nocturnal timing, recovery, impact on sleep and breathing overlap |
 | Peripheral oedema | 35 | 13 | 8 | Leg and arm distribution, symmetry, other sites, course, risk and concurrent symptoms |
+| Claudication | 60 | 28 | 12 | Limb changes, distribution, walking onset, relief, position, function and concurrent symptoms |
+| Reduced exercise tolerance | 46 | 19 | 12 | Ordinary activity, stopping distance, limiting symptoms, recovery, delayed effects and overlap |
 | Cough | 17 | 5 | 2 | Dry, productive and mixed patterns, sputum details, triggers, choking, medication and associated features |
 | Fever | 17 | 4 | 3 | Measurement history, rigors, exposures, immune suppression and associated symptoms |
 | Abdominal pain | 25 | 3 | 3 | Distribution, upper and lower follow-ups, character, transit, bleeding and optional private pregnancy question |
 | Headache | 25 | 2 | 5 | Time to peak, changed pattern, neurologic, visual, systemic and sensory features |
 | Unclassified | 4 | 0 | 0 | Original wording, onset, duration, course and other symptoms |
-| Shared encounter | 59 | 13 | 0 standalone | Context, risk, medical, surgical, medicines, allergies, family, social and patient perspective |
+| Shared encounter | 61 | 14 | 0 standalone | Context, risk, medical, surgical, medicines, allergies, family, social and patient perspective |
 
-The alert column counts episode rules. The same definition can apply in several interviews. Two further rules pair current breathlessness with current chest pain or swelling across episodes. Programme totals count each ID once across all languages, pathways and repeated uses.
+The alert column counts episode rules. The same definition can apply in several interviews. Two rules also pair current breathlessness with current chest pain or swelling across episodes. Programme totals count each ID once across all languages, pathways and repeated uses.
+
+## M03-01c · adult claudication and reduced exercise tolerance
+
+On 2026-12-13 in Cloud the six documents below returned HTTP 200, including the redirected AFP article. The indicated passages were read. There are now 32 citation records across 31 documents. All 73 new bilingual definitions and ten new alerts have references for their subject. The 36 earlier definitions tagged `practice` remain. In these interviews the generic duration prompt links to `limbReview` or `fatigue`. Wording, translations, field bounds, priority, branching and warning combinations are local adaptations.
+
+| New source and checked passages | Use and limitations |
+|---|---|
+| [MSD Professional, Peripheral Artery Disease](https://www.msdmanuals.com/professional/cardiovascular-disorders/peripheral-artery-disorders/peripheral-artery-disease), updated February 2026. Etiology, Symptoms and Signs, Diagnosis | Sites, character, risk, walking threshold, rest pain, position and need to sit. Record atypical symptoms. A walking history cannot establish arterial disease or distinguish all spinal, joint and vascular causes. |
+| [MSD Professional, Acute Limb Ischemia](https://www.msdmanuals.com/professional/cardiovascular-disorders/peripheral-artery-disorders/acute-limb-ischemia), July 2025. Opening signs, motor loss and Pearls & Pitfalls | Ask independently about sudden severe pain, pallor, coldness, sensory loss and difficulty moving. No inferred pulses, examination, diagnosis or time window. |
+| [NHS, Peripheral arterial disease](https://www.nhs.uk/conditions/peripheral-arterial-disease-pad/), reviewed 2026-10-29. Symptoms, When and where to get medical help, Treatment | Side, asymmetry, skin changes and prior procedures. No treatment advice. |
+| [Firnhaber and Powell, American Family Physician 99(6), 362–369](https://www.aafp.org/pubs/afp/issues/2019/0315/p362.html), March 2019. Risk Factors and Mortality Rates, Clinical Presentation, Critical and Acute Limb Ischemia | Reproducible symptoms, atypical activity limits, kidney and vascular history, rest pain and non-healing wounds. Older US review used for history and concern patterns only. |
+| [MSD Professional, Overview of Heart Failure](https://www.msdmanuals.com/professional/cardiovascular-disorders/heart-failure/overview-of-heart-failure), updated February 2026. Clinical severity and NYHA functional classification table | Adapted ordinary tasks, walking pace, stairs and symptoms limiting activity to a general adult interview. No METs, classification, exercise testing or presumption of heart failure. |
+| [MSD Professional, Fatigue](https://www.msdmanuals.com/professional/special-subjects/nonspecific-symptoms/fatigue), updated January 2026. Opening description and Evaluation including History, Red flags and Interpretation table | Distinguish lack of energy from weakness and breathing limitations. Ask about effort, rest, sleep and delayed symptoms. No inference of a fatigue syndrome. |
+
+Rechecked existing documents (HTTP 200) listed below in earlier batches. NICE CG95 §§1.2.1.1–3 and 1.3.2–3 cover current, associated and exertional chest symptoms. MSD Dyspnea History and Red flags cover change from baseline, activity and rest. MSD Chronic Heart Failure Symptoms and Signs and NHS Heart failure Symptoms and When and where to get medical help cover exercise intolerance, weakness, dizziness, dyspnoea and swelling. MSD Palpitations Red flags and NHS Fainting Immediate action cover exercise-associated events. NHS Shortness of breath and Swollen ankles, feet and legs adult urgent and immediate action sections cover breathing, speech and chest symptoms during swelling. An AHA request returned 403 and initial SVS and MSD occlusion paths returned 404. Those responses supplied no evidence. The working MSD acute limb page above was linked from its PAD article.
+
+### Warning evidence and scope
+
+| Draft rule | Positive evidence and limitations | Source IDs |
+|---|---|---|
+| acuteLimbChange | Any one of the five sudden changes above opens timing and side questions and prompts emergency assessment immediately. This sensitive teaching trigger needs no walking answer or complete constellation. | acuteLimb, limbReview |
+| restPainOrWound | Pain at rest independent of recent effort or a non-healing wound. Broader than confirmed ischaemic pain or tissue loss. Clarify duration and cause. | limbReview, artery |
+| activityDrop | Explicit abrupt functional loss. Local supervisor prompt to check for serious accompanying symptoms. The sources do not specify a stand-alone urgency threshold for functional decline. | dyspnoea, fatigue |
+| effortChest, effortChestChange | Exertional chest pain, pressure or tightness. A second trigger requires the same episode's lower threshold. Neither implements full acute coronary criteria. | stable, acute |
+| effortBlackout | Loss of consciousness during effort. No inference from light-headedness or post-exercise fatigue. | fainting |
+| activityBreathing | Breathlessness with everyday tasks or more than usual. No severity estimated from distance. | heartNhs, breathing |
+| activitySwellingOverlap | Swelling in this period plus explicit breathlessness or chest symptoms while swollen. Unrelated exertional symptoms alone cannot complete the pair. | oedemaNhs |
+| activityPalpitations, activityWeakness | Exercise pathway only. Palpitations during activity, or reported muscle weakness limiting formerly possible tasks. The latter extrapolates a fatigue warning to reduced tolerance. | palpitations, fatigue |
+
+The existing ongoing chest pain, speech and resting dyspnoea alerts apply in both interviews. The existing `currentChestBreath` pair can now be documented within either interview as well as across episodes. `currentSwellingBreath` still needs explicitly current swelling in an oedema episode. No alert treats historical exertional symptoms as current. See tests/exertional.test.ts, the all-gate sweep in tests/engine.test.ts and the bilingual Chromium flows in tests/workspace.spec.ts.
+
+Distances (whole metres, 0–100000) and leg pain (0–10) are self-reports with software input bounds. A time description can be recorded without a distance estimate. No calculation, objective measurement or referral algorithm. The common escalation banner cannot distinguish all urgency levels. Clinical, Saudi protocol, terminology, bilingual and human-factors review remain open. The associated symptom questions do not replace full cardiac, respiratory, vascular, neurological, wound or fatigue assessment.
 
 ## M03-01b · breathlessness when lying down and peripheral swelling
 
@@ -133,6 +167,6 @@ Each row is an unvalidated local educational rule. Source inspection does not ve
 
 ## Authoring
 
-See src/content/respiratory.ts, src/content/cardiac.ts and src/content/fluidHistory.ts. Register paired current findings in concurrentAlerts and test both episodes, including reversals. Set relevantTo on a shared prompt to limit eligibility to encounters containing one of those symptoms. Use witness only for gated, direct collateral questions in the witness section. Register a symptom in the domain model and bilingual catalog. Use group from builder.ts, register the bank in questions.ts and route each applicable warning in sources.ts. Keep shared semantic keys only for identical questions. The also list shares definitions across pathways while preserving separate answers. Check new sections in workspace and report. Reuse the shared profile only if source, subject and time match. Add sections in dependency order, and include them in the presentation order. Add citation metadata only after reading the source. Declare bilingual labels, patient prompts, coded fields and report object phrases or one value slot. For example `rest` uses `is('exertion')` and `restTime` uses `is('rest')` with minute bounds. Their combined sentence preserves each supporting ID. Add typed predicates and a separate warning with references, trigger evidence and draft rationale if warranted. No scripts or raw HTML in data.
+See src/content/respiratory.ts, src/content/cardiac.ts, src/content/fluidHistory.ts and src/content/exertional.ts. Register paired current findings in concurrentAlerts and test both episodes, including reversals. Set relevantTo on a shared prompt to limit eligibility to encounters containing one of those symptoms. Use witness only for gated, direct collateral questions in the witness section. Register a symptom in the domain model and bilingual catalog. Use group from builder.ts, register the bank in questions.ts and route each applicable warning in sources.ts. Keep shared semantic keys only for identical questions. The also list shares definitions across pathways while preserving separate answers. Check new sections in workspace and report. Reuse the shared profile only if source, subject and time match. Add sections in dependency order, and include them in the presentation order. Add citation metadata only after reading the source. Declare bilingual labels, patient prompts, coded fields and report object phrases or one value slot. For example `rest` uses `is('exertion')` and `restTime` uses `is('rest')` with minute bounds. Their combined sentence preserves each supporting ID. Add typed predicates and a separate warning with references, trigger evidence and draft rationale if warranted. No scripts or raw HTML in data.
 
 Increment the content version when assumptions change. Test reachable positive and negative branches, unknowns, stale context, report evidence and both languages. Run validation, engine and browser regression. Review content with a qualified specialty clinician and bilingual reviewer, record date, reviewer, limitations and approval scope only when supplied. The current schema only allows drafts. No import or migration path exists yet. Do not silently reinterpret historic facts.

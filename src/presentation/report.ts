@@ -37,6 +37,11 @@ function join(list: string[], lang: Lang) {
 }
 // A selected history may still be denied or uncertain on questioning.
 const concerns: Partial<Record<Symptom, Label>> = {
+  claudication: L(
+    'a concern about leg symptoms on activity',
+    'شكوى تتعلق بأعراض في الطرف السفلي عند المجهود',
+  ),
+  exercise: L('a concern about a change in activity tolerance', 'شكوى تتعلق بتغيّر تحمّل المجهود'),
   syncope: L('a concern about possible loss of consciousness', 'اشتباه بفقدان الوعي'),
   orthopnoea: L('a concern about breathing when lying down', 'شكوى تتعلق بالتنفس عند الاستلقاء'),
   oedema: L('a concern about possible limb swelling', 'اشتباه بتورّم الأطراف'),
@@ -52,7 +57,7 @@ export function present(v: View, c: Complaint | undefined, lang: Lang, scopedOnl
       text,
       sources,
       version,
-      templateVersion: '4',
+      templateVersion: '5',
       complaintId: c?.id,
       kind: 'reported',
     })
@@ -77,6 +82,7 @@ export function present(v: View, c: Complaint | undefined, lang: Lang, scopedOnl
     'profile',
     'urgent',
     'pain',
+    'function',
     'effort',
     'rhythm',
     'before',

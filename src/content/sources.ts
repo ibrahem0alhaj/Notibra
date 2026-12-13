@@ -17,6 +17,84 @@ const nice = {
   accessed,
 }
 export const sources: Record<Exclude<Source, 'practice'>, Citation> = {
+  artery: {
+    publisher: 'MSD Manual Professional',
+    title: 'Peripheral Artery Disease',
+    date: '2026-02',
+    part: 'Etiology, Symptoms and Signs, Diagnosis',
+    url: 'https://www.msdmanuals.com/professional/cardiovascular-disorders/peripheral-artery-disorders/peripheral-artery-disease',
+    accessed: '2026-12-13',
+    setting: 'Adult lower limb symptoms, including atypical presentations',
+    rationale: L(
+      'Compare the site and walking threshold with what happens on stopping or sitting. Pain at rest is a separate concern. A walking pattern alone cannot establish the cause.',
+      'قارن الموضع ومسافة المشي حتى بدء الأعراض بأثر التوقف أو الجلوس. للألم أثناء الراحة أهمية منفصلة. نمط المشي وحده لا يحدّد السبب.',
+    ),
+  },
+  acuteLimb: {
+    publisher: 'MSD Manual Professional',
+    title: 'Acute Limb Ischemia',
+    date: '2025-07',
+    part: 'Opening description of sudden symptoms and motor loss, Pearls & Pitfalls',
+    url: 'https://www.msdmanuals.com/professional/cardiovascular-disorders/peripheral-artery-disorders/acute-limb-ischemia',
+    accessed: '2026-12-13',
+    setting: 'Acute limb symptoms in adults, history only',
+    rationale: L(
+      'Sudden severe pain or changes in colour, temperature, feeling or movement may signal a threat to the limb. Clarify the time and side immediately.',
+      'قد يشير الألم الشديد المفاجئ أو التغيّر المفاجئ في اللون أو الحرارة أو الإحساس أو الحركة إلى خطر على الطرف. استوضح التوقيت والجهة فورًا.',
+    ),
+  },
+  limbReview: {
+    publisher: 'American Family Physician',
+    title: 'Lower Extremity Peripheral Artery Disease: Diagnosis and Treatment',
+    date: '2019-03',
+    part: '99(6), 362–369. Risk Factors and Mortality Rates, Clinical Presentation, Critical and Acute Limb Ischemia',
+    url: 'https://www.aafp.org/pubs/afp/issues/2019/0315/p362.html',
+    accessed: '2026-12-13',
+    setting: 'Adult lower limb history in primary care',
+    rationale: L(
+      'Ask about vascular risk and repeatability with activity. Rest pain and wounds that fail to heal need assessment for impaired circulation and other causes.',
+      'اسأل عن عوامل الخطورة الوعائية وتكرار الأعراض مع النشاط. يستدعي الألم في الراحة والجروح التي لا تلتئم تقييم التروية وأسباب أخرى.',
+    ),
+  },
+  legNhs: {
+    publisher: 'NHS',
+    title: 'Peripheral arterial disease (PAD)',
+    date: '2026-10-29',
+    part: 'Symptoms, When and where to get medical help, Treatment',
+    url: 'https://www.nhs.uk/conditions/peripheral-arterial-disease-pad/',
+    accessed: '2026-12-13',
+    setting: 'UK public guidance on lower limb symptoms',
+    rationale: L(
+      'Ask which side is affected, compare the two legs and clarify skin changes and previous procedures.',
+      'اسأل عن الجهة المتأثرة وقارن بين الطرفين واستوضح تغيّرات الجلد والإجراءات السابقة.',
+    ),
+  },
+  activity: {
+    publisher: 'MSD Manual Professional',
+    title: 'Overview of Heart Failure',
+    date: '2026-02',
+    part: 'Clinical severity and New York Heart Association (NYHA) Functional Classification of Heart Failure table',
+    url: 'https://www.msdmanuals.com/professional/cardiovascular-disorders/heart-failure/overview-of-heart-failure',
+    accessed: '2026-12-13',
+    setting: 'Adult heart failure examples adapted for descriptive activity history only',
+    rationale: L(
+      'Compare the same task before and now, including pace, stairs and why the person stops. Record their experience without assigning a functional class.',
+      'قارن أداء نفس النشاط سابقًا وحاليًا بما فيه السرعة والدرج وسبب التوقف. وثّق التجربة دون تحديد درجة وظيفية.',
+    ),
+  },
+  fatigue: {
+    publisher: 'MSD Manual Professional',
+    title: 'Fatigue',
+    date: '2026-01',
+    part: 'Opening description, Evaluation of Fatigue – History, Red flags, Interpretation of findings and table',
+    url: 'https://www.msdmanuals.com/professional/special-subjects/nonspecific-symptoms/fatigue',
+    accessed: '2026-12-13',
+    setting: 'Adult fatigue and symptoms limiting exertion',
+    rationale: L(
+      'Clarify whether energy, muscle strength or breathing limits activity. Ask about the timing of symptoms in relation to effort, rest and sleep.',
+      'استوضح إن كان نقص الطاقة أو ضعف العضلات أو ضيق النفس يحدّ النشاط. اسأل عن توقيت الأعراض بالنسبة للمجهود والراحة والنوم.',
+    ),
+  },
   chronicHF: {
     publisher: 'MSD Manual Professional',
     title: 'Chronic Heart Failure',
@@ -755,9 +833,101 @@ const breathlessness = [
   ...breathingAlerts,
   gainAlert,
 ]
+export const suddenLimbChange: Predicate = {
+  op: 'any',
+  terms: ['suddenLegPain', 'legCold', 'legPale', 'legNumb', 'legWeak'].map((key) => is(key)),
+}
+const limbAlerts = [
+  alert(
+    'acuteLimbChange',
+    suddenLimbChange,
+    ['acuteLimb', 'limbReview'],
+    'A sudden limb change could reflect a time-critical loss of blood flow. Seek emergency assessment immediately, even if other findings are unknown.',
+    'قد يعكس التغيّر المفاجئ في الطرف نقصًا حادًا في تدفق الدم. اطلب تقييمًا طارئًا فورًا حتى لو كانت بقية المعلومات غير معروفة.',
+  ),
+  alert(
+    'restPainOrWound',
+    { op: 'any', terms: [is('legRestPain'), is('legWound')] },
+    ['limbReview', 'artery'],
+    'Rest pain or a non-healing wound can accompany severely reduced blood flow. Clarify duration and progression urgently.',
+    'قد يصاحب ألم الراحة أو الجرح الذي لا يلتئم نقص شديد في تدفق الدم. استوضح المدة والتطور عاجلًا.',
+  ),
+]
+const activityAlerts = [
+  alert(
+    'activityDrop',
+    is('activityDrop'),
+    ['dyspnoea', 'fatigue'],
+    'A sudden loss of everyday function needs prompt clarification. Check immediately for new breathing difficulty, chest symptoms or weakness.',
+    'يحتاج التراجع المفاجئ في القدرة اليومية إلى استيضاح عاجل. تحقّق فورًا من ضيق نفس أو أعراض صدرية أو ضعف مستجد.',
+  ),
+  alert(
+    'effortChest',
+    is('effortChest'),
+    ['stable', 'acute'],
+    'Chest symptoms with effort may have a cardiac cause. Clarify current symptoms and the last episode immediately.',
+    'قد يكون لأعراض الصدر مع المجهود سبب قلبي. استوضح الأعراض الحالية وآخر نوبة فورًا.',
+  ),
+  alert(
+    'effortChestChange',
+    { op: 'all', terms: [is('effortChest'), is('effortChestChange')] },
+    'acute',
+    'Chest symptoms with less effort may represent a worsening pattern. Clarify frequency, duration and symptoms at rest urgently.',
+    'ظهور أعراض الصدر مع جهد أقل قد يشير إلى تفاقمها. استوضح التكرار والمدة والأعراض أثناء الراحة عاجلًا.',
+  ),
+  alert(
+    'effortBlackout',
+    is('effortBlackout'),
+    'fainting',
+    'Passing out during exercise can have a serious cause and needs emergency assessment. Check recovery immediately.',
+    'قد يكون لفقدان الوعي أثناء المجهود سبب خطير ويستلزم تقييمًا طارئًا. تحقّق من التعافي فورًا.',
+  ),
+  alert(
+    'activityBreathing',
+    { op: 'any', terms: [is('dailyBreath'), is('moreBreath')] },
+    ['heartNhs', 'breathing'],
+    'Breathlessness with ordinary tasks or worse than usual may reflect a heart or lung problem. Clarify current severity urgently.',
+    'ضيق النفس مع الأعمال المعتادة أو بدرجة أشد من المعتاد قد يعكس مشكلة قلبية أو رئوية. استوضح شدته الحالية عاجلًا.',
+  ),
+  alert(
+    'activitySwellingOverlap',
+    {
+      op: 'all',
+      terms: [is('activitySwelling'), { op: 'any', terms: [is('swollenBreath'), is('swollenChest')] }],
+    },
+    'oedemaNhs',
+    'Chest symptoms or breathlessness during swelling may indicate a serious heart or lung problem. Clarify ongoing symptoms urgently.',
+    'قد تشير أعراض الصدر أو ضيق النفس أثناء التورّم إلى مشكلة قلبية أو رئوية خطيرة. استوضح الأعراض المستمرة فورًا.',
+  ),
+]
+const exerciseAlerts = [
+  alert(
+    'activityPalpitations',
+    is('activityPalpitations'),
+    'palpitations',
+    'Palpitations on exertion may accompany a serious rhythm problem. Clarify onset and any fainting urgently.',
+    'قد يصاحب الخفقان مع المجهود اضطراب خطير في نظم القلب. استوضح البداية وأي إغماء عاجلًا.',
+  ),
+  alert(
+    'activityWeakness',
+    is('effortWeakness'),
+    'fatigue',
+    'Loss of muscle strength warrants prompt assessment. Clarify onset and distribution, especially any sudden change.',
+    'يستدعي ضعف القوة العضلية تقييمًا عاجلًا. استوضح البداية والتوزيع وخصوصًا أي تغيّر مفاجئ.',
+  ),
+]
+const exertionalAlerts = [
+  ...activityAlerts,
+  ...chestAlerts.filter((r) => r.id === 'ongoing'),
+  ...respiratoryAlerts.filter((r) => ['speech', 'dyspRest'].includes(r.id)),
+  // Both current reports may also be documented in one activity interview.
+  concurrent,
+]
 // Each alert is indexed only for the pathways with applicable trigger questions.
 export const pathwayAlerts = {
   chest: chestAlerts,
+  claudication: [...limbAlerts, ...exertionalAlerts],
+  exercise: [...exertionalAlerts, ...exerciseAlerts],
   palpitations: [...palpitationAlerts, ...eventAlerts],
   syncope: [...syncopeAlerts, ...eventAlerts],
   dyspnoea: breathlessness,
@@ -781,12 +951,20 @@ export const alerts = [
   gainAlert,
   ...oedemaAlerts,
   gaspingAlert,
+  ...limbAlerts,
+  ...activityAlerts,
+  ...exerciseAlerts,
   ...concurrentAlerts,
 ]
 
 // Keep the explanation aligned to the current episode when reusing a prompt.
 export function referenceFor(q: Question, symptom?: Symptom): Source {
   if (!symptom) return q.ref
+  if (symptom === 'claudication' || symptom === 'exercise') {
+    if (q.key === 'duration') return symptom === 'claudication' ? 'limbReview' : 'fatigue'
+    if (q.key === 'kidneyDisease') return 'limbReview'
+    if (q.key === 'heartFailure') return 'chronicHF'
+  }
   if (q.key === 'activeCancer' && ['dyspnoea', 'orthopnoea'].includes(symptom)) return 'dyspnoea'
   if (q.key === 'kidneyDisease' && symptom === 'orthopnoea') return 'heartNhs'
   if (q.key === 'heartFailure') {

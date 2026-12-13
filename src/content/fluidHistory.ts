@@ -548,7 +548,7 @@ export const fluidHistory = [
     L('Kidney disease', 'أمراض الكلى'),
     L('Has a clinician ever diagnosed you with kidney disease?', 'سبق شخّص لك طبيب مرض في الكلى؟'),
     L('a history of kidney disease', 'تاريخ مرضي لأمراض الكلى'),
-    { relevantTo: ['orthopnoea', 'oedema'] },
+    { relevantTo: ['orthopnoea', 'oedema', 'claudication', 'exercise'] },
   ),
   history(
     'liverDisease',
