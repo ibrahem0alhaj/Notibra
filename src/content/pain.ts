@@ -1,4 +1,4 @@
-import { emesisPaths } from './catalog.ts'
+import { bowelPaths, emesisPaths } from './catalog.ts'
 import { L } from '../domain/model.ts'
 import { group, free, choice } from './builder.ts'
 import { is } from './sources.ts'
@@ -15,14 +15,14 @@ export const painPathways = [
     L('Severe abdominal pain', 'ألم شديد بالبطن'),
     L('Do you have severe abdominal pain?', 'هل عندك ألم شديد في البطن؟'),
     L('severe abdominal pain', 'ألم شديد بالبطن'),
-    { also: [...emesisPaths, 'haematemesis'] },
+    { also: [...emesisPaths, 'haematemesis', ...bowelPaths] },
   ),
   abdomen(
     'abdominalSwelling',
     L('Abdominal distension', 'انتفاخ البطن'),
     L('Has your abdomen become swollen or distended?', 'هل لاحظت انتفاخ في بطنك؟'),
     L('abdominal distension', 'انتفاخ البطن'),
-    { also: [...emesisPaths, 'haematemesis'] },
+    { also: [...emesisPaths, 'haematemesis', ...bowelPaths] },
   ),
   abdomen(
     'vomitBlood',

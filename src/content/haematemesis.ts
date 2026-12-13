@@ -1,3 +1,4 @@
+import { bowelPaths, stoolPaths } from './catalog.ts'
 import { L, type Symptom } from '../domain/model.ts'
 import { group, choice, free } from './builder.ts'
 import { is, possible } from './sources.ts'
@@ -8,7 +9,7 @@ const related = group('associated', 'giBleeding', 'important', 'haematemesis')
 const exposure = group('exposures', 'upperBleeding', 'important', 'haematemesis')
 const history = group('history', 'giBleeding')
 const medicines = group('medicines', 'upperBleeding')
-const relevantTo: Symptom[] = ['haematemesis']
+const relevantTo: Symptom[] = ['haematemesis', ...stoolPaths]
 const text = { field: free }
 // Uncertainty invites description, never a positive trigger or a source assignment.
 const material = { when: possible('haemNow', 'haemEarlier', 'haemUnclear') }
@@ -26,6 +27,7 @@ export const haematemesisChecks = [
       'possible blood or coffee-ground material in vomit now',
       'ما يشبه الدم أو تفل القهوة في القيء الآن',
     ),
+    { also: bowelPaths },
   ),
   urgent(
     'haemEarlier',
@@ -38,6 +40,7 @@ export const haematemesisChecks = [
       'possible blood or coffee-ground material in vomit earlier this episode',
       'ما يشبه الدم أو تفل القهوة في قيء سابق خلال النوبة',
     ),
+    { also: bowelPaths },
   ),
   urgent(
     'haemUnclear',
@@ -57,13 +60,14 @@ export const haematemesisChecks = [
     L('Faintness or dizziness', 'شعور بالإغماء أو الدوخة'),
     L('Have you felt faint or dizzy during this episode?', 'حسّيت بدوخة أو إنك بتغمى عليك خلال هالنوبة؟'),
     L('faintness or dizziness during this episode', 'شعور بقرب الإغماء أو دوخة خلال النوبة'),
+    { also: stoolPaths },
   ),
   urgent(
     'haemLoss',
     L('Loss of consciousness', 'فقدان الوعي'),
     L('Did you pass out, even briefly, during this episode?', 'فقدت الوعي ولو للحظات خلال هالنوبة؟'),
     L('loss of consciousness during this episode', 'فقدان الوعي خلال النوبة'),
-    { ref: 'giBleeding' },
+    { ref: 'giBleeding', also: bowelPaths },
   ),
   urgent(
     'haemSkin',
@@ -76,6 +80,7 @@ export const haematemesisChecks = [
       'unusual skin coldness, clamminess or pallor during this episode',
       'برودة أو تعرّق لزج أو شحوب غير معتاد في الجلد خلال النوبة',
     ),
+    { also: stoolPaths },
   ),
   urgent(
     'haemUnwell',
@@ -305,6 +310,7 @@ export const haematemesisHistory = [
       'حسّيت بضعف أو تعب غير معتاد من بداية هالفترة؟',
     ),
     L('new weakness or fatigue', 'ضعف أو تعب جديد'),
+    { also: stoolPaths },
   ),
   related(
     'haemSwallowing',
@@ -386,7 +392,7 @@ export const haematemesisHistory = [
       'Reported aspirin or painkiller use around this episode was {}.',
       'الإفادة عن تناول الأسبرين أو المسكّن حول وقت النوبة {}.',
     ),
-    { ...text, when: is('giNsaid') },
+    { ...text, also: stoolPaths, when: is('giNsaid') },
   ),
   exposure(
     'giSsriTiming',
@@ -399,7 +405,7 @@ export const haematemesisHistory = [
       'Reported SSRI use around this episode was {}.',
       'الإفادة عن استخدام مثبّط استرداد السيروتونين حول وقت النوبة {}.',
     ),
-    { ...text, when: is('giSsri') },
+    { ...text, also: stoolPaths, when: is('giSsri') },
   ),
   group('social', 'upperBleeding')(
     'giAlcohol',

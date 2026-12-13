@@ -25,6 +25,8 @@ const normalize = (s: string) =>
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim()
 
+export const stoolPaths: Symptom[] = ['melaena', 'rectalBleeding']
+export const bowelPaths: Symptom[] = [...stoolPaths, 'diarrhoea']
 export const emesisPaths: Symptom[] = ['nausea', 'vomiting']
 export const sleepPaths: Symptom[] = ['snoring', 'sleepBreathing']
 export const catalog = {
@@ -393,6 +395,75 @@ export const catalog = {
       'تفل القهوة',
       'blood from mouth',
       'دم من الفم',
+    ],
+  },
+  melaena: {
+    id: 'melaena',
+    label: L('Black or tar-like stool (possible melaena)', 'براز أسود أو شبيه بالقطران'),
+    aliases: [
+      'melena',
+      'melaena',
+      'black stool',
+      'black stools',
+      'dark stool',
+      'tarry stool',
+      'sticky black stool',
+      'black poo',
+      'blood in stool',
+      'براز أسود',
+      'البراز الأسود',
+      'براز مثل القطران',
+      'براز زفتي',
+      'براز غامق',
+      'برازي أسود',
+      'ميلينا',
+      'دم في البراز',
+    ],
+  },
+  rectalBleeding: {
+    id: 'rectalBleeding',
+    label: L('Possible rectal bleeding', 'احتمال نزف من الشرج'),
+    aliases: [
+      'rectal bleeding',
+      'bleeding from the bottom',
+      'haematochezia',
+      'hematochezia',
+      'blood in stool',
+      'red stool',
+      'blood on toilet paper',
+      'blood in poo',
+      'bloody diarrhoea',
+      'bloody diarrhea',
+      'نزيف شرجي',
+      'نزف من الشرج',
+      'دم مع البراز',
+      'دم في البراز',
+      'دم على المنديل',
+      'براز أحمر',
+      'إسهال دموي',
+    ],
+  },
+  diarrhoea: {
+    id: 'diarrhoea',
+    label: L('Diarrhoea', 'إسهال'),
+    aliases: [
+      'diarrhea',
+      'loose stool',
+      'loose stools',
+      'watery stool',
+      'watery stools',
+      'runs',
+      'chronic diarrhea',
+      'chronic diarrhoea',
+      'bloody diarrhea',
+      'bloody diarrhoea',
+      'الإسهال',
+      'اسهال مزمن',
+      'إسهال دموي',
+      'براز رخو',
+      'براز مائي',
+      'بطني يمشي',
+      'بطني تمشي',
     ],
   },
   headache: {

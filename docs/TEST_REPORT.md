@@ -1,3 +1,34 @@
+# M03-03c–e verification · 2026-12-13
+
+GitHub reported public ibrahem0alhaj/Notibra, default main. Origin fetch and push both pointed to `https://github.com/ibrahem0alhaj/Notibra.git`. Cloud started clean on `work` at `3989b6305fa0b83fd9619a1108d0c0b26565704f`. Fetched the stale tracking ref from 11feca3. Verified the three merged PRs, main ancestry, second parents and matching head and merge trees. Checked the six successful Actions runs before branching, including waiting for #11 on main.
+
+| Checkpoint | PR head and successful run | Main merge and successful run |
+|---|---|---|
+| [#9](https://github.com/ibrahem0alhaj/Notibra/pull/9) M03-02c | [6ac2e4c361acb4217073d3ca3026dc98eaeca5ce](https://github.com/ibrahem0alhaj/Notibra/actions/runs/49112694981) | [6735353434c3be2d018ac471c231897634dbe132](https://github.com/ibrahem0alhaj/Notibra/actions/runs/49114572068) |
+| [#10](https://github.com/ibrahem0alhaj/Notibra/pull/10) codex/notibra-master-continuity, five documentation files only | [ca7a719ebc2be0567f52e23b1dfaf83ddcd40b0a](https://github.com/ibrahem0alhaj/Notibra/actions/runs/49116837246) | [3989b6305fa0b83fd9619a1108d0c0b26565704f](https://github.com/ibrahem0alhaj/Notibra/actions/runs/49117100425) |
+| [#11](https://github.com/ibrahem0alhaj/Notibra/pull/11) codex/m03-gi-vomiting-haematemesis | [1569fc411100d1db69153d57b315a6fa9bc1b407](https://github.com/ibrahem0alhaj/Notibra/actions/runs/49142493573) | [f20e3b40a319c3e1c879be7123bd91c6d1b97169](https://github.com/ibrahem0alhaj/Notibra/actions/runs/49142859588) |
+
+For #11 the shared tree was `2e951c01176e734b05ea36864fdc6f3414e86936`. Checked the 29-file GI change on main, including 0.3.7, nausea, vomiting, possible haematemesis, bilingual prompts and report mappings, sources, warnings, tests and documentation. Rechecked symbolic remote HEAD and main at f20e3b4 and branched `codex/m03-gi-stool-bleeding-diarrhoea` there. These local results precede the new PR. Its head and eventual main merge need separate remote verification.
+
+| Gate | Observed result |
+|---|---|
+| Cloud toolchain | Node 24.22.3 LTS, npm 11.19.1, Git 2.56.1 and Chromium 156.0.8078.79 |
+| `npm ci --prefer-offline` | 168 packages installed. Project version only in the lockfile |
+| M03-03c/d | A duplicate procedure timing key failed validation during authoring. Scoped the bowel key separately. Validation then passed with 710 questions, 295 gates and 130 warnings. 35/35 focused tests across stoolBleeding, haematemesis, emesis, engine and pathways |
+| M03-03e | 40/40 with diarrhoea added. Extended the formed-only contradiction test to cover duration under uncertainty, then 41/41. Four focused browser flows passed |
+| `npm run check` | Strict typecheck, lint with zero warnings, content validation, 102/102 Vitest tests across 14 files and production build passed |
+| Final inventory | 25 dedicated bilingual adult drafts plus fallback. 752 unique questions, 309 gates, 135 warnings including 14 current pairs. Added 94 questions, 39 gates, 15 warnings and seven citation records |
+| `npm run test:e2e` | 48/48 against the production build on loopback port 4173 in 2.9 minutes. One worker, no retries |
+| `npm audit --audit-level=high` | Zero known vulnerabilities reported at check time |
+
+Exercised English and Arabic search, prompts, completeness, uncertainty, distinct exposures and routes, shared versus episode evidence, current and earlier accounts, conflicts, stale answers and report provenance. Checked all four new current combinations, independent warning changes and reversal. Tested zero, five, six and invalid counts, duration bands and the fictional §23 seven-week history with an attributed weight estimate. Kept unreported clinical claims out of presentations. See [clinical sources and gaps](CLINICAL_CONTENT.md).
+
+Inspected both languages on 1280 × 720 desktop and emulated Pixel 7 at 360 × 800. Checked RTL, mixed text, mobile tabs, persistent safety wording, two linked current answers, report evidence and focus return for recurrence and weight details. No horizontal overflow at sampled steps. Only local assets loaded. After fonts were ready through offline clearing, the four new flows had no requests, page errors or browser console messages. The marker stayed out of the URL and title. Local and session storage, cookies, IndexedDB, Cache Storage and service worker registrations were empty at checked points. Temporary screenshots remained outside Git.
+
+Node printed a terminal colour warning during Playwright runs. Vite initially declined a second preview while the suite owned its project lock. Once the suite exited, the owner-only Cloud port served the expected production build for the configured host. Verified v0.3.8, 77 citation records with English and Arabic rationales, 135 warning entries and reversal from six to five in both languages. An unauthenticated portal request returned HTTP 401. No authenticated external session test. No physical device, cross-engine, assistive technology, installed offline reload, export, secure erasure, privacy compliance or clinical approval claim. Wider §§23 and 34 gates remain open.
+
+---
+
 # M03-03a/b verification · 2026-12-13
 
 GitHub confirmed public ibrahem0alhaj/Notibra with main as default. Cloud started on clean `work` at 3989b63. The fetch and push URLs both pointed to that repository. Fetched the stale tracking ref from 11feca3 to 3989b63. Verified the two PRs against main, ancestry, second parents and identical head and merge trees. The #10 diff was documentation only. Verified successful Actions results for all four commits before branching.

@@ -17,6 +17,102 @@ const nice = {
   accessed,
 }
 export const sources: Record<Exclude<Source, 'practice'>, Citation> = {
+  looseHistory: {
+    publisher: 'MSD Manual Professional',
+    title: 'Diarrhea',
+    date: '2026-04',
+    accessed: '2026-12-13',
+    url: 'https://www.msdmanuals.com/professional/gastrointestinal-disorders/symptoms-of-gastrointestinal-disorders/diarrhea',
+    part: 'Opening, Complications, Etiology, Evaluation (History, Red flags and Interpretation)',
+    setting:
+      'Adult interview. No clinical classification, measurement of stool mass or attribution of cause.',
+    rationale: L(
+      'Separate loose stool from frequency, urgency and leakage. Clarify night symptoms, weight change, blood, possible pus, fever, recent antibiotics and exposures.',
+      'ميّز رخاوة البراز عن كثرة التبرّز والإلحاح والتسرّب. استوضح الأعراض الليلية وتغيّر الوزن والدم وما يشبه الصديد والحمّى والمضادات الحيوية والتعرّضات الأخيرة.',
+    ),
+  },
+  acuteDiarrhoea: {
+    publisher: 'American Family Physician',
+    title: 'Acute Diarrhea in Adults',
+    date: '2022-07',
+    accessed: '2026-12-13',
+    url: 'https://www.aafp.org/afp/2022/0700/acute-diarrhea',
+    part: '106(1), 72–80. Opening definitions and Initial Evaluation (History and Table 3)',
+    setting:
+      'US clinical review. Adult exposure histories and warning features. No diagnostic testing or treatment rules.',
+    rationale: L(
+      'Ask about travel, water, shared food, sick contacts, recent admission and immune suppression. Fainting, confusion or reduced urine may signal serious illness.',
+      'اسأل عن السفر والماء والوجبات المشتركة ومخالطة المرضى والتنويم الحديث وتثبيط المناعة. قد يشير الإغماء أو التشوّش أو نقص البول إلى مرض خطير.',
+    ),
+  },
+  chronicDiarrhoea: {
+    publisher: 'American Family Physician',
+    title: 'Chronic Diarrhea in Adults: Evaluation and Differential Diagnosis',
+    date: '2020-04-15',
+    accessed: '2026-12-13',
+    url: 'https://www.aafp.org/afp/2020/0415/p472',
+    part: '101(8), 472–480. Opening definition, History, Tables 1–2 and Diagnostic Approach',
+    setting:
+      'Older US review. Predominantly loose stools for over four weeks. Limited applicability to immune suppression.',
+    rationale: L(
+      'Clarify night symptoms, food triggers, previous assessments and effects on daily life. Unintended weight loss or persistent blood needs particular attention.',
+      'استوضح الأعراض الليلية وارتباطها بالأطعمة والتقييمات السابقة وتأثيرها على الحياة اليومية. انتبه خصوصًا لنقص الوزن دون قصد أو استمرار ظهور الدم.',
+    ),
+  },
+  diarrhoeaNiddk: {
+    publisher: 'National Institute of Diabetes and Digestive and Kidney Diseases',
+    title: 'Symptoms & Causes of Diarrhea',
+    date: '2024-09',
+    accessed: '2026-12-13',
+    url: 'https://www.niddk.nih.gov/health-information/digestive-diseases/diarrhea/symptoms-causes',
+    part: 'Symptoms, symptoms of dehydration and malabsorption, When should I seek a doctor’s help? (including Additional symptoms for adults)',
+    setting:
+      'US public guidance, adult subset. Reported frequency and duration are prompts for review only.',
+    rationale: L(
+      'Ask about severe pain, frequent vomiting, fluid losses and stool appearance. Seek prompt review for six or more loose stools per day or diarrhoea lasting over two days. Other changes may need help sooner.',
+      'اسأل عن الألم الشديد وتكرار القيء وفقد السوائل ومظهر البراز. يلزم تقييم عاجل عند تكرار البراز الرخو ست مرات أو أكثر يوميًا أو استمرار الإسهال لأكثر من يومين. قد تحتاج تغيّرات أخرى إلى مساعدة قبل ذلك.',
+    ),
+  },
+  bowelFamily: {
+    publisher: 'National Institute of Diabetes and Digestive and Kidney Diseases',
+    title: 'Diagnosis of Diarrhea',
+    date: '2024-09',
+    accessed: '2026-12-13',
+    url: 'https://www.niddk.nih.gov/health-information/digestive-diseases/diarrhea/diagnosis',
+    part: 'Medical and family history',
+    setting: 'US public information. Family history without identifiers.',
+    rationale: L(
+      'Ask about digestive conditions and food intolerance in the family. Keep family reports distinct from personal diagnoses.',
+      'اسأل عن أمراض الجهاز الهضمي وعدم تحمّل الأطعمة في العائلة. ميّز تاريخ العائلة عن التشخيصات الشخصية.',
+    ),
+  },
+  stoolNhs: {
+    publisher: 'NHS',
+    title: 'Bleeding from the bottom (rectal bleeding)',
+    date: '2026-11-13',
+    accessed: '2026-12-13',
+    url: 'https://www.nhs.uk/symptoms/bleeding-from-the-bottom-rectal-bleeding/',
+    part: 'Signs, When and where to get medical help (including immediate action), Common causes',
+    setting: 'UK public advice, adult subset. Local escalation wording and questions about timing.',
+    rationale: L(
+      'Ask separately about colour, clots, amount and continuous passage. Food and iron can change colour but cannot exclude bleeding. Large clots, heavy or non-stop bleeding need emergency help.',
+      'اسأل بشكل منفصل عن اللون والكتل والكمية واستمرار النزول. قد يتغيّر اللون بسبب الطعام أو الحديد ولا يستبعد ذلك النزف. تستدعي الكتل الدموية الكبيرة أو النزف الغزير أو المستمر مساعدة طارئة.',
+    ),
+  },
+  lowerBleeding: {
+    publisher: 'American Family Physician',
+    title: 'Acute Lower Gastrointestinal Bleeding: Evaluation and Management',
+    date: '2020-02-15',
+    accessed: '2026-12-13',
+    url: 'https://www.aafp.org/afp/2020/0215/p206',
+    part: '101(4), 206–212. Table 1 and Outpatient Evaluation',
+    setting:
+      'Older US clinical review. History prompts only. No assumption about the source or referral criteria.',
+    rationale: L(
+      'Ask about timing, quantity, bowel habits, exposures, family history and recent procedures. Even painless bleeding after a biopsy or polyp removal may need emergency assessment.',
+      'استوضح التوقيت والكمية وعادات التبرّز والتعرّضات والتاريخ العائلي والإجراءات الحديثة. قد يستدعي النزف بعد أخذ خزعة أو استئصال سليلة تقييمًا طارئًا حتى دون ألم.',
+    ),
+  },
   giBleeding: {
     publisher: 'MSD Manual Professional',
     title: 'Overview of Gastrointestinal Bleeding',
@@ -1560,7 +1656,38 @@ const currentAbdBlood = alert(
   'Possible blood in vomit and abdominal pain are both reported now. Seek emergency help immediately and clarify the timing.',
   'ورد احتمال وجود دم في القيء مع ألم البطن حاليًا. اطلب مساعدة الطوارئ فورًا واستوضح التوقيت.',
 )
+const stoolPairs = [
+  alert(
+    'blackPainNow',
+    { op: 'all', terms: [is('blackNow'), is('abdNow')] },
+    ['stomach', 'stoolNhs'],
+    'Black stool and abdominal pain are both reported now. Seek urgent assessment and check stickiness and amount immediately.',
+    'ورد خروج براز أسود مع ألم البطن الآن. اطلب تقييمًا عاجلًا واستوضح اللزوجة والكمية فورًا.',
+  ),
+  alert(
+    'rectalPainNow',
+    { op: 'all', terms: [is('rectalNow'), is('abdNow')] },
+    ['stomach', 'lowerBleeding'],
+    'Possible rectal bleeding and abdominal pain are both reported now. Check severity and amount urgently. Heavy bleeding or severe pain requires emergency help.',
+    'ورد احتمال نزف شرجي وألم البطن الآن. استوضح الشدة والكمية عاجلًا. اطلب مساعدة طارئة عند النزف الغزير أو الألم الشديد.',
+  ),
+  alert(
+    'blackVomitNow',
+    { op: 'all', terms: [is('blackNow'), is('haemNow')] },
+    'vomitingBlood',
+    'Current black stool and possible blood in vomit need emergency help immediately. Clarify timing without assuming a shared source.',
+    'يستدعي خروج براز أسود واحتمال وجود دم في القيء الآن مساعدة طارئة فورًا. استوضح التوقيت دون افتراض مصدر مشترك.',
+  ),
+  alert(
+    'rectalVomitNow',
+    { op: 'all', terms: [is('rectalNow'), is('haemNow')] },
+    ['giBleeding', 'vomitingBlood'],
+    'Possible blood from the anus and in vomit are both reported now. Seek emergency assessment immediately. The source is uncertain.',
+    'ورد احتمال خروج دم من الشرج ووجود دم في القيء الآن. اطلب تقييمًا طارئًا فورًا. المصدر غير مؤكد.',
+  ),
+]
 export const concurrentAlerts = [
+  ...stoolPairs,
   currentAbdBlood,
   ...currentWheezePairs,
   ...currentBloodPairs,
@@ -1959,9 +2086,145 @@ const emesisRules = [
   ...giDanger,
   ...abdominalAlerts.filter((r) => r.id === 'abdBleeding'),
 ]
+const stoolAlerts = [
+  alert(
+    'darkStool',
+    { op: 'any', terms: [is('blackNow'), is('blackEarlier'), is('tarStool'), is('darkRedStool')] },
+    ['stoolNhs', 'giBleeding'],
+    'Black, tar-like or dark red stool may represent bleeding. Seek urgent assessment even after iron, other medicines or dark foods. Check pain and possible blood in vomit immediately.',
+    'قد يدل البراز الأسود أو الشبيه بالقطران أو الأحمر الداكن على نزف. اطلب تقييمًا عاجلًا حتى مع تناول الحديد أو أدوية أخرى أو أطعمة داكنة. استوضح فورًا وجود ألم أو ما يشبه الدم في القيء.',
+  ),
+  alert(
+    'rectalConcern',
+    {
+      op: 'any',
+      terms: [
+        is('rectalNow'),
+        is('rectalEarlier'),
+        is('rectalUnclear'),
+        is('rectalClots', 'small'),
+        is('rectalClots', 'sizeUnknown'),
+        is('rectalAppearance', 'bright'),
+        is('rectalAppearance', 'dark'),
+        is('rectalAppearance', 'pink'),
+      ],
+    },
+    ['stoolNhs', 'giBleeding'],
+    'Possible blood or clot-like material at the toilet needs review. Check the timing, amount, associated symptoms and where it was seen without assuming an origin.',
+    'يحتاج ظهور ما يشبه الدم أو الكتل المتخثّرة في الحمام إلى مراجعة. استوضح التوقيت والكمية والأعراض المصاحبة وأين شوهدت المادة دون افتراض مصدرها.',
+  ),
+  alert(
+    'rectalEmergency',
+    { op: 'any', terms: [is('rectalOngoing'), is('rectalHeavy'), is('rectalClots', 'large')] },
+    'stoolNhs',
+    'Non-stop or heavy possible bleeding or large clot-like pieces can signal serious blood loss. Seek emergency help now without waiting for an estimate.',
+    'قد يشير نزول ما يشبه الدم باستمرار أو بغزارة أو ظهور كتل كبيرة تشبه الدم المتخثّر إلى فقد خطير للدم. اطلب مساعدة طارئة الآن دون انتظار تقدير الكمية.',
+  ),
+  alert(
+    'stoolVomitConcern',
+    { op: 'any', terms: [is('haemNow'), is('haemEarlier')] },
+    'vomitingBlood',
+    'Possible blood in vomit needs urgent assessment even if it stopped. Seek emergency help immediately with black stool, abdominal pain, faintness or feeling unwell.',
+    'يستدعي احتمال وجود دم في القيء تقييمًا عاجلًا حتى لو توقف. اطلب مساعدة طارئة فورًا مع البراز الأسود أو ألم البطن أو الشعور بقرب الإغماء أو التوعّك.',
+  ),
+  alert(
+    'bowelWeight',
+    is('weightLoss'),
+    ['stoolNhs', 'chronicDiarrhoea'],
+    'Unintended weight loss with a bowel concern warrants supervisor review. Clarify amount and timing.',
+    'نقص الوزن دون قصد مع شكوى تتعلق بالتبرّز يستدعي مراجعة المشرف. استوضح المقدار والتوقيت.',
+    'important',
+  ),
+]
+const bowelProcedure = alert(
+  'bowelProcedure',
+  {
+    op: 'all',
+    terms: [
+      is('recentBiopsy'),
+      {
+        op: 'any',
+        terms: [
+          is('rectalNow'),
+          is('rectalEarlier'),
+          is('rectalUnclear'),
+          is('rectalHeavy'),
+          is('rectalOngoing'),
+        ],
+      },
+    ],
+  },
+  'lowerBleeding',
+  'Possible bleeding and a recent bowel procedure need emergency assessment. Clarify the sequence even if there is no pain.',
+  'يحتاج احتمال النزف مع إجراء حديث في الأمعاء إلى تقييم طارئ. استوضح التسلسل حتى في غياب الألم.',
+)
+const stoolRules = [
+  ...stoolAlerts,
+  ...stoolPairs,
+  currentAbdBlood,
+  ...giDangerAlerts,
+  ...abdominalAlerts.filter((r) => r.id === 'abdSeverity'),
+  ...haematemesisAlerts.filter((r) => r.id === 'haemCirculation'),
+  ...emesisAlerts.filter((r) => r.id === 'bloodyLoose'),
+]
+const looseAlerts = [
+  alert(
+    'looseFrequency',
+    { op: 'gt', key: 'looseCount', value: 5 },
+    'diarrhoeaNiddk',
+    'Six or more loose stools in 24 hours warrant prompt assessment. Check intake and urine now. Fewer stools can still be serious.',
+    'يستدعي تكرار البراز الرخو ست مرات أو أكثر خلال ٢٤ ساعة تقييمًا عاجلًا. استوضح السوائل والبول الآن. قد تكون الحالة خطيرة حتى مع مرات أقل.',
+    'important',
+  ),
+  alert(
+    'loosePersistence',
+    { op: 'any', terms: ['days', 'weeks', 'overFourWeeks'].map((value) => is('looseDuration', value)) },
+    ['diarrhoeaNiddk', 'chronicDiarrhoea'],
+    'Loose stools spanning more than two days warrant prompt review. Clarify any gaps, night symptoms and weight change. Do not wait for a duration threshold if concerned.',
+    'البراز الرخو على مدى أكثر من يومين يستدعي مراجعة عاجلة. استوضح الفواصل والأعراض الليلية وتغيّر الوزن. عند القلق لا تنتظر اكتمال مدة محدّدة.',
+    'important',
+  ),
+  alert(
+    'looseNight',
+    is('looseNight'),
+    ['looseHistory', 'chronicDiarrhoea'],
+    'Loose stools at night warrant supervisor review. Clarify waking, duration and weight change.',
+    'يستدعي البراز الرخو ليلًا مراجعة المشرف. استوضح الاستيقاظ والمدة وتغيّر الوزن.',
+    'important',
+  ),
+  alert(
+    'looseDanger',
+    {
+      op: 'any',
+      terms: [is('severeRectalPain'), is('frequentVomiting'), is('loosePus'), is('haemLoss')],
+    },
+    ['diarrhoeaNiddk', 'acuteDiarrhoea'],
+    'Severe rectal pain, frequent vomiting, possible pus or a blackout warrants urgent assessment. Seek emergency help now for collapse or severe illness.',
+    'يستلزم الألم الشديد في المستقيم أو تكرار القيء أو احتمال وجود صديد أو الإغماء تقييمًا عاجلًا. اطلب مساعدة طارئة فورًا عند الانهيار أو المرض الشديد.',
+  ),
+  alert(
+    'looseFever',
+    { op: 'any', terms: [is('giFever'), is('feverImmune')] },
+    ['looseHistory', 'acuteDiarrhoea'],
+    'Seek prompt review for feverishness or recent use of immune-suppressing medicines with bowel symptoms. Check current symptoms, temperature history and exposures.',
+    'يستدعي الشعور بالحمّى أو استخدام مثبّطات المناعة مؤخرًا مع أعراض الأمعاء مراجعة عاجلة. استوضح الأعراض الحالية والحرارة المذكورة والتعرّضات.',
+    'important',
+  ),
+]
 const exertionalAlerts = [...activityAlerts, ...currentChecks]
 // Each alert is indexed only for the pathways with applicable trigger questions.
 export const pathwayAlerts = {
+  diarrhoea: [
+    ...looseAlerts,
+    ...giDangerAlerts,
+    ...abdominalAlerts.filter((r) => r.id === 'abdSeverity'),
+    ...emesisAlerts.filter((r) => ['bloodyLoose', 'greenVomit', 'giIntake', 'giLoss'].includes(r.id)),
+    ...stoolAlerts.filter((r) => ['darkStool', 'stoolVomitConcern', 'bowelWeight'].includes(r.id)),
+    ...stoolPairs.filter((r) => ['blackPainNow', 'blackVomitNow'].includes(r.id)),
+    currentAbdBlood,
+  ],
+  melaena: stoolRules,
+  rectalBleeding: [...stoolRules, bowelProcedure],
   haematemesis: [...haematemesisAlerts, ...giDanger, currentAbdBlood],
   nausea: emesisRules,
   vomiting: emesisRules,
@@ -1993,6 +2256,9 @@ export const pathwayAlerts = {
   other: [],
 }
 export const alerts = [
+  ...looseAlerts,
+  ...stoolAlerts,
+  bowelProcedure,
   ...haematemesisAlerts,
   ...emesisAlerts,
   ...giDangerAlerts,
@@ -2024,6 +2290,39 @@ export const alerts = [
 // Keep the explanation aligned to the current episode when reusing a prompt.
 export function referenceFor(q: Question, symptom?: Symptom): Source {
   if (!symptom) return q.ref
+  if (symptom === 'diarrhoea') {
+    if (['weightLoss', 'weightLossDetail'].includes(q.key)) return 'chronicDiarrhoea'
+    if (['feverImmune', 'giFever', 'haemLoss'].includes(q.key)) return 'acuteDiarrhoea'
+    if (
+      [
+        'duration',
+        'giOperation',
+        'giOperationDetails',
+        'knownIbd',
+        'stoolMucus',
+        'giDrugTiming',
+        'giPain',
+      ].includes(q.key)
+    )
+      return 'looseHistory'
+    if (['lastUrine', 'fluidIntake'].includes(q.key)) return 'fluidLoss'
+  }
+  if (symptom === 'melaena' || symptom === 'rectalBleeding') {
+    if (['weightLoss', 'haemWeak', 'giLoose', 'giLooseCourse', 'giPain'].includes(q.key))
+      return 'stoolNhs'
+    if (['duration', 'giFever'].includes(q.key)) return 'lowerBleeding'
+    if (
+      [
+        'antithrombotic',
+        'bloodMedicineTiming',
+        'liverDisease',
+        'bleedingTendency',
+        'haemSkin',
+        'haemFaint',
+      ].includes(q.key)
+    )
+      return 'giBleeding'
+  }
   if (symptom === 'haematemesis') {
     if (
       [

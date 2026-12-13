@@ -148,6 +148,8 @@ export function validate(bank = questions, warnings = alerts) {
     'blueNow',
     'bloodNow',
     'wheezeNow',
+    'blackNow',
+    'rectalNow',
     'haemNow',
     'abdNow',
   ])

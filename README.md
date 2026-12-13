@@ -1,6 +1,6 @@
 # Notibra
 
-A browser-local medical history workspace for **fictional adult practice only**. M03-03a/b adds nausea, vomiting and possible blood in vomit. The 22 English and Arabic histories also cover snoring, breathing during sleep, wheeze, breathing-related chest pain, sputum, haemoptysis, reported blue or grey colour change, claudication, reduced exercise tolerance, orthopnoea, peripheral oedema, chest pain, palpitations, possible blackouts, breathlessness, cough, fever, abdominal pain and headache. No clinical validation, triage, diagnosis, treatment advice or real-patient approval. Never wait for a form to finish before involving appropriate supervising or emergency staff.
+A browser-local medical history workspace for **fictional adult practice only**. M03-03c–e adds possible melaena, rectal bleeding and diarrhoea. The 25 English and Arabic histories also cover nausea, vomiting, possible blood in vomit, snoring, breathing during sleep, wheeze, breathing-related chest pain, sputum, haemoptysis, reported blue or grey colour change, claudication, reduced exercise tolerance, orthopnoea, peripheral oedema, chest pain, palpitations, possible blackouts, breathlessness, cough, fever, abdominal pain and headache. No clinical validation, triage, diagnosis, treatment advice or real-patient approval. Never wait for a form to finish before involving appropriate supervising or emergency staff.
 
 ## In Codex Cloud
 
@@ -84,6 +84,11 @@ Skip installation when the environment has already restored matching dependencie
 2. Add **Vomiting**. Record current abdominal pain. Under **Nausea and vomiting**, describe effortless return and forceful vomiting separately, then record recognisable food and the estimated interval since eating. Check **Intake and losses**.
 3. Add **Possible blood in vomit** using **استفراغ دم**. Record possible blood now, then describe the appearance and recurrence under **Possible blood**. Record possible swallowed blood too. Inspect both current answers in the warning and follow the recurrence evidence from **Presentation**.
 4. Correct the current blood answer to **No** with earlier and unclear reports still unasked. Review the inactive details and check that the abdominal history remains. Clear the session.
+
+## Explore two fictional bowel histories
+
+1. Search for **براز أسود**. Record sticky stool alone, then black stool now. Under **Exposures**, record iron and answer the food and other medicine prompts separately. Add **Possible rectal bleeding**. Record current abdominal pain, earlier possible blood on wiping, large clot-like pieces and a recurrence. Check the two current evidence links in **Presentation**. Correct the black stool response. The separate clot warning should remain. Follow the recurrence sentence to its source, correct the earlier and clot accounts and clear the session.
+2. For the §23 chronic diarrhoea case, enter a fictional 42-year-old with seven weeks of loose stools. Choose **Diarrhoea** or **إسهال** and record **over four weeks**, five loose stools in the last 24 hours, symptoms at night and no blood with diarrhoea. Under **Bowel history**, compare watery stools with the usual once-daily formed stool. Record drinking less and last passing urine earlier today. Under **Associated symptoms**, record unintended weight loss. Enter “about 4 kg in seven weeks” as a collateral estimate. Follow the sentence to the underlying response, check attribution in each report language and reverse the weight-loss answer. The estimate should disappear while the duration and night concerns remain. Clear the session.
 
 ## Try multiple complaints
 
