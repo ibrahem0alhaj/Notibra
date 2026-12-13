@@ -1,7 +1,9 @@
-import { sleepPaths } from './catalog.ts'
+import { emesisPaths, sleepPaths } from './catalog.ts'
 import { L, type Question } from '../domain/model.ts'
 import { group, choice, free, number } from './builder.ts'
 import { is } from './sources.ts'
+import { haematemesisChecks, haematemesisHistory } from './haematemesis.ts'
+import { emesisChecks, emesisHistory, emesisSafety } from './emesis.ts'
 import { painPathways } from './pain.ts'
 import { cardiac } from './cardiac.ts'
 import { fluidHistory, oedemaInitial } from './fluidHistory.ts'
@@ -125,6 +127,8 @@ export const questions: Question[] = [
     L('Reported nationality is {}.', 'الجنسية المذكورة {}.'),
     { field: free, priority: 'optional' },
   ),
+  ...haematemesisChecks,
+  ...emesisChecks,
   ...cardiac,
   ...limbChecks,
   ...sleepChecks,
@@ -134,6 +138,7 @@ export const questions: Question[] = [
   ...respiratory,
   ...oedemaInitial,
   ...painPathways,
+  ...emesisSafety,
   first(
     'now',
     L('Current chest pain', 'ألم الصدر الحالي'),
@@ -473,6 +478,8 @@ export const questions: Question[] = [
   ...expectoration,
   ...breathingSymptoms,
   ...sleepHistory,
+  ...emesisHistory,
+  ...haematemesisHistory,
   assoc(
     'reflux',
     L('Acid regurgitation', 'الارتجاع'),
@@ -787,6 +794,8 @@ export const questions: Question[] = [
         'wheeze',
         'pleuritic',
         ...sleepPaths,
+        ...emesisPaths,
+        'haematemesis',
         'exercise',
       ],
       ref: 'practice',

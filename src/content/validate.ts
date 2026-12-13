@@ -141,7 +141,16 @@ export function validate(bank = questions, warnings = alerts) {
       routed.add(r.id)
     }
   }
-  const currentKeys = new Set(['now', 'dyspNow', 'oedemaNow', 'blueNow', 'bloodNow', 'wheezeNow'])
+  const currentKeys = new Set([
+    'now',
+    'dyspNow',
+    'oedemaNow',
+    'blueNow',
+    'bloodNow',
+    'wheezeNow',
+    'haemNow',
+    'abdNow',
+  ])
   for (const r of concurrentAlerts) {
     const [first, second] = keys(r.when).map((key) => seen.get(key))
     // Pair matching in overview requires two distinct, positive episode facts.

@@ -1,10 +1,12 @@
-export const version = '0.3.6'
+export const version = '0.3.7'
 export type Lang = 'en' | 'ar'
 export type Label = Record<Lang, string>
 export const L = (en: string, ar: string): Label => ({ en, ar })
 export const sections = {
   profile: L('Patient context', 'بيانات الحالة'),
   urgent: L('Initial assessment', 'التقييم الأولي'),
+  digestive: L('Nausea and vomiting', 'الغثيان والقيء'),
+  intake: L('Intake and losses', 'السوائل والفاقد'),
   bleeding: L('Possible blood', 'احتمال وجود دم'),
   colour: L('Colour history', 'تاريخ تغيّر اللون'),
   exposures: L('Exposures', 'التعرّضات'),
@@ -64,6 +66,9 @@ export type Symptom =
   | 'haemoptysis'
   | 'wheeze'
   | 'pleuritic'
+  | 'nausea'
+  | 'vomiting'
+  | 'haematemesis'
   | 'snoring'
   | 'sleepBreathing'
   | 'cough'
@@ -157,6 +162,15 @@ export type Source =
   | 'pleuriticHistory'
   | 'pleurisy'
   | 'embolism'
+  | 'emesis'
+  | 'emesisHistory'
+  | 'retch'
+  | 'emesisReview'
+  | 'giBleeding'
+  | 'upperBleeding'
+  | 'vomitNhs'
+  | 'fluidLoss'
+  | 'headInjury'
   | 'snoringHistory'
   | 'sleepHistory'
   | 'sleepOverlap'

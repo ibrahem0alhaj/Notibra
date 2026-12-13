@@ -1,3 +1,33 @@
+# M03-03a/b verification · 2026-12-13
+
+GitHub confirmed public ibrahem0alhaj/Notibra with main as default. Cloud started on clean `work` at 3989b63. The fetch and push URLs both pointed to that repository. Fetched the stale tracking ref from 11feca3 to 3989b63. Verified the two PRs against main, ancestry, second parents and identical head and merge trees. The #10 diff was documentation only. Verified successful Actions results for all four commits before branching.
+
+| Checkpoint | PR head and successful workflow | Main merge and successful workflow |
+|---|---|---|
+| [#9](https://github.com/ibrahem0alhaj/Notibra/pull/9) M03-02c | [6ac2e4c](https://github.com/ibrahem0alhaj/Notibra/actions/runs/49112694981) | [6735353](https://github.com/ibrahem0alhaj/Notibra/actions/runs/49114572068) |
+| [#10](https://github.com/ibrahem0alhaj/Notibra/pull/10) continuity | [ca7a719](https://github.com/ibrahem0alhaj/Notibra/actions/runs/49116837246) | [3989b63](https://github.com/ibrahem0alhaj/Notibra/actions/runs/49117100425) |
+
+Rechecked remote HEAD and main at `3989b6305fa0b83fd9619a1108d0c0b26565704f` and created `codex/m03-gi-vomiting-haematemesis` there. These are branch results from Codex Cloud. The new PR and subsequent main push require separate checks.
+
+| Gate | Observed result |
+|---|---|
+| Toolchain | Node 24.22.3 LTS, npm 11.19.1, Git 2.56.1 and Chromium 156.0.8078.79 |
+| `npm ci --prefer-offline` | 168 packages installed. Only the project version changed in the lockfile |
+| M03-03a focused | 22/22 in emesis, engine and pathways suites. Inventory then 623 questions, 254 gates, 113 draft warnings |
+| M03-03b focused | 36/36 in those suites plus haematemesis and expectoration. After adding the structured appearance test, 37/37 across the five suites |
+| `npm run check` | Strict typecheck, zero-warning lint, validation, 90/90 Vitest tests across 12 files and production build passed |
+| Final inventory | 22 bilingual adult drafts plus fallback, 658 questions, 270 gates, 120 draft warnings including ten current pairs. Group added 91 questions, 41 gates, 18 warnings and nine citation records |
+| `npm run test:e2e` | 44/44 on built app at 127.0.0.1 port 4173 in 2.5 minutes, one worker, no retries |
+| `npm audit --audit-level=high` | Zero known vulnerabilities reported at check time |
+
+The new suites cover ambiguous bilingual search, independent symptom reports, unavailable states, shared history and medication timing, conflicting accounts, reconfirmation, changing coverage, all routed warning alternatives and reversals, provenance and exclusions. Current abdominal pain can accompany reported current possible blood in one episode or another. Earlier possible blood cannot supply that current report. Under uncertainty an explicit description of red material, coffee-ground appearance or possible clots can independently prompt review. The full branch sweep remains active. No failing test or build gate. Node printed a terminal colour environment warning during Playwright runs. See [source access limits and review gaps](CLINICAL_CONTENT.md).
+
+Inspected fictional interviews and report evidence at 1280 × 720 and emulated Pixel 7 at 360 × 800 in English and Arabic. Verified RTL, mixed-direction quotations, mobile tabs, persistent safety text, two linked current triggers, return to the recurrence question and withdrawal of dependent details on correction. No horizontal overflow at sampled steps. Temporary captures stayed outside Git. On the final private production preview checked the workspace, 70 local references with translated rationales, 120 warning entries and reversal of the appearance warning when the route is unknown, at both sizes and languages. The listener served the expected build for the configured hostname. The unauthenticated portal request returned HTTP 401.
+
+In the four new production flows only loopback assets loaded. After fonts were ready through offline clear there were no requests, page errors or browser console messages. The marker stayed out of the title and URL. Local and session storage, cookies, IndexedDB, Cache Storage and service worker registrations were empty at checked points. Only the already loaded app was exercised offline. No physical device, other browser engine, assistive technology, installed offline reload, export, secure erasure, clinical validity or compliance claim. Wider §§23 and 34 gates remain open.
+
+---
+
 # M03-02c verification · 2026-12-13
 
 GitHub confirmed public ibrahem0alhaj/Notibra, default branch main. Cloud started on a clean `work` at 881ae48. At first remote HEAD and main were faf383c with #8 open. Preliminary source work and testing used an isolated export of 4eb8065 without branching. Rechecked [PR #8](https://github.com/ibrahem0alhaj/Notibra/pull/8) after merge, verified main and remote HEAD at 648f8c3 with second parent and matching tree at 4eb8065, then verified successful [PR checks](https://github.com/ibrahem0alhaj/Notibra/actions/runs/49110044114) and [main checks](https://github.com/ibrahem0alhaj/Notibra/actions/runs/49112019878) before creating `codex/m03-snoring-sleep-breathing`. Results below are for the Cloud branch. Remote PR CI is separate.

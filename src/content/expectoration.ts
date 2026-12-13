@@ -28,7 +28,7 @@ export const bleedingChecks = [
       'هل يطلع مع الكحة الآن شيء يشبه الدم ولو على شكل خطوط؟',
     ),
     L('coughing up possible blood now', 'خروج ما يشبه الدم مع السعال حاليًا'),
-    { also: respiratoryOverlap },
+    { also: [...respiratoryOverlap, 'haematemesis'] },
   ),
   initial(
     'bloodOther',
@@ -286,6 +286,7 @@ export const expectoration = [
       'قبل هالنوبة، سبق وطلع من فمك شيء يشبه الدم؟',
     ),
     L('previous episodes of bringing up possible blood', 'نوبات سابقة لخروج ما يشبه الدم من الفم'),
+    { also: ['haematemesis'] },
   ),
   blood(
     'bloodPriorCourse',
@@ -298,7 +299,7 @@ export const expectoration = [
       'The previous pattern and any assessment were reported as {}.',
       'النمط السابق وأي تقييم حسب الإفادة {}.',
     ),
-    { ...text, when: is('bloodBefore') },
+    { ...text, when: is('bloodBefore'), also: ['haematemesis'] },
   ),
   mucus(
     'phlegmRaised',
@@ -577,7 +578,7 @@ export const expectoration = [
       'unusual bleeding, easy bruising or a known bleeding disorder',
       'نزف غير معتاد أو سهولة حدوث كدمات أو اضطراب نزف معروف',
     ),
-    { relevantTo: both },
+    { relevantTo: [...both, 'haematemesis'] },
   ),
   group('medicines', 'bloodHistory')(
     'antithrombotic',
@@ -587,7 +588,7 @@ export const expectoration = [
       'تستخدم مميّع للدم، بما فيه أي دواء يمنع تجمع الصفائح؟',
     ),
     L('current anticoagulant or antiplatelet use', 'استخدام مضاد للتخثر أو للصفائح حاليًا'),
-    { relevantTo: both },
+    { relevantTo: [...both, 'haematemesis'] },
   ),
   exposure(
     'bloodMedicineTiming',
@@ -597,6 +598,6 @@ export const expectoration = [
       'متى أخذته بالنسبة لهالنوبة؟ صار تغيير مؤخرًا؟',
     ),
     L('Blood thinner timing and changes were described as {}.', 'وصف توقيت مميّع الدم وأي تغييرات {}.'),
-    { also, ...text, when: is('antithrombotic') },
+    { also: [...also, 'haematemesis'], ...text, when: is('antithrombotic') },
   ),
 ]
