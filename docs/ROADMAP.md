@@ -21,7 +21,7 @@ Nineteen dedicated adult drafts are listed in CLINICAL_CONTENT.md. M03-01a cover
 |---|---|---|
 | Cardiovascular | Chest pain, palpitations, syncope, dyspnoea, orthopnoea, peripheral oedema, claudication, reported cyanosis, reduced exercise tolerance | Expand associated histories and review warning thresholds, chronology and overlapping evidence |
 | Respiratory | Cough, dyspnoea (same pathway as above), sputum, haemoptysis, wheeze, pleuritic pain, snoring, sleep-related breathing symptoms | Deeper airway, sleep and thoracic histories, risk and urgency review |
-| Gastrointestinal | Abdominal pain | M03-03a proposed for nausea and vomiting. Retain deeper location-specific histories, haematemesis, melaena, rectal bleeding, diarrhoea, constipation, dysphagia, odynophagia, heartburn, jaundice, distension, bowel habit changes |
+| Gastrointestinal | Abdominal pain | M03-03a/b proposed for nausea, vomiting and haematemesis. Retain deeper location-specific histories, melaena, rectal bleeding, diarrhoea, constipation, dysphagia, odynophagia, heartburn, jaundice, distension, bowel habit changes |
 | Neurology | Headache | Dizziness, vertigo, seizures, broader loss of consciousness, weakness, numbness, tremor, gait, memory, speech, visual symptoms, altered mental status |
 | Renal and GU | — | Dysuria, haematuria, frequency, urgency, nocturia, retention, incontinence, flank pain, reduced output, polyuria, frothy urine |
 | Endocrine | — | Weight gain and loss, heat and cold intolerance, thirst, excessive urination, increased appetite, fatigue, neck swelling, sweating, menstrual changes |
