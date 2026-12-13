@@ -5,6 +5,7 @@ import { painPathways } from './pain.ts'
 import { cardiac } from './cardiac.ts'
 import { fluidHistory, oedemaInitial } from './fluidHistory.ts'
 import { exertional, limbChecks } from './exertional.ts'
+import { cyanosis, colourInitial } from './cyanosis.ts'
 import { respiratory } from './respiratory.ts'
 export { chest, suggestsChest } from './catalog.ts'
 const context = group('profile', 'practice'),
@@ -121,6 +122,7 @@ export const questions: Question[] = [
   ),
   ...cardiac,
   ...limbChecks,
+  ...colourInitial,
   ...respiratory,
   ...oedemaInitial,
   ...painPathways,
@@ -129,8 +131,9 @@ export const questions: Question[] = [
     L('Current chest pain', 'ألم الصدر الحالي'),
     L('Are you having chest pain right now?', 'هل تحس بألم في صدرك الآن؟'),
     L('ongoing chest pain', 'ألم في الصدر حاليًا'),
-    { also: ['claudication', 'exercise'] },
+    { also: ['claudication', 'exercise', 'cyanosis'] },
   ),
+  ...cyanosis,
   ...exertional,
   first(
     'last',
@@ -741,6 +744,7 @@ export const questions: Question[] = [
         'orthopnoea',
         'oedema',
         'claudication',
+        'cyanosis',
         'exercise',
       ],
       ref: 'practice',

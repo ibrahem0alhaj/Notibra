@@ -1,3 +1,24 @@
+# M03-01d verification · 2026-12-13
+
+The public GitHub repository ibrahem0alhaj/Notibra had remote HEAD on main. The clean Cloud branch `work` at 550a5b4 and its stale local tracking ref were behind. Fetched main at e82cbf6, verified [merged PR #5](https://github.com/ibrahem0alhaj/Notibra/pull/5), its second parent 07e733e and identical tree. The [PR check](https://github.com/ibrahem0alhaj/Notibra/actions/runs/49066557198) passed. The [main push check](https://github.com/ibrahem0alhaj/Notibra/actions/runs/49068034917) finished successfully before branching. The results here are for `codex/m03-cyanosis` in Cloud. Verify its PR workflow separately.
+
+| Gate | Observed result |
+|---|---|
+| Toolchain | Node 24.22.3, npm 11.19.1, Git 2.56.1, Chromium 156.0.8078.79 |
+| `npm ci --prefer-offline` | Clean install of 168 packages. Lockfile change limited to project version |
+| `npm run check` | Strict typecheck, zero-warning lint, validation, 51/51 Vitest tests in seven files and production build passed |
+| Inventory | 13 dedicated bilingual adult histories, one fallback, 404 definitions, 149 gates, 71 draft warnings. M03-01d adds 44 definitions, 18 gates and 10 alerts |
+| `npm run test:e2e` | 28/28 Chromium tests passed against the built app on loopback port 4173 in 45.1 s, one worker, zero retries |
+| `npm audit --audit-level=high` | Zero known vulnerabilities reported at check time |
+
+The earlier suites and all-gate sweep passed. Seven tests in tests/cyanosis.test.ts cover bilingual search and prompts, unavailable states, disputed and collateral accounts, changes in completeness, shared history versus episode timing, concurrent and individual warning evidence, all alternatives and reversals, acknowledgements and report exclusions. See [clinical limitations](CLINICAL_CONTENT.md).
+
+Inspected English and Arabic Chromium captures at 1280 × 720 and 360 × 800 (Pixel 7 emulation). The first mobile captures showed the fixed tabs partly covering the focused timing input. Added mobile scroll padding, rechecked both captures and added a bounding-box regression. Checked warning visibility, observer availability, report direction and clickable collateral evidence. No horizontal overflow at the measured steps. Temporary captures stayed outside Git.
+
+The four new flows used only loopback assets. From font readiness through fictional input, review, correction and offline clear they observed no requests, console messages or page errors. The witness marker stayed out of the URL and title. Local and session storage, IndexedDB, Cache Storage, cookies and service worker registrations were empty at the checked points. No physical device, other browser engine, assistive technology, installed offline reload, export, formal privacy audit or clinical validation. Wider §§23 and 34 remain open.
+
+---
+
 # M03-01c verification · 2026-12-13
 
 The Cloud checkout started clean on `work`. GitHub identified public ibrahem0alhaj/Notibra, default branch main. The local tracking ref was stale. Fetched main and verified local HEAD, remote HEAD and main at 550a5b4. Confirmed [PR #4](https://github.com/ibrahem0alhaj/Notibra/pull/4) merged, second parent 8228f23 and identical tree, [PR workflow](https://github.com/ibrahem0alhaj/Notibra/actions/runs/49042801269) and [main push workflow](https://github.com/ibrahem0alhaj/Notibra/actions/runs/49043908115) successful before branching. Results below apply to `codex/m03-claudication-exercise` in Cloud. Verify remote CI separately.

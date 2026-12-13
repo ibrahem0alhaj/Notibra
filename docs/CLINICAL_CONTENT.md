@@ -1,6 +1,6 @@
-# Content register · 0.3.2
+# Content register · 0.3.3
 
-**Fictional adult practice only. All content and translations remain unreviewed clinical drafts.** The checked-in bank has 360 distinct bilingual question IDs, 131 conditional prompts and 61 warning rules. Every question has an English and Arabic prompt, label and report mapping. The release has twelve dedicated pathways and one generic fallback. No differential bank, validated score or completed specialty. The command `npm run validate:content` prints per-pathway question IDs and references, sections, gate IDs, warning predicates, sources and review state. Counts below overlap where a definition is reused by different complaints.
+**Fictional adult practice only. All content and translations remain unreviewed clinical drafts.** The checked-in bank has 404 distinct bilingual question IDs, 149 conditional prompts and 71 warning rules. Every question has an English and Arabic prompt, label and report mapping. The release has thirteen dedicated pathways and one generic fallback. No differential bank, validated score or completed specialty. The command `npm run validate:content` prints per-pathway question IDs and references, sections, gate IDs, warning predicates, sources and review state. Counts below overlap where a definition is reused by different complaints.
 
 | Pathway | Episode questions | Conditional | Draft warnings | Focus |
 |---|---:|---:|---:|---|
@@ -11,6 +11,7 @@
 | Orthopnoea | 39 | 19 | 10 | Position, support, nocturnal timing, recovery, impact on sleep and breathing overlap |
 | Peripheral oedema | 35 | 13 | 8 | Leg and arm distribution, symmetry, other sites, course, risk and concurrent symptoms |
 | Claudication | 60 | 28 | 12 | Limb changes, distribution, walking onset, relief, position, function and concurrent symptoms |
+| Reported cyanosis | 49 | 19 | 14 | Usual colour, site, visibility, observer, time course, exposures and urgent symptoms |
 | Reduced exercise tolerance | 46 | 19 | 12 | Ordinary activity, stopping distance, limiting symptoms, recovery, delayed effects and overlap |
 | Cough | 17 | 5 | 2 | Dry, productive and mixed patterns, sputum details, triggers, choking, medication and associated features |
 | Fever | 17 | 4 | 3 | Measurement history, rigors, exposures, immune suppression and associated symptoms |
@@ -19,7 +20,37 @@
 | Unclassified | 4 | 0 | 0 | Original wording, onset, duration, course and other symptoms |
 | Shared encounter | 61 | 14 | 0 standalone | Context, risk, medical, surgical, medicines, allergies, family, social and patient perspective |
 
-The alert column counts episode rules. The same definition can apply in several interviews. Two rules also pair current breathlessness with current chest pain or swelling across episodes. Programme totals count each ID once across all languages, pathways and repeated uses.
+The alert column counts episode rules. The same definition can apply in several interviews. Four rules can join explicit current observations across episodes. Breathlessness can pair with chest pain, swelling or a blue or grey change. Chest pain can also pair with a blue or grey change. Programme totals count each ID once across all languages, pathways and repeated uses.
+
+## M03-01d · reported blue or grey colour change in adults
+
+On 2026-12-13 in Cloud the pages below returned HTTP 200 and the named passages were read. Six new citation records cover five new documents and a distinct use of CG109. The bank now has 38 records across 36 documents. Each of the 44 new definitions and ten new warnings cites its subject. The 36 earlier definitions tagged `practice` remain. In this history `duration` uses `blueGrey`. Question wording, timing, usual-colour comparison, observation limits, grouping, priority, rules and Arabic translations are educational adaptations.
+
+| Citation and passages | Use and limits |
+|---|---|
+| `blueGrey` · [NHS Blue or grey skin or lips](https://www.nhs.uk/symptoms/blue-skin-or-lips-cyanosis/), reviewed 2023-10-04. How to tell, When and where to get medical help, Causes | Lips, tongue, gums, face, ears, skin, nail areas and limbs. Grey change may be easier to appreciate on palms, soles, lips, gums or inside the eyelids on brown or black skin. Ask about usual appearance without assigning skin tone. Cold, tight items, medicines, cardiac and respiratory history. **Review due 2026-10-04 has passed.** |
+| `colourLimits` · [MSD Manual Consumer, Cyanosis](https://www.msdmanuals.com/home/lung-and-airway-disorders/symptoms-of-lung-disorders/cyanosis), updated September 2026. Opening and paragraph on estimating or measuring blood oxygen | Separates appearance from measurement. No inference of oxygen status, cause, examination finding or clinical classification. |
+| `observer` · [NICE CG109](https://www.nice.org.uk/guidance/cg109/chapter/Recommendations), updated 2023-11-21, §1.1.1.2 | Extrapolate the method of recording witness observations, including colour, from blackout histories. No presumption of a blackout. Observer certainty, lighting and ability to compare with baseline are local documentation prompts. |
+| `digits` · [DermNet, Acrocyanosis](https://dermnetnz.org/topics/acrocyanosis), October 2015. Causes, Clinical features, Diagnosis | Older descriptive reference for persistence, asymmetry, pain, skin damage and exposures. Comparing spells and earlier appearances is an extension. No diagnosis or reassurance from symmetry or cold exposure. |
+| `poisoning` · [NHS Poisoning](https://www.nhs.uk/conditions/poisoning/), reviewed 2025-06-12. Immediate action required, Symptoms, Causes | Possible harmful contact, inhalation or ingestion, including medicines and chemicals. Effects can be delayed. No dose, toxicology algorithm or treatment advice. |
+| `altitude` · [NHS Altitude sickness](https://www.nhs.uk/conditions/altitude-sickness/), reviewed 2023-07-31. Check if you’re at risk, Symptoms, Urgent advice | Ascent, symptom timing and blue or grey change at altitude. No threshold, altitude diagnosis or treatment. **Review due 2026-07-31 has passed.** |
+
+Rechecked the existing NHS Shortness of breath adult immediate action section, NICE CG95 §§1.2.1.1–3, MSD Professional Dyspnea history and red flags and Acute Limb Ischemia sudden symptoms and motor loss (HTTP 200). Two NCBI Bookshelf requests returned browser checks, an NHS Inform request returned 403 and an MSD Raynaud URL returned 404. None contributed evidence.
+
+### Warning evidence
+
+| Rules | Direct evidence and limits | Sources |
+|---|---|---|
+| blueNow, blueSudden | Current change from usual colour, or sudden change during this episode. The sudden prompt extends the emergency concern beyond the lips, tongue and face to any site. | blueGrey |
+| colourSites | Report during this episode involving lips, mouth or face, or hands or feet. Includes earlier events. Clarify urgency and timing without assuming persistence. | blueGrey |
+| colourAssociated | Breathing difficulty or chest pain at the time of the reported change, or new confusion or dizziness during this episode. Broad prompts remain available even if the colour is uncertain. | blueGrey |
+| airwayNow | Gasping or choking now. Reused speech, dyspRest, ongoing and currentChestBreath rules still run. | breathing, dyspnoea and acute for reused rules |
+| colourLimbChange | Any sudden severe pain, pallor, unusual coldness, sensory loss or difficulty moving a limb during this episode. Includes upper limbs. Independent of visibility and claudication history. | acuteLimb |
+| harmfulExposure | Suspected harmful exposure alone. Routine medicine changes, cold and free text cannot trigger it. | poisoning |
+| colourAtAltitude | Report of blue or grey change while at altitude, gated by exposure during this episode. The supervisor prompt includes prior exposure. Ascent alone is insufficient. | altitude |
+| currentColourBreath, currentColourChest | Explicit blue or grey change now plus current breathlessness or current chest pain, in one or separate episodes. A broader colour prompt including pallor and earlier timed symptoms cannot supply a current colour answer. | blueGrey with breathing or acute |
+
+See tests/cyanosis.test.ts, the gate sweep in tests/engine.test.ts and bilingual production flows in tests/workspace.spec.ts. The initial concern alone supplies no clinical finding. Incomplete visibility does not exclude danger. Direct witness detail requires availability and a collateral answer. Disputes stay in review. There is no automatic parsing, causality, saturation estimate, central/peripheral classification or diagnosis. The single escalation banner can over-alert and does not implement a local protocol. Independent clinical, bilingual, skin-tone inclusivity, human-factors, Saudi protocol, institutional and privacy review remain open.
 
 ## M03-01c · adult claudication and reduced exercise tolerance
 
@@ -167,6 +198,6 @@ Each row is an unvalidated local educational rule. Source inspection does not ve
 
 ## Authoring
 
-See src/content/respiratory.ts, src/content/cardiac.ts, src/content/fluidHistory.ts and src/content/exertional.ts. Register paired current findings in concurrentAlerts and test both episodes, including reversals. Set relevantTo on a shared prompt to limit eligibility to encounters containing one of those symptoms. Use witness only for gated, direct collateral questions in the witness section. Register a symptom in the domain model and bilingual catalog. Use group from builder.ts, register the bank in questions.ts and route each applicable warning in sources.ts. Keep shared semantic keys only for identical questions. The also list shares definitions across pathways while preserving separate answers. Check new sections in workspace and report. Reuse the shared profile only if source, subject and time match. Add sections in dependency order, and include them in the presentation order. Add citation metadata only after reading the source. Declare bilingual labels, patient prompts, coded fields and report object phrases or one value slot. For example `rest` uses `is('exertion')` and `restTime` uses `is('rest')` with minute bounds. Their combined sentence preserves each supporting ID. Add typed predicates and a separate warning with references, trigger evidence and draft rationale if warranted. No scripts or raw HTML in data.
+See src/content/respiratory.ts, src/content/cardiac.ts, src/content/fluidHistory.ts, src/content/exertional.ts and src/content/cyanosis.ts. Register paired current findings in concurrentAlerts and test both episodes, including reversals. Set relevantTo on a shared prompt to limit eligibility to encounters containing one of those symptoms. Use witness only for gated, direct collateral questions in the witness section. Register a symptom in the domain model and bilingual catalog. Use group from builder.ts, register the bank in questions.ts and route each applicable warning in sources.ts. Keep shared semantic keys only for identical questions. The also list shares definitions across pathways while preserving separate answers. Check new sections in workspace and report. Reuse the shared profile only if source, subject and time match. Add sections in dependency order, and include them in the presentation order. Add citation metadata only after reading the source. Declare bilingual labels, patient prompts, coded fields and report object phrases or one value slot. For example `rest` uses `is('exertion')` and `restTime` uses `is('rest')` with minute bounds. Their combined sentence preserves each supporting ID. Add typed predicates and a separate warning with references, trigger evidence and draft rationale if warranted. No scripts or raw HTML in data.
 
 Increment the content version when assumptions change. Test reachable positive and negative branches, unknowns, stale context, report evidence and both languages. Run validation, engine and browser regression. Review content with a qualified specialty clinician and bilingual reviewer, record date, reviewer, limitations and approval scope only when supplied. The current schema only allows drafts. No import or migration path exists yet. Do not silently reinterpret historic facts.

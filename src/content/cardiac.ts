@@ -538,7 +538,15 @@ export const cardiac = [
     ),
     L('a history of heart failure', 'تاريخ مرضي لقصور القلب'),
     {
-      relevantTo: [...relevantTo, 'dyspnoea', 'orthopnoea', 'oedema', 'claudication', 'exercise'],
+      relevantTo: [
+        ...relevantTo,
+        'dyspnoea',
+        'orthopnoea',
+        'oedema',
+        'claudication',
+        'exercise',
+        'cyanosis',
+      ],
       ref: 'chronicHF',
     },
   ),
