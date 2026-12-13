@@ -1,4 +1,4 @@
-# Architecture · M03-03a/b
+# Architecture · M03-03c–e
 
 React renders a single static workspace. Vite builds relative assets with Tailwind CSS and local fonts. The content and domain modules form an eagerly preloaded local chunk. No runtime backend. The only canonical clinical state is the immutable Encounter held by Workspace. Navigation, language settings, theme, search text and incomplete numeric input are transient UI state. Clearing unmounts the entire workspace and assigns new random IDs. Theme and language can survive clear, never case data.
 
@@ -59,6 +59,12 @@ Safety questions can be critical to ask even when a positive answer only prompts
 Template v10 frames the three new complaints as concerns and labels non-profile student text, numeric and choice entries. Each statement keeps its revision links. The structured checks in emesis.ts distinguish an urge, dry heaves, effortless return and vomiting independently. A reported current abdominal pain answer is available in abdominal pain and all three new pathways. Only `abdNow` with `haemNow` can activate the new current pair. It requires active, undisputed evidence on both sides.
 
 In haematemesis.ts, reports now, earlier and of unclear origin can each open the material description. An explicit unknown or unsure status also allows description. An appearance choice can prompt urgent clarification without assigning a source. The ordering question requires a positive report with vomiting. Cough and swallowing evidence have independent addresses. The same anticoagulant or antiplatelet history is used across sputum, haemoptysis and haematemesis, with timing stored for each episode. Changing the shared answer invalidates all dependent timings. Medication history never assigns a cause or suggests a medication change.
+
+## Bowel histories
+
+Template v11 keeps each new complaint tentative. The bowel section follows symptom-specific questioning and stays within the episode. In stoolBleeding.ts, possible blood and reported dark stool have separate branches. Colour, texture and the three exposure histories do not supply a current bleeding answer. An uncertain account can open a description. Only explicit, active, undisputed answers to `blackNow` or `rectalNow` can form a current pair with `abdNow` or `haemNow`. A changed parent requires follow-up evidence to be reconfirmed. Shared medication and past history are recorded once where relevant. Dose timing around the episode, stool estimates and weight change stay local.
+
+In diarrhoea.ts, duration bands open early or long-course prompts. A zero count in the last 24 hours can coexist with earlier loose stools. A positive count or duration can conflict with formed-only stool. Direct positive warning evidence remains visible for contradictions between questions while contradictory statements and their dependent details are withheld. Disputed source accounts require separate reconciliation. No natural-language inference or automatic chronology.
 
 ## Extensions and limits
 

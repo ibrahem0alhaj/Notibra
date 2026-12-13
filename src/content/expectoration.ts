@@ -1,3 +1,4 @@
+import { bowelPaths, stoolPaths } from './catalog.ts'
 import { L, type Symptom } from '../domain/model.ts'
 import { choice, free, group } from './builder.ts'
 import { is, possible } from './sources.ts'
@@ -455,7 +456,7 @@ export const expectoration = [
     L('Unintended weight loss', 'نقص الوزن دون قصد'),
     L('Have you lost weight without trying recently?', 'نقص وزنك مؤخرًا بدون ما تقصد؟'),
     L('recent unintended weight loss', 'نقص الوزن مؤخرًا دون قصد'),
-    { also: respiratoryOverlap, priority: 'critical' },
+    { also: [...respiratoryOverlap, ...bowelPaths], priority: 'critical' },
   ),
   associated(
     'legSymptoms',
@@ -578,7 +579,7 @@ export const expectoration = [
       'unusual bleeding, easy bruising or a known bleeding disorder',
       'نزف غير معتاد أو سهولة حدوث كدمات أو اضطراب نزف معروف',
     ),
-    { relevantTo: [...both, 'haematemesis'] },
+    { relevantTo: [...both, 'haematemesis', ...stoolPaths] },
   ),
   group('medicines', 'bloodHistory')(
     'antithrombotic',
@@ -588,7 +589,7 @@ export const expectoration = [
       'تستخدم مميّع للدم، بما فيه أي دواء يمنع تجمع الصفائح؟',
     ),
     L('current anticoagulant or antiplatelet use', 'استخدام مضاد للتخثر أو للصفائح حاليًا'),
-    { relevantTo: [...both, 'haematemesis'] },
+    { relevantTo: [...both, 'haematemesis', ...stoolPaths] },
   ),
   exposure(
     'bloodMedicineTiming',
@@ -598,6 +599,6 @@ export const expectoration = [
       'متى أخذته بالنسبة لهالنوبة؟ صار تغيير مؤخرًا؟',
     ),
     L('Blood thinner timing and changes were described as {}.', 'وصف توقيت مميّع الدم وأي تغييرات {}.'),
-    { also: [...also, 'haematemesis'], ...text, when: is('antithrombotic') },
+    { also: [...also, 'haematemesis', ...stoolPaths], ...text, when: is('antithrombotic') },
   ),
 ]

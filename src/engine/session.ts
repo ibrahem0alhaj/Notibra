@@ -226,6 +226,8 @@ export function assess(e: Encounter, c?: Complaint) {
   }
   // Withhold contradictory statements, but keep direct positive safety signals.
   for (const [positive, denied] of [
+    ['frequentVomiting', 'giVomit'],
+    ['rectalOngoing', 'rectalNow'],
     ['bloodyLoose', 'giLoose'],
     ['haemNow', 'giVomit'],
     ['haemEarlier', 'giVomit'],
@@ -245,6 +247,19 @@ export function assess(e: Encounter, c?: Complaint) {
       conflicts.add(positive)
       conflicts.add(denied)
     }
+  }
+  const count = value('looseCount')
+  // A formed-only account conflicts with a positive loose-stool observation.
+  // Zero in the last day can coexist with symptoms earlier in the episode.
+  const form = value('looseForm')
+  const looseEvidence = ['looseEpisode', 'bloodyLoose', 'looseNight'].filter((k) => value(k) === true)
+  if (typeof count === 'number' && count > 0) looseEvidence.push('looseCount')
+  if (value('looseDuration') !== undefined) looseEvidence.push('looseDuration')
+  if (form === 'water') looseEvidence.push('looseForm')
+  if (looseEvidence.length && (form === 'formed' || value('looseEpisode') === false)) {
+    looseEvidence.forEach((k) => conflicts.add(k))
+    if (form === 'formed') conflicts.add('looseForm')
+    if (value('looseEpisode') === false) conflicts.add('looseEpisode')
   }
   if (value('speech') === true && value('dyspNow') === false) {
     conflicts.add('speech')

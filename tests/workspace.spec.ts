@@ -1197,3 +1197,131 @@ for (const lang of ['en', 'ar'] as const) {
     },
   )
 }
+
+for (const lang of ['en', 'ar'] as const) {
+  test(
+    'bowel histories, duration, evidence, reversal and offline clear in ' + lang,
+    async ({ page, context }) => {
+      const ar = lang === 'ar',
+        yes = ar ? 'نعم' : 'Yes',
+        no = ar ? 'لا' : 'No'
+      const requests: string[] = [],
+        logs: string[] = []
+      context.on('request', (r) => requests.push(r.url()))
+      page.on('console', (m) => logs.push(m.text()))
+      page.on('pageerror', (e) => logs.push(e.message))
+      await page.goto('/')
+      await page.getByRole('button', { name: 'Languages' }).click()
+      const settings = page.locator('dialog .langrow')
+      if (ar) {
+        await settings.nth(2).getByText('العربية').click()
+        await settings.nth(0).getByText('العربية').click()
+      } else await settings.nth(1).getByText('English').click()
+      await page.keyboard.press('Escape')
+      const choose = async (query: string, path: string) => {
+        await page.locator('#complaint').fill(query)
+        await page.locator('[data-path=' + path + ']').click()
+      }
+      const add = page.getByRole('button', { name: ar ? 'إضافة شكوى' : 'Add complaint' })
+      const presentation = tab(page, ar ? 'العرض' : 'Presentation')
+      const report = page.locator('.narrative')
+      const initial = ar ? 'التقييم الأولي' : 'Initial assessment'
+      const strip = page.locator('.strip')
+      await choose(ar ? 'براز أسود' : 'black stool', 'melaena')
+      await expect(page.locator('html')).toHaveAttribute('dir', ar ? 'rtl' : 'ltr')
+      await expect(page.locator('#q-blackNow .prompt')).toHaveAttribute('lang', lang)
+      await page.evaluate(() => document.fonts.ready)
+      expect(requests.every((url) => url.startsWith('http://127.0.0.1:4173/'))).toBe(true)
+      requests.length = 0
+      await choice(page, 'stickyStool', yes).click()
+      await expect(strip).toHaveCount(0)
+      await choice(page, 'blackNow', yes).click()
+      await section(page, ar ? 'التعرّضات' : 'Exposures')
+      await choice(page, 'stoolFoods', no).click()
+      await choice(page, 'stoolIron', yes).click()
+      await choice(page, 'stoolOtherMeds', no).click()
+      const marker = 'Fictional-Iron-38'
+      await page.locator('#q-ironTiming input').fill(marker)
+      await expect(strip).toContainText(ar ? 'الطوارئ' : 'emergency')
+      await width(page)
+      await add.click()
+      await choose(ar ? 'نزيف شرجي' : 'hematochezia', 'rectalBleeding')
+      await choice(page, 'abdNow', yes).click()
+      await choice(page, 'rectalEarlier', yes).click()
+      await choice(
+        page,
+        'rectalClots',
+        ar ? 'كتل كبيرة تشبه الدم المتخثّر' : 'large clot-like pieces',
+      ).click()
+      await section(page, ar ? 'احتمال وجود دم' : 'Possible blood')
+      await choice(page, 'rectalRelation', ar ? 'على المنديل فقط' : 'on wiping only').click()
+      await choice(page, 'rectalRepeat', yes).click()
+      await page.locator('#q-rectalTrend input').fill('Fictional-Interval-38')
+      await width(page)
+      await presentation.click()
+      const pair = page
+        .locator('.safety .warning')
+        .filter({ hasText: ar ? 'ورد خروج براز أسود' : 'Black stool and abdominal pain' })
+      await expect(pair.locator('button.link')).toHaveCount(2)
+      await expect(pair).toContainText('#1')
+      await expect(pair).toContainText('#2')
+      await expect(report).toContainText(ar ? 'على المنديل فقط' : 'on wiping only')
+      await expect(report).toContainText(marker)
+      await pair.locator('button.link').first().click()
+      await expect(page.locator('#q-blackNow')).toBeFocused()
+      await choice(page, 'blackNow', no).click()
+      await presentation.click()
+      await expect(pair).toHaveCount(0)
+      await report.getByText(/Fictional-Interval-38/).click()
+      await expect(report.locator('.evidence')).toContainText('rectalTrend')
+      await report.locator('.evidence button').click()
+      await expect(page.locator('#q-rectalTrend')).toBeFocused()
+      await section(page, initial)
+      await choice(page, 'rectalClots', ar ? 'لم تُشاهد كتل' : 'none seen').click()
+      await choice(page, 'rectalEarlier', no).click()
+      await expect(strip).toHaveCount(0)
+      await add.click()
+      await choose(ar ? 'إسهال' : 'diarrhea', 'diarrhoea')
+      await choice(page, 'looseEpisode', yes).click()
+      await choice(page, 'looseDuration', ar ? 'أكثر من أربعة أسابيع' : 'over four weeks').click()
+      await choice(page, 'looseNight', yes).click()
+      await page.locator('#q-looseCount input').fill('5')
+      await section(page, ar ? 'تاريخ التبرّز' : 'Bowel history')
+      await expect(page.locator('#q-looseLong .prompt')).toHaveAttribute('lang', lang)
+      await expect(page.locator('#q-looseEarly')).toHaveCount(0)
+      await page.locator('#q-usualFrequency input').fill(ar ? 'مرة يوميًا' : 'once a day')
+      await choice(page, 'looseForm', ar ? 'مائي' : 'watery').click()
+      await section(page, ar ? 'الأعراض المصاحبة' : 'Associated symptoms')
+      await choice(page, 'weightLoss', yes).click()
+      await page.locator('#q-weightLossDetail input').fill('Fictional 4 kg / 7 weeks')
+      await width(page)
+      await presentation.click()
+      await expect(report).toHaveAttribute('dir', ar ? 'rtl' : 'ltr')
+      await expect(report).toContainText(ar ? 'أكثر من أربعة أسابيع' : 'over four weeks')
+      await expect(report).not.toContainText(
+        /Fictional-Interval|dehydrat|diagnos|shock|examination|جفاف|تشخيص|صدمة|الفحص/i,
+      )
+      await report.getByText(/4 kg/).click()
+      await expect(report.locator('.evidence')).toContainText('weightLossDetail')
+      await width(page)
+      await report.locator('.evidence button').click()
+      await expect(page.locator('#q-weightLossDetail')).toBeFocused()
+      await choice(page, 'weightLoss', no).click()
+      await presentation.click()
+      await expect(report).not.toContainText('4 kg')
+      await expect(report).toContainText(marker)
+      expect(page.url()).not.toContain(marker)
+      expect(await page.title()).not.toContain(marker)
+      expect(await stores(page)).toEqual([0, 0, 0, 0, 0, ''])
+      expect(await context.cookies()).toEqual([])
+      await context.setOffline(true)
+      await page.getByRole('button', { name: ar ? 'مسح الجلسة' : 'Clear session' }).click()
+      await expect(page.locator('.episodebar,.strip,.log,.narrative')).toHaveCount(0)
+      await expect(page.locator('body')).not.toContainText(marker)
+      expect(await stores(page)).toEqual([0, 0, 0, 0, 0, ''])
+      expect(await context.cookies()).toEqual([])
+      expect(requests).toEqual([])
+      expect(logs).toEqual([])
+    },
+  )
+}

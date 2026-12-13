@@ -266,6 +266,7 @@ export const respiratory = [
       'هل استخدمت مؤخرًا دواء يضعف المناعة مثل العلاج الكيميائي؟',
     ),
     L('recent immunosuppressant use', 'استعمال حديث لمثبطات المناعة'),
+    { also: ['diarrhoea'] },
   ),
   infection(
     'measured',

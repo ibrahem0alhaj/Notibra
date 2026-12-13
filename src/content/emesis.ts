@@ -1,5 +1,5 @@
 import { L, type Symptom } from '../domain/model.ts'
-import { emesisPaths } from './catalog.ts'
+import { bowelPaths, stoolPaths, emesisPaths } from './catalog.ts'
 import { choice, free, group } from './builder.ts'
 import { is, possible } from './sources.ts'
 
@@ -12,6 +12,9 @@ const exposure = group('exposures', 'emesis', 'important', 'vomiting')
 const also: Symptom[] = ['nausea']
 const both = { also }
 const withBleeding: Symptom[] = [...also, 'haematemesis']
+const withStool: Symptom[] = [...also, ...stoolPaths]
+const withBowel: Symptom[] = [...withBleeding, ...bowelPaths]
+const withLoose: Symptom[] = [...also, 'diarrhoea']
 const detail = { also, field: free }
 const vomitingPath: Symptom[] = ['vomiting']
 const withNausea = { also: vomitingPath, when: is('giNausea') }
@@ -30,7 +33,7 @@ export const emesisChecks = [
       'new confusion or difficulty waking during this episode',
       'تشوّش جديد أو صعوبة في الإيقاظ خلال النوبة',
     ),
-    { also: withBleeding },
+    { also: withBowel },
   ),
   urgent(
     'giBreathing',
@@ -43,7 +46,7 @@ export const emesisChecks = [
       'severe breathing difficulty or rapid or shallow breathing now',
       'صعوبة شديدة في التنفس أو تنفس سريع أو سطحي الآن',
     ),
-    { also: withBleeding },
+    { also: withBowel },
   ),
 ]
 export const emesisSafety = [
@@ -55,7 +58,7 @@ export const emesisSafety = [
       'هل كان لون القيء أخضر في أي مرة خلال هالنوبة؟',
     ),
     L('green vomit during this episode', 'قيء أخضر خلال النوبة'),
-    both,
+    { also: withLoose },
   ),
   urgent(
     'cannotRetain',
@@ -65,14 +68,14 @@ export const emesisSafety = [
       'هل كل ما تشرب ترجع السوائل حتى لو كانت رشفات صغيرة؟',
     ),
     L('inability to keep even small sips down', 'تعذّر الاحتفاظ حتى برشفات صغيرة من السوائل'),
-    both,
+    { also: withLoose },
   ),
   urgent(
     'bloodyLoose',
     L('Blood with diarrhoea', 'دم مع الإسهال'),
     L('Have you noticed blood with diarrhoea during this illness?', 'لاحظت دم مع الإسهال خلال هالفترة؟'),
     L('blood with diarrhoea', 'دم مع الإسهال'),
-    both,
+    { also: [...also, ...bowelPaths] },
   ),
   urgent(
     'lessUrine',
@@ -82,14 +85,14 @@ export const emesisSafety = [
       'هل كمية البول أقل من عادتك أو انقطع البول تمامًا؟',
     ),
     L('reduced or absent urine output', 'قلّة البول أو انقطاعه'),
-    { also: withBleeding, ref: 'fluidLoss' },
+    { also: withBowel, ref: 'fluidLoss' },
   ),
   urgent(
     'standingDizzy',
     L('Persistent dizziness on standing', 'دوخة مستمرة عند الوقوف'),
     L('When you stand up, do you get dizzy and stay dizzy?', 'إذا وقفت، تجيك دوخة وتستمر معك؟'),
     L('persistent dizziness on standing', 'استمرار الدوخة عند الوقوف'),
-    { also, ref: 'fluidLoss' },
+    { also: withLoose, ref: 'fluidLoss' },
   ),
   urgent(
     'giChest',
@@ -150,7 +153,7 @@ export const emesisSafety = [
     L('Abdominal pain now', 'ألم البطن الآن'),
     L('Do you have any abdominal pain right now?', 'هل عندك أي ألم في البطن الآن؟'),
     L('abdominal pain now', 'ألم في البطن الآن'),
-    { also: [...withBleeding, 'abdomen'], ref: 'abdomen', priority: 'important' },
+    { also: [...withBowel, 'abdomen'], ref: 'abdomen', priority: 'important' },
   ),
 ]
 
@@ -297,7 +300,7 @@ export const emesisHistory = [
       'خلال هالنوبة، هل استفرغت فعلًا وطلع محتوى المعدة بقوة؟',
     ),
     L('vomiting during this episode', 'قيء خلال النوبة'),
-    { also: withBleeding },
+    { also: withBowel },
   ),
   vomiting(
     'emesisDescription',
@@ -320,7 +323,7 @@ export const emesisHistory = [
       'Reported vomiting frequency, interval and last occurrence were {}.',
       'الإفادة عن تكرار القيء والفترة وآخر مرة {}.',
     ),
-    { ...withVomiting, field: free },
+    { when: is('giVomit'), also: withLoose, field: free },
   ),
   vomiting(
     'prolongedVomit',
@@ -347,7 +350,7 @@ export const emesisHistory = [
       'كم كانت الكمية كل مرة على قدر اللي تقدر تحدده دون تخمين؟',
     ),
     L('The estimated amount vomited each time was {}.', 'الكمية التقديرية للقيء في كل مرة {}.'),
-    { ...withVomiting, field: free, ref: 'fluidLoss' },
+    { when: is('giVomit'), also: withLoose, field: free, ref: 'fluidLoss' },
   ),
   vomiting(
     'vomitPrelude',
@@ -437,7 +440,7 @@ export const emesisHistory = [
       'من متى وأنت كذا؟ ومتى آخر مرة شربت وما استفرغت بعدها؟',
     ),
     L('The period without retaining fluids was described as {}.', 'وصف فترة تعذّر الاحتفاظ بالسوائل {}.'),
-    { ...detail, when: is('cannotRetain') },
+    { field: free, also: withLoose, when: is('cannotRetain') },
   ),
   intake(
     'fluidIntake',
@@ -450,7 +453,7 @@ export const emesisHistory = [
       'Reported food and fluid intake and retention were {}.',
       'الإفادة عن تناول الطعام والسوائل وما بقي منهما {}.',
     ),
-    detail,
+    { field: free, also: withLoose },
   ),
   intake(
     'lastUrine',
@@ -460,7 +463,7 @@ export const emesisHistory = [
       'متى آخر مرة تبولت؟ وش كان لون البول وكميته تقريبًا؟',
     ),
     L('Last urination was described as {}.', 'وصف آخر تبول {}.'),
-    { ...detail, ref: 'emesisHistory' },
+    { field: free, also: withLoose, ref: 'emesisHistory' },
   ),
   intake(
     'giThirst',
@@ -470,14 +473,14 @@ export const emesisHistory = [
       'لاحظت عطش أكثر من العادة أو جفاف في الفم؟',
     ),
     L('increased thirst or a dry mouth', 'زيادة العطش أو جفاف الفم'),
-    both,
+    { also: withLoose },
   ),
   intake(
     'giLoose',
     L('Diarrhoea', 'إسهال'),
     L('Have you had diarrhoea during this episode?', 'صار عندك إسهال خلال هالنوبة؟'),
     L('diarrhoea during this episode', 'إسهال خلال النوبة'),
-    both,
+    { also: withStool },
   ),
   intake(
     'giLooseCourse',
@@ -487,7 +490,7 @@ export const emesisHistory = [
       'The timing and extent of diarrhoea were described as {}.',
       'وصف توقيت الإسهال وكميته وتكراره {}.',
     ),
-    { ...detail, when: is('giLoose') },
+    { field: free, also: withStool, when: is('giLoose') },
   ),
   intake(
     'giBowel',
@@ -507,7 +510,7 @@ export const emesisHistory = [
       'حسّيت بأي ألم في بطنك في أي وقت من هالنوبة، بما فيه الآن؟',
     ),
     L('abdominal pain during this episode', 'ألم في البطن خلال النوبة'),
-    { also: withBleeding },
+    { also: withBowel },
   ),
   related(
     'giPainTiming',
@@ -520,7 +523,7 @@ export const emesisHistory = [
       'Abdominal pain location and sequence were described as {}.',
       'وصف موضع ألم البطن وتسلسل الأعراض {}.',
     ),
-    { field: free, also: withBleeding, ref: 'abdomen', when: is('giPain') },
+    { field: free, also: withBowel, ref: 'abdomen', when: is('giPain') },
   ),
   related(
     'giSpinning',
@@ -537,7 +540,7 @@ export const emesisHistory = [
     L('Fever this episode', 'حمّى خلال النوبة'),
     L('Have you felt feverish during this episode?', 'حسّيت بحرارة خلال هالنوبة؟'),
     L('feeling feverish during this episode', 'إحساس بالحمّى خلال النوبة'),
-    { also, ref: 'emesisHistory' },
+    { also: [...also, ...bowelPaths], ref: 'emesisHistory' },
   ),
   exposure(
     'giMeal',
@@ -570,20 +573,20 @@ export const emesisHistory = [
       'Reported exposures and treatment timing around onset were {}.',
       'الإفادة عن التعرّضات وتوقيت العلاج حول بداية الأعراض {}.',
     ),
-    detail,
+    { field: free, also: withLoose },
   ),
   group('history', 'emesis')(
     'giOperation',
     L('Past abdominal surgery', 'جراحة سابقة في البطن'),
     L('Have you ever had an operation on your abdomen?', 'سبق أجريت عملية في البطن؟'),
     L('prior abdominal surgery', 'جراحة سابقة في البطن'),
-    { relevantTo: [...emesisPaths, 'abdomen'] },
+    { relevantTo: [...emesisPaths, 'abdomen', 'diarrhoea'] },
   ),
   group('history', 'emesis')(
     'giOperationDetails',
     L('Abdominal procedures and dates', 'عمليات البطن وتواريخها'),
     L('What operation or operations and roughly when?', 'وش كانت العمليات ومتى تقريبًا؟'),
     L('The abdominal operation history was described as {}.', 'وصف تاريخ عمليات البطن {}.'),
-    { field: free, when: is('giOperation'), relevantTo: [...emesisPaths, 'abdomen'] },
+    { field: free, when: is('giOperation'), relevantTo: [...emesisPaths, 'abdomen', 'diarrhoea'] },
   ),
 ]
