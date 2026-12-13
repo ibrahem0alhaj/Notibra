@@ -247,7 +247,7 @@ export function assess(e: Encounter, c?: Complaint) {
   }
   if (peak === 0 && (value('now') === true || value('severeAbd') === true)) {
     conflicts.add('peak')
-    conflicts.add(c?.symptom === 'chest' ? 'now' : 'severeAbd')
+    conflicts.add(value('now') === true ? 'now' : 'severeAbd')
   }
   if (value('vomitBlood') === true && value('abdVomiting') === false) {
     conflicts.add('vomitBlood')

@@ -1,3 +1,24 @@
+# M03-02b verification · 2026-12-13
+
+GitHub confirmed public ibrahem0alhaj/Notibra. Cloud started clean on `work` at 881ae48. Fetched main and matched its tip to remote HEAD at faf383c. [PR #7](https://github.com/ibrahem0alhaj/Notibra/pull/7) was merged, its head 6cb878b was the second parent and both trees matched. Verified successful [PR checks](https://github.com/ibrahem0alhaj/Notibra/actions/runs/49071532348) and [main checks](https://github.com/ibrahem0alhaj/Notibra/actions/runs/49108302567) before creating `codex/m03-wheeze-pleuritic-pain`. The following are Cloud results on the new branch. Its PR workflow is separate.
+
+| Gate | Outcome |
+|---|---|
+| Toolchain | Node 24.22.3, npm 11.19.1, Git 2.56.1 and Chromium 156.0.8078.79 |
+| `npm ci --prefer-offline` | Clean install of 168 packages. Lockfile changes limited to the project version |
+| `npm run check` | Typecheck, lint with zero warnings, content validation, 67/67 Vitest tests in nine files and production build passed |
+| Inventory | 17 dedicated English and Arabic histories plus the fallback. 511 questions, 202 conditional prompts and 96 warnings. The batch adds 55 questions, 21 gates and 14 draft warnings |
+| `npm run test:e2e` | 36/36 against the production bundle on 127.0.0.1 port 4173 in 2.2 minutes. One worker, zero retries |
+| `npm audit --audit-level=high` | Zero known vulnerabilities reported at check time |
+
+Eight tests in tests/breathingSymptoms.test.ts cover aliases and language mappings, missing states, source and scope, history versus current timing, disclosure of uncertainty, changing coverage, every routed warning and its reversal, conflicting severity, acknowledgements and evidence exclusions. The prior peak-zero conflict check named the abdominal key for any pain pathway other than chest. It now identifies the actual positive answer. Direct ongoing pain still prompts review. The all-gate sweep and earlier regression suites remain active.
+
+Inspected desktop 1280 × 720 and Pixel 7 emulation at 360 × 800 in both languages. Checked the previous-sound comparison, pain with breathing, mixed-direction evidence, persistent alert and link back to the underlying question. The deep-breath field remained above the fixed mobile tabs. The associated questions now follow the deep inspiration prompt in the pain profile. No horizontal overflow at sampled steps. Captures stayed outside Git.
+
+The four new production flows in tests/workspace.spec.ts requested only loopback assets. After font readiness through correction and offline clear, no requests, browser console messages or page errors were observed. The fictional marker stayed out of the title and URL. Local and session storage, IndexedDB, Cache Storage, service worker registrations and cookies were empty at the checked points. This is a sample in Chromium, without physical devices, other engines, installed offline reload, export or assistive technology checks. No secure-erasure, compliance or clinical validity claim. See [source limitations](CLINICAL_CONTENT.md) and [remaining scope](ROADMAP.md).
+
+---
+
 # M03-02a verification · 2026-12-13
 
 GitHub confirmed public ibrahem0alhaj/Notibra and default branch main. Cloud started clean on `work` at 550a5b4 with an older tracking ref. Fetched main and verified HEAD at 881ae48, the [PR #6 merge](https://github.com/ibrahem0alhaj/Notibra/pull/6). Its second parent d0a0624 matched the PR head and had the same tree as the merge. The [PR workflow](https://github.com/ibrahem0alhaj/Notibra/actions/runs/49069036444) and [main workflow](https://github.com/ibrahem0alhaj/Notibra/actions/runs/49070216764) both passed before branching. Results below are for `codex/m03-sputum-haemoptysis` in Cloud. The new PR has its own CI run.

@@ -1,6 +1,6 @@
-import { L, type Predicate, type Symptom } from '../domain/model.ts'
+import { L, type Symptom } from '../domain/model.ts'
 import { choice, free, group } from './builder.ts'
-import { is } from './sources.ts'
+import { is, possible } from './sources.ts'
 
 const initial = group('urgent', 'bloodNhs', 'critical', 'haemoptysis')
 const blood = group('bleeding', 'bloodHistory', 'important', 'haemoptysis')
@@ -10,22 +10,15 @@ const exposure = group('exposures', 'bloodHistory', 'important', 'haemoptysis')
 const history = group('history', 'bloodHistory')
 const also: Symptom[] = ['sputum']
 const both: Symptom[] = ['sputum', 'haemoptysis']
+const phlegmCheck: { also: Symptom[] } = { also: ['haemoptysis', 'wheeze', 'pleuritic'] }
 const phlegm = { also: ['haemoptysis'] } satisfies { also: Symptom[] }
 const text = { field: free }
 const withPhlegm = { ...phlegm, when: is('phlegmRaised') }
 
-// An uncertain account can still be explored. It cannot establish a positive warning.
-// Neither a cough nor an opinion about the source is a prerequisite.
-const possible = (...keys: string[]): Predicate => ({
-  op: 'any',
-  terms: keys.flatMap((key): Predicate[] => [
-    is(key),
-    { op: 'state', key, value: 'unknown' },
-    { op: 'state', key, value: 'unsure' },
-  ]),
-})
 const possibleBlood = possible('bloodNow', 'bloodOther')
 const withBlood = { also, when: possibleBlood }
+const respiratoryOverlap: Symptom[] = ['sputum', 'wheeze', 'pleuritic']
+const bloodCheck = { also: respiratoryOverlap, when: possibleBlood }
 export const bleedingChecks = [
   initial(
     'bloodNow',
@@ -35,7 +28,7 @@ export const bleedingChecks = [
       'هل يطلع مع الكحة الآن شيء يشبه الدم ولو على شكل خطوط؟',
     ),
     L('coughing up possible blood now', 'خروج ما يشبه الدم مع السعال حاليًا'),
-    { also },
+    { also: respiratoryOverlap },
   ),
   initial(
     'bloodOther',
@@ -48,7 +41,7 @@ export const bleedingChecks = [
       'possible blood in spit or phlegm at other times in this episode or without coughing',
       'ما يشبه الدم في اللعاب أو البلغم في وقت آخر من النوبة أو دون سعال',
     ),
-    { also },
+    { also: respiratoryOverlap },
   ),
   initial(
     'bloodBeyond',
@@ -61,7 +54,7 @@ export const bleedingChecks = [
       'more than a few spots or streaks of possible blood in this episode',
       'ما يزيد على بضع نقاط أو خطوط من دم محتمل خلال النوبة',
     ),
-    withBlood,
+    bloodCheck,
   ),
   initial(
     'bloodFaster',
@@ -71,7 +64,7 @@ export const bleedingChecks = [
       'هل اللي يشبه الدم يطلع أسرع أو بكميات تزداد؟',
     ),
     L('an increasing rate or amount of possible bleeding', 'تزايد سرعة أو كمية النزف المحتمل'),
-    { ...withBlood, ref: 'bloodReview' },
+    { ...bloodCheck, ref: 'bloodReview' },
   ),
   initial(
     'clearAirway',
@@ -84,7 +77,7 @@ export const bleedingChecks = [
       'an obstruction to breathing that cannot be cleared by coughing now',
       'ما يعيق التنفس ولا يمكن إخراجه بالسعال الآن',
     ),
-    { also, ref: 'bloodReview' },
+    { also: respiratoryOverlap, ref: 'bloodReview' },
   ),
   initial(
     'bloodBreath',
@@ -94,7 +87,7 @@ export const bleedingChecks = [
       'هل كان التنفس صعب وقت ما شفت اللي يشبه الدم؟',
     ),
     L('difficulty breathing at the time of possible bleeding', 'صعوبة في التنفس وقت النزف المحتمل'),
-    withBlood,
+    bloodCheck,
   ),
   initial(
     'bloodPain',
@@ -107,7 +100,7 @@ export const bleedingChecks = [
       'chest or upper back pain at the time of possible bleeding',
       'ألم في الصدر أو أعلى الظهر وقت النزف المحتمل',
     ),
-    withBlood,
+    bloodCheck,
   ),
   initial(
     'bloodRapid',
@@ -120,7 +113,7 @@ export const bleedingChecks = [
       'a very fast heartbeat at the time of possible bleeding',
       'تسارع شديد في ضربات القلب وقت النزف المحتمل',
     ),
-    withBlood,
+    bloodCheck,
   ),
   initial(
     'coughWorse',
@@ -133,7 +126,7 @@ export const bleedingChecks = [
       'a severe or rapidly worsening cough during this episode',
       'سعال شديد أو سريع التفاقم أثناء النوبة',
     ),
-    { also, ref: 'phlegmNhs' },
+    { also: respiratoryOverlap, ref: 'phlegmNhs' },
   ),
   initial(
     'breathWorse',
@@ -146,7 +139,7 @@ export const bleedingChecks = [
       'new or increased breathlessness during this episode',
       'ضيق نفس جديد أو أشد من المعتاد أثناء النوبة',
     ),
-    { also, ref: 'phlegmNhs' },
+    { also: respiratoryOverlap, ref: 'phlegmNhs' },
   ),
 ]
 
@@ -315,7 +308,7 @@ export const expectoration = [
       'خلال هالنوبة هل طلع شيء تعتقد إنه بلغم حتى لو بدون كحة؟',
     ),
     L('possible phlegm brought up during this episode', 'خروج ما قد يكون بلغمًا خلال هذه النوبة'),
-    phlegm,
+    phlegmCheck,
   ),
   mucus(
     'phlegmOrigin',
@@ -326,7 +319,7 @@ export const expectoration = [
     ),
     L('The perceived source of the material was {}.', 'مصدر المادة حسب الانطباع {}.'),
     {
-      ...phlegm,
+      ...phlegmCheck,
       ref: 'cough',
       when: possible('phlegmRaised'),
       field: choice({
@@ -365,7 +358,7 @@ export const expectoration = [
       'وش لونه؟ كيف قوامه ولزوجته وكيف تغيّر؟',
     ),
     L('Phlegm appearance and consistency were described as {}.', 'وصف مظهر البلغم وقوامه {}.'),
-    { ...withPhlegm, ...text },
+    { ...phlegmCheck, when: is('phlegmRaised'), ...text },
   ),
   mucus(
     'phlegmOdour',
@@ -454,14 +447,14 @@ export const expectoration = [
     L('Night sweats', 'تعرّق ليلي'),
     L('Have you been sweating at night lately?', 'هل صرت تتعرّق في الليل مؤخرًا؟'),
     L('recent night sweats', 'تعرّق ليلي مؤخرًا'),
-    { also, ref: 'tbSaudi' },
+    { also: respiratoryOverlap, ref: 'tbSaudi' },
   ),
   associated(
     'weightLoss',
     L('Unintended weight loss', 'نقص الوزن دون قصد'),
     L('Have you lost weight without trying recently?', 'نقص وزنك مؤخرًا بدون ما تقصد؟'),
     L('recent unintended weight loss', 'نقص الوزن مؤخرًا دون قصد'),
-    { also, priority: 'critical' },
+    { also: respiratoryOverlap, priority: 'critical' },
   ),
   associated(
     'legSymptoms',
@@ -471,13 +464,14 @@ export const expectoration = [
       'مع هالنوبة لاحظت ألم أو تورّم في أي ساق؟',
     ),
     L('leg pain or swelling with this episode', 'ألم أو تورّم في الساق أثناء النوبة'),
+    { also: ['pleuritic'] },
   ),
   associated(
     'bloodLegPattern',
     L('Leg symptoms and timing', 'أعراض الساق وتوقيتها'),
     L('Which leg, what changed and when?', 'أي ساق ووش تغيّر ومتى؟'),
     L('Leg symptoms and timing were described as {}.', 'وصف أعراض الساق وتوقيتها {}.'),
-    { ...text, when: is('legSymptoms') },
+    { also: ['pleuritic'], ...text, when: is('legSymptoms') },
   ),
   exposure(
     'airIrritant',
@@ -487,7 +481,7 @@ export const expectoration = [
       'وقت ما بدأت المشكلة، كنت قريب من دخان أو غبار أو أبخرة أو مهيجات ثانية؟',
     ),
     L('exposure to airborne irritants around onset', 'تعرّض لمهيجات في الهواء عند بداية الأعراض'),
-    { also, ref: 'cough' },
+    { also: respiratoryOverlap, ref: 'cough' },
   ),
   exposure(
     'airTiming',
@@ -497,7 +491,7 @@ export const expectoration = [
       'وش كان في الهواء ولكم من الوقت؟ وكيف تغيّرت الأعراض وقت التعرّض وبعيد عنه؟',
     ),
     L('The exposure and symptom pattern were described as {}.', 'وصف التعرّض ونمط الأعراض {}.'),
-    { also, ...text, when: is('airIrritant'), ref: 'cough' },
+    { also: respiratoryOverlap, ...text, when: is('airIrritant'), ref: 'cough' },
   ),
   exposure(
     'longJourney',
@@ -507,6 +501,7 @@ export const expectoration = [
       'سافرت مسافة طويلة قبل بداية هالمشكلة بوقت قصير؟',
     ),
     L('long travel shortly before onset', 'سفر طويل قبل البداية بوقت قصير'),
+    { also: ['pleuritic'] },
   ),
   exposure(
     'airwayProcedure',
@@ -549,7 +544,7 @@ export const expectoration = [
       'close contact with someone who may have had tuberculosis',
       'مخالطة قريبة لشخص يُحتمل أنه كان مصابًا بالسل',
     ),
-    { relevantTo: both, ref: 'tbSaudi' },
+    { relevantTo: [...both, 'pleuritic'], ref: 'tbSaudi' },
   ),
   history(
     'tbContext',
@@ -562,7 +557,7 @@ export const expectoration = [
       'Timing and duration of possible contact were described as {}.',
       'وصف توقيت المخالطة المحتملة ومدتها {}.',
     ),
-    { relevantTo: both, ...text, when: is('tbContact') },
+    { relevantTo: [...both, 'pleuritic'], ...text, when: is('tbContact') },
   ),
   history(
     'chestInfections',

@@ -1,4 +1,4 @@
-export const version = '0.3.4'
+export const version = '0.3.5'
 export type Lang = 'en' | 'ar'
 export type Label = Record<Lang, string>
 export const L = (en: string, ar: string): Label => ({ en, ar })
@@ -62,6 +62,8 @@ export type Symptom =
   | 'dyspnoea'
   | 'sputum'
   | 'haemoptysis'
+  | 'wheeze'
+  | 'pleuritic'
   | 'cough'
   | 'fever'
   | 'abdomen'
@@ -145,6 +147,14 @@ export type Source =
   | 'phlegmNhs'
   | 'phlegmChanges'
   | 'odour'
+  | 'wheezing'
+  | 'asthmaHistory'
+  | 'asthmaSymptoms'
+  | 'copdSaudi'
+  | 'allergicEmergency'
+  | 'pleuriticHistory'
+  | 'pleurisy'
+  | 'embolism'
   | 'practice'
 export type Rule = {
   id: string

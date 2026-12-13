@@ -11,6 +11,8 @@ const breathingChecks: Symptom[] = [
   'cyanosis',
   'sputum',
   'haemoptysis',
+  'wheeze',
+  'pleuritic',
 ]
 const dy = group('urgent', 'dyspnoea', 'critical', 'dyspnoea'),
   breath = group('respiratory', 'dyspnoea', 'important', 'dyspnoea'),
@@ -55,7 +57,7 @@ export const respiratory = [
     L('Reported onset and course were {}.', 'بداية الشكوى ومسارها حسب الإفادة {}.'),
     {
       field: free,
-      also: ['cough', 'fever', ...positional, 'sputum', 'haemoptysis'],
+      also: ['cough', 'fever', ...positional, 'sputum', 'haemoptysis', 'wheeze'],
       priority: 'important',
     },
   ),
@@ -124,7 +126,7 @@ export const respiratory = [
     L('Wheeze', 'صفير'),
     L('Have you heard a whistling sound when breathing?', 'هل تسمع صفير مع النفس؟'),
     L('wheezing', 'صفير مع التنفس'),
-    { also: ['cough', ...positional, 'sputum', 'haemoptysis'] },
+    { also: ['cough', ...positional, 'sputum', 'haemoptysis', 'pleuritic'] },
   ),
   breath(
     'breathTriggers',

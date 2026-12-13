@@ -548,6 +548,7 @@ export const cardiac = [
         'cyanosis',
         'sputum',
         'haemoptysis',
+        'wheeze',
       ],
       ref: 'chronicHF',
     },

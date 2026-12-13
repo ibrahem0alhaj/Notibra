@@ -878,3 +878,110 @@ for (const lang of ['en', 'ar'] as const) {
     },
   )
 }
+
+for (const lang of ['en', 'ar'] as const) {
+  test(
+    'wheeze and pleuritic pain, reversible evidence and session privacy in ' + lang,
+    async ({ page, context, isMobile }) => {
+      const ar = lang === 'ar'
+      const yes = ar ? 'نعم' : 'Yes',
+        no = ar ? 'لا' : 'No'
+      const requests: string[] = [],
+        logs: string[] = []
+      context.on('request', (r) => requests.push(r.url()))
+      page.on('console', (m) => logs.push(m.text()))
+      page.on('pageerror', (e) => logs.push(e.message))
+      await page.goto('/')
+      await page.getByRole('button', { name: 'Languages' }).click()
+      const settings = page.locator('dialog .langrow')
+      if (ar) {
+        await settings.nth(2).getByText('العربية').click()
+        await settings.nth(0).getByText('العربية').click()
+      } else await settings.nth(1).getByText('English').click()
+      await page.keyboard.press('Escape')
+      await page.locator('#complaint').fill(ar ? 'صدري يصفر' : 'wheezing')
+      await page.locator('[data-path=wheeze]').click()
+      await expect(page.locator('#q-throatChange .prompt')).toHaveAttribute('lang', lang)
+      await page.evaluate(() => document.fonts.ready)
+      expect(requests.every((url) => url.startsWith('http://127.0.0.1:4173/'))).toBe(true)
+      requests.length = 0
+      await choice(page, 'throatChange', yes).click()
+      await expect(page.locator('.strip')).toBeVisible()
+      await choice(page, 'throatChange', no).click()
+      await choice(page, 'wheezeNow', yes).click()
+      await section(page, ar ? 'تاريخ التنفس' : 'Breathing history')
+      await choice(page, 'soundCertainty', ar ? 'صوت يصعب تحديده' : 'difficult to identify').click()
+      await page.locator('#q-soundLimits input').fill(ar ? 'ضجيج المروحة' : 'fan noise')
+      await choice(page, 'soundPhase', ar ? 'مع الزفير' : 'on breathing out').click()
+      await choice(page, 'soundBefore', yes).click()
+      const baseline = ar ? 'مرة في الشتاء' : 'once in winter'
+      await page.locator('#q-soundBaseline input').fill(baseline)
+      await expect(page.locator('.strip')).toHaveCount(0)
+      await width(page)
+      await page.getByRole('button', { name: ar ? 'إضافة شكوى' : 'Add complaint' }).click()
+      await page.locator('#complaint').fill(ar ? 'ألم مع الشهيق' : 'pleuritic pain')
+      await page.locator('[data-path=pleuritic]').click()
+      await choice(page, 'dyspNow', yes).click()
+      const strip = page.locator('.strip')
+      await expect(strip).toContainText(ar ? 'صفير الآن' : 'Whistling now')
+      await section(page, ar ? 'خصائص الألم' : 'Pain profile')
+      await expect(page.locator('#q-pleuritic .prompt')).toHaveAttribute('lang', lang)
+      await choice(page, 'pleuritic', yes).click()
+      await choice(
+        page,
+        'painPhase',
+        ar ? 'دون زيادة في أي من المرحلتين' : 'no worsening in either phase',
+      ).click()
+      const marker = 'Fictional-Deep-06'
+      const input = page.locator('#q-inspirationDetail input')
+      await input.fill(marker)
+      if (isMobile)
+        expect(await input.evaluate((el) => el.getBoundingClientRect().bottom)).toBeLessThanOrEqual(
+          await page.locator('nav.bottom').evaluate((el) => el.getBoundingClientRect().top),
+        )
+      await width(page)
+      const presentation = tab(page, ar ? 'العرض' : 'Presentation')
+      await presentation.click()
+      const report = page.locator('.narrative')
+      await expect(report).toHaveAttribute('dir', ar ? 'rtl' : 'ltr')
+      await expect(report).toContainText(ar ? 'ضجيج المروحة' : 'fan noise')
+      await expect(report).toContainText(ar ? 'مع الزفير' : 'on breathing out')
+      await expect(report).toContainText(baseline)
+      await expect(report).toContainText(
+        ar ? 'زيادة الألم مع الشهيق العميق' : 'pain worse on deep inspiration',
+      )
+      await expect(report).not.toContainText(
+        /asthma|pleurisy|diagnos|emergency|oxygen|ربو|التهاب|تشخيص|طارئ|أكسجين/i,
+      )
+      await expect(page.locator('.safety')).toContainText(
+        ar ? 'ورد صفير وضيق نفس' : 'Whistling and breathlessness',
+      )
+      await expect(page.locator('.safety')).toContainText(ar ? 'للألم مع التنفس' : 'Pain on breathing')
+      await report.getByText(new RegExp(marker)).click()
+      await expect(report.locator('.evidence')).toContainText('inspirationDetail')
+      await width(page)
+      await report.locator('.evidence button').click()
+      await expect(page.locator('#q-inspirationDetail')).toBeFocused()
+      await choice(page, 'pleuritic', no).click()
+      await expect(input).toHaveCount(0)
+      await expect(strip).toContainText(ar ? 'صفير الآن' : 'Whistling now')
+      await section(page, ar ? 'التقييم الأولي' : 'Initial assessment')
+      await choice(page, 'dyspNow', no).click()
+      await expect(strip).toHaveCount(0)
+      await presentation.click()
+      await expect(report).not.toContainText(marker)
+      await expect(report).toContainText(baseline)
+      expect(page.url()).not.toContain(marker)
+      expect(await page.title()).not.toContain(marker)
+      expect(await stores(page)).toEqual([0, 0, 0, 0, 0, ''])
+      await context.setOffline(true)
+      await page.getByRole('button', { name: ar ? 'مسح الجلسة' : 'Clear session' }).click()
+      await expect(page.locator('.episodebar,.strip,.log,.narrative')).toHaveCount(0)
+      await expect(page.locator('body')).not.toContainText(baseline)
+      expect(await stores(page)).toEqual([0, 0, 0, 0, 0, ''])
+      expect(await context.cookies()).toEqual([])
+      expect(requests).toEqual([])
+      expect(logs).toEqual([])
+    },
+  )
+}
