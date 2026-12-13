@@ -19,6 +19,7 @@ export const colourInitial = [
       'هل فيه مكان لونه الآن أزرق أو رمادي مقارنة بلونه المعتاد؟',
     ),
     L('a blue or grey change from usual colour now', 'تغيّر حالي عن اللون المعتاد إلى الأزرق أو الرمادي'),
+    { also: ['sputum', 'haemoptysis'] },
   ),
   urgent(
     'blueSudden',
@@ -53,7 +54,7 @@ export const cyanosis = [
     L('Gasping or choking now', 'لهاث أو اختناق الآن'),
     L('Are you gasping for air or choking right now?', 'هل تلهث عشان تتنفس أو تحس باختناق الآن؟'),
     L('gasping or choking now', 'لهاث أو اختناق حاليًا'),
-    { ref: 'breathing' },
+    { ref: 'breathing', also: ['sputum', 'haemoptysis'] },
   ),
   urgent(
     'colourBreath',

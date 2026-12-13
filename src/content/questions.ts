@@ -6,6 +6,7 @@ import { cardiac } from './cardiac.ts'
 import { fluidHistory, oedemaInitial } from './fluidHistory.ts'
 import { exertional, limbChecks } from './exertional.ts'
 import { cyanosis, colourInitial } from './cyanosis.ts'
+import { expectoration, bleedingChecks } from './expectoration.ts'
 import { respiratory } from './respiratory.ts'
 export { chest, suggestsChest } from './catalog.ts'
 const context = group('profile', 'practice'),
@@ -122,6 +123,7 @@ export const questions: Question[] = [
   ),
   ...cardiac,
   ...limbChecks,
+  ...bleedingChecks,
   ...colourInitial,
   ...respiratory,
   ...oedemaInitial,
@@ -131,7 +133,7 @@ export const questions: Question[] = [
     L('Current chest pain', 'ألم الصدر الحالي'),
     L('Are you having chest pain right now?', 'هل تحس بألم في صدرك الآن؟'),
     L('ongoing chest pain', 'ألم في الصدر حاليًا'),
-    { also: ['claudication', 'exercise', 'cyanosis'] },
+    { also: ['claudication', 'exercise', 'cyanosis', 'sputum', 'haemoptysis'] },
   ),
   ...cyanosis,
   ...exertional,
@@ -413,7 +415,7 @@ export const questions: Question[] = [
     L('Cough', 'السعال'),
     L('Have you had a cough with this?', 'هل مع هالمشكلة كحة؟'),
     L('cough', 'السعال'),
-    { also: ['dyspnoea', 'fever', 'orthopnoea'] },
+    { also: ['dyspnoea', 'fever', 'orthopnoea', 'sputum', 'haemoptysis'] },
   ),
   assoc(
     'productive',
@@ -427,7 +429,7 @@ export const questions: Question[] = [
     L('Fever', 'الحمى'),
     L('Have you had a fever?', 'هل ارتفعت حرارتك؟'),
     L('fever', 'الحمى'),
-    { also: ['dyspnoea', 'cough'] },
+    { also: ['dyspnoea', 'cough', 'sputum', 'haemoptysis'] },
   ),
   assoc(
     'swelling',
@@ -437,6 +439,7 @@ export const questions: Question[] = [
     { also: ['dyspnoea', 'orthopnoea'] },
   ),
   ...fluidHistory,
+  ...expectoration,
   assoc(
     'reflux',
     L('Acid regurgitation', 'الارتجاع'),
@@ -681,13 +684,14 @@ export const questions: Question[] = [
     L('Work exposures', 'التعرض في العمل'),
     L('Any dust, fumes or chemicals at work?', 'هل تتعرض لغبار أو أبخرة أو مواد كيميائية في العمل؟'),
     L('occupational exposure to dust, fumes or chemicals', 'تعرّض مهني لغبار أو أبخرة أو مواد كيميائية'),
+    { ref: 'cough' },
   ),
   social(
     'exposureDetails',
     L('Exposure details', 'تفاصيل التعرض'),
     L('What are you exposed to and for how long?', 'وش تتعرض له ومن متى؟'),
     L('Reported exposure history was {}.', 'تفاصيل التعرض المذكورة {}.'),
-    { field: free, when: is('exposure') },
+    { field: free, when: is('exposure'), ref: 'cough' },
   ),
   social(
     'home',
@@ -745,6 +749,8 @@ export const questions: Question[] = [
         'oedema',
         'claudication',
         'cyanosis',
+        'sputum',
+        'haemoptysis',
         'exercise',
       ],
       ref: 'practice',

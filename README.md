@@ -1,6 +1,6 @@
 # Notibra
 
-A browser-local medical history workspace for **fictional adult practice only**. M03-01d adds a history of reported blue or grey colour change (cyanosis). The thirteen English and Arabic histories also cover claudication, reduced exercise tolerance, orthopnoea, peripheral oedema, chest pain, palpitations, possible blackouts, breathlessness, cough, fever, abdominal pain and headache. No clinical validation, triage, diagnosis, treatment advice or real-patient approval. Never wait for a form to finish before involving appropriate supervising or emergency staff.
+A browser-local medical history workspace for **fictional adult practice only**. M03-02a adds sputum and haemoptysis histories. The fifteen English and Arabic histories also cover reported blue or grey colour change, claudication, reduced exercise tolerance, orthopnoea, peripheral oedema, chest pain, palpitations, possible blackouts, breathlessness, cough, fever, abdominal pain and headache. No clinical validation, triage, diagnosis, treatment advice or real-patient approval. Never wait for a form to finish before involving appropriate supervising or emergency staff.
 
 ## In Codex Cloud
 
@@ -59,6 +59,12 @@ Skip installation when the environment has already restored matching dependencie
 1. Search for **blue lips** or زرقة الشفاه. Select the colour pathway. Leave current colour **Unknown**. Record a sudden change, check the warning and describe the last usual appearance. Correct the sudden change to **No** and check that the earlier detail leaves Presentation.
 2. Under **Colour history**, describe usual appearance and any limits on visibility. Select **someone else**, confirm a direct account is available and record the observer’s uncertainty under **Witness account**. Inspect the collateral source in Presentation.
 3. Under **Exposures**, record cold air and the sequence of events. Add a separate breathing episode. Current breathlessness pairs with current blue or grey change only when both are explicitly reported. Clear the session.
+
+## Try a fictional sputum and bleeding history
+
+1. Search for **phlegm** or بلغم. Record current breathlessness. Under **Cough and sputum**, record possible phlegm, an unclear source and a daily amount. Compare with the usual pattern.
+2. Add **Coughing up blood** or search for أكح دم. Record possible blood with coughing now and answer the separate question about other times. Open **Possible blood** and describe the appearance, uncertain origin and amount in the speaker’s words.
+3. Inspect the two current reports in the warning. In **Presentation**, select the amount to see its source. Correct both possible blood answers to **No**. The dependent detail leaves the active report. The first episode’s phlegm amount stays separate. Clear the session.
 
 ## Try multiple complaints
 

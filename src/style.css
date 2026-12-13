@@ -334,6 +334,7 @@ progress::-webkit-progress-value {
   font-weight: 550;
 }
 .navbtn small {
+  white-space: nowrap;
   margin-inline-start: auto;
   font-size: 0.733rem;
 }
@@ -781,7 +782,7 @@ dialog .entry {
     --bar: 60px;
     --edge: 16px;
     /* Leave room for the fixed tabs when the browser focuses a field. */
-    scroll-padding-block-end: calc(5rem + env(safe-area-inset-bottom));
+    scroll-padding-block-end: calc(6rem + env(safe-area-inset-bottom));
   }
   .layout {
     display: block;

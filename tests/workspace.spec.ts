@@ -770,3 +770,111 @@ for (const lang of ['en', 'ar'] as const) {
     },
   )
 }
+
+for (const lang of ['en', 'ar'] as const) {
+  test(
+    'sputum and possible blood, current overlap, evidence and offline clear in ' + lang,
+    async ({ page, context }) => {
+      const ar = lang === 'ar'
+      const yes = ar ? 'نعم' : 'Yes',
+        no = ar ? 'لا' : 'No'
+      const requests: string[] = [],
+        logs: string[] = []
+      context.on('request', (r) => requests.push(r.url()))
+      page.on('console', (m) => logs.push(m.text()))
+      page.on('pageerror', (e) => logs.push(e.message))
+      await page.goto('/')
+      await page.getByRole('button', { name: 'Languages' }).click()
+      const settings = page.locator('dialog .langrow')
+      if (ar) {
+        await settings.nth(2).getByText('العربية').click()
+        await settings.nth(0).getByText('العربية').click()
+      } else await settings.nth(1).getByText('English').click()
+      await page.keyboard.press('Escape')
+      await page.locator('#complaint').fill(ar ? 'يطلع لي بلغم' : 'phlegm')
+      await page.locator('[data-path=sputum]').click()
+      await expect(page.locator('#q-bloodNow .prompt')).toHaveAttribute('lang', lang)
+      await page.evaluate(() => document.fonts.ready)
+      expect(requests.every((r) => r.startsWith('http://127.0.0.1:4173/'))).toBe(true)
+      requests.length = 0
+      await choice(page, 'bloodNow', no).click()
+      await choice(page, 'bloodOther', no).click()
+      await expect(page.locator('#q-bloodBeyond')).toHaveCount(0)
+      await choice(page, 'dyspNow', yes).click()
+      await section(page, ar ? 'السعال والبلغم' : 'Cough and sputum')
+      await choice(page, 'phlegmRaised', yes).click()
+      await choice(page, 'phlegmOrigin', ar ? 'مختلط أو غير واضح' : 'mixed or unclear').click()
+      await page.locator('#q-phlegmDay input').fill(ar ? 'نصف كوب' : 'half a cup')
+      await page.locator('#q-phlegmLook input').fill(ar ? 'أخضر ولزج' : 'sticky green')
+      await choice(page, 'phlegmUsual', yes).click()
+      await page.locator('#q-phlegmBaseline input').fill(ar ? 'أقل عادة' : 'usually less')
+      await width(page)
+      const tabs = page.locator('nav.bottom')
+      if (await tabs.isVisible()) {
+        const bottom = await page
+          .locator('#q-phlegmBaseline input')
+          .evaluate((el) => el.getBoundingClientRect().bottom)
+        expect(bottom).toBeLessThanOrEqual(await tabs.evaluate((el) => el.getBoundingClientRect().top))
+      }
+      await page.getByRole('button', { name: ar ? 'إضافة شكوى' : 'Add complaint' }).click()
+      await page.locator('#complaint').fill(ar ? 'أكح دم' : 'hemoptysis')
+      await page.locator('[data-path=haemoptysis]').click()
+      await choice(page, 'bloodNow', yes).click()
+      await choice(page, 'bloodOther', no).click()
+      await expect(page.locator('.strip')).toContainText(
+        ar ? 'ضيق النفس الحالي' : 'Current breathlessness',
+      )
+      await choice(page, 'bloodBeyond', yes).click()
+      await width(page)
+      await section(page, ar ? 'احتمال وجود دم' : 'Possible blood')
+      await choice(
+        page,
+        'bloodOrigin',
+        ar ? 'غير واضح أو قد يكون أكثر من موضع' : 'unclear or possibly more than one site',
+      ).click()
+      const marker = 'Fictional-Source-05'
+      await page.locator('#q-bloodClues input').fill(marker)
+      await page.locator('#q-bloodAmount input').fill(ar ? 'صعب التقدير' : 'hard to estimate')
+      await width(page)
+      const presentation = tab(page, ar ? 'العرض' : 'Presentation')
+      await presentation.click()
+      const report = page.locator('.narrative')
+      await expect(report).toHaveAttribute('dir', ar ? 'rtl' : 'ltr')
+      await expect(report).toContainText(ar ? 'نصف كوب' : 'half a cup')
+      await expect(report).toContainText(ar ? 'أقل عادة' : 'usually less')
+      await expect(report).toContainText(ar ? 'صعب التقدير' : 'hard to estimate')
+      await expect(report).not.toContainText(
+        /diagnos|infection|massive|mL|emergency|تشخيص|عدوى|ملليلتر|طارئ/i,
+      )
+      await expect(page.locator('.safety')).toContainText(
+        ar ? 'دون انتظار تقدير الكمية' : 'Do not wait to estimate',
+      )
+      await expect(page.locator('.safety')).toContainText(
+        ar ? 'صعوبة التنفس حاليًا' : 'breathing difficulty are both reported now',
+      )
+      await report.getByText(new RegExp(marker)).click()
+      await expect(report.locator('.evidence')).toContainText('bloodClues')
+      await width(page)
+      await report.locator('.evidence button').click()
+      await expect(page.locator('#q-bloodClues')).toBeFocused()
+      await section(page, ar ? 'التقييم الأولي' : 'Initial assessment')
+      await choice(page, 'bloodNow', no).click()
+      await expect(page.locator('.strip')).toHaveCount(0)
+      await presentation.click()
+      await expect(report).not.toContainText(marker)
+      await expect(report).not.toContainText(ar ? 'صعب التقدير' : 'hard to estimate')
+      await expect(report).toContainText(ar ? 'أخضر ولزج' : 'sticky green')
+      expect(page.url()).not.toContain(marker)
+      expect(await page.title()).not.toContain(marker)
+      expect(await stores(page)).toEqual([0, 0, 0, 0, 0, ''])
+      await context.setOffline(true)
+      await page.getByRole('button', { name: ar ? 'مسح الجلسة' : 'Clear session' }).click()
+      await expect(page.locator('.episodebar,.strip,.log,.narrative')).toHaveCount(0)
+      await expect(page.locator('body')).not.toContainText(marker)
+      expect(await stores(page)).toEqual([0, 0, 0, 0, 0, ''])
+      expect(await context.cookies()).toEqual([])
+      expect(requests).toEqual([])
+      expect(logs).toEqual([])
+    },
+  )
+}

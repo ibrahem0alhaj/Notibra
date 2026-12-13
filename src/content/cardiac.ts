@@ -546,6 +546,8 @@ export const cardiac = [
         'claudication',
         'exercise',
         'cyanosis',
+        'sputum',
+        'haemoptysis',
       ],
       ref: 'chronicHF',
     },

@@ -1,3 +1,24 @@
+# M03-02a verification · 2026-12-13
+
+GitHub confirmed public ibrahem0alhaj/Notibra and default branch main. Cloud started clean on `work` at 550a5b4 with an older tracking ref. Fetched main and verified HEAD at 881ae48, the [PR #6 merge](https://github.com/ibrahem0alhaj/Notibra/pull/6). Its second parent d0a0624 matched the PR head and had the same tree as the merge. The [PR workflow](https://github.com/ibrahem0alhaj/Notibra/actions/runs/49069036444) and [main workflow](https://github.com/ibrahem0alhaj/Notibra/actions/runs/49070216764) both passed before branching. Results below are for `codex/m03-sputum-haemoptysis` in Cloud. The new PR has its own CI run.
+
+| Gate | Result |
+|---|---|
+| Toolchain | Node 24.22.3, npm 11.19.1, Git 2.56.1, Chromium 156.0.8078.79 |
+| `npm ci --prefer-offline` | Clean install, 168 packages. Only the project version changed in the lockfile |
+| `npm run check` | Strict typecheck, zero-warning lint, content validation, 59/59 Vitest tests in eight files and production build passed |
+| Coverage | 15 dedicated English and Arabic histories and one fallback. 456 definitions, 181 gates and 82 warnings. This batch adds 52 definitions, 32 gates and 11 warnings |
+| `npm run test:e2e` | 32/32 against the production bundle on 127.0.0.1 port 4173 in 52.5 s. One worker and no retries |
+| `npm audit --audit-level=high` | Zero known vulnerabilities reported at check time |
+
+The validator caught a reused leg history key during authoring. A separate key now keeps the haemoptysis question distinct. Eight tests in tests/expectoration.test.ts exercise uncertainty, shared and repeated histories, baseline, recurrence, contact and medicine timing, changing completeness, evidence, contradictory statements, all warning alternatives, reversal and acknowledgement. Earlier regression suites and the all-gate sweep passed.
+
+Inspected English and Arabic captures of the baseline field, concurrent warning and presentation evidence at desktop 1280 × 720 and emulated mobile 360 × 800. The Arabic input sat against the fixed tabs. Increased mobile scroll padding, checked both languages again and added a geometry assertion. Section counts now stay on one line. No horizontal page overflow at sampled steps. Temporary screenshots stayed outside Git. An initial Vite chunk warning prompted a separate eager local history asset. The clean build emitted 233.60 kB history and 279.71 kB application scripts before gzip.
+
+The four new flows in tests/workspace.spec.ts loaded loopback assets only. After font readiness through fictional input, correction and offline clear they observed no requests, browser console messages or page errors. The marker stayed out of the URL and title. Local and session storage, IndexedDB, Cache Storage, cookies and service worker registrations were empty at the checked points. These checks do not establish secure erasure, formal privacy compliance or clinical accuracy. No physical devices, other browser engines, assistive technology, installed offline reload or exports tested. See [source limitations](CLINICAL_CONTENT.md). Wider §§23 and 34 remain open.
+
+---
+
 # M03-01d verification · 2026-12-13
 
 The public GitHub repository ibrahem0alhaj/Notibra had remote HEAD on main. The clean Cloud branch `work` at 550a5b4 and its stale local tracking ref were behind. Fetched main at e82cbf6, verified [merged PR #5](https://github.com/ibrahem0alhaj/Notibra/pull/5), its second parent 07e733e and identical tree. The [PR check](https://github.com/ibrahem0alhaj/Notibra/actions/runs/49066557198) passed. The [main push check](https://github.com/ibrahem0alhaj/Notibra/actions/runs/49068034917) finished successfully before branching. The results here are for `codex/m03-cyanosis` in Cloud. Verify its PR workflow separately.
