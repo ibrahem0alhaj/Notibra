@@ -37,6 +37,9 @@ function join(list: string[], lang: Lang) {
 }
 // A selected history may still be denied or uncertain on questioning.
 const concerns: Partial<Record<Symptom, Label>> = {
+  nausea: L('a concern about possible nausea', 'شكوى تتعلق باحتمال وجود غثيان'),
+  vomiting: L('a concern about possible vomiting', 'شكوى تتعلق باحتمال حدوث قيء'),
+  haematemesis: L('a concern about possible blood in vomit', 'شكوى تتعلق باحتمال وجود دم في القيء'),
   snoring: L('a concern about possible snoring', 'شكوى تتعلق باحتمال وجود شخير'),
   sleepBreathing: L('a concern about breathing during sleep', 'شكوى تتعلق بالتنفس أثناء النوم'),
   wheeze: L('a concern about a possible breathing sound', 'شكوى تتعلق باحتمال وجود صوت مع التنفس'),
@@ -70,7 +73,7 @@ export function present(v: View, c: Complaint | undefined, lang: Lang, scopedOnl
       text,
       sources,
       version,
-      templateVersion: '9',
+      templateVersion: '10',
       complaintId: c?.id,
       kind: 'reported',
     })
@@ -94,6 +97,8 @@ export function present(v: View, c: Complaint | undefined, lang: Lang, scopedOnl
   const groups: Section[] = [
     'profile',
     'urgent',
+    'digestive',
+    'intake',
     'bleeding',
     'colour',
     'exposures',
@@ -214,8 +219,15 @@ export function present(v: View, c: Complaint | undefined, lang: Lang, scopedOnl
       const printed = q.field.type === 'text' ? '«\u2068' + val + '\u2069»' : val
       add(
         section,
-        (collateral ? (ar ? 'بحسب المرافق، ' : 'Collateral account — ') : '') +
-          q.report[lang].replace('{}', () => printed),
+        (collateral
+          ? ar
+            ? 'بحسب المرافق، '
+            : 'Collateral account — '
+          : a.source === 'student' && q.section !== 'profile'
+            ? ar
+              ? 'بحسب توثيق الطالب، '
+              : 'Student account — '
+            : '') + q.report[lang].replace('{}', () => printed),
         [a.id],
       )
     }

@@ -1,3 +1,4 @@
+import { emesisPaths } from './catalog.ts'
 import { L } from '../domain/model.ts'
 import { group, free, choice } from './builder.ts'
 import { is } from './sources.ts'
@@ -12,21 +13,26 @@ export const painPathways = [
   abdomen(
     'severeAbd',
     L('Severe abdominal pain', 'ألم شديد بالبطن'),
-    L('Is the pain in your abdomen severe?', 'هل الألم في بطنك شديد؟'),
+    L('Do you have severe abdominal pain?', 'هل عندك ألم شديد في البطن؟'),
     L('severe abdominal pain', 'ألم شديد بالبطن'),
+    { also: [...emesisPaths, 'haematemesis'] },
   ),
   abdomen(
     'abdominalSwelling',
     L('Abdominal distension', 'انتفاخ البطن'),
     L('Has your abdomen become swollen or distended?', 'هل لاحظت انتفاخ في بطنك؟'),
     L('abdominal distension', 'انتفاخ البطن'),
+    { also: [...emesisPaths, 'haematemesis'] },
   ),
   abdomen(
     'vomitBlood',
     L('Blood in vomit', 'دم في القيء'),
-    L('Have you vomited blood or material like coffee grounds?', 'هل تقيأت دم أو شيء يشبه تفل القهوة؟'),
-    L('bloody or coffee-ground vomit', 'قيء دموي أو يشبه تفل القهوة'),
-    { ref: 'stomach', also: ['sputum', 'haemoptysis'] },
+    L(
+      'During this episode, have you vomited anything like blood or coffee grounds?',
+      'خلال هالنوبة استفرغت شيء يشبه الدم أو تفل القهوة؟',
+    ),
+    L('vomit resembling blood or coffee grounds', 'قيء يشبه الدم أو تفل القهوة'),
+    { ref: 'stomach', also: ['sputum', 'haemoptysis', ...emesisPaths] },
   ),
   abdomen(
     'blackStool',
@@ -36,14 +42,14 @@ export const painPathways = [
       'هل لاحظت براز أسود لزج أو نزول دم كثير من الشرج؟',
     ),
     L('black sticky stool or heavy rectal bleeding', 'براز أسود لزج أو نزف شرجي غزير'),
-    { ref: 'stomach' },
+    { ref: 'stomach', also: emesisPaths },
   ),
   abdomen(
     'obstipation',
     L('Unable to pass stool or gas', 'انقطاع البراز والغازات'),
     L('Are you unable to pass any stool or gas at all?', 'هل انقطع خروج البراز والغازات تمامًا؟'),
     L('inability to pass stool or gas', 'انقطاع خروج البراز والغازات'),
-    { ref: 'stomach' },
+    { ref: 'stomach', also: emesisPaths },
   ),
   abdomen(
     'pregnancy',
@@ -53,6 +59,7 @@ export const painPathways = [
       'إذا السؤال ينطبق عليك ومناسب نناقشه على انفراد، هل فيه احتمال حمل؟',
     ),
     L('a possibility of pregnancy', 'احتمال حمل'),
+    { also: emesisPaths },
   ),
   gi(
     'painStart',

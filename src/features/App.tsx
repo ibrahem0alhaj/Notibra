@@ -44,6 +44,8 @@ const icons = {
   chief: Stethoscope,
   profile: UserRound,
   urgent: HeartPulse,
+  digestive: Activity,
+  intake: NotebookPen,
   bleeding: NotebookPen,
   colour: Eye,
   exposures: History,

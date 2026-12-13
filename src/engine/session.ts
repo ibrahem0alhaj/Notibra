@@ -226,6 +226,15 @@ export function assess(e: Encounter, c?: Complaint) {
   }
   // Withhold contradictory statements, but keep direct positive safety signals.
   for (const [positive, denied] of [
+    ['bloodyLoose', 'giLoose'],
+    ['haemNow', 'giVomit'],
+    ['haemEarlier', 'giVomit'],
+    ['greenVomit', 'giVomit'],
+    ['vomitAfterInjury', 'giVomit'],
+    ['vomitBlood', 'giVomit'],
+    ['severeAbd', 'giPain'],
+    ['abdNow', 'giPain'],
+    ['severeAbd', 'abdNow'],
     ['pinkFroth', 'cough'],
     ['pinkFroth', 'productive'],
     ['pinkFroth', 'phlegmRaised'],

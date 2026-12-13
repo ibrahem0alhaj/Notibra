@@ -17,6 +17,124 @@ const nice = {
   accessed,
 }
 export const sources: Record<Exclude<Source, 'practice'>, Citation> = {
+  giBleeding: {
+    publisher: 'MSD Manual Professional',
+    title: 'Overview of Gastrointestinal Bleeding',
+    date: '2025-11',
+    accessed: '2026-12-13',
+    url: 'https://www.msdmanuals.com/professional/gastrointestinal-disorders/gastrointestinal-bleeding/overview-of-gastrointestinal-bleeding',
+    part: 'Opening, Etiology, Evaluation (History, Red flags and Interpretation)',
+    setting:
+      'Adult history. Clinical signs adapted to reported changes only. No volume or score thresholds.',
+    rationale: L(
+      'Ask what happened before the material appeared, how often and how much. Separate possible blood from the total volume. Fainting or reduced urine can be concerning even with a vague estimate.',
+      'اسأل عمّا سبق ظهور المادة وعن عدد المرات والكمية. ميّز كمية ما يشبه الدم عن الكمية الكلية. قد يستدعي الإغماء أو نقص البول الانتباه حتى لو كان التقدير غير دقيق.',
+    ),
+  },
+  upperBleeding: {
+    publisher: 'American Family Physician',
+    title: 'Upper Gastrointestinal Bleeding in Adults: Evaluation and Management',
+    date: '2020-03-01',
+    accessed: '2026-12-13',
+    url: 'https://www.aafp.org/afp/2020/0301/p294',
+    part: '101(5), 294–300. Corrected article, Risk Factors, Table 1 and Clinical Presentation',
+    setting: 'Older US review. Adult history and medication exposure only.',
+    rationale: L(
+      'Ask privately about medicines, alcohol, liver disease, earlier bleeding and bleeding disorders. A reported exposure cannot establish the cause. Do not suggest medication changes.',
+      'اسأل على انفراد عن الأدوية والكحول وأمراض الكبد وسوابق النزف واضطراباته. لا يحدّد التعرّض المذكور السبب. لا تقترح تعديل الأدوية.',
+    ),
+  },
+  emesis: {
+    publisher: 'MSD Manual Professional',
+    title: 'Nausea and Vomiting',
+    date: '2026-06',
+    accessed: '2026-12-13',
+    url: 'https://www.msdmanuals.com/professional/gastrointestinal-disorders/symptoms-of-gastrointestinal-disorders/nausea-and-vomiting',
+    part: 'Opening, Some Causes, Evaluation (History, Red flags, Interpretation)',
+    setting: 'Adult history. Observation prompts cannot establish physical signs or causes.',
+    rationale: L(
+      'Ask what came up, how forcefully and when. Check abdominal symptoms, bowel transit, medicines, exposures and neurological changes even when the description is uncertain.',
+      'اسأل عمّا خرج وكيف خرج ومتى. استوضح أعراض البطن وخروج البراز والغازات والأدوية والتعرّضات والتغيّرات العصبية حتى عند عدم وضوح الوصف.',
+    ),
+  },
+  emesisHistory: {
+    publisher: 'MedlinePlus Medical Encyclopedia (A.D.A.M.)',
+    title: 'Nausea and vomiting – adults',
+    date: '2025-07-22',
+    accessed: '2026-12-13',
+    url: 'https://medlineplus.gov/ency/article/003117.htm',
+    part: 'Causes, When to Contact a Medical Professional, What to Expect at Your Office Visit',
+    setting: 'Adult history. Public guidance. No numeric cutoffs inferred from estimates.',
+    rationale: L(
+      'Clarify frequency, relation to food, fluid intake, last urine, travel and illness among people sharing a meal. Timing alone cannot explain the illness.',
+      'استوضح التكرار والعلاقة بالطعام وشرب السوائل وآخر تبول والسفر ومرض من شاركوا الوجبة. لا يكفي التوقيت لتحديد السبب.',
+    ),
+  },
+  retch: {
+    publisher: 'US National Cancer Institute',
+    title: 'Nausea and Vomiting Related to Cancer Treatment (PDQ®) – Health Professional Version',
+    date: '2025-03-10',
+    accessed: '2026-12-13',
+    url: 'https://www.cancer.gov/about-cancer/treatment/side-effects/nausea/nausea-hp-pdq',
+    part: 'Overview, Pathophysiology of N&V',
+    setting: 'Adult oncology terminology only. Extended to symptom descriptions.',
+    rationale: L(
+      'Distinguish the urge to vomit from dry heaving without bringing anything up. Both can occur in the same illness as vomiting.',
+      'فرّق بين الإحساس بالرغبة في القيء ومحاولة القيء دون خروج شيء. قد يحدث كلاهما خلال فترة يصاحبها قيء أيضًا.',
+    ),
+  },
+  emesisReview: {
+    publisher: 'American Family Physician',
+    title: 'Evaluation and Treatment of Nausea and Vomiting in Adults',
+    date: '2024-05',
+    accessed: '2026-12-13',
+    url: 'https://www.aafp.org/afp/2024/0500/nausea-vomiting-adults',
+    part: '109(5), 417–425. Public abstract and opening definitions only',
+    setting: 'Adults in primary care. Full text restricted. No treatment guidance used.',
+    rationale: L(
+      'Clarify which symptom limits daily life, its pattern, triggers and relief. Effortless return of food differs from forceful vomiting. Ask about both.',
+      'استوضح العرض الذي يؤثر في الحياة اليومية ونمطه وما يزيده أو يخفّفه. يختلف رجوع الطعام دون جهد عن القيء بقوة، فاسأل عن كليهما.',
+    ),
+  },
+  vomitNhs: {
+    publisher: 'NHS',
+    title: 'Diarrhoea and vomiting',
+    date: '2023-12-21',
+    accessed: '2026-12-13',
+    url: 'https://www.nhs.uk/conditions/diarrhoea-and-vomiting/',
+    part: 'Urgent advice, Immediate action required, Causes',
+    setting: 'Adult subset of UK public guidance. Review due 2026-12-21.',
+    rationale: L(
+      'Ask directly about green or bloody vomit, inability to retain fluids, pain and changes in breathing or alertness. Do not wait for a complete history to seek help.',
+      'اسأل مباشرة عن القيء الأخضر أو الدموي وتعذّر الاحتفاظ بالسوائل والألم وتغيّر التنفس أو الوعي. لا تنتظر اكتمال القصة لطلب المساعدة.',
+    ),
+  },
+  fluidLoss: {
+    publisher: 'NHS',
+    title: 'Dehydration',
+    date: '2026-05-01',
+    accessed: '2026-12-13',
+    url: 'https://www.nhs.uk/conditions/dehydration/',
+    part: 'Symptoms, Causes, Urgent advice, Immediate action required',
+    setting: 'UK public guidance, adult subset. No estimate of fluid deficit.',
+    rationale: L(
+      'Ask about fluid intake, losses, changes in urine and persistent dizziness on standing. These reports may need urgent review and cannot determine hydration status.',
+      'اسأل عن شرب السوائل وفقدها وتغيّر البول واستمرار الدوخة عند الوقوف. قد تتطلب هذه الأعراض تقييمًا عاجلًا ولا تحدد حالة السوائل في الجسم.',
+    ),
+  },
+  headInjury: {
+    publisher: 'NHS',
+    title: 'Head injury and concussion',
+    date: '2025-05-29',
+    accessed: '2026-12-13',
+    url: 'https://www.nhs.uk/conditions/head-injury-and-concussion/',
+    part: 'Urgent advice after recent head injury',
+    setting: 'UK public guidance. Adult subset only.',
+    rationale: L(
+      'Vomiting after recent head injury needs urgent review. Establish the sequence without assuming the injury caused the vomiting.',
+      'يحتاج القيء بعد إصابة حديثة في الرأس إلى تقييم عاجل. استوضح التسلسل دون افتراض أن الإصابة هي السبب.',
+    ),
+  },
   snoringHistory: {
     publisher: 'MSD Manual Professional',
     title: 'Snoring',
@@ -1435,7 +1553,15 @@ const currentWheezePairs = [
     'ورد صفير وتغيّر إلى اللون الأزرق أو الرمادي حاليًا. قد يكون التنفس مهدّدًا. اطلب تقييمًا طارئًا فورًا.',
   ),
 ]
+const currentAbdBlood = alert(
+  'currentAbdBlood',
+  { op: 'all', terms: [is('haemNow'), is('abdNow')] },
+  'vomitingBlood',
+  'Possible blood in vomit and abdominal pain are both reported now. Seek emergency help immediately and clarify the timing.',
+  'ورد احتمال وجود دم في القيء مع ألم البطن حاليًا. اطلب مساعدة الطوارئ فورًا واستوضح التوقيت.',
+)
 export const concurrentAlerts = [
+  currentAbdBlood,
   ...currentWheezePairs,
   ...currentBloodPairs,
   concurrent,
@@ -1679,9 +1805,166 @@ const sleepChecks = [
   ...breathingAlerts.filter((r) => r.id === 'flatChange'),
   gaspingAlert,
 ]
+const haematemesisAlerts = [
+  alert(
+    'haemReport',
+    {
+      op: 'any',
+      terms: [
+        is('haemNow'),
+        is('haemEarlier'),
+        is('haemUnclear'),
+        is('haemLook', 'grounds'),
+        is('haemLook', 'red'),
+        is('haemLook', 'dark'),
+        is('haemClots'),
+      ],
+    },
+    ['vomitingBlood', 'giBleeding', 'bloodReview'],
+    'Reported material that may be blood needs urgent assessment even if it stopped. Check alertness, breathing, faintness, abdominal pain and stool immediately.',
+    'خروج ما قد يكون دمًا يحتاج تقييمًا عاجلًا حتى لو توقّف. تحقّق فورًا من الوعي والتنفس والدوخة وألم البطن والبراز.',
+  ),
+  alert(
+    'haemVolume',
+    is('haemIncreasing'),
+    'giBleeding',
+    'A large or increasing amount could mean serious bleeding. Seek emergency assessment now without waiting for a volume estimate.',
+    'قد تعني الكمية الكبيرة أو المتزايدة نزفًا خطيرًا. اطلب تقييمًا طارئًا الآن دون انتظار تقدير الكمية.',
+  ),
+  alert(
+    'haemCirculation',
+    { op: 'any', terms: [is('haemFaint'), is('haemLoss'), is('haemSkin'), is('lessUrine')] },
+    ['vomitingBlood', 'giBleeding'],
+    'These changes may signal circulatory compromise. Seek emergency assessment now, even if the source is unclear.',
+    'قد تشير هذه التغيّرات إلى تأثّر الدورة الدموية. اطلب تقييمًا طارئًا الآن حتى لو لم يتضح المصدر.',
+  ),
+  alert(
+    'haemAssociated',
+    {
+      op: 'all',
+      terms: [
+        { op: 'any', terms: [is('haemNow'), is('haemEarlier')] },
+        { op: 'any', terms: [is('haemUnwell'), is('giPain')] },
+      ],
+    },
+    'vomitingBlood',
+    'Abdominal pain or feeling unwell around possible blood in vomit requires emergency help, even if vomiting has stopped.',
+    'ألم البطن أو التوعّك مع احتمال وجود دم في القيء يستدعي مساعدة الطوارئ حتى لو توقّف القيء.',
+  ),
+  alert(
+    'haemStoolChange',
+    { op: 'any', terms: [is('haemBlack'), is('haemRectal')] },
+    ['vomitingBlood', 'giBleeding'],
+    'Black stool or red blood from the rectum may accompany serious bleeding. Seek emergency assessment. Appearance cannot establish the source.',
+    'قد يصاحب البراز الأسود أو خروج دم أحمر من الشرج نزفًا خطيرًا. اطلب تقييمًا طارئًا. لا يحدّد المظهر مصدر النزف.',
+  ),
+  alert(
+    'haemCoughConcern',
+    { op: 'any', terms: [is('bloodNow'), is('haemCough')] },
+    'bloodNhs',
+    'Possible blood with coughing warrants urgent assessment in its own right. Check breathing, chest pain and amount immediately.',
+    'خروج ما يشبه الدم مع السعال يستدعي تقييمًا عاجلًا بحد ذاته. استوضح فورًا التنفس وألم الصدر والكمية.',
+  ),
+]
+const emesisAlerts = [
+  alert(
+    'bloodyLoose',
+    is('bloodyLoose'),
+    'vomitNhs',
+    'Blood with diarrhoea needs urgent assessment. Clarify amount, timing and associated symptoms.',
+    'يستدعي وجود دم مع الإسهال تقييمًا عاجلًا. استوضح الكمية والتوقيت والأعراض المصاحبة.',
+  ),
+
+  alert(
+    'greenVomit',
+    is('greenVomit'),
+    'vomitNhs',
+    'Green vomit in an adult can signal a serious problem. Seek emergency assessment now. Colour alone cannot identify the contents.',
+    'القيء الأخضر عند البالغ قد يشير إلى مشكلة خطيرة. اطلب تقييمًا طارئًا الآن. لا يحدّد اللون وحده مكونات القيء.',
+  ),
+  alert(
+    'giNeurological',
+    { op: 'any', terms: [is('giHeadache'), is('giStiffNeck')] },
+    ['emesis', 'vomitNhs'],
+    'Headache or neck stiffness may accompany serious illness. Clarify sudden severe pain, light sensitivity and alertness immediately.',
+    'قد يرافق الصداع أو تيبّس الرقبة مرضًا خطيرًا. استوضح فورًا الألم الشديد المفاجئ والحساسية للضوء ومستوى الوعي.',
+  ),
+  alert(
+    'giAfterInjury',
+    is('vomitAfterInjury'),
+    'headInjury',
+    'Vomiting after a recent head injury can signal a serious complication. Obtain urgent assessment.',
+    'قد يدل القيء بعد إصابة حديثة في الرأس على مضاعفة خطيرة. اطلب تقييمًا عاجلًا.',
+  ),
+  alert(
+    'giIntake',
+    is('cannotRetain'),
+    ['vomitNhs', 'fluidLoss'],
+    'Inability to keep fluids down can lead to serious fluid loss. Clarify intake, duration and urine urgently.',
+    'قد يؤدي تعذّر الاحتفاظ بالسوائل إلى فقد شديد للسوائل. استوضح الكمية والمدة والتبوّل عاجلًا.',
+  ),
+  alert(
+    'giLoss',
+    { op: 'any', terms: [is('lessUrine'), is('standingDizzy')] },
+    'fluidLoss',
+    'Reduced urine or persistent dizziness on standing may indicate serious illness. Seek urgent assessment without assuming a fluid deficit.',
+    'قلة البول أو استمرار الدوخة عند الوقوف قد يشير إلى مرض خطير. اطلب تقييمًا عاجلًا دون افتراض وجود نقص في السوائل.',
+  ),
+  alert(
+    'giTransit',
+    is('obstipation'),
+    ['emesis', 'stomach'],
+    'Inability to pass stool or gas can indicate a serious bowel problem. Seek urgent assessment and clarify pain and distension.',
+    'قد يشير انقطاع البراز والغازات إلى مشكلة خطيرة في الأمعاء. اطلب تقييمًا عاجلًا واستوضح الألم والانتفاخ.',
+  ),
+  alert(
+    'giChest',
+    is('giChest'),
+    'acute',
+    'Chest discomfort around nausea or vomiting can accompany an acute cardiac event. Check current pain and breathing immediately.',
+    'قد يرافق الانزعاج الصدري مع الغثيان أو القيء مشكلة قلبية حادة. استوضح ألم الصدر الحالي والتنفس فورًا.',
+  ),
+  alert(
+    'giDuration',
+    is('prolongedVomit'),
+    'vomitNhs',
+    'Vomiting for more than two days warrants prompt clinical review. Other concerns may require much earlier help.',
+    'استمرار القيء لأكثر من يومين يستدعي مراجعة طبية عاجلة. قد تستدعي أعراض أخرى المساعدة قبل ذلك بكثير.',
+    'important',
+  ),
+]
+const giDangerAlerts = [
+  alert(
+    'giAlertness',
+    is('giAlertness'),
+    ['fluidLoss', 'vomitNhs'],
+    'New confusion or difficulty waking can accompany critical illness. Seek emergency help immediately.',
+    'التشوّش الجديد أو صعوبة الإيقاظ قد يرافقان مرضًا خطيرًا. اطلب مساعدة الطوارئ فورًا.',
+  ),
+  alert(
+    'giBreathing',
+    is('giBreathing'),
+    ['vomitNhs', 'vomitingBlood'],
+    'Rapid, shallow or very difficult breathing can signal critical illness. Seek emergency help immediately.',
+    'سرعة التنفس أو سطحيّته أو الصعوبة الشديدة فيه قد تشير إلى مرض خطير. اطلب مساعدة الطوارئ فورًا.',
+  ),
+]
+const giDanger = [
+  ...giDangerAlerts,
+  ...abdominalAlerts.filter((r) => r.id === 'abdSeverity'),
+  ...colourAlerts.filter((r) => r.id === 'harmfulExposure'),
+]
+const emesisRules = [
+  ...emesisAlerts,
+  ...giDanger,
+  ...abdominalAlerts.filter((r) => r.id === 'abdBleeding'),
+]
 const exertionalAlerts = [...activityAlerts, ...currentChecks]
 // Each alert is indexed only for the pathways with applicable trigger questions.
 export const pathwayAlerts = {
+  haematemesis: [...haematemesisAlerts, ...giDanger, currentAbdBlood],
+  nausea: emesisRules,
+  vomiting: emesisRules,
   chest: chestAlerts,
   snoring: sleepChecks,
   sleepBreathing: [...sleepChecks, ...nightAlerts],
@@ -1710,6 +1993,9 @@ export const pathwayAlerts = {
   other: [],
 }
 export const alerts = [
+  ...haematemesisAlerts,
+  ...emesisAlerts,
+  ...giDangerAlerts,
   ...sleepAlerts,
   ...nightAlerts,
   ...chestAlerts,
@@ -1738,6 +2024,25 @@ export const alerts = [
 // Keep the explanation aligned to the current episode when reusing a prompt.
 export function referenceFor(q: Question, symptom?: Symptom): Source {
   if (!symptom) return q.ref
+  if (symptom === 'haematemesis') {
+    if (
+      [
+        'duration',
+        'lessUrine',
+        'liverDisease',
+        'bleedingTendency',
+        'bloodBefore',
+        'bloodPriorCourse',
+      ].includes(q.key)
+    )
+      return 'giBleeding'
+    if (['antithrombotic', 'bloodMedicineTiming'].includes(q.key)) return 'upperBleeding'
+    if (['giAlertness', 'giBreathing', 'giPain', 'abdNow'].includes(q.key)) return 'vomitingBlood'
+  }
+  if (symptom === 'nausea' || symptom === 'vomiting') {
+    if (['duration', 'pregnancy', 'liverDisease', 'kidneyDisease'].includes(q.key)) return 'emesis'
+    if (q.key === 'vomitBlood') return 'vomitNhs'
+  }
   if (symptom === 'snoring' || symptom === 'sleepBreathing') {
     if (['duration', 'respOnset', 'sleepPosition'].includes(q.key)) return 'snoringHistory'
     if (['swelling', 'lungDisease', 'lungDetails'].includes(q.key)) return 'sleepOverlap'

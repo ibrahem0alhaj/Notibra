@@ -1,6 +1,6 @@
 # Notibra
 
-A browser-local medical history workspace for **fictional adult practice only**. M03-02c adds snoring and sleep-related breathing concerns. The nineteen English and Arabic histories also cover wheeze, breathing-related chest pain, sputum, haemoptysis, reported blue or grey colour change, claudication, reduced exercise tolerance, orthopnoea, peripheral oedema, chest pain, palpitations, possible blackouts, breathlessness, cough, fever, abdominal pain and headache. No clinical validation, triage, diagnosis, treatment advice or real-patient approval. Never wait for a form to finish before involving appropriate supervising or emergency staff.
+A browser-local medical history workspace for **fictional adult practice only**. M03-03a/b adds nausea, vomiting and possible blood in vomit. The 22 English and Arabic histories also cover snoring, breathing during sleep, wheeze, breathing-related chest pain, sputum, haemoptysis, reported blue or grey colour change, claudication, reduced exercise tolerance, orthopnoea, peripheral oedema, chest pain, palpitations, possible blackouts, breathlessness, cough, fever, abdominal pain and headache. No clinical validation, triage, diagnosis, treatment advice or real-patient approval. Never wait for a form to finish before involving appropriate supervising or emergency staff.
 
 ## In Codex Cloud
 
@@ -77,6 +77,13 @@ Skip installation when the environment has already restored matching dependencie
 1. Search for **أشخر** and choose **Snoring**. In **Position and sleep**, describe the usual pattern and select a direct observer as available.
 2. Open **Witness account**. Record a pause seen during sleep. Inspect the supervisor prompt and the collateral evidence in **Presentation**.
 3. Add **Breathing during sleep**. Record current unresponsiveness to see immediate escalation. Correct the answer and verify the earlier witness prompt remains. Removing observer availability on the first episode withdraws that evidence until reconfirmed.
+
+## Try a fictional gastrointestinal history
+
+1. Search for **غثيان** and choose **Nausea**. Under **Nausea and vomiting**, record an urge to vomit in spells, dry heaves and an explicit denial of vomiting. Check that the presentation keeps these reports separate.
+2. Add **Vomiting**. Record current abdominal pain. Under **Nausea and vomiting**, describe effortless return and forceful vomiting separately, then record recognisable food and the estimated interval since eating. Check **Intake and losses**.
+3. Add **Possible blood in vomit** using **استفراغ دم**. Record possible blood now, then describe the appearance and recurrence under **Possible blood**. Record possible swallowed blood too. Inspect both current answers in the warning and follow the recurrence evidence from **Presentation**.
+4. Correct the current blood answer to **No** with earlier and unclear reports still unasked. Review the inactive details and check that the abdominal history remains. Clear the session.
 
 ## Try multiple complaints
 

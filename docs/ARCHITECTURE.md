@@ -1,4 +1,4 @@
-# Architecture · M03-02c
+# Architecture · M03-03a/b
 
 React renders a single static workspace. Vite builds relative assets with Tailwind CSS and local fonts. The content and domain modules form an eagerly preloaded local chunk. No runtime backend. The only canonical clinical state is the immutable Encounter held by Workspace. Navigation, language settings, theme, search text and incomplete numeric input are transient UI state. Clearing unmounts the entire workspace and assigns new random IDs. Theme and language can survive clear, never case data.
 
@@ -53,6 +53,12 @@ The pleuritic interview reuses the chest pain profile and exertional branches at
 Template v9 introduces each sleep complaint as a concern. In src/content/sleepHistory.ts the patient can relay a description without a direct witness. Direct observations require availability and collateral attribution. The two current danger questions use `observerOnly` to allow a student or collateral entry. A student is the default unless a sole collateral source was selected. Neither question waits for the sleep observer. Prior sleep assessment, vigilance at work and sedating substance history are shared. Episode timing, changes, waking and daytime effects remain separate.
 
 Safety questions can be critical to ask even when a positive answer only prompts supervisor review. Alert priority controls the action. The overview sorts immediate warnings first, preserves current pairs and treats disputes as immediate unless confined to supervisor-only rules. The strip and review panel use the same action. Correcting one event leaves other active warnings intact. These educational prompts do not classify patients.
+
+## Digestive symptoms and possible blood
+
+Template v10 frames the three new complaints as concerns and labels non-profile student text, numeric and choice entries. Each statement keeps its revision links. The structured checks in emesis.ts distinguish an urge, dry heaves, effortless return and vomiting independently. A reported current abdominal pain answer is available in abdominal pain and all three new pathways. Only `abdNow` with `haemNow` can activate the new current pair. It requires active, undisputed evidence on both sides.
+
+In haematemesis.ts, reports now, earlier and of unclear origin can each open the material description. An explicit unknown or unsure status also allows description. An appearance choice can prompt urgent clarification without assigning a source. The ordering question requires a positive report with vomiting. Cough and swallowing evidence have independent addresses. The same anticoagulant or antiplatelet history is used across sputum, haemoptysis and haematemesis, with timing stored for each episode. Changing the shared answer invalidates all dependent timings. Medication history never assigns a cause or suggests a medication change.
 
 ## Extensions and limits
 

@@ -1083,3 +1083,117 @@ for (const lang of ['en', 'ar'] as const) {
     },
   )
 }
+
+for (const lang of ['en', 'ar'] as const) {
+  test(
+    'GI history, independent routes, current pain, evidence and offline clear in ' + lang,
+    async ({ page, context }) => {
+      const ar = lang === 'ar',
+        yes = ar ? 'نعم' : 'Yes',
+        no = ar ? 'لا' : 'No'
+      const requests: string[] = [],
+        logs: string[] = []
+      context.on('request', (r) => requests.push(r.url()))
+      page.on('console', (m) => logs.push(m.text()))
+      page.on('pageerror', (error) => logs.push(error.message))
+      await page.goto('/')
+      await page.getByRole('button', { name: 'Languages' }).click()
+      const settings = page.locator('dialog .langrow')
+      if (ar) {
+        await settings.nth(2).getByText('العربية').click()
+        await settings.nth(0).getByText('العربية').click()
+      } else await settings.nth(1).getByText('English').click()
+      await page.keyboard.press('Escape')
+      const choose = async (query: string, path: string) => {
+        await page.locator('#complaint').fill(query)
+        await page.locator('[data-path=' + path + ']').click()
+      }
+      const add = page.getByRole('button', { name: ar ? 'إضافة شكوى' : 'Add complaint' })
+      const digestive = ar ? 'الغثيان والقيء' : 'Nausea and vomiting'
+      const initial = ar ? 'التقييم الأولي' : 'Initial assessment'
+      const strip = page.locator('.strip')
+      await choose(ar ? 'غثيان' : 'queasy', 'nausea')
+      await expect(page.locator('html')).toHaveAttribute('dir', ar ? 'rtl' : 'ltr')
+      await page.evaluate(() => document.fonts.ready)
+      expect(requests.every((url) => url.startsWith('http://127.0.0.1:4173/'))).toBe(true)
+      requests.length = 0
+      await section(page, digestive)
+      await choice(page, 'giNausea', yes).click()
+      await choice(page, 'nauseaPattern', ar ? 'على نوبات' : 'in spells').click()
+      await expect(page.locator('#q-nauseaSpells .prompt')).toHaveAttribute('lang', lang)
+      const spells = ar ? 'نوبتان خياليتان' : 'two fictional spells'
+      await page.locator('#q-nauseaSpells input').fill(spells)
+      await choice(page, 'dryHeaves', yes).click()
+      await choice(page, 'giVomit', no).click()
+      await expect(page.locator('#q-vomitAmount')).toHaveCount(0)
+      await width(page)
+      await add.click()
+      await choose(ar ? 'استفراغ' : 'emesis', 'vomiting')
+      await choice(page, 'abdNow', yes).click()
+      await choice(page, 'cannotRetain', yes).click()
+      await expect(strip).toContainText(ar ? 'الطوارئ' : 'emergency')
+      await choice(page, 'cannotRetain', no).click()
+      await expect(strip).toHaveCount(0)
+      await section(page, digestive)
+      await choice(page, 'regurgitation', yes).click()
+      await choice(page, 'giVomit', yes).click()
+      await choice(page, 'vomitFood', yes).click()
+      await page.locator('#q-vomitMealGap input').fill('Fictional 3h')
+      await expect(page.locator('#q-vomitMealGap .prompt')).toHaveAttribute('lang', lang)
+      await width(page)
+      await add.click()
+      await choose(ar ? 'تقيؤ الدم' : 'hematemesis', 'haematemesis')
+      await choice(page, 'haemNow', yes).click()
+      await expect(strip).toContainText(ar ? 'دم محتمل' : 'Possible blood')
+      await section(page, ar ? 'احتمال وجود دم' : 'Possible blood')
+      await choice(
+        page,
+        'haemLook',
+        ar ? 'حبيبات تشبه تفل القهوة' : 'granular like coffee grounds',
+      ).click()
+      await choice(page, 'haemSwallowed', yes).click()
+      await choice(page, 'haemRepeat', yes).click()
+      const marker = 'GI-Fictional-27'
+      await page.locator('#q-haemTrend input').fill(marker)
+      await width(page)
+      const presentation = tab(page, ar ? 'العرض' : 'Presentation')
+      await presentation.click()
+      const report = page.locator('.narrative')
+      await expect(report).toHaveAttribute('dir', ar ? 'rtl' : 'ltr')
+      await expect(report).toContainText(spells)
+      await expect(report).toContainText('Fictional 3h')
+      await expect(report).toContainText(ar ? 'احتمال ابتلاع دم' : 'possibly swallowing blood')
+      await expect(report).not.toContainText(
+        /dehydrat|diagnos|shock|examination|ulcer|جفاف|تشخيص|صدمة|قرحة|الفحص/i,
+      )
+      const pair = page
+        .locator('.safety .warning')
+        .filter({ hasText: ar ? 'ورد احتمال وجود دم' : 'are both reported now' })
+      await expect(pair.locator('button.link')).toHaveCount(2)
+      await expect(pair).toContainText('#2')
+      await expect(pair).toContainText('#3')
+      await report.getByText(new RegExp(marker)).click()
+      await expect(report.locator('.evidence')).toContainText('haemTrend')
+      await width(page)
+      await report.locator('.evidence button').click()
+      await expect(page.locator('#q-haemTrend')).toBeFocused()
+      await section(page, initial)
+      await choice(page, 'haemNow', no).click()
+      await expect(strip).toHaveCount(0)
+      await presentation.click()
+      await expect(report).not.toContainText(marker)
+      await expect(report).toContainText('Fictional 3h')
+      expect(page.url()).not.toContain(marker)
+      expect(await page.title()).not.toContain(marker)
+      expect(await stores(page)).toEqual([0, 0, 0, 0, 0, ''])
+      await context.setOffline(true)
+      await page.getByRole('button', { name: ar ? 'مسح الجلسة' : 'Clear session' }).click()
+      await expect(page.locator('.episodebar,.strip,.log,.narrative')).toHaveCount(0)
+      await expect(page.locator('body')).not.toContainText(spells)
+      expect(await stores(page)).toEqual([0, 0, 0, 0, 0, ''])
+      expect(await context.cookies()).toEqual([])
+      expect(requests).toEqual([])
+      expect(logs).toEqual([])
+    },
+  )
+}
