@@ -13,6 +13,23 @@ Section 0A of the root specification governs sequencing. All §§1–35 remain i
 | M06 continued · §§19–20, 31–32 | Mostly not started | Undo/redo, ask later, shortcuts, global search, pins, favourites, time, zoom, focus, units, abbreviations, ordering, user templates/pathways, multiple and duplicate cases, lock/privacy screen, encrypted opt-in saving/autosave, import/export and clear-all. No silent persistence. |
 | M07 · §§22–26, 29–35 | Not started | Integrated audit across all ten §23 cases and expanded §34 gates, including calculations, OSCE, accessibility, exports, privacy and speed. Remediate blockers, document coverage, prepare fictional-only candidate. Continue unfinished batches after M07. Clinical release blocked pending independent reviews. |
 
+## Delivery order after PR #14
+
+Follow §0A in the master plan. Finish the GI group, then alternate clinical work with visible features. Track unfinished work even when the next task belongs to another milestone. The question targets do not gate feature work.
+
+1. M03-03l–n · Finish initial adult GI coverage
+2. M04-01 · Seven consultant presentation formats
+3. M03-04 · Neurology
+4. M06-01 · Focused interview and mobile design
+5. M03-05 · Renal and genitourinary histories
+6. M06-02 · Interactive anatomical map
+7. M03-06 · Endocrine histories
+8. M04-02 · Editing, timeline and local exports
+9. M03-07 onward · Further specialty histories
+10. M06-03 · OSCE and consultant preparation
+
+Continue alternating the remaining histories with M04, M05 and M06 work. Complete the integrated M07 audits and retain all outstanding scope after them.
+
 ## Required inventory beyond the slice
 
 Thirty-one dedicated adult drafts are listed in CLINICAL_CONTENT.md. M03-01a covers palpitations and a possible blackout in the syncope pathway. A witness branch does not complete the neurological loss-of-consciousness or seizure pathways. M03-01b adds orthopnoea and peripheral oedema. M03-01c adds claudication and reduced exercise tolerance. M03-01d adds reported cyanosis. M03-02a adds sputum and haemoptysis. M03-02b adds wheeze and pleuritic pain. M03-02c adds snoring and breathing during sleep. M03-03a adds nausea and vomiting. M03-03b adds possible blood in vomit. M03-03c/d adds possible melaena and rectal bleeding. M03-03e adds diarrhoea, including a fictional §23 chronic course with weight loss. M03-03f/g adds constipation and change in bowel habit. M03-03h adds abdominal distension with separate sensation and visible change histories. M03-03i/j separates difficulty and pain with swallowing. M03-03k adds heartburn with independent chest and breathing questions. The dedicated weight-loss pathway remains outstanding. Thirteen of 14 GI topics have initial adult pathways. All nine §5 cardiovascular topics and all eight respiratory topics have adult drafts. They share one dyspnoea pathway. Depth, independent review and differential teaching remain open. Dedicated fatigue and psychiatric sleep histories are still pending. Associated prompts alone do not count as dedicated pathways.

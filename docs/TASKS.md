@@ -1,5 +1,7 @@
 # Work register
 
+After merged #14, start M03-03l–n, then M04-01. Follow §0A and ROADMAP for the alternating task order. Each future row below describes planned work. Clinical approval remains separate.
+
 M03-03i–k · From verified public main a42d1ef on codex/m03-gi-swallowing-heartburn after #9–13 and ten successful checks. Check original sources. Build and test adult swallowing difficulty and painful swallowing together, then heartburn with independent chest and breathing evidence. Inspect bilingual production flows, privacy and reversals. Review one PR and leave merging to the user.
 
 M03-03f–h · Verified #9–12 and eight passing workflows before branching codex/m03-gi-bowel-habit-distension at 5d68eb6. Check original GI passages, build and test adult constipation and change in bowel habit together, then abdominal distension. Exercise episode boundaries, disputed and stale evidence, bilingual warnings and report links, production privacy and the full checkpoint. Leave merge to the user.
@@ -57,7 +59,11 @@ M01 plan executed in §0A order. Verify private base, establish locked toolchain
 | M03-03l P1 | M03-03k | 4–8, 22–23, 27–34 | Adult jaundice. Ask what changed, who noticed, timing, skin and eyes, urine and stool, itch, systemic symptoms, exposures and urgent changes | Proposed first. Test uncertainty, shared history, attribution, overlap and reversals | Pending |
 | M03-03m P1 | M03-03l | 4–8, 22–23, 27–34 | Deeper adult right upper quadrant pain history with timing, spread, associated symptoms, jaundice overlap and urgent features | Proposed. Preserve general abdominal history and test changes of location | Pending |
 | M03-03n P1 | M03-03m | 4–8, 22–23, 27–34 | Deeper adult epigastric pain history including meals, exertion, spread, vomiting, bleeding and chest overlap | Proposed if feasible. Test independent safety evidence and corrections | Pending |
-| M04-01 P1 | M02 | 11, 13, 28 | Seven traceable formats, timeline and local export fixtures | Partial narrative only | Pending |
+| M04-01 P1 | M02, GI checkpoint | 11–13, 16, 22–23, 27–32, 34 | Seven traceable formats, with teaching separate. Test corrections, missing data and bilingual fictional snapshots | One factual narrative exists. Next feature after GI | Pending |
+| M04-02 P1 | M04-01 | 11, 13, 16, 28, 31–32 | Editing, stale diffs, timeline and confirmed local copy, print, PDF and DOCX with RTL | Planned after endocrine group | Pending |
 | M05-01 P1 | M02 | 9–10, 15, 30 | Full histories, specialties and referenced calculators with boundary cases | Partial history | Pending |
-| M06-01 P1 | M02–05 | 7, 14, 16–21, 31–32 | Accessible bilingual modes, offline, map, privacy and productivity gates | Partial UI | Pending |
+| M06-01 P1 | M02, M03-04 checkpoint | 16–19, 31–32, 34 | Focused entry, responsive layout, focus, motion and warning access in both languages | Partial UI | Pending |
+| M06-02 P1 | M06-01, renal checkpoint | 4, 6, 18, 32 | Body map and accessible list with shared region and radiation evidence | Planned | Pending |
+| M06-03 P1 | M02, sourced cases | 7, 14, 17, 30, 34 | OSCE practice and consultant rehearsal with disclosure and isolation tests | Planned | Pending |
+| M06-04 P1 | M02–05 as applicable | 16–21, 28–32, 34 | Remaining modes, accessibility, offline PWA, privacy and productivity including case management | Partial UI | Pending |
 | M07-01 P0 | Prior scope | 22–26, 34–35 | Integrated audits, outstanding work and independent review dossier | Unstarted | Blocked for real use |
