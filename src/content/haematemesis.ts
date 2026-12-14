@@ -1,4 +1,4 @@
-import { bowelPaths, stoolPaths } from './catalog.ts'
+import { upperPaths, bowelPaths, stoolPaths } from './catalog.ts'
 import { L, type Symptom } from '../domain/model.ts'
 import { group, choice, free } from './builder.ts'
 import { is, possible } from './sources.ts'
@@ -27,7 +27,7 @@ export const haematemesisChecks = [
       'possible blood or coffee-ground material in vomit now',
       'ما يشبه الدم أو تفل القهوة في القيء الآن',
     ),
-    { also: bowelPaths },
+    { also: [...bowelPaths, ...upperPaths] },
   ),
   urgent(
     'haemEarlier',
@@ -40,7 +40,7 @@ export const haematemesisChecks = [
       'possible blood or coffee-ground material in vomit earlier this episode',
       'ما يشبه الدم أو تفل القهوة في قيء سابق خلال النوبة',
     ),
-    { also: bowelPaths },
+    { also: [...bowelPaths, ...upperPaths] },
   ),
   urgent(
     'haemUnclear',
@@ -93,6 +93,7 @@ export const haematemesisChecks = [
     L('Black stool', 'براز أسود'),
     L('Have you noticed black stool during this episode?', 'لاحظت براز أسود في هالنوبة؟'),
     L('black stool during this episode', 'براز أسود خلال النوبة'),
+    { also: upperPaths, ref: 'giBleeding' },
   ),
   urgent(
     'haemRectal',
@@ -102,7 +103,7 @@ export const haematemesisChecks = [
       'لاحظت نزول دم أحمر من الشرج خلال هالنوبة؟',
     ),
     L('red blood passed from the rectum during this episode', 'خروج دم أحمر من الشرج خلال النوبة'),
-    { ref: 'giBleeding' },
+    { ref: 'giBleeding', also: upperPaths },
   ),
   urgent(
     'haemCough',
@@ -300,7 +301,7 @@ export const haematemesisHistory = [
       'كيف كان شكل البراز وقوامه ومتى؟ وكم كمية الدم الظاهر إن وجد؟',
     ),
     L('The stool and any visible blood were described as {}.', 'وصف البراز وأي دم ظاهر {}.'),
-    { ...text, when: possible('haemBlack', 'haemRectal') },
+    { ...text, also: upperPaths, when: possible('haemBlack', 'haemRectal') },
   ),
   related(
     'haemWeak',

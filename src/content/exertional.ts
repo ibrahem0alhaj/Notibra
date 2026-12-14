@@ -21,6 +21,7 @@ const legTrigger = { when: is('legEffort') }
 const severity = number(0, 10, '/ 10', 'من ١٠')
 const text = { field: free }
 const both = { also, ...text }
+const exertionalChest: Symptom[] = [...also, 'heartburn']
 
 export const limbChecks = [
   limb(
@@ -147,7 +148,7 @@ export const exertional = [
       'مع المجهود خلال هالفترة حسّيت بألم أو ضغط أو ضيق في صدرك؟',
     ),
     L('chest pain, pressure or tightness on activity', 'ألم أو ضغط أو ضيق في الصدر مع المجهود'),
-    { also, ref: 'stable' },
+    { also: exertionalChest, ref: 'stable' },
   ),
   initial(
     'effortChestChange',
@@ -157,7 +158,7 @@ export const exertional = [
       'صارت أعراض الصدر تجيك مع مجهود أقل من قبل؟',
     ),
     L('chest symptoms with less activity than before', 'أعراض صدرية مع جهد أقل من السابق'),
-    { also, when: is('effortChest'), ref: 'acute' },
+    { also: exertionalChest, when: is('effortChest'), ref: 'acute' },
   ),
   initial(
     'effortChestDetails',
@@ -167,7 +168,7 @@ export const exertional = [
       'متى آخر مرة وكم استمرّت الأعراض ووش صار لما وقفت المجهود؟',
     ),
     L('The account of the last exertional chest symptoms was {}.', 'وصف آخر أعراض صدرية مع المجهود {}.'),
-    { ...both, when: is('effortChest'), ref: 'acute', priority: 'important' },
+    { ...text, also: exertionalChest, when: is('effortChest'), ref: 'acute', priority: 'important' },
   ),
   initial(
     'effortBlackout',

@@ -144,6 +144,7 @@ export function validate(bank = questions, warnings = alerts) {
   const currentKeys = new Set([
     'now',
     'dyspNow',
+    'chestBurnNow',
     'oedemaNow',
     'blueNow',
     'bloodNow',

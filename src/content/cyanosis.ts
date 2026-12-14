@@ -1,4 +1,4 @@
-import { emesisPaths, sleepPaths } from './catalog.ts'
+import { upperPaths, swallowPaths, emesisPaths, sleepPaths } from './catalog.ts'
 import { L } from '../domain/model.ts'
 import { choice, free, group } from './builder.ts'
 import { is, colourLimbChange } from './sources.ts'
@@ -57,7 +57,7 @@ export const cyanosis = [
     L('gasping or choking now', 'لهاث أو اختناق حاليًا'),
     {
       ref: 'breathing',
-      also: ['sputum', 'haemoptysis', 'wheeze', 'pleuritic', ...sleepPaths],
+      also: ['sputum', 'haemoptysis', 'wheeze', 'pleuritic', ...sleepPaths, ...upperPaths],
     },
   ),
   urgent(
@@ -210,7 +210,7 @@ export const cyanosis = [
       'possible exposure to a harmful substance around this episode',
       'احتمال التعرّض لمادة ضارة حول وقت النوبة',
     ),
-    { ref: 'poisoning', also: [...emesisPaths, 'haematemesis'] },
+    { ref: 'poisoning', also: [...emesisPaths, 'haematemesis', ...swallowPaths] },
   ),
   urgent(
     'harmfulDetails',
@@ -220,7 +220,12 @@ export const cyanosis = [
       'وش المادة وكيف تعرّضت لها ومتى؟ هل التعرّض مستمر؟',
     ),
     L('Details of the possible exposure were {}.', 'تفاصيل التعرّض المحتمل {}.'),
-    { ...text, when: is('harmfulExposure'), ref: 'poisoning', also: [...emesisPaths, 'haematemesis'] },
+    {
+      ...text,
+      when: is('harmfulExposure'),
+      ref: 'poisoning',
+      also: [...emesisPaths, 'haematemesis', ...swallowPaths],
+    },
   ),
 
   colour(

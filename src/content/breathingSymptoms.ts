@@ -1,4 +1,4 @@
-import { sleepPaths } from './catalog.ts'
+import { upperPaths, sleepPaths } from './catalog.ts'
 import { L, type Symptom } from '../domain/model.ts'
 import { choice, free, group } from './builder.ts'
 import { is, possible } from './sources.ts'
@@ -68,7 +68,7 @@ export const airwayChecks = [
     L('Chest tightness or heaviness now', 'ضيق أو ثقل في الصدر الآن'),
     L('Does your chest feel tight or heavy right now?', 'هل تحس الآن بضيق أو ثقل في صدرك؟'),
     L('current chest tightness or heaviness', 'ضيق أو ثقل في الصدر حاليًا'),
-    { also: sleepAlso, ref: 'breathing' },
+    { also: [...sleepAlso, ...upperPaths], ref: 'breathing' },
   ),
   airway(
     'wheezeNow',

@@ -4,11 +4,19 @@ import tailwind from '@tailwindcss/vite'
 export default defineConfig({
   base: './',
   plugins: [react(), tailwind()],
-  // Keep the growing bilingual bank in a separate, eagerly imported local asset.
+  // Keep the growing bilingual bank in eagerly imported local assets.
   build: {
     rolldownOptions: {
       output: {
-        codeSplitting: { groups: [{ name: 'history', test: /[/\\]src[/\\](content|domain)[/\\]/ }] },
+        codeSplitting: {
+          groups: [
+            {
+              name: 'references',
+              test: /[/\\]src[/\\](domain[/\\]|content[/\\](sources|upperGiSources)\.ts)/,
+            },
+            { name: 'history', test: /[/\\]src[/\\]content[/\\]/ },
+          ],
+        },
       },
     },
   },

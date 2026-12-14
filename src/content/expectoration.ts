@@ -1,4 +1,4 @@
-import { bowelPaths, stoolPaths } from './catalog.ts'
+import { upperPaths, swallowPaths, bowelPaths, stoolPaths } from './catalog.ts'
 import { L, type Symptom } from '../domain/model.ts'
 import { choice, free, group } from './builder.ts'
 import { is, possible } from './sources.ts'
@@ -456,7 +456,7 @@ export const expectoration = [
     L('Unintended weight loss', 'نقص الوزن دون قصد'),
     L('Have you lost weight without trying recently?', 'نقص وزنك مؤخرًا بدون ما تقصد؟'),
     L('recent unintended weight loss', 'نقص الوزن مؤخرًا دون قصد'),
-    { also: [...respiratoryOverlap, ...bowelPaths], priority: 'critical' },
+    { also: [...respiratoryOverlap, ...bowelPaths, ...upperPaths], priority: 'critical' },
   ),
   associated(
     'legSymptoms',
@@ -566,7 +566,7 @@ export const expectoration = [
     L('Repeated chest infections', 'عدوى صدرية متكررة'),
     L('Have you had repeated chest infections?', 'سبق وتكررت عندك التهابات في الصدر؟'),
     L('recurrent chest infections', 'التهابات صدرية متكررة'),
-    { ref: 'phlegmNhs', relevantTo: both },
+    { ref: 'phlegmNhs', relevantTo: [...both, ...swallowPaths] },
   ),
   history(
     'bleedingTendency',

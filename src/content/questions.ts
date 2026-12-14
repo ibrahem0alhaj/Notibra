@@ -1,7 +1,9 @@
-import { bowelPaths, emesisPaths, sleepPaths } from './catalog.ts'
+import { upperPaths, bowelPaths, emesisPaths, sleepPaths } from './catalog.ts'
 import { L, type Question } from '../domain/model.ts'
 import { group, choice, free, number } from './builder.ts'
 import { is } from './sources.ts'
+import { burnChecks, burnHistory } from './heartburn.ts'
+import { swallowChecks, swallowingHistory } from './swallowing.ts'
 import { distensionChecks, distensionHistory } from './distension.ts'
 import { transitChecks, bowelHistory } from './bowelHabit.ts'
 import { looseChecks, looseHistory } from './diarrhoea.ts'
@@ -131,6 +133,8 @@ export const questions: Question[] = [
     L('Reported nationality is {}.', 'الجنسية المذكورة {}.'),
     { field: free, priority: 'optional' },
   ),
+  ...burnChecks,
+  ...swallowChecks,
   ...transitChecks,
   ...distensionChecks,
   ...looseChecks,
@@ -162,6 +166,7 @@ export const questions: Question[] = [
         'wheeze',
         'pleuritic',
         ...sleepPaths,
+        ...upperPaths,
       ],
     },
   ),
@@ -492,6 +497,8 @@ export const questions: Question[] = [
   ...looseHistory,
   ...bowelHistory,
   ...distensionHistory,
+  ...swallowingHistory,
+  ...burnHistory,
   assoc(
     'reflux',
     L('Acid regurgitation', 'الارتجاع'),
@@ -806,6 +813,7 @@ export const questions: Question[] = [
         'wheeze',
         'pleuritic',
         ...sleepPaths,
+        ...upperPaths,
         ...emesisPaths,
         ...bowelPaths,
         'haematemesis',
