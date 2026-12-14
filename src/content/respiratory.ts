@@ -1,4 +1,4 @@
-import { sleepPaths } from './catalog.ts'
+import { upperPaths, sleepPaths } from './catalog.ts'
 import { L, type Symptom } from '../domain/model.ts'
 import { group, number, free, choice } from './builder.ts'
 import { is } from './sources.ts'
@@ -15,6 +15,7 @@ const breathingChecks: Symptom[] = [
   'wheeze',
   'pleuritic',
   ...sleepPaths,
+  ...upperPaths,
 ]
 const dy = group('urgent', 'dyspnoea', 'critical', 'dyspnoea'),
   breath = group('respiratory', 'dyspnoea', 'important', 'dyspnoea'),

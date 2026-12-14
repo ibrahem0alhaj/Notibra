@@ -208,6 +208,8 @@ export function assess(e: Encounter, c?: Complaint) {
   for (const [maximum, present] of [
     ['peak', 'current'],
     ['legPeak', 'legCurrent'],
+    ['swallowPeak', 'swallowLatest'],
+    ['burnPeak', 'burnCurrent'],
   ]) {
     const worst = value(maximum),
       now = value(present)
@@ -215,6 +217,18 @@ export function assess(e: Encounter, c?: Complaint) {
       conflicts.add(maximum)
       conflicts.add(present)
     }
+  }
+  if (value('burnPeak') === 0 && value('burnEpisode') === true) {
+    conflicts.add('burnPeak')
+    conflicts.add('burnEpisode')
+  }
+  if (value('burnCurrent') === 0 && value('chestBurnNow') === true) {
+    conflicts.add('burnCurrent')
+    conflicts.add('chestBurnNow')
+  }
+  if (value('swallowPeak') === 0 && value('swallowPain') === true) {
+    conflicts.add('swallowPeak')
+    conflicts.add('swallowPain')
   }
   if (legPeak === 0) {
     for (const key of ['suddenLegPain', 'legRestPain']) {
@@ -226,6 +240,18 @@ export function assess(e: Encounter, c?: Complaint) {
   }
   // Withhold contradictory statements, but keep direct positive safety signals.
   for (const [positive, denied] of [
+    ['salivaBlocked', 'swallowTrouble'],
+    ['noDrinksNow', 'swallowTrouble'],
+    ['noDrinksNow', 'liquidTrouble'],
+    ['swallowBegin', 'swallowTrouble'],
+    ['solidTrouble', 'swallowTrouble'],
+    ['liquidTrouble', 'swallowTrouble'],
+    ['pillTrouble', 'swallowTrouble'],
+    ['chestBurnNow', 'burnEpisode'],
+    ['burnEarlier', 'burnEpisode'],
+    ['burnExertion', 'burnEpisode'],
+    ['now', 'giChest'],
+    ['effortChest', 'giChest'],
     ['frequentVomiting', 'giVomit'],
     ['rectalOngoing', 'rectalNow'],
     ['bloodyLoose', 'giLoose'],

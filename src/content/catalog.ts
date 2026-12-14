@@ -4,6 +4,8 @@ export const chest = {
   label: L('Chest pain', 'ألم الصدر'),
   aliases: [
     'chest pain',
+    'burning chest',
+    'حرقان الصدر',
     'chest discomfort',
     'chest tightness',
     'chest pressure',
@@ -25,6 +27,8 @@ const normalize = (s: string) =>
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim()
 
+export const swallowPaths: Symptom[] = ['dysphagia', 'odynophagia']
+export const upperPaths: Symptom[] = [...swallowPaths, 'heartburn']
 export const stoolPaths: Symptom[] = ['melaena', 'rectalBleeding']
 export const habitPaths: Symptom[] = ['constipation', 'bowelHabit']
 export const transitPaths: Symptom[] = [...habitPaths, 'distension']
@@ -532,6 +536,61 @@ export const catalog = {
       'بطني منتفخ',
       'زيادة حجم البطن',
       'كبر البطن',
+    ],
+  },
+  dysphagia: {
+    id: 'dysphagia',
+    label: L('Difficulty swallowing (dysphagia)', 'صعوبة البلع (عسر البلع)'),
+    aliases: [
+      'dysphagia',
+      'difficulty swallowing',
+      'trouble swallowing',
+      'hard to swallow',
+      'food sticks',
+      'food stuck',
+      'swallowing problem',
+      'صعوبة البلع',
+      'صعوبة في البلع',
+      'عسر البلع',
+      'مشكلة في البلع',
+      'الأكل يعلق',
+      'اللقمة تعلق',
+      'ما أقدر أبلع',
+    ],
+  },
+  odynophagia: {
+    id: 'odynophagia',
+    label: L('Pain on swallowing (odynophagia)', 'ألم عند البلع'),
+    aliases: [
+      'odynophagia',
+      'painful swallowing',
+      'pain when swallowing',
+      'pain on swallowing',
+      'hurts to swallow',
+      'swallowing problem',
+      'ألم مع البلع',
+      'وجع عند البلع',
+      'البلع مؤلم',
+      'ألم البلع',
+      'يعورني إذا بلعت',
+      'مشكلة في البلع',
+    ],
+  },
+  heartburn: {
+    id: 'heartburn',
+    label: L('Heartburn or burning sensation', 'حرقة المعدة أو إحساس بالحرقان'),
+    aliases: [
+      'heartburn',
+      'heart burn',
+      'burning chest',
+      'burning behind breastbone',
+      'burning after meals',
+      'حرقة المعدة',
+      'حموضة',
+      'حرقان',
+      'حرقان الصدر',
+      'حرقة بعد الأكل',
+      'حرقان بالمعدة',
     ],
   },
   headache: {

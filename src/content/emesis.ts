@@ -1,5 +1,12 @@
 import { L, type Symptom } from '../domain/model.ts'
-import { transitPaths, bowelPaths, stoolPaths, emesisPaths } from './catalog.ts'
+import {
+  upperPaths,
+  swallowPaths,
+  transitPaths,
+  bowelPaths,
+  stoolPaths,
+  emesisPaths,
+} from './catalog.ts'
 import { choice, free, group } from './builder.ts'
 import { is, possible } from './sources.ts'
 
@@ -102,7 +109,7 @@ export const emesisSafety = [
       'خلال هالنوبة حسّيت بأي ألم أو ضغط أو ضيق في صدرك؟',
     ),
     L('chest pain, pressure or tightness during this episode', 'ألم أو ضغط أو ضيق في الصدر خلال النوبة'),
-    { also, ref: 'acute' },
+    { also: [...also, ...upperPaths], ref: 'acute' },
   ),
   urgent(
     'giHeadache',
@@ -280,7 +287,7 @@ export const emesisHistory = [
       'رجع الأكل أو السائل لفمك بسهولة، بدون تقلّصات أو جهد؟',
     ),
     L('effortless return of food or liquid to the mouth', 'رجوع طعام أو سائل إلى الفم دون جهد'),
-    both,
+    { also: [...also, ...upperPaths] },
   ),
   vomiting(
     'returnDetail',
@@ -290,7 +297,7 @@ export const emesisHistory = [
       'وش رجع لفمك وبعد كم من الأكل؟ وهل كان معه غثيان؟',
     ),
     L('Effortless return of material was described as {}.', 'وصف رجوع المحتوى دون جهد {}.'),
-    { ...detail, when: is('regurgitation') },
+    { field: free, also: [...also, ...upperPaths], when: is('regurgitation') },
   ),
   vomiting(
     'giVomit',
@@ -540,7 +547,7 @@ export const emesisHistory = [
     L('Fever this episode', 'حمّى خلال النوبة'),
     L('Have you felt feverish during this episode?', 'حسّيت بحرارة خلال هالنوبة؟'),
     L('feeling feverish during this episode', 'إحساس بالحمّى خلال النوبة'),
-    { also: [...also, ...bowelPaths], ref: 'emesisHistory' },
+    { also: [...also, ...bowelPaths, ...swallowPaths], ref: 'emesisHistory' },
   ),
   exposure(
     'giMeal',
@@ -573,7 +580,7 @@ export const emesisHistory = [
       'Reported exposures and treatment timing around onset were {}.',
       'الإفادة عن التعرّضات وتوقيت العلاج حول بداية الأعراض {}.',
     ),
-    { field: free, also: withLoose },
+    { field: free, also: [...withLoose, ...upperPaths] },
   ),
   group('history', 'emesis')(
     'giOperation',

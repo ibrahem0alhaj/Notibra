@@ -1,10 +1,12 @@
-export const version = '0.3.9'
+export const version = '0.3.10'
 export type Lang = 'en' | 'ar'
 export type Label = Record<Lang, string>
 export const L = (en: string, ar: string): Label => ({ en, ar })
 export const sections = {
   profile: L('Patient context', 'بيانات الحالة'),
   urgent: L('Initial assessment', 'التقييم الأولي'),
+  burning: L('Burning symptoms', 'تاريخ الحرقة'),
+  swallowing: L('Swallowing history', 'تاريخ البلع'),
   distension: L('Bloating and size', 'الإحساس بالانتفاخ والحجم'),
   bowel: L('Bowel history', 'تاريخ التبرّز'),
   digestive: L('Nausea and vomiting', 'الغثيان والقيء'),
@@ -74,6 +76,9 @@ export type Symptom =
   | 'melaena'
   | 'rectalBleeding'
   | 'constipation'
+  | 'dysphagia'
+  | 'odynophagia'
+  | 'heartburn'
   | 'distension'
   | 'bowelHabit'
   | 'diarrhoea'
@@ -178,6 +183,18 @@ export type Source =
   | 'constipationNiddk'
   | 'bowelRoutine'
   | 'bowelSymptoms'
+  | 'swallowHistory'
+  | 'swallowReview'
+  | 'swallowNhs'
+  | 'swallowAirway'
+  | 'suddenNeuro'
+  | 'painfulSwallow'
+  | 'pillHistory'
+  | 'oralChanges'
+  | 'burnHistory'
+  | 'burnOverlap'
+  | 'chestEmergency'
+  | 'upperSaudi'
   | 'gasSymptoms'
   | 'bloatingNhs'
   | 'bloatingReview'

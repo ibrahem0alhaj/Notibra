@@ -8,6 +8,7 @@ import {
   type Rule,
   type Predicate,
 } from '../domain/model.ts'
+import { upperGiSources } from './upperGiSources.ts'
 const accessed = '2026-12-12'
 const nice = {
   publisher: 'NICE',
@@ -17,6 +18,7 @@ const nice = {
   accessed,
 }
 export const sources: Record<Exclude<Source, 'practice'>, Citation> = {
+  ...upperGiSources,
   gasSymptoms: {
     publisher: 'National Institute of Diabetes and Digestive and Kidney Diseases',
     title: 'Symptoms & Causes of Gas in the Digestive Tract',
@@ -1819,7 +1821,15 @@ const passagePairs = [
     'ورد تعذّر التبرّز مع ألم في البطن حاليًا. اطلب تقييمًا طارئًا فورًا واستوضح خروج الغازات.',
   ),
 ]
+const burnBreath = alert(
+  'currentBurnBreath',
+  { op: 'all', terms: [is('chestBurnNow'), is('dyspNow')] },
+  ['chestEmergency', 'acute'],
+  'Chest burning and breathlessness are both reported now. Seek emergency assessment immediately, even if symptoms followed food.',
+  'وردت حرقة في الصدر وضيق نفس الآن. اطلب تقييمًا طارئًا فورًا حتى إن ظهرت الأعراض بعد الطعام.',
+)
 export const concurrentAlerts = [
+  burnBreath,
   ...passagePairs,
   ...stoolPairs,
   currentAbdBlood,
@@ -2476,9 +2486,165 @@ const transitRules = [
   ...giDangerAlerts,
   ...emesisAlerts.filter((r) => ['bloodyLoose', 'greenVomit', 'giIntake', 'giLoss'].includes(r.id)),
 ]
+const upperAlerts = [
+  alert(
+    'swallowPassage',
+    { op: 'any', terms: [is('salivaBlocked'), is('droolNow'), is('foodStuckNow'), is('noDrinksNow')] },
+    ['swallowHistory', 'swallowAirway', 'pillHistory'],
+    'Swallowing may be severely impaired. Seek emergency help now and check breathing. Do not ask for a trial swallow.',
+    'قد تكون القدرة على البلع متأثّرة بشدة. اطلب مساعدة طارئة الآن وتحقّق من التنفّس. لا تطلب تجربة البلع.',
+  ),
+  alert(
+    'swallowConcern',
+    { op: 'any', terms: [is('swallowTrouble'), is('swallowPain')] },
+    ['swallowNhs', 'painfulSwallow'],
+    'Difficulty or pain with swallowing warrants urgent review. Clarify progression, intake, weight and possible bleeding.',
+    'تستدعي صعوبة البلع أو الألم معه مراجعة عاجلة. استوضح تطوّر الأعراض والأكل والشرب والوزن واحتمال النزف.',
+  ),
+  alert(
+    'upperChest',
+    is('giChest'),
+    'acute',
+    'Chest symptoms during this episode need immediate assessment. Check the last episode, duration, spread, breathlessness and sweating, even with a meal pattern.',
+    'تحتاج أعراض الصدر خلال هذه النوبة لتقييم فوري. استوضح آخر نوبة ومدتها وانتشار الألم وضيق النفس والتعرّق حتى مع ارتباط الأعراض بالوجبات.',
+  ),
+  alert(
+    'upperWeight',
+    is('weightLoss'),
+    ['swallowReview', 'painfulSwallow', 'burnOverlap'],
+    'Unintended weight loss needs prompt review. Check intake, swallowing and the timing of the change.',
+    'يستدعي نقص الوزن دون قصد مراجعة سريعة. استوضح الأكل والشرب والبلع وتوقيت التغيّر.',
+    'important',
+  ),
+]
+const swallowingAlerts = [
+  alert(
+    'swallowAirwayChange',
+    is('highBreath'),
+    'swallowAirway',
+    'A high-pitched breathing sound can indicate airway danger. Seek emergency help immediately.',
+    'قد يشير صوت التنفّس الحاد إلى خطر على مجرى الهواء. اطلب مساعدة طارئة فورًا.',
+  ),
+  alert(
+    'swallowNeuro',
+    { op: 'any', terms: [is('suddenFace'), is('suddenSide'), is('suddenSpeech')] },
+    ['suddenNeuro', 'swallowHistory'],
+    'Sudden neurological changes may be an emergency even if they stopped. Seek help immediately without waiting to establish the onset time.',
+    'قد تكون التغيّرات العصبية المفاجئة طارئة حتى بعد زوالها. اطلب المساعدة فورًا دون انتظار تحديد وقت البداية.',
+  ),
+  alert(
+    'swallowCourse',
+    { op: 'any', terms: [is('swallowRapid'), is('giFever'), is('intakeLimited')] },
+    ['swallowReview', 'swallowAirway', 'pillHistory'],
+    'Rapid progression, feverishness or reduced intake can accompany serious swallowing problems. Check severity and the ability to handle saliva urgently.',
+    'قد يصاحب التفاقم السريع أو الإحساس بالحمّى أو قلّة الأكل والشرب مشاكل بلع خطيرة. استوضح الشدّة والقدرة على بلع الريق عاجلًا.',
+  ),
+  alert(
+    'swallowSpecific',
+    {
+      op: 'any',
+      terms: [
+        is('swallowBegin'),
+        is('solidTrouble'),
+        is('liquidTrouble'),
+        is('pillTrouble'),
+        is('stuckEarlier'),
+        is('painDrinks'),
+        is('painSolids'),
+        is('painSaliva'),
+      ],
+    },
+    ['swallowHistory', 'swallowNhs', 'pillHistory', 'painfulSwallow'],
+    'A specific swallowing problem needs urgent assessment even if a general question was denied. Clarify timing, what was swallowed and any ongoing difficulty.',
+    'تحتاج مشكلة محدّدة عند البلع لتقييم عاجل حتى مع نفي الصعوبة في سؤال عام. استوضح التوقيت وما تم بلعه وأي صعوبة مستمرة.',
+  ),
+  alert(
+    'swallowRespiratory',
+    {
+      op: 'any',
+      terms: [
+        is('mealCough'),
+        is('mealChoke'),
+        is('wetVoice'),
+        is('nasalReturn'),
+        is('recentChestInfections'),
+      ],
+    },
+    'swallowNhs',
+    'Clarify the timing of these symptoms in relation to intake urgently. Check current breathing and choking immediately. The history alone cannot establish the route of food or fluid.',
+    'استوضح سريعًا توقيت هذه الأعراض بالنسبة للأكل والشرب. تحقّق فورًا من التنفّس والاختناق حاليًا. لا تحدّد القصة وحدها مسار الطعام أو السوائل.',
+  ),
+  alert(
+    'intakeDanger',
+    { op: 'any', terms: [is('mealBreath'), is('mouthPain'), is('swallowLightheaded')] },
+    ['pillHistory', 'painfulSwallow'],
+    'Seek immediate assessment. Check breathing, chest and throat symptoms and faintness. Breathing difficulty after eating can require emergency help.',
+    'اطلب تقييمًا فوريًا. تحقّق من التنفّس وأعراض الصدر والحلق والشعور بقرب الإغماء. قد تستدعي صعوبة التنفّس بعد الأكل مساعدة طارئة.',
+  ),
+  alert(
+    'swallowImmune',
+    { op: 'all', terms: [is('swallowPain'), is('immuneHistory')] },
+    ['pillHistory', 'painfulSwallow'],
+    'Review painful swallowing and the reported immune history together promptly. Check timing and recent treatment without assuming infection.',
+    'راجع سريعًا ألم البلع مع تاريخ المناعة المذكور. استوضح التوقيت والعلاج الأخير دون افتراض وجود عدوى.',
+    'important',
+  ),
+]
+const burnAlerts = [
+  alert(
+    'burnChestWarning',
+    { op: 'any', terms: [is('chestBurnNow'), is('burnEarlier')] },
+    ['chestEmergency', 'acute'],
+    'Chest burning can accompany a serious illness even without reported pain. Check current symptoms, duration and the last episode immediately.',
+    'قد تصاحب حرقة الصدر مرضًا خطيرًا حتى دون ذكر ألم. استوضح فورًا الأعراض الحالية ومدتها وآخر نوبة.',
+  ),
+  alert(
+    'burnExertion',
+    is('burnExertion'),
+    ['stable', 'acute', 'chestEmergency'],
+    'Burning with effort needs urgent assessment. Clarify location, change in activity threshold and symptoms at rest. Relief cannot establish a cause.',
+    'تستدعي الحرقة مع المجهود تقييمًا عاجلًا. استوضح الموضع وتغيّر مقدار الجهد والأعراض في الراحة. لا يحدّد التحسّن السبب.',
+  ),
+  alert(
+    'burnChestOverlap',
+    { op: 'any', terms: [is('burnSpread'), is('burnCompanions')] },
+    ['chestEmergency', 'acute', 'upperSaudi'],
+    'Spreading chest symptoms or associated sweating, nausea, vomiting or breathlessness can signal an emergency. Seek immediate help and clarify timing.',
+    'قد يشير امتداد أعراض الصدر أو ترافقها مع التعرّق أو الغثيان أو القيء أو ضيق النفس إلى حالة طارئة. اطلب المساعدة فورًا واستوضح التوقيت.',
+  ),
+  alert(
+    'burnIntakeConcern',
+    { op: 'any', terms: [is('burnAppetite'), is('burnPersistentVomiting')] },
+    ['burnOverlap', 'upperSaudi'],
+    'Review appetite loss or persistent vomiting promptly. Check intake, weight, possible bleeding and the ability to swallow.',
+    'راجع فقدان الشهية أو استمرار القيء سريعًا. استوضح الأكل والشرب والوزن واحتمال النزف والقدرة على البلع.',
+    'important',
+  ),
+]
+const upperChecks = [
+  ...upperAlerts,
+  ...currentChecks,
+  ...colourAlerts.filter((r) => r.id === 'airwayNow'),
+  ...breathingChangeAlerts.filter((r) => r.id === 'chestHeavy'),
+  ...stoolAlerts.filter((r) => r.id === 'stoolVomitConcern'),
+  ...haematemesisAlerts.filter((r) => r.id === 'haemStoolChange'),
+]
+const swallowingChecks = [
+  ...upperChecks,
+  ...swallowingAlerts,
+  ...colourAlerts.filter((r) => r.id === 'harmfulExposure'),
+]
 const exertionalAlerts = [...activityAlerts, ...currentChecks]
 // Each alert is indexed only for the pathways with applicable trigger questions.
 export const pathwayAlerts = {
+  heartburn: [
+    ...upperChecks,
+    ...burnAlerts,
+    burnBreath,
+    ...activityAlerts.filter((r) => ['effortChest', 'effortChestChange'].includes(r.id)),
+  ],
+  dysphagia: swallowingChecks,
+  odynophagia: swallowingChecks,
   distension: [...transitRules, ...distensionAlerts],
   constipation: [
     ...transitRules.filter((r) => r.id !== 'bowelWeight'),
@@ -2529,6 +2695,9 @@ export const pathwayAlerts = {
   other: [],
 }
 export const alerts = [
+  ...burnAlerts,
+  ...upperAlerts,
+  ...swallowingAlerts,
   ...distensionAlerts,
   ...transitAlerts,
   ...habitAlerts,
@@ -2569,6 +2738,23 @@ export const alerts = [
 // Keep the explanation aligned to the current episode when reusing a prompt.
 export function referenceFor(q: Question, symptom?: Symptom): Source {
   if (!symptom) return q.ref
+  if (symptom === 'heartburn') {
+    if (
+      [
+        'duration',
+        'weightLoss',
+        'weightLossDetail',
+        'giDrugTiming',
+        'swallowPain',
+        'swallowTrouble',
+      ].includes(q.key)
+    )
+      return 'burnOverlap'
+  }
+  if (symptom === 'dysphagia' || symptom === 'odynophagia') {
+    if (['duration', 'weightLoss', 'weightLossDetail', 'giFever', 'giDrugTiming'].includes(q.key))
+      return symptom === 'dysphagia' ? 'swallowReview' : 'painfulSwallow'
+  }
   if (symptom === 'distension') {
     if (
       [

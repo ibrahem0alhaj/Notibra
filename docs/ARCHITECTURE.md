@@ -1,6 +1,6 @@
-# Architecture · M03-03c–e
+# Architecture · M03-03i–k
 
-React renders a single static workspace. Vite builds relative assets with Tailwind CSS and local fonts. The content and domain modules form an eagerly preloaded local chunk. No runtime backend. The only canonical clinical state is the immutable Encounter held by Workspace. Navigation, language settings, theme, search text and incomplete numeric input are transient UI state. Clearing unmounts the entire workspace and assigns new random IDs. Theme and language can survive clear, never case data.
+React renders a single static workspace. Vite builds relative assets with Tailwind CSS and local fonts. Vite preloads two local assets for the question bank and the reference and domain definitions. Interview actions require no additional imports. No runtime backend. The only canonical clinical state is the immutable Encounter held by Workspace. Navigation, language settings, theme, search text and incomplete numeric input are transient UI state. Clearing unmounts the entire workspace and assigns new random IDs. Theme and language can survive clear, never case data.
 
 ## Fact lifecycle
 
@@ -71,6 +71,12 @@ In diarrhoea.ts, duration bands open early or long-course prompts. A zero count 
 Template v12 introduces all three concerns tentatively. The new modules reuse question definitions through `also`. Baseline is relative to each episode. Seven-day bowel movement count, 24-hour loose stool count, last stool or gas and current inability to pass either have distinct keys. A zero count never supplies an inability answer. `giOperation` and its description remain shared. Editing that history invalidates each dependent `surgerySequence` separately.
 
 An alternating pattern conflicts with an exclusively hard, soft formed or loose account. Incompatible shape and change answers, or a direct report of bloody diarrhoea with uniformly formed or hard stool, require review. Positive direct concerns remain visible. `visibleNow`, `noGasNow` and `noStoolNow` can each pair with `abdNow` across or within episodes. Earlier visible change, a broad swelling answer from another history or a sensation of fullness cannot supply current size evidence. The bloating overlap rule requires reports in the same episode and asks the user to check their sequence.
+
+## Swallowing and burning symptoms
+
+Template v13 treats all three new selections as concerns. A broad search can offer both swallowing interviews or both chest pain and heartburn. Shared background includes the immune and swallowing histories. Prior chest infections reuse the existing encounter answer. Recent recurrence, immune treatment timing, return of food, intake, possible blood and symptom ratings belong to individual episodes. Correcting a shared parent invalidates each affected follow-up separately.
+
+The assessment checks selected contradictions between general and specific difficulty, current chest symptoms and the broader history, and peak versus current or last-swallow ratings. A last swallow without pain can coexist with earlier pain. Contradictory facts and their dependent claims stay out of the narrative. Direct positive safety evidence can still require review. The new concurrent warning uses only explicit, undisputed `chestBurnNow` and `dyspNow` answers. Neither a meal association nor a denial of chest pain overrides those answers. The two links retain their respective episode and source.
 
 ## Extensions and limits
 

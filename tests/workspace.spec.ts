@@ -1452,3 +1452,131 @@ for (const lang of ['en', 'ar'] as const) {
     },
   )
 }
+
+for (const lang of ['en', 'ar'] as const) {
+  test(
+    'swallowing and heartburn evidence, independent chest warnings and offline clear in ' + lang,
+    async ({ page, context }) => {
+      const ar = lang === 'ar',
+        yes = ar ? 'نعم' : 'Yes',
+        no = ar ? 'لا' : 'No',
+        dir = ar ? 'rtl' : 'ltr'
+      const requests: string[] = [],
+        logs: string[] = []
+      context.on('request', (r) => requests.push(r.url()))
+      page.on('console', (m) => logs.push(m.text()))
+      page.on('pageerror', (e) => logs.push(e.message))
+      await page.goto('/')
+      await page.getByRole('button', { name: 'Languages' }).click()
+      const settings = page.locator('dialog .langrow')
+      if (ar) {
+        await settings.nth(2).getByText('العربية').click()
+        await settings.nth(0).getByText('العربية').click()
+      } else await settings.nth(1).getByText('English').click()
+      await page.keyboard.press('Escape')
+      const choose = async (query: string, path: string) => {
+        await page.locator('#complaint').fill(query)
+        await page.locator('[data-path=' + path + ']').click()
+      }
+      const present = tab(page, ar ? 'العرض' : 'Presentation')
+      const add = page.getByRole('button', { name: ar ? 'إضافة شكوى' : 'Add complaint' })
+      const report = page.locator('.narrative'),
+        strip = page.locator('.strip')
+      const initial = ar ? 'التقييم الأولي' : 'Initial assessment'
+      const marker = 'Fictional-310'
+      const trace = async (word: string, key: string) => {
+        await report.getByText(marker + ' ' + word, { exact: false }).click()
+        await expect(report.locator('.evidence')).toContainText(key)
+        await report.locator('.evidence button').click()
+        await expect(page.locator('#q-' + key)).toBeFocused()
+      }
+      await choose(ar ? 'عسر البلع' : 'food sticks', 'dysphagia')
+      await expect(page.locator('html')).toHaveAttribute('dir', dir)
+      await expect(page.locator('#q-salivaBlocked .prompt')).toHaveAttribute('lang', lang)
+      await page.evaluate(() => document.fonts.ready)
+      expect(requests.every((url) => url.startsWith('http://127.0.0.1:4173/'))).toBe(true)
+      requests.length = 0
+      await choice(page, 'salivaBlocked', yes).click()
+      await expect(strip).toContainText(ar ? 'الطوارئ' : 'emergency')
+      await choice(page, 'salivaBlocked', no).click()
+      await expect(strip).toHaveCount(0)
+      await choice(page, 'swallowTrouble', yes).click()
+      await section(page, ar ? 'تاريخ البلع' : 'Swallowing history')
+      await choice(page, 'swallowPattern', ar ? 'متقطّعة' : 'intermittent').click()
+      await page.locator('#q-swallowGaps input').fill(marker + ' intervals')
+      await width(page)
+      await present.click()
+      await trace('intervals', 'swallowGaps')
+      await choice(page, 'swallowPattern', ar ? 'مع كل بلعة' : 'present with every swallow').click()
+      await add.click()
+      await choose(ar ? 'ألم عند البلع' : 'pain on swallowing', 'odynophagia')
+      await choice(page, 'swallowTrouble', no).click()
+      await choice(page, 'swallowPain', yes).click()
+      await choice(page, 'dyspNow', yes).click()
+      await section(page, ar ? 'خصائص الألم' : 'Pain profile')
+      await expect(page.locator('#q-swallowPainSite .prompt')).toHaveAttribute('lang', lang)
+      await page.locator('#q-swallowPainSite input').fill(marker + ' throat')
+      await page.locator('#q-swallowPeak input').fill('6')
+      await width(page)
+      await add.click()
+      await choose(ar ? 'حرقان الصدر' : 'burning chest', 'heartburn')
+      await choice(page, 'chestBurnNow', yes).click()
+      await choice(page, 'now', no).click()
+      await choice(page, 'chestHeavy', yes).click()
+      await section(page, ar ? 'تاريخ الحرقة' : 'Burning symptoms')
+      await expect(page.locator('#q-burnMeal .prompt')).toHaveAttribute('lang', lang)
+      await choice(page, 'burnMeal', yes).click()
+      await page
+        .locator('#q-burnMealDetail input')
+        .fill(marker + ' ' + (ar ? 'بعد العشاء' : 'after dinner'))
+      await width(page)
+      await present.click()
+      const pair = page
+        .locator('.safety .warning')
+        .filter({ hasText: ar ? 'وردت حرقة في الصدر وضيق نفس' : 'Chest burning and breathlessness' })
+      await expect(pair.locator('button.link')).toHaveCount(2)
+      await expect(pair).toContainText('#2')
+      await expect(pair).toContainText('#3')
+      await expect(report).toHaveAttribute('dir', dir)
+      await expect(report).not.toContainText(marker + ' intervals')
+      await expect(report).toContainText(marker + ' throat')
+      await expect(report).toContainText(ar ? 'بعد العشاء' : 'after dinner')
+      await expect(report).not.toContainText(
+        /reflux|aspirat|obstruct|cardiac|diagnos|ارتجاع|شفط|انسداد|قلبي|تشخيص/i,
+      )
+      await width(page)
+      await pair.scrollIntoViewIfNeeded()
+      await pair.locator('button.link').last().click()
+      await expect(page.locator('#q-dyspNow')).toBeFocused()
+      await present.click()
+      await pair.locator('button.link').first().click()
+      await expect(page.locator('#q-chestBurnNow')).toBeFocused()
+      await choice(page, 'chestBurnNow', no).click()
+      await present.click()
+      await expect(pair).toHaveCount(0)
+      await expect(
+        page
+          .locator('.safety .warning')
+          .filter({ hasText: ar ? 'ضيق الصدر أو ثقله' : 'Current chest tightness' }),
+      ).toBeVisible()
+      await trace('throat', 'swallowPainSite')
+      await section(page, initial)
+      await choice(page, 'swallowPain', no).click()
+      await present.click()
+      await expect(report).not.toContainText(marker + ' throat')
+      await expect(report).toContainText(ar ? 'بعد العشاء' : 'after dinner')
+      expect(page.url()).not.toContain(marker)
+      expect(await page.title()).not.toContain(marker)
+      expect(await stores(page)).toEqual([0, 0, 0, 0, 0, ''])
+      expect(await context.cookies()).toEqual([])
+      await context.setOffline(true)
+      await page.getByRole('button', { name: ar ? 'مسح الجلسة' : 'Clear session' }).click()
+      await expect(page.locator('.episodebar,.strip,.log,.narrative')).toHaveCount(0)
+      await expect(page.locator('body')).not.toContainText(marker)
+      expect(await stores(page)).toEqual([0, 0, 0, 0, 0, ''])
+      expect(await context.cookies()).toEqual([])
+      expect(requests).toEqual([])
+      expect(logs).toEqual([])
+    },
+  )
+}

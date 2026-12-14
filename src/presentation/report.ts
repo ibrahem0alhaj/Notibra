@@ -37,6 +37,9 @@ function join(list: string[], lang: Lang) {
 }
 // A selected history may still be denied or uncertain on questioning.
 const concerns: Partial<Record<Symptom, Label>> = {
+  heartburn: L('a concern about a burning sensation', 'شكوى تتعلق بإحساس بالحرقة'),
+  dysphagia: L('a concern about difficulty swallowing', 'شكوى تتعلق بصعوبة البلع'),
+  odynophagia: L('a concern about pain on swallowing', 'شكوى تتعلق بألم عند البلع'),
   distension: L(
     'a concern about bloating or a possible change in abdominal size',
     'شكوى تتعلق بالانتفاخ أو احتمال تغيّر حجم البطن',
@@ -85,7 +88,7 @@ export function present(v: View, c: Complaint | undefined, lang: Lang, scopedOnl
       text,
       sources,
       version,
-      templateVersion: '12',
+      templateVersion: '13',
       complaintId: c?.id,
       kind: 'reported',
     })
@@ -109,6 +112,8 @@ export function present(v: View, c: Complaint | undefined, lang: Lang, scopedOnl
   const groups: Section[] = [
     'profile',
     'urgent',
+    'burning',
+    'swallowing',
     'distension',
     'bowel',
     'digestive',
