@@ -1,5 +1,5 @@
 Notibra | Master prompt and product specification
-Codex Cloud · ibrahem0alhaj/Notibra · Workflow revised 13 December 2026
+Codex Cloud · ibrahem0alhaj/Notibra · Workflow revised 14 December 2026
 
 I want you to build me an extremely advanced, interactive, intelligent medical history-taking website called "Notibra".
 
@@ -24,7 +24,7 @@ You are the implementation agent for Notibra. Treat this entire document as the 
 
 **Definition of a functioning core:** in a clean checkout, a documented command starts the app; an anonymous fictional encounter can proceed from complaint selection to conditional questioning, cross-symptom history, missing-question review, and a traceable consultant presentation; editing an earlier answer updates the active branches and the generated report; the English/Arabic interface works at phone and desktop widths; the core can run locally without network calls to any external service. This is a minimum milestone, not completion of the entire scope.
 
-# 0A. GPT-6.3 ASTRA, CODEX CLOUD, GITHUB AND SEVEN-DAY EXECUTION PROTOCOL
+# 0A. GPT-6.3 ASTRA, CODEX CLOUD, GITHUB AND ALTERNATING DEVELOPMENT PLAN
 
 This section is binding for development execution and takes precedence over conflicting execution, model-switching, local-development or publication wording elsewhere. It does not reduce any product requirement in Sections 1–35. I am using ChatGPT Plus and intend to select GPT-6.3 Astra with Extra High reasoning and Standard speed. The coding model builds Notibra; Notibra itself must have zero runtime AI dependencies.
 
@@ -32,7 +32,7 @@ This section is binding for development execution and takes precedence over conf
 
 Use the latest merged `docs/HANDOVER.md` for the current checkpoint and full continuation. Check `docs/TASKS.md` for dependencies and `docs/ROADMAP.md` for all outstanding scope. This specification defines the complete product. A continuation selects work for one task and cannot silently retire requirements.
 
-At the 13 December 2026 workflow revision, M01 and M02 had delivered their initial scope. M03-01a–d and M03-02a–c had added adult cardiovascular and respiratory drafts through PR #9 (6ac2e4c, merged at 6735353). The next group was M03-03a/b. This is a historical baseline. Always advance from the latest verified handover, including later documentation merges.
+Checkpoint on 14 December 2026. M01 and M02 delivered the working foundation and multiple complaints. M03 through M03-03k shipped 31 adult drafts with 917 distinct bilingual questions, 375 conditional prompts and 168 draft warnings in v0.3.10. PR #14 merged f550685 at 1613215. Thirteen of fourteen GI topics have initial coverage. Use the latest verified merged checkpoint and the active task in the handover when resuming.
 
 ## Model allocation and usage
 
@@ -86,19 +86,26 @@ Acceptance: demonstrate with fictional data that a complaint can be selected and
 
 M01 was the initial task boundary. Use the current handover for subsequent milestones. Do not stop early merely because architectural planning is complete, but do not try to implement all 35 sections in one uncontrolled task. Finish and preserve this coherent slice, then provide the exact next task for GPT-6.3 Astra Extra High, Standard. If prerequisites or usage prevent completion, leave the most useful runnable state possible, with specific unfinished acceptance criteria and a recoverable GitHub checkpoint. Further milestones are mandatory scope, not optional replacements for the full specification.
 
-## Seven-day target (priorities, not deadlines or a completion guarantee)
+## Development order after v0.3.10
 
-Use GPT-6.3 Astra Extra High at Standard speed for substantive milestones unless I select otherwise. The day labels guide sequencing, not scheduled promises or automatic background work.
+Alternate a clinical content task with a feature task. M01–M07 identify areas of work. The order below controls scheduling. Each entry is a priority for a separately requested task and can take more than one reviewed PR. There is no automatic work between sessions or fixed weekly deadline. Keep a runnable checkpoint after each task. Use GPT-6.3 Astra, Extra High reasoning, Standard speed unless I choose otherwise.
 
-- Day 1 / M01: cloud foundation, deterministic engine, chest-pain vertical slice and GitHub checkpoint.
-- Day 2 / M02: robust shared and scoped facts, multi-complaint orchestration, dependency handling, general history, completeness and warnings; extend the initial vertical slice with dyspnea, cough/fever, abdominal pain and headache as feasible.
-- Day 3 / M03: detailed, source-checked symptom pathway batches across high-priority internal medicine complaints; use schema-driven content and meaningful regression fixtures.
-- Day 4 / M04: all required traceable presentation formats, manual edits, timeline, print, PDF and DOCX exports.
-- Day 5 / M05: comprehensive general history, review of systems, chronic-condition modules, appropriate calculators and specialty foundations.
-- Day 6 / M06: bilingual clinical content and UI, mobile/RTL accessibility, offline PWA, body map, quality-of-life, educational modes and remaining prioritized integrations.
-- Day 7 / M07: integrated regression, content, privacy, security, accessibility and performance audits; fix critical defects and produce a truthful fictional-practice release candidate, coverage report and remaining roadmap.
+The first 20–30 pathway target has been reached. Start M04-01 after the GI task is reviewed and merged, even if deeper histories remain. The 100+ meaningful pathways and 2,000+ distinct clinically useful questions remain long-term goals. They do not block features. Never inflate counts or drop the full inventory to meet a target.
 
-Aim for a polished fictional-practice release within a week if feasible, with 20–30 substantive pathways as an aspiration, not a quota. Continue with additional milestones after M07 until all Sections 1–35 are satisfied or explicit limitations are agreed. Preserve the 100+ pathway and 2,000+ clinically useful question ambitions; do not inflate counts, omit difficult features, or call the product complete because a week has elapsed. Independent qualified clinical, institutional and privacy review remains a separate release gate before real patient use. No coding model or automated test can provide that approval.
+1. M03-03l–n · Finish initial adult GI coverage. Start with jaundice. Deepen right upper quadrant and epigastric pain as feasible. Test overlapping complaints, corrected locations and independent warnings. Record remaining abdominal work.
+2. M04-01 · Seven consultant presentation formats. Build brief, standard, long case, written clerking, one-liner, problem list and separate educational reasoning views from the same evidence. Test English and Arabic, missing and conflicting facts, corrections and provenance. Use sourced teaching material only.
+3. M03-04 · Neurology. Begin with dizziness and vertigo. Protect the headache and blackout histories. Keep the remaining neurological presentations in the inventory.
+4. M06-01 · Focused interview and mobile design. Show one question or a short related group. Keep section access, answers, progress, focus and warnings visible. Test one-handed entry, keyboard use, RTL and reduced motion.
+5. M03-05 · Renal and genitourinary histories. Start with dysuria, frequency and urgency. Check symptom timing, shared context, privacy and urgent changes.
+6. M06-02 · Interactive anatomical map. Use local front and back views, patient-side laterality, multiple regions and radiation. Keep a keyboard-accessible list equivalent and test edits in both views.
+7. M03-06 · Endocrine histories. Include dedicated weight change histories and the fictional polyuria and polydipsia case. Reuse applicable renal evidence without merging unrelated episodes.
+8. M04-02 · Editing, timeline and local exports. Support approximate dates, stale-edit comparison, selection, privacy preview, confirmed copy, print, PDF and Word. Verify Arabic pagination and exclusions. Split into reviewed tasks if needed.
+9. M03-07 onward · Further specialty histories. Select the next source-checked group from the remaining inventory, including musculoskeletal, haematology, infection and psychiatry. Carry forward unfinished topics from every earlier system.
+10. M06-03 · OSCE and consultant preparation. Use scripted fictional patients, controlled reveals, explicit checklists and referenced teaching. Isolate practice facts and educational suggestions from factual reports.
+
+After step 10, continue alternating. Give M05 its own tasks for shared and condition-specific histories, review of systems, the family tree and referenced calculators. Continue M03 coverage and M04 reporting work. Complete M06 language variants, modes, accessible interaction, customisation, case management, privacy controls and offline PWA updates. Retain every specialty and original acceptance criterion. Run M07 integrated audits across all ten §23 cases and §34 gates. Fix defects and track outstanding work through subsequent milestones. Real patient use still requires independent clinical, bilingual, institutional, legal and privacy review.
+
+For each task, identify one deliverable and its relevant sections, prerequisites, tests and remaining gaps. Keep clinical and feature changes in separate task scopes. At the end, record what was verified, what still needs work and the next task of the other kind. If blocked, name the dependency and preserve a recoverable checkpoint. Resume unfinished work explicitly. Do not repeat verified work solely because a new week began.
 
 # 1. CORE CONCEPT
 
@@ -1198,7 +1205,7 @@ Verify that:
 
 If the project is too large to implement in a single generation, work through it in phases while maintaining a functional application throughout.
 
-Prioritize:
+Use these priorities when choosing between competing requirements within a task. Follow §0A for delivery order.
 
 1. The dynamic clinical questioning engine.
 2. Accurate structured patient documentation.
@@ -1255,7 +1262,7 @@ Maintain the following repository documentation (adapt names to existing convent
 - `docs/SAFETY_PRIVACY.md`: intended use, known hazards, mitigations, data flows, residual risks and clinical release criteria.
 - `docs/TEST_REPORT.md`: actual commands executed, test results, observed failures, and manual verification still needed. Never record a passing result for a test that was not run.
 
-Implement in milestones with a runnable application at each checkpoint:
+Keep the application runnable at each checkpoint. The following responsibilities overlap. Follow the alternating order in §0A and keep every unfinished item on the roadmap.
 
 1. Foundation: responsive workspace, encounter model, answer-state system, language architecture and schema validation.
 2. First vertical slice: chest pain, dyspnea, cough/fever, abdominal pain and headache, linked to general histories, completeness, warnings and presentation. These are initial pathways, not the final scope.

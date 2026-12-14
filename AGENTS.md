@@ -1,6 +1,6 @@
 # Working on Notibra
 
-Read `Notibra_Master_Prompt_FINAL.txt` at the root. It is the authoritative contract. In later sessions start with §0A, the relevant sections, docs/HANDOVER.md and docs/TASKS.md. Keep full scope in docs/ROADMAP.md. Work one agreed milestone at a time.
+Read `Notibra_Master_Prompt_FINAL.txt` at the root. It is the authoritative contract. In later sessions start with §0A, the relevant sections, docs/HANDOVER.md and docs/TASKS.md. Keep full scope in docs/ROADMAP.md. Work one agreed milestone at a time. Follow the alternating clinical and feature task order in §0A and docs/ROADMAP.md. Use the current handover to select the next task. The full question-bank targets do not block feature work.
 
 For M03 follow §0A's full reading list and batch workflow. Aim for 2–3 related batches per task when feasible, with focused tests after each and one reviewed PR per group. Follow the agreed scope even when the group is smaller. Preserve the complete continuation in `docs/HANDOVER.md` and return it in the handoff with updated checkpoint details, gaps and a verified private preview when available.
 
