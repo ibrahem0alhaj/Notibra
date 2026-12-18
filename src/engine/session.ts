@@ -207,6 +207,7 @@ export function assess(e: Encounter, c?: Complaint) {
   const legPeak = value('legPeak')
   for (const [maximum, present] of [
     ['peak', 'current'],
+    ['peak', 'abdIntensity'],
     ['legPeak', 'legCurrent'],
     ['swallowPeak', 'swallowLatest'],
     ['burnPeak', 'burnCurrent'],
@@ -250,6 +251,7 @@ export function assess(e: Encounter, c?: Complaint) {
     ['chestBurnNow', 'burnEpisode'],
     ['burnEarlier', 'burnEpisode'],
     ['burnExertion', 'burnEpisode'],
+    ['backWithVomit', 'abdVomiting'],
     ['now', 'giChest'],
     ['effortChest', 'giChest'],
     ['frequentVomiting', 'giVomit'],
@@ -309,13 +311,24 @@ export function assess(e: Encounter, c?: Complaint) {
     conflicts.add('speech')
     conflicts.add('dyspNow')
   }
+  if (value('abdIntensity') === 0 && value('abdNow') === true) {
+    conflicts.add('abdIntensity')
+    conflicts.add('abdNow')
+  }
   if (current === 0 && value('now') === true) {
     conflicts.add('current')
     conflicts.add('now')
   }
-  if (peak === 0 && (value('now') === true || value('severeAbd') === true)) {
-    conflicts.add('peak')
-    conflicts.add(value('now') === true ? 'now' : 'severeAbd')
+  if (peak === 0) {
+    // In an abdominal interview 'now' is an independent chest symptom.
+    const painSignals =
+      c?.symptom === 'abdomen' ? ['severeAbd', 'abdNow', 'backWithVomit', 'abdExertion'] : ['now']
+    for (const key of painSignals) {
+      if (value(key) === true) {
+        conflicts.add('peak')
+        conflicts.add(key)
+      }
+    }
   }
   if (value('vomitBlood') === true && value('abdVomiting') === false) {
     conflicts.add('vomitBlood')

@@ -16,6 +16,7 @@ const breathingChecks: Symptom[] = [
   'pleuritic',
   ...sleepPaths,
   ...upperPaths,
+  'abdomen',
 ]
 const dy = group('urgent', 'dyspnoea', 'critical', 'dyspnoea'),
   breath = group('respiratory', 'dyspnoea', 'important', 'dyspnoea'),

@@ -15,7 +15,7 @@ export const painPathways = [
     L('Severe abdominal pain', 'ألم شديد بالبطن'),
     L('Do you have severe abdominal pain?', 'هل عندك ألم شديد في البطن؟'),
     L('severe abdominal pain', 'ألم شديد بالبطن'),
-    { also: [...emesisPaths, 'haematemesis', ...bowelPaths] },
+    { also: [...emesisPaths, 'haematemesis', 'jaundice', ...bowelPaths] },
   ),
   abdomen(
     'abdominalSwelling',
@@ -24,7 +24,7 @@ export const painPathways = [
     L('abdominal distension', 'انتفاخ البطن'),
     {
       // The newer bowel interviews ask separately about visible changes now and earlier.
-      also: [...emesisPaths, 'haematemesis', ...stoolPaths, 'diarrhoea'],
+      also: [...emesisPaths, 'haematemesis', 'jaundice', ...stoolPaths, 'diarrhoea'],
     },
   ),
   abdomen(
@@ -35,7 +35,7 @@ export const painPathways = [
       'خلال هالنوبة استفرغت شيء يشبه الدم أو تفل القهوة؟',
     ),
     L('vomit resembling blood or coffee grounds', 'قيء يشبه الدم أو تفل القهوة'),
-    { ref: 'stomach', also: ['sputum', 'haemoptysis', ...emesisPaths] },
+    { ref: 'stomach', also: ['sputum', 'haemoptysis', 'jaundice', ...emesisPaths] },
   ),
   abdomen(
     'blackStool',
@@ -45,7 +45,7 @@ export const painPathways = [
       'هل لاحظت براز أسود لزج أو نزول دم كثير من الشرج؟',
     ),
     L('black sticky stool or heavy rectal bleeding', 'براز أسود لزج أو نزف شرجي غزير'),
-    { ref: 'stomach', also: emesisPaths },
+    { ref: 'stomach', also: [...emesisPaths, 'jaundice'] },
   ),
   abdomen(
     'obstipation',
@@ -89,10 +89,10 @@ export const painPathways = [
     'upperAbd',
     L('Upper abdominal distribution', 'توزع الألم أعلى البطن'),
     L(
-      'Which side or the middle? Does it travel toward your back or shoulder?',
-      'في أي جهة أو بالوسط؟ وهل يمتد للظهر أو الكتف؟',
+      'Where exactly did the pain first start, even if it is strongest elsewhere now?',
+      'وين بالضبط بدأ الألم حتى لو صار أشد في مكان ثاني الآن؟',
     ),
-    L('Upper abdominal distribution described as {}.', 'وصف توزع الألم أعلى البطن {}.'),
+    L('Initial pain site was described as {}.', 'وُصف موضع بداية الألم كما يلي {}.'),
     { field: free, when: is('abdLocation', 'upper') },
   ),
   gi(
@@ -163,8 +163,12 @@ export const painPathways = [
   bowel(
     'jaundice',
     L('Yellowing of eyes or skin', 'اصفرار العينين أو الجلد'),
-    L('Have your eyes or skin looked yellow?', 'هل لاحظت اصفرار عينك أو جلدك؟'),
-    L('yellowing of the eyes or skin', 'اصفرار العينين أو الجلد'),
+    L(
+      'During this episode, have your eyes or skin looked yellow?',
+      'خلال هالنوبة لاحظت اصفرار في عيونك أو جلدك؟',
+    ),
+    L('yellowing of the eyes or skin during this episode', 'اصفرار العينين أو الجلد خلال النوبة'),
+    { priority: 'critical', ref: 'yellowAdvice' },
   ),
   head(
     'rapidPeak',

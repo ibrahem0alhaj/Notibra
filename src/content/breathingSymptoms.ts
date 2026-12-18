@@ -68,7 +68,7 @@ export const airwayChecks = [
     L('Chest tightness or heaviness now', 'ضيق أو ثقل في الصدر الآن'),
     L('Does your chest feel tight or heavy right now?', 'هل تحس الآن بضيق أو ثقل في صدرك؟'),
     L('current chest tightness or heaviness', 'ضيق أو ثقل في الصدر حاليًا'),
-    { also: [...sleepAlso, ...upperPaths], ref: 'breathing' },
+    { also: [...sleepAlso, ...upperPaths, 'abdomen'], ref: 'breathing' },
   ),
   airway(
     'wheezeNow',

@@ -1,4 +1,4 @@
-export const version = '0.3.10'
+export const version = '0.3.11'
 export type Lang = 'en' | 'ar'
 export type Label = Record<Lang, string>
 export const L = (en: string, ar: string): Label => ({ en, ar })
@@ -78,6 +78,7 @@ export type Symptom =
   | 'constipation'
   | 'dysphagia'
   | 'odynophagia'
+  | 'jaundice'
   | 'heartburn'
   | 'distension'
   | 'bowelHabit'
@@ -121,6 +122,13 @@ export type Predicate =
   | { op: 'not'; term: Predicate }
   | { op: 'any' | 'all'; terms: Predicate[] }
 export type Source =
+  | 'painReview'
+  | 'rightPain'
+  | 'ribPain'
+  | 'centralPain'
+  | 'epigastricHistory'
+  | 'yellowHistory'
+  | 'yellowAdvice'
   | 'acute'
   | 'stable'
   | 'pe'

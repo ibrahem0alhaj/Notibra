@@ -2,6 +2,8 @@ import { upperPaths, bowelPaths, emesisPaths, sleepPaths } from './catalog.ts'
 import { L, type Question } from '../domain/model.ts'
 import { group, choice, free, number } from './builder.ts'
 import { is } from './sources.ts'
+import { abdominalChecks, upperPain } from './upperPain.ts'
+import { yellowChecks, yellowHistory } from './jaundice.ts'
 import { burnChecks, burnHistory } from './heartburn.ts'
 import { swallowChecks, swallowingHistory } from './swallowing.ts'
 import { distensionChecks, distensionHistory } from './distension.ts'
@@ -34,6 +36,7 @@ const context = group('profile', 'practice'),
   ice = group('ice', 'practice', 'optional'),
   other = group('other', 'practice')
 const chestPain = { also: ['pleuritic'] } satisfies Pick<Question, 'also'>
+const painPaths = { also: ['pleuritic', 'abdomen'] } satisfies Pick<Question, 'also'>
 const exercise = is('exertion')
 const critical = { priority: 'critical', ref: 'acute' } as const
 const severity = number(0, 10, '/ 10', 'من ١٠')
@@ -133,6 +136,8 @@ export const questions: Question[] = [
     L('Reported nationality is {}.', 'الجنسية المذكورة {}.'),
     { field: free, priority: 'optional' },
   ),
+  ...abdominalChecks,
+  ...yellowChecks,
   ...burnChecks,
   ...swallowChecks,
   ...transitChecks,
@@ -167,6 +172,7 @@ export const questions: Question[] = [
         'pleuritic',
         ...sleepPaths,
         ...upperPaths,
+        'abdomen',
       ],
     },
   ),
@@ -377,7 +383,7 @@ export const questions: Question[] = [
     L('Does it come and go or stay all the time?', 'هل الألم يروح ويجي أو مستمر؟'),
     L('The pain is {}.', 'الألم {}.'),
     {
-      ...chestPain,
+      ...painPaths,
       field: choice({ intermittent: L('intermittent', 'متقطع'), constant: L('constant', 'مستمر') }),
     },
   ),
@@ -386,7 +392,7 @@ export const questions: Question[] = [
     L('Frequency', 'التكرار'),
     L('How often do you get it?', 'كم مرة يتكرر؟'),
     L('Reported frequency: {}.', 'تكرار الألم: {}.'),
-    { ...chestPain, field: free, when: is('course', 'intermittent') },
+    { ...painPaths, field: free, when: is('course', 'intermittent') },
   ),
   pain(
     'worse',
@@ -400,7 +406,7 @@ export const questions: Question[] = [
     L('Pleuritic pain', 'الألم مع التنفس'),
     L('Is it worse when you breathe in deeply?', 'هل يزيد الألم مع النفس العميق؟'),
     L('pain worse on deep inspiration', 'زيادة الألم مع الشهيق العميق'),
-    chestPain,
+    painPaths,
   ),
   ...breathingPain,
   pain(
@@ -408,7 +414,7 @@ export const questions: Question[] = [
     L('Positional change', 'تغيير الوضعية'),
     L('Does changing position affect it?', 'إذا غيّرت وضعيتك يتغير الألم؟'),
     L('positional variation', 'تغيّر الألم مع الوضعية'),
-    chestPain,
+    painPaths,
   ),
   pain(
     'pressure',
@@ -499,6 +505,8 @@ export const questions: Question[] = [
   ...distensionHistory,
   ...swallowingHistory,
   ...burnHistory,
+  ...yellowHistory,
+  ...upperPain,
   assoc(
     'reflux',
     L('Acid regurgitation', 'الارتجاع'),
@@ -804,6 +812,7 @@ export const questions: Question[] = [
         'fever',
         'headache',
         'abdomen',
+        'jaundice',
         'orthopnoea',
         'oedema',
         'claudication',

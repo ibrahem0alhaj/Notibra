@@ -456,7 +456,7 @@ export const expectoration = [
     L('Unintended weight loss', 'نقص الوزن دون قصد'),
     L('Have you lost weight without trying recently?', 'نقص وزنك مؤخرًا بدون ما تقصد؟'),
     L('recent unintended weight loss', 'نقص الوزن مؤخرًا دون قصد'),
-    { also: [...respiratoryOverlap, ...bowelPaths, ...upperPaths], priority: 'critical' },
+    { also: [...respiratoryOverlap, ...bowelPaths, ...upperPaths, 'jaundice'], priority: 'critical' },
   ),
   associated(
     'legSymptoms',

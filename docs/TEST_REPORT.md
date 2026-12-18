@@ -1,3 +1,40 @@
+# M03-03l–n verification · 2026-12-18
+
+Confirmed public ibrahem0alhaj/Notibra with the GitHub connection. Both origin URLs were `https://github.com/ibrahem0alhaj/Notibra.git`. The clean Cloud checkout at /workspace/Notibra was on `work` at `980a5777d7deba09ff2d09e91c771ae0a315dfa0`. Fetched origin/main from a stale 11feca3. Before branching verified the merged PR metadata, parent SHAs, main ancestry, matching head and merge trees and successful pull_request and push workflows below. Rechecked symbolic remote HEAD and main at 980a577 and created `codex/m03-gi-jaundice-upper-pain` there. No earlier work was rewritten.
+
+| Checkpoint | PR head and successful run | Main merge and successful run |
+|---|---|---|
+| [#9](https://github.com/ibrahem0alhaj/Notibra/pull/9) M03-02c | [6ac2e4c361acb4217073d3ca3026dc98eaeca5ce](https://github.com/ibrahem0alhaj/Notibra/actions/runs/49112694981) | [6735353434c3be2d018ac471c231897634dbe132](https://github.com/ibrahem0alhaj/Notibra/actions/runs/49114572068) |
+| [#10](https://github.com/ibrahem0alhaj/Notibra/pull/10) codex/notibra-master-continuity, five documentation files only | [ca7a719ebc2be0567f52e23b1dfaf83ddcd40b0a](https://github.com/ibrahem0alhaj/Notibra/actions/runs/49116837246) | [3989b6305fa0b83fd9619a1108d0c0b26565704f](https://github.com/ibrahem0alhaj/Notibra/actions/runs/49117100425) |
+| [#11](https://github.com/ibrahem0alhaj/Notibra/pull/11) codex/m03-gi-vomiting-haematemesis | [1569fc411100d1db69153d57b315a6fa9bc1b407](https://github.com/ibrahem0alhaj/Notibra/actions/runs/49142493573) | [f20e3b40a319c3e1c879be7123bd91c6d1b97169](https://github.com/ibrahem0alhaj/Notibra/actions/runs/49142859588) |
+| [#12](https://github.com/ibrahem0alhaj/Notibra/pull/12) codex/m03-gi-stool-bleeding-diarrhoea | [3aa8b72b35b7a16ded10d7b128431243e41b1bea](https://github.com/ibrahem0alhaj/Notibra/actions/runs/49145272734) | [5d68eb6ee74dbea26068ce38a540e6ca70f56d8a](https://github.com/ibrahem0alhaj/Notibra/actions/runs/49166310587) |
+| [#13](https://github.com/ibrahem0alhaj/Notibra/pull/13) codex/m03-gi-bowel-habit-distension | [9dc60107bc4108d62fe91a75eeb30256c21ec2c7](https://github.com/ibrahem0alhaj/Notibra/actions/runs/49175745939) | [a42d1ef16582ada4e445805023313e6ea02f47a2](https://github.com/ibrahem0alhaj/Notibra/actions/runs/49176233843) |
+| [#14](https://github.com/ibrahem0alhaj/Notibra/pull/14) codex/m03-gi-swallowing-heartburn | [f5506850c3c4156f540f8086da22344bf101ae94](https://github.com/ibrahem0alhaj/Notibra/actions/runs/49319410561) | [161321543d901583820aae7dbbd3c968b87737ec](https://github.com/ibrahem0alhaj/Notibra/actions/runs/49319992710) |
+| [#15](https://github.com/ibrahem0alhaj/Notibra/pull/15) codex/notibra-alternating-plan | [598e6a1bd8b321587e81553ec7c5d8b5d80a5a99](https://github.com/ibrahem0alhaj/Notibra/actions/runs/49323843805) | [980a5777d7deba09ff2d09e91c771ae0a315dfa0](https://github.com/ibrahem0alhaj/Notibra/actions/runs/49324322625) |
+
+Confirmed 0.3.7 nausea, vomiting and possible haematemesis. Rechecked #12 (0.3.8) possible melaena, rectal bleeding, diarrhoea and the §23 fictional chronic diarrhoea and weight loss case, #13 (0.3.9) constipation, change in bowel habit and abdominal distension, and #14 (0.3.10, tree 7cfe650123cacfd8cd24566b2ed78a796582a77c) dysphagia, odynophagia, heartburn and independent chest and breathing evidence. Inspected the inventories, overlaps and reversals on main. #15 changed five documentation and instruction files only. The planning revision is merged. M04-01 is a separate task after this PR is reviewed and merged by the user. Verify the new PR head and workflow separately, then recheck main after merge.
+
+| Gate | Result |
+|---|---|
+| Toolchain | Cloud, Node 24.22.3 LTS, npm 11.19.1, Git 2.56.1, Chromium 156.0.8078.79, Playwright 1.62.1 |
+| `npm ci --prefer-offline` | 168 packages. Only project version changed in lockfile |
+| M03-03l | Validation, 946 questions, 388 gates and 172 warnings. Corrected a test expectation for binary collateral wording. 68/68 across 11 focused suites |
+| M03-03m/n | Added upperPain.test.ts. The existing gate sweep lacked activation of conjunctions. Extended the fixture and reran 73/73 across 12 suites. Added an additional zero-peak regression during review |
+| `npm run check` | Passed strict TypeScript, zero-warning lint, content validation, 135/135 Vitest tests in 20 files and production build. App 284.71 kB, history 406.52 kB, references 153.03 kB before gzip |
+| Inventory | 32 adult drafts plus fallback. 974 distinct bilingual question IDs, 412 gates and 176 warnings including 18 current pairs. 104 citations across 102 URLs |
+| `npm run test:e2e` | 60/60 passed in 3.7 minutes with one worker, 30 each at 1280 × 720 and emulated 360 × 800 |
+| `npm audit --audit-level=high` | Zero vulnerabilities reported at check time |
+
+Fictional cases check eye versus skin uncertainty, observer attribution, exposure and procedure timing, shared disputes, independent episode details, stale reversals, duration, region corrections, spread versus migration, simultaneous sites, peak and current severity, chest, breathing and possible bleeding. A zero abdominal peak must never discredit independent current chest pain. Both languages check evidence IDs, gaps, attribution and exclusions. Automated results do not validate clinical content.
+
+The first browser checks found the word jaundice in the complaint heading. Removed the parenthetical diagnostic term in both languages and kept the search aliases. A retry encountered the occupied test port. After release the four focused flows passed. Stopped an early full run for the zero-peak correction. The next run exposed an abdominal navigation timeout. Reused nausea questions had moved ahead of Pain profile. Stopped that run, restored the expected section order, put Colour history immediately after initial assessment for yellowing and repeated the complete checks. Node emitted a terminal colour flag warning.
+
+Reviewed 24 captures from the focused runs and four additional production preview screens. Checked English and Arabic, RTL, 1280 × 720 and 360 × 800 layouts, width, focus, evidence navigation, linked chest and breathing triggers, corrections, warning independence and offline clearing. Only same-origin files loaded. No requests after font readiness, console output, page errors or fictional markers in URL or title in the new flows. Local and session storage, IndexedDB, Cache Storage, service workers and cookies empty before and after offline clear.
+
+The preview launcher needed permission for its private restart setting. A proxied local request returned 503. Direct HTTP on the non-loopback interface with the configured host returned 200 and matched dist/index.html byte for byte. Verified the rendered v0.3.11 interview, alert, colour follow-up, 104 localised citations and 176 rules on the private listener. The hosted portal rejected unauthenticated access with 401. No authenticated external session, physical device, other browser engine, assistive technology, installed offline reload, persistence, export, secure erasure, independent privacy audit or clinical validation verified. See CLINICAL_CONTENT.md for reference gaps.
+
+---
+
 # M03-03i–k verification · 2026-12-14
 
 Confirmed public ibrahem0alhaj/Notibra, default main and both origin URLs at `https://github.com/ibrahem0alhaj/Notibra.git`. Cloud opened on clean `work` at `f20e3b40a319c3e1c879be7123bd91c6d1b97169`. Fetched the stale origin/main from 11feca3. Verified these merged PRs, main ancestry, second parents, matching head and merge trees and all ten successful GitHub Actions runs before branching.

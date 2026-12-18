@@ -31,7 +31,7 @@ import {
 } from 'lucide-react'
 import { type Section, type Question, type Symptom, type Complaint, L, sections } from '../domain/model'
 import { addComplaint, blank, record, resolve, address } from '../engine/session'
-import { complaintName, sectionFor } from '../content/catalog'
+import { complaintName, sectionFor, sectionOrder } from '../content/catalog'
 import { Switcher, Episodes } from './Episodes'
 import { overview, acknowledge } from '../engine/overview'
 import { presentAll } from '../presentation/report'
@@ -137,7 +137,7 @@ function Workspace({
   const lines = useMemo(() => presentAll(all, report), [all, report])
   const pages: Page[] = [
     'chief',
-    ...(Object.keys(sections) as Section[]).filter((s) => v.visible.some((q) => q.section === s)),
+    ...sectionOrder(c?.symptom).filter((s) => v.visible.some((q) => q.section === s)),
   ]
   const selected = page === 'chief' ? 'profile' : page
   const group = v.visible.filter((q) => q.section === selected)

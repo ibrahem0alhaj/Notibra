@@ -171,6 +171,7 @@ describe('chest history and report', () => {
         q.symptom === 'shared' ? (q.relevantTo?.[0] ?? 'chest') : q.symptom,
       )
       function activate(p: Predicate): void {
+        if (p.op === 'all') return p.terms.forEach(activate)
         if (p.op === 'any') return activate(p.terms[0])
         if (p.op === 'not' && p.term.op === 'eq' && p.term.key === 'coughType') {
           set('coughType', 'wet')

@@ -416,6 +416,6 @@ export const haematemesisHistory = [
       'على انفراد وإذا يناسبك، هل سبق تناولت الكحول؟ إذا نعم، كم الكمية وكم مرة ومتى آخر مرة؟',
     ),
     L('The reported alcohol history was {}.', 'الإفادة عن تناول الكحول {}.'),
-    { relevantTo, ...text, priority: 'optional' },
+    { relevantTo: [...relevantTo, 'jaundice'], ...text, priority: 'optional' },
   ),
 ]

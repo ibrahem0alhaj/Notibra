@@ -1,4 +1,4 @@
-# Architecture · M03-03i–k
+# Architecture · M03-03l–n
 
 React renders a single static workspace. Vite builds relative assets with Tailwind CSS and local fonts. Vite preloads two local assets for the question bank and the reference and domain definitions. Interview actions require no additional imports. No runtime backend. The only canonical clinical state is the immutable Encounter held by Workspace. Navigation, language settings, theme, search text and incomplete numeric input are transient UI state. Clearing unmounts the entire workspace and assigns new random IDs. Theme and language can survive clear, never case data.
 
@@ -77,6 +77,14 @@ An alternating pattern conflicts with an exclusively hard, soft formed or loose 
 Template v13 treats all three new selections as concerns. A broad search can offer both swallowing interviews or both chest pain and heartburn. Shared background includes the immune and swallowing histories. Prior chest infections reuse the existing encounter answer. Recent recurrence, immune treatment timing, return of food, intake, possible blood and symptom ratings belong to individual episodes. Correcting a shared parent invalidates each affected follow-up separately.
 
 The assessment checks selected contradictions between general and specific difficulty, current chest symptoms and the broader history, and peak versus current or last-swallow ratings. A last swallow without pain can coexist with earlier pain. Contradictory facts and their dependent claims stay out of the narrative. Direct positive safety evidence can still require review. The new concurrent warning uses only explicit, undisputed `chestBurnNow` and `dyspNow` answers. Neither a meal association nor a denial of chest pain overrides those answers. The two links retain their respective episode and source.
+
+## Reported yellowing and upper abdominal pain
+
+Template v14 introduces a tentative complaint for possible yellowing. The catalogue ID `jaundice` and the existing abdominal question key `jaundice` have distinct roles. Selecting a pathway supplies no positive answer. The dedicated interview separates the eyes and skin. Descriptions may follow uncertainty. A shared report of a procedure can open separate timing questions in multiple episodes. A correction invalidates each dependent account.
+
+The general abdominal pathway retains its broad regions. `upperAbd` now asks for the original site. `upperSite` captures the strongest upper region, including both right and central or another area. Site changes invalidate migration and regional detail. Initial site, meal and posture histories remain independent of a change within the upper abdomen. Changing the broad region invalidates upper details too. The rule sweep exercises conjunctions of location and symptom gates. The two branches share general pain questions and add no separate complaint IDs.
+
+`abdNow` and `abdIntensity` describe current abdominal pain. `now` is always current chest pain. A zero abdominal peak cannot suppress a separate chest warning. Direct danger signals survive structured contradictions while conflicting statements and current pairs using disputed evidence are withheld. Free text is never parsed for warnings or stale locations. See the fictional corrections in jaundice.test.ts, upperPain.test.ts and workspace.spec.ts.
 
 ## Extensions and limits
 

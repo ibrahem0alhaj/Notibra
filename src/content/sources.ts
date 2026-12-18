@@ -8,6 +8,7 @@ import {
   type Rule,
   type Predicate,
 } from '../domain/model.ts'
+import { abdominalSources } from './abdominalSources.ts'
 import { upperGiSources } from './upperGiSources.ts'
 const accessed = '2026-12-12'
 const nice = {
@@ -18,6 +19,7 @@ const nice = {
   accessed,
 }
 export const sources: Record<Exclude<Source, 'practice'>, Citation> = {
+  ...abdominalSources,
   ...upperGiSources,
   gasSymptoms: {
     publisher: 'National Institute of Diabetes and Digestive and Kidney Diseases',
@@ -2208,7 +2210,7 @@ const giDangerAlerts = [
   alert(
     'giAlertness',
     is('giAlertness'),
-    ['fluidLoss', 'vomitNhs'],
+    ['fluidLoss', 'vomitNhs', 'yellowHistory'],
     'New confusion or difficulty waking can accompany critical illness. Seek emergency help immediately.',
     'التشوّش الجديد أو صعوبة الإيقاظ قد يرافقان مرضًا خطيرًا. اطلب مساعدة الطوارئ فورًا.',
   ),
@@ -2634,9 +2636,76 @@ const swallowingChecks = [
   ...swallowingAlerts,
   ...colourAlerts.filter((r) => r.id === 'harmfulExposure'),
 ]
+const temperatureAlert = alert(
+  'abdominalFever',
+  { op: 'any', terms: [is('giFever'), is('giChills')] },
+  ['yellowHistory', 'rightPain', 'ribPain'],
+  'Fever or chills may accompany serious illness. Seek urgent assessment and check pain, yellowing and alertness immediately.',
+  'قد ترافق الحمّى أو القشعريرة مرضًا خطيرًا. اطلب تقييمًا عاجلًا واستوضح الألم والاصفرار ومستوى الوعي فورًا.',
+)
+const painChecks = [
+  alert(
+    'abdSudden',
+    is('sudden'),
+    ['painReview', 'stomach'],
+    'Sudden abdominal pain can be serious. Seek urgent assessment and check severity now. Sudden severe pain needs immediate emergency help.',
+    'قد يكون ألم البطن المفاجئ خطيرًا. اطلب تقييمًا عاجلًا واستوضح شدّة الألم الآن. يستدعي الألم الشديد المفاجئ مساعدة الطوارئ فورًا.',
+  ),
+  alert(
+    'abdYellow',
+    is('jaundice'),
+    ['yellowAdvice', 'rightPain', 'ribPain'],
+    'Yellowing reported during this episode needs immediate assessment. Clarify timing, fever and pain severity without assuming a cause.',
+    'يستدعي الاصفرار المذكور خلال هذه النوبة تقييمًا فوريًا. استوضح التوقيت والحمّى وشدّة الألم دون افتراض السبب.',
+  ),
+  alert(
+    'abdEffort',
+    is('abdExertion'),
+    ['epigastricHistory', 'stable', 'acute'],
+    'Review pain on exertion promptly with a supervisor. Check for current chest discomfort, breathlessness or sweating immediately, even after meals.',
+    'راجع الألم مع المجهود سريعًا مع المشرف. تحقّق فورًا من وجود انزعاج صدري أو ضيق نفس أو تعرّق حاليًا حتى بعد الوجبات.',
+  ),
+  alert(
+    'abdBackVomit',
+    is('backWithVomit'),
+    ['ribPain', 'centralPain'],
+    'Reported pain spreading to the back with vomiting needs immediate emergency assessment. Check timing and breathing now.',
+    'يستدعي امتداد الألم المذكور إلى الظهر مع القيء تقييمًا طارئًا فورًا. استوضح التوقيت والتنفس الآن.',
+  ),
+]
+const yellowAlerts = [
+  alert(
+    'yellowReport',
+    { op: 'any', terms: [is('yellowEyes'), is('yellowSkin')] },
+    ['yellowAdvice', 'yellowHistory'],
+    'Reported yellowing needs urgent assessment. Check for severe pain, fever, confusion and bleeding immediately. Colour alone cannot confirm the cause.',
+    'يستدعي الاصفرار المذكور تقييمًا عاجلًا. تحقّق فورًا من الألم الشديد والحمّى والتشوّش والنزف. لا يكفي اللون وحده لتحديد السبب.',
+  ),
+  alert(
+    'unusualBleeding',
+    { op: 'any', terms: [is('newBleeding'), is('newBruises')] },
+    'yellowHistory',
+    'New unusual bleeding or bruising may signal serious illness. Seek immediate assessment and check the sites, amount and alertness.',
+    'قد يدل النزف أو التكدّم غير المعتاد حديث الظهور على مرض خطير. اطلب تقييمًا فوريًا واستوضح المواضع والكمية ومستوى الوعي.',
+  ),
+  alert(
+    'yellowSystemic',
+    { op: 'any', terms: [is('weightLoss'), is('giVomit')] },
+    'yellowHistory',
+    'Vomiting or unintended weight loss warrants prompt review. Clarify timing, intake and any possible blood.',
+    'يستدعي القيء أو نقص الوزن دون قصد مراجعة سريعة. استوضح التوقيت وتناول السوائل والطعام واحتمال وجود دم.',
+    'important',
+  ),
+]
 const exertionalAlerts = [...activityAlerts, ...currentChecks]
 // Each alert is indexed only for the pathways with applicable trigger questions.
 export const pathwayAlerts = {
+  jaundice: [
+    ...yellowAlerts,
+    temperatureAlert,
+    ...giDanger,
+    ...abdominalAlerts.filter((r) => r.id === 'abdBleeding'),
+  ],
   heartburn: [
     ...upperChecks,
     ...burnAlerts,
@@ -2690,11 +2759,22 @@ export const pathwayAlerts = {
   oedema: [...oedemaAlerts, gainAlert, ...respiratoryAlerts.filter((r) => r.id === 'respBlood')],
   cough: respiratoryAlerts.filter((r) => ['coughBreath', 'respBlood'].includes(r.id)),
   fever: respiratoryAlerts.filter((r) => r.id.startsWith('fever')),
-  abdomen: abdominalAlerts,
+  abdomen: [
+    ...abdominalAlerts,
+    ...painChecks,
+    temperatureAlert,
+    ...giDangerAlerts,
+    ...currentChecks,
+    ...upperAlerts.filter((r) => r.id === 'upperChest'),
+    ...breathingChangeAlerts.filter((r) => r.id === 'chestHeavy'),
+  ],
   headache: headacheAlerts,
   other: [],
 }
 export const alerts = [
+  ...yellowAlerts,
+  temperatureAlert,
+  ...painChecks,
   ...burnAlerts,
   ...upperAlerts,
   ...swallowingAlerts,
@@ -2738,6 +2818,48 @@ export const alerts = [
 // Keep the explanation aligned to the current episode when reusing a prompt.
 export function referenceFor(q: Question, symptom?: Symptom): Source {
   if (!symptom) return q.ref
+  if (symptom === 'abdomen') {
+    if (['giFever', 'giChills', 'temperatureCourse'].includes(q.key)) return 'rightPain'
+    if (
+      [
+        'painStart',
+        'abdQuality',
+        'sudden',
+        'course',
+        'frequency',
+        'giDrugTiming',
+        'giNausea',
+        'peak',
+        'worse',
+        'duration',
+      ].includes(q.key)
+    )
+      return 'painReview'
+    if (['relief', 'pleuritic'].includes(q.key)) return 'abdomen'
+    if (['meals', 'position', 'movement'].includes(q.key)) return 'centralPain'
+    return q.ref
+  }
+  if (
+    symptom === 'jaundice' &&
+    [
+      'duration',
+      'giNausea',
+      'giVomit',
+      'vomitFrequency',
+      'giPain',
+      'giPainTiming',
+      'giFever',
+      'giAlertness',
+      'giDrugTiming',
+      'weightLoss',
+      'weightLossDetail',
+      'giOperation',
+      'giOperationDetails',
+      'giAlcohol',
+      'liverDisease',
+    ].includes(q.key)
+  )
+    return 'yellowHistory'
   if (symptom === 'heartburn') {
     if (
       [
@@ -2937,13 +3059,7 @@ export function referenceFor(q: Question, symptom?: Symptom): Source {
     (q.ref === 'syncope' || q.key === 'episodeExercise')
   )
     return 'palpitations'
-  if (
-    symptom === 'cough' ||
-    symptom === 'dyspnoea' ||
-    symptom === 'fever' ||
-    symptom === 'abdomen' ||
-    symptom === 'headache'
-  )
+  if (symptom === 'cough' || symptom === 'dyspnoea' || symptom === 'fever' || symptom === 'headache')
     return symptom
   return q.ref
 }
