@@ -1,5 +1,5 @@
 Notibra | Master prompt and product specification
-Codex Cloud · ibrahem0alhaj/Notibra · Workflow revised 14 December 2026
+Codex Cloud · ibrahem0alhaj/Notibra
 
 I want you to build me an extremely advanced, interactive, intelligent medical history-taking website called "Notibra".
 
@@ -30,9 +30,9 @@ This section is binding for development execution and takes precedence over conf
 
 ## Resume Notibra
 
-Use the latest merged `docs/HANDOVER.md` for the current checkpoint and full continuation. Check `docs/TASKS.md` for dependencies and `docs/ROADMAP.md` for all outstanding scope. This specification defines the complete product. A continuation selects work for one task and cannot silently retire requirements.
+Use the latest merged `docs/HANDOVER.md` for the checkpoint and next task. Read the active row in `docs/TASKS.md`, the sequence in `docs/ROADMAP.md` and the relevant specification sections. Consult other files by section as needed. The complete product scope stays in this specification and the roadmap.
 
-Checkpoint on 14 December 2026. M01 and M02 delivered the working foundation and multiple complaints. M03 through M03-03k shipped 31 adult drafts with 917 distinct bilingual questions, 375 conditional prompts and 168 draft warnings in v0.3.10. PR #14 merged f550685 at 1613215. Thirteen of fourteen GI topics have initial coverage. Use the latest verified merged checkpoint and the active task in the handover when resuming.
+Before branching, verify the repository and local state below, the latest required checkpoint on main and its PR and main CI. Reuse recorded evidence for older merges and completed tests. Reopen those checks only for missing evidence, changed dependencies, conflicting history or signs of regression.
 
 ## Model allocation and usage
 
@@ -53,6 +53,8 @@ Checkpoint on 14 December 2026. M01 and M02 delivered the working foundation and
 
 ## Engineering workflow and efficiency
 
+- Run focused checks while editing. For an implementation checkpoint run `npm ci --prefer-offline`, `npm run check`, `npm run test:e2e` and `npm audit --audit-level=high` once on the final code. Reuse passing results on identical code and inputs. After a change rerun affected checks. Inspect changed flows in English and Arabic, including mobile, RTL, evidence and privacy where relevant. Keep the existing automated regression suite and verify remote CI separately.
+- For prose-only changes check the diff, references and instruction consistency. Skip local application suites unless behavior or test inputs changed. Summarize results and failures concisely. Avoid dumping full logs, old reports or the entire question bank.
 - Prefer a compatible current Node LTS, React, strict TypeScript, Vite and Tailwind for an empty repo; retain a sound existing stack. Pin dependencies with a lockfile and record runtime requirements. Use one package manager. Provide deterministic install, dev, build, typecheck, lint, content validation, unit/integration and browser test commands. Use reproducible clean installs when a lockfile exists.
 - Establish lightweight GitHub Actions CI for pushes/PRs to run relevant install, typecheck, lint, content validation, tests and build; include browser smoke tests when feasible within included free limits. No AI review action, external paid service, deployment workflow or unnecessary secrets. Verify actual CI results rather than equating local-in-VM tests with remote CI. Keep expensive browser jobs focused and avoid redundant runs.
 - Use Codex Cloud browser/desktop or private HTTP preview if supported, or Playwright in the cloud VM. Report only actual preview links/ports and verified screenshots. Never expose the development server publicly. Do not claim a preview is permanent hosting. Record any unrun checks, blocked network hosts or unavailable browser tools. Internet access used to build the app must never become a runtime patient-data dependency.
@@ -62,21 +64,21 @@ Checkpoint on 14 December 2026. M01 and M02 delivered the working foundation and
 
 ## M03 batch workflow
 
-- Before branching, confirm that the expected PRs were merged, that their content is present on main and that PR and main CI succeeded. Verify the remote tip again and create one milestone branch from that commit. If the evidence is missing, report the exact gap and preserve existing work.
+- Apply the resume checks above. Branch once from verified main. If a prerequisite is missing, report the specific gap and preserve existing work.
 - Aim for 2–3 related batches, roughly 3–6 pathways, per Cloud task within the agreed M03 scope. Continue between them without routine confirmation. Smaller groups are appropriate for high-risk presentations or complex dependencies. Never add filler, skip source checks or cross into another milestone to hit a count.
 - Give each batch a stable task ID. Check original passages and record reference metadata, adaptations and review gaps. Run focused tests for each batch. Verify bilingual questions, source attribution, shared versus episode-specific evidence, conflicts, stale answers, warning activation and reversal, completeness and report inclusions and exclusions. Update the task register and remaining inventory as you go.
-- At the group checkpoint use Node 24 LTS and the lockfile. Run `npm ci --prefer-offline`, `npm run check`, `npm run test:e2e` against the production build and `npm audit --audit-level=high`. Inspect English and Arabic desktop and mobile flows including 360 px, RTL, evidence navigation, network, storage and clearing while offline. Record failures and untested areas honestly.
+- Apply the checkpoint checks above on Node 24 LTS with the lockfile. For changed clinical flows inspect desktop and 360 px mobile, RTL, evidence navigation, network, storage and clearing while offline. Record failures and untested areas.
 - Update the documentation, review the staged diff and preserve the group in one milestone branch and one PR to main. Verify push, PR head and CI separately. Only the user merges. If the group must stop early, identify exactly which acceptance criteria remain and how to resume them.
 
 ## Persistent handover and task tracking
 
 In addition to Section 26 documentation, maintain `docs/TASKS.md`, `docs/HANDOVER.md` and `docs/CLOUD.md`. TASKS records stable IDs, priority, dependencies, relevant specification sections, acceptance criteria, engineering status, separate clinical review status and test evidence. HANDOVER records actual changes, base/working branch, relevant commit or checkpoint identifier (do not attempt to record a self-referential commit hash), actual checks and failures, known limitations, next milestone, recommended model/effort and an exact copyable continuation prompt. CLOUD records repository workflow, environment setup requirements, runtime versions, install/start/test scripts, required network access, private preview procedure, CI, PR/merge process and recovery steps. Never store credentials, patient information or sensitive environment values in any documentation. Keep the files current, concise and committed with the code. The final session response records the actual final commit and PR status separately. A later session must be able to resume without the original chat transcript.
 
-### Preserve the full continuation
+### Keep the continuation short
 
-Keep one complete, copyable prompt in `docs/HANDOVER.md`. Start from the previous full prompt when updating it. Refresh the checkpoint, scope and outstanding work. Compare the old and new prompts before committing. Retain the model and billing limits, preflight, required reading, preservation of previous milestones, batch boundaries, evidence and clinical review rules, safety and privacy constraints, testing, documentation, GitHub workflow and preview request. Include the same full prompt in the final response. Report a verified owner-only preview URL when available or explain the limitation. Keep temporary preview addresses out of public files.
+Keep one short, copyable continuation in `docs/HANDOVER.md`. Include the latest prerequisite, next task, key acceptance criteria, boundaries and references to standing instructions. Return that prompt in the handoff. Replace completed instructions each time. Keep past SHAs, test results, case lists and source checks in their registers. Never put private preview URLs in public files.
 
-For M03 read `AGENTS.md`, this specification §§0, 0A, 4–8, 22–23 and 26–35, plus HANDOVER, TASKS, ROADMAP, CLINICAL_CONTENT, CLOUD, SAFETY_PRIVACY and TEST_REPORT under `docs/`. Expand the reading for related work. Keep all other sections in scope for the product.
+For M03 use `AGENTS.md`, §§0, 0A and the relevant parts of §§4–8, 22–23 and 26–35. Read the relevant entries in the clinical, safety, Cloud and test documentation. Preserve the full inventory.
 
 ## M01 reference — original foundation and chest-pain acceptance criteria
 
@@ -86,14 +88,14 @@ Acceptance: demonstrate with fictional data that a complaint can be selected and
 
 M01 was the initial task boundary. Use the current handover for subsequent milestones. Do not stop early merely because architectural planning is complete, but do not try to implement all 35 sections in one uncontrolled task. Finish and preserve this coherent slice, then provide the exact next task for GPT-6.3 Astra Extra High, Standard. If prerequisites or usage prevent completion, leave the most useful runnable state possible, with specific unfinished acceptance criteria and a recoverable GitHub checkpoint. Further milestones are mandatory scope, not optional replacements for the full specification.
 
-## Development order after v0.3.10
+## Alternating development order
 
 Alternate a clinical content task with a feature task. M01–M07 identify areas of work. The order below controls scheduling. Each entry is a priority for a separately requested task and can take more than one reviewed PR. There is no automatic work between sessions or fixed weekly deadline. Keep a runnable checkpoint after each task. Use GPT-6.3 Astra, Extra High reasoning, Standard speed unless I choose otherwise.
 
-The first 20–30 pathway target has been reached. Start M04-01 after the GI task is reviewed and merged, even if deeper histories remain. The 100+ meaningful pathways and 2,000+ distinct clinically useful questions remain long-term goals. They do not block features. Never inflate counts or drop the full inventory to meet a target.
+The first 20–30 pathway target has been reached. M04-01 follows the merged GI checkpoint. Keep deeper histories in the inventory. The 100+ meaningful pathways and 2,000+ distinct clinically useful questions remain long-term goals. They do not block features. Never inflate counts or drop the full inventory to meet a target.
 
-1. M03-03l–n · Finish initial adult GI coverage. Start with jaundice. Deepen right upper quadrant and epigastric pain as feasible. Test overlapping complaints, corrected locations and independent warnings. Record remaining abdominal work.
-2. M04-01 · Seven consultant presentation formats. Build brief, standard, long case, written clerking, one-liner, problem list and separate educational reasoning views from the same evidence. Test English and Arabic, missing and conflicting facts, corrections and provenance. Use sourced teaching material only.
+1. M03-03l–n · Initial adult GI coverage merged in PR #16. Independent clinical review and further abdominal histories remain open.
+2. M04-01 · Implement only the four bilingual formats in §§13 and 28. Keep sourced educational reasoning separate from the three factual presentations. Verify provenance, corrections, missing and conflicting answers and exclusions. Editing, timeline and exports belong to M04-02.
 3. M03-04 · Neurology. Begin with dizziness and vertigo. Protect the headache and blackout histories. Keep the remaining neurological presentations in the inventory.
 4. M06-01 · Focused interview and mobile design. Show one question or a short related group. Keep section access, answers, progress, focus and warnings visible. Test one-handed entry, keyboard use, RTL and reduced motion.
 5. M03-05 · Renal and genitourinary histories. Start with dysuria, frequency and urgency. Check symptom timing, shared context, privacy and urgent changes.
@@ -792,7 +794,7 @@ The output should sound like a well-prepared senior medical student presenting t
 
 It should not sound robotic, repetitive, or like a copied questionnaire.
 
-Provide multiple presentation formats.
+Provide exactly four formats in both English and Arabic. All use the same active encounter evidence. A–C present documented facts only. D is a separate educational summary.
 
 ## A. Brief Case Presentation
 
@@ -806,34 +808,9 @@ A structured 2–3 minute presentation suitable for ward rounds.
 
 A detailed presentation suitable for clinical examinations and long-case discussions.
 
-## D. Written Clerking Note
+## D. Clinical Reasoning Summary
 
-A professionally formatted medical history containing:
-
-- Patient identification
-- Chief complaint
-- History of presenting illness
-- Relevant positive and negative findings
-- Past medical history
-- Past surgical history
-- Medication history
-- Allergy history
-- Family history
-- Social history
-- Review of systems
-- Clinical summary
-
-## E. One-Liner
-
-A single concise clinical sentence summarizing the patient and the presenting problem.
-
-## F. Problem List
-
-Organize the patient's documented problems in order of clinical relevance.
-
-## G. Clinical Reasoning Summary
-
-Separately summarize possible differential diagnoses, supporting evidence, conflicting evidence, and missing information.
+Explain possible differentials for teaching. Link supporting and conflicting evidence to documented answers, identify missing information and cite the clinical sources for the reasoning. State the limitations of the sources. Keep hypotheses out of factual presentations and the encounter record.
 
 ## Example of the desired writing style
 
@@ -1304,7 +1281,7 @@ Implement symptom search using a curated bilingual medical dictionary of canonic
 
 Free Documentation Mode must be useful without promising unrestricted language understanding. Use section headings, user-selected text spans, recognizable patterns for dates/durations/units and curated terminology. Present candidate facts with their supporting text, subject, polarity, temporality and uncertainty where recognizable. Distinguish patient versus family member, current versus past, negated versus present, and uncertain versus confirmed. If any of these are unclear, keep the text unclassified and ask for manual input. Never use a keyword hit alone to trigger a patient-specific diagnostic or warning rule; a clearly concerning unstructured note may prompt the user to review/confirm the relevant structured safety question promptly. Do not discard text that the parser cannot understand. Confirmation is required before inferred candidates become patient facts. No hidden NLP service.
 
-Build a deterministic, bilingual presentation grammar and template library with:
+Use deterministic bilingual templates for the four formats in §13. Apply these rules throughout the presentation engine.
 
 - Section-level rendering, flexible sentence templates, clinical terminology mapping only when meaning is preserved, conjunctions, punctuation, singular/plural, pronouns, units and chronological transitions. Avoid gender assumptions from names or occupation. When sex or pronoun information is missing, use neutral appropriate phrasing.
 - Controlled relevance rules for brief, standard and comprehensive formats. Length targets are approximate; do not omit explicitly critical findings merely to reach a time limit. Distinguish the narrative from a separate missing-information list.
@@ -1314,7 +1291,7 @@ Build a deterministic, bilingual presentation grammar and template library with:
 - Arabic output must be authored with appropriate Arabic clinical grammar, not literal machine translation. Structured answer codes should remain the same across languages. Untranslated custom text remains labeled in its original language and can be manually translated; never pretend to translate arbitrary prose without an AI service.
 - Functional copy/print/PDF/DOCX export using local browser functionality or bundled libraries, with proper Arabic fonts, bidirectional text and readable pagination. Export only what the user selects after a preview and privacy confirmation. No external document conversion service.
 
-Provide meaningful fictional snapshot cases and expected outputs for each presentation format, including missing data, multiple complaints and contradictory facts. A history must never acquire facts simply because a template needs them.
+Preserve the existing factual narrative and independent language controls. Use fictional snapshots for each of the four formats in English and Arabic. Cover multiple complaints, missing and conflicting facts, corrections, warning reversals and navigation to the supporting answers and episode (§27). Check that inactive answers and unsupported claims are excluded and educational reasoning stays separate. A history must never acquire facts simply because a template needs them.
 
 # 29. MEDICAL KNOWLEDGE BASE, EVIDENCE, REVIEW AND COVERAGE
 
@@ -1399,7 +1376,7 @@ Core regression cases:
 - Missing/unknown answers never satisfy a negated rule, lower a serious educational consideration through assumed negatives, or generate reassuring language. An urgent warning appears even outside the HPI page, in fast mode and on mobile; acknowledging it does not imply clearance.
 - Multi-complaint timelines, approximate dates and conflicting dates are represented without invented chronology. Partial dates and unknown durations do not become exact values.
 - Search handles Arabic and English synonyms, abbreviations, spelling variations, ambiguous terms and unsupported complaints. Free-text tests include negation, family history versus patient history, past versus current symptoms and uncertainty; unconfirmed extraction never becomes a clinical fact.
-- A report generated from incomplete history cannot invent vitals, examination, negative findings, medications, diagnosis or treatment. A changed fact invalidates the relevant generated sentence and marks associated manual edits stale. Check sentence-level provenance and all seven output formats.
+- A report generated from incomplete history cannot invent vitals, examination, negative findings, medications, diagnosis or treatment. A changed fact invalidates the relevant generated sentence and marks associated manual edits stale. Check sentence-level provenance and all four §13 formats in English and Arabic.
 - Bilingual and RTL layout, Arabic presentation/exports, keyboard navigation, screen reader semantics, mobile controls, reduced motion, theme switching and user-selected text size are verified. Test PDF/DOCX/print output for readable text and no truncation.
 - OSCE simulated patients do not disclose hidden facts, unsupported questions are handled transparently, and practice feedback is not presented as observed real-world communication ability.
 - Network inspection confirms no encounter information leaves the app. Inspect all app-owned browser stores, logs and service-worker caches after entering synthetic clinical data; test clear-session and clear-all, opt-in storage behavior if implemented, invalid imports, cross-encounter isolation, offline reload, installability and version updates.

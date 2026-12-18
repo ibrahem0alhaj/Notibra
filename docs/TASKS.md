@@ -1,6 +1,10 @@
 # Work register
 
-M03-03l–n · From verified public main 980a577 after #9–15 and fourteen passing workflows. Check sources, test adult jaundice first, then deepen right upper quadrant and epigastric histories in the existing abdominal pathway. Verify location corrections, independent warnings and bilingual evidence in production. M04-01 follows user review and merge. Follow §0A and ROADMAP for the alternating task order. Each future row below describes planned work. Clinical approval remains separate.
+**Next · M04-01** · PR #16 merged M03-03l–n at `8c884d0`. Implement the four English and Arabic formats in §13. Follow §0A and ROADMAP for the alternating order. Clinical approval remains separate.
+
+## Earlier checkpoints
+
+M03-03l–n · Adult jaundice and deeper right upper quadrant and epigastric histories. Verified location corrections, independent warnings and bilingual evidence in production.
 
 M03-03i–k · From verified public main a42d1ef on codex/m03-gi-swallowing-heartburn after #9–13 and ten successful checks. Check original sources. Build and test adult swallowing difficulty and painful swallowing together, then heartburn with independent chest and breathing evidence. Inspect bilingual production flows, privacy and reversals. Review one PR and leave merging to the user.
 
@@ -27,6 +31,8 @@ M03-01 · First batch on codex/m03-palpitations-syncope from verified private ma
 M02 plan from verified main dda1e0a (merged #1, includes 22b845a) on codex/m02-concurrent-history. First implement source-aware episode operations and a unified review, then shared history, safety memory and gap navigation. Exercise the P0 flows before adding referenced symptom batches. Finish with production checks, documentation, diff review and a private branch PR.
 
 M01 plan executed in §0A order. Verify private base, establish locked toolchain, build engine and content, connect the workspace and narrative, exercise production Chromium, review diff and save the checkpoint. See TEST_REPORT.md for evidence. Clinical review is independent of software status.
+
+## Milestones and evidence
 
 | ID · priority | Depends on | Specification | Acceptance | Engineering / evidence | Clinical review |
 |---|---|---|---|---|---|
@@ -59,7 +65,7 @@ M01 plan executed in §0A order. Verify private base, establish locked toolchain
 | M03-03l P1 | M03-03k | 4–8, 22–23, 27–34 | Adult jaundice. Ask what changed, who noticed, timing, skin and eyes, urine and stool, itch, systemic symptoms, exposures and urgent changes | Implemented. jaundice.test.ts checks uncertainty, shared procedures, episode timing, attribution, overlap and reversals. 68/68 focused tests | Pending |
 | M03-03m P1 | M03-03l | 4–8, 22–23, 27–34 | Deeper adult right upper quadrant pain history with timing, spread, associated symptoms, jaundice overlap and urgent features | Implemented in the abdominal interview. upperPain.test.ts covers location, migration, right shoulder spread, persistence, procedure timing and conflicting corrections | Pending |
 | M03-03n P1 | M03-03m | 4–8, 22–23, 27–34 | Deeper adult epigastric pain history including meals, exertion, spread, vomiting, bleeding and chest overlap | Implemented with M03-03m. upperPain.test.ts and workspace.spec.ts cover corrected and dual sites, meal and posture timing, activity, current chest and breathing evidence and reversals. See TEST_REPORT | Pending |
-| M04-01 P1 | M02, GI checkpoint | 11–13, 16, 22–23, 27–32, 34 | Seven traceable formats, with teaching separate. Test corrections, missing data and bilingual fictional snapshots | One factual narrative exists. Next separate task after GI merge. Preserve all outstanding GI work in ROADMAP, including the remaining pain locations. Dedicated weight loss remains in M03-06 | Pending |
+| M04-01 P1 | M02, GI checkpoint | 11–13, 16, 22–23, 27–32, 34 | Four traceable bilingual formats per §13. Keep sourced reasoning separate from the three factual presentations. Test provenance, corrections, missing and conflicting data and exclusions with fictional snapshots | One factual narrative exists. Next task. Preserve all outstanding GI work in ROADMAP, including the remaining pain locations. Dedicated weight loss remains in M03-06 | Pending |
 | M04-02 P1 | M04-01 | 11, 13, 16, 28, 31–32 | Editing, stale diffs, timeline and confirmed local copy, print, PDF and DOCX with RTL | Planned after endocrine group | Pending |
 | M05-01 P1 | M02 | 9–10, 15, 30 | Full histories, specialties and referenced calculators with boundary cases | Partial history | Pending |
 | M06-01 P1 | M02, M03-04 checkpoint | 16–19, 31–32, 34 | Focused entry, responsive layout, focus, motion and warning access in both languages | Partial UI | Pending |
