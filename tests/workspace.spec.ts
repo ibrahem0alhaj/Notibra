@@ -1580,3 +1580,127 @@ for (const lang of ['en', 'ar'] as const) {
     },
   )
 }
+
+for (const lang of ['en', 'ar'] as const) {
+  test(
+    'reported yellowing and corrected upper pain with independent warning evidence in ' + lang,
+    async ({ page, context }) => {
+      const ar = lang === 'ar',
+        yes = ar ? 'نعم' : 'Yes',
+        no = ar ? 'لا' : 'No',
+        dir = ar ? 'rtl' : 'ltr'
+      const requests: string[] = [],
+        logs: string[] = []
+      context.on('request', (r) => requests.push(r.url()))
+      page.on('console', (m) => logs.push(m.text()))
+      page.on('pageerror', (e) => logs.push(e.message))
+      await page.goto('/')
+      await page.getByRole('button', { name: 'Languages' }).click()
+      const settings = page.locator('dialog .langrow')
+      if (ar) {
+        await settings.nth(2).getByText('العربية').click()
+        await settings.nth(0).getByText('العربية').click()
+      } else await settings.nth(1).getByText('English').click()
+      await page.keyboard.press('Escape')
+      const choose = async (query: string, path: string) => {
+        await page.locator('#complaint').fill(query)
+        await page.locator('[data-path=' + path + ']').click()
+      }
+      const marker = 'Fictional-311'
+      const report = page.locator('.narrative')
+      const present = tab(page, ar ? 'العرض' : 'Presentation')
+      const trace = async (word: string, key: string) => {
+        await report.getByText(marker + ' ' + word, { exact: false }).click()
+        await expect(report.locator('.evidence')).toContainText(key)
+        await report.locator('.evidence button').click()
+        await expect(page.locator('#q-' + key)).toBeFocused()
+      }
+      await choose(ar ? 'صفار العين' : 'yellow eyes', 'jaundice')
+      await expect(page.locator('html')).toHaveAttribute('dir', dir)
+      await expect(page.locator('#q-yellowEyes .prompt')).toHaveAttribute('lang', lang)
+      await page.evaluate(() => document.fonts.ready)
+      expect(requests.every((u) => u.startsWith('http://127.0.0.1:4173/'))).toBe(true)
+      requests.length = 0
+      await choice(page, 'yellowEyes', yes).click()
+      await choice(page, 'yellowSkin', no).click()
+      await width(page)
+      await choice(page, 'giAlertness', yes).click()
+      await choice(page, 'yellowEyes', no).click()
+      await expect(page.locator('.strip')).toBeVisible()
+      await choice(page, 'giAlertness', no).click()
+      await expect(page.locator('.strip')).toHaveCount(0)
+      await choice(page, 'yellowEyes', yes).click()
+      await page.locator('main .primary').click()
+      await page.locator('#q-yellowStart input').fill(marker + ' onset')
+      await choice(page, 'darkUrine', yes).click()
+      await page.locator('#q-urineColourCourse input').fill(marker + ' earlier')
+      await width(page)
+      await present.click()
+      await trace('onset', 'yellowStart')
+      await page.getByRole('button', { name: ar ? 'إضافة شكوى' : 'Add complaint' }).click()
+      await choose(ar ? 'ألم تحت الضلوع اليمين' : 'RUQ pain', 'abdomen')
+      await choice(page, 'now', yes).click()
+      await choice(page, 'dyspNow', yes).click()
+      await choice(page, 'dyspRest', yes).click()
+      await section(page, ar ? 'خصائص الألم' : 'Pain profile')
+      await choice(page, 'abdLocation', ar ? 'أعلى البطن' : 'the upper abdomen').click()
+      await choice(page, 'upperSite', ar ? 'تحت الأضلاع اليمنى' : 'under the right ribs').click()
+      await choice(page, 'rightSpread', yes).click()
+      await page.locator('#q-rightSpreadDetail input').fill(marker + ' shoulder')
+      await width(page)
+      await present.click()
+      await trace('shoulder', 'rightSpreadDetail')
+      await choice(
+        page,
+        'upperSite',
+        ar ? 'في الوسط تحت عظمة الصدر' : 'in the middle below the breastbone',
+      ).click()
+      await expect(page.locator('#q-rightSpreadDetail')).toHaveCount(0)
+      await expect(page.locator('#q-middleSpread .prompt')).toHaveAttribute('lang', lang)
+      await choice(page, 'middleSpread', yes).click()
+      await page.locator('#q-middleSpreadDetail input').fill(marker + ' back')
+      await width(page)
+      await present.click()
+      await expect(report).toHaveAttribute('dir', dir)
+      await expect(report).not.toContainText(marker + ' shoulder')
+      await expect(report).toContainText(marker + ' earlier')
+      await expect(report).toContainText(marker + ' back')
+      await expect(report).not.toContainText(
+        /jaundice|diagnos|cardiac|hepat|pancrea|biliary|يرقان|تشخيص|قلبي|كبدي|بنكرياس/i,
+      )
+      const pair = page
+        .locator('.safety .warning')
+        .filter({ hasText: ar ? 'ورد وجود ألم الصدر وضيق النفس' : 'Chest pain and breathlessness' })
+      await expect(pair.locator('button.link')).toHaveCount(2)
+      await width(page)
+      await pair.scrollIntoViewIfNeeded()
+      await pair.locator('button.link').last().click()
+      await expect(page.locator('#q-dyspNow')).toBeFocused()
+      await present.click()
+      await pair.locator('button.link').first().click()
+      await expect(page.locator('#q-now')).toBeFocused()
+      await choice(page, 'now', no).click()
+      await present.click()
+      await expect(pair).toHaveCount(0)
+      await expect(
+        page
+          .locator('.safety .warning')
+          .filter({ hasText: ar ? 'الاصفرار المذكور' : 'Reported yellowing' }),
+      ).toBeVisible()
+      await report.scrollIntoViewIfNeeded()
+      await trace('back', 'middleSpreadDetail')
+      expect(page.url()).not.toContain(marker)
+      expect(await page.title()).not.toContain(marker)
+      expect(await stores(page)).toEqual([0, 0, 0, 0, 0, ''])
+      expect(await context.cookies()).toEqual([])
+      await context.setOffline(true)
+      await page.getByRole('button', { name: ar ? 'مسح الجلسة' : 'Clear session' }).click()
+      await expect(page.locator('.episodebar,.strip,.log,.narrative')).toHaveCount(0)
+      await expect(page.locator('body')).not.toContainText(marker)
+      expect(await stores(page)).toEqual([0, 0, 0, 0, 0, ''])
+      expect(await context.cookies()).toEqual([])
+      expect(requests).toEqual([])
+      expect(logs).toEqual([])
+    },
+  )
+}

@@ -210,7 +210,7 @@ export const cyanosis = [
       'possible exposure to a harmful substance around this episode',
       'احتمال التعرّض لمادة ضارة حول وقت النوبة',
     ),
-    { ref: 'poisoning', also: [...emesisPaths, 'haematemesis', ...swallowPaths] },
+    { ref: 'poisoning', also: [...emesisPaths, 'haematemesis', 'jaundice', ...swallowPaths] },
   ),
   urgent(
     'harmfulDetails',
@@ -224,7 +224,7 @@ export const cyanosis = [
       ...text,
       when: is('harmfulExposure'),
       ref: 'poisoning',
-      also: [...emesisPaths, 'haematemesis', ...swallowPaths],
+      also: [...emesisPaths, 'haematemesis', 'jaundice', ...swallowPaths],
     },
   ),
 

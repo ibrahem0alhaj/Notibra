@@ -1,4 +1,4 @@
-import { L, type Symptom, type Lang, type Complaint } from '../domain/model.ts'
+import { L, sections, type Section, type Symptom, type Lang, type Complaint } from '../domain/model.ts'
 export const chest = {
   id: 'chest' as const,
   label: L('Chest pain', 'ألم الصدر'),
@@ -321,10 +321,45 @@ export const catalog = {
     label: L('Fever', 'الحمى'),
     aliases: ['high temperature', 'feverish', 'حمى', 'حرارة', 'سخونة', 'حرارتي مرتفعة'],
   },
+  jaundice: {
+    id: 'jaundice',
+    label: L('Possible yellowing of eyes or skin', 'احتمال اصفرار العينين أو الجلد'),
+    aliases: [
+      'jaundice',
+      'yellow eyes',
+      'yellow skin',
+      'yellow whites of eyes',
+      'yellowing of the eyes',
+      'yellowing of the skin',
+      'icterus',
+      'يرقان',
+      'اليرقان',
+      'اصفرار العينين',
+      'اصفرار الجلد',
+      'صفار العين',
+      'صفار',
+      'عيوني صفراء',
+      'بياض عيني أصفر',
+    ],
+  },
   abdomen: {
     id: 'abdomen',
     label: L('Abdominal pain', 'ألم البطن'),
     aliases: [
+      'right upper quadrant pain',
+      'RUQ',
+      'RUQ pain',
+      'pain under right ribs',
+      'upper abdominal pain',
+      'epigastric pain',
+      'epigastric',
+      'upper central pain',
+      'ألم أعلى البطن',
+      'ألم أعلى يمين البطن',
+      'ألم تحت الضلوع اليمين',
+      'ألم فم المعدة',
+      'ألم الشرسوف',
+      'وجع رأس المعدة',
       'stomach ache',
       'stomachache',
       'belly pain',
@@ -644,6 +679,17 @@ export function complaintName(c: Complaint, lang: Lang) {
 }
 export function episodeOption(c: Complaint, lang: Lang) {
   return '#' + c.episode + ' · ' + label(c, lang)
+}
+// Keep the presenting history immediately after initial assessment when
+// reusing questions from other sections (such as nausea or exposures).
+export function sectionOrder(id?: Symptom): Section[] {
+  const order = Object.keys(sections) as Section[]
+  const focus = id === 'abdomen' ? 'pain' : id === 'jaundice' ? 'colour' : undefined
+  if (focus) {
+    order.splice(order.indexOf(focus), 1)
+    order.splice(order.indexOf('urgent') + 1, 0, focus)
+  }
+  return order
 }
 export function sectionFor(id: Symptom) {
   return id === 'other' ? 'other' : 'urgent'

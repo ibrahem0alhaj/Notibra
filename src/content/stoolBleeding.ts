@@ -591,7 +591,7 @@ export const stoolHistory = [
     L('Reported weight loss and timing were {}.', 'الإفادة عن مقدار نقص الوزن وتوقيته {}.'),
     {
       ...text,
-      also: [...withDark, 'diarrhoea', ...transitPaths, ...upperPaths],
+      also: [...withDark, 'diarrhoea', ...transitPaths, ...upperPaths, 'jaundice'],
       when: is('weightLoss'),
     },
   ),

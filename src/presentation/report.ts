@@ -37,6 +37,10 @@ function join(list: string[], lang: Lang) {
 }
 // A selected history may still be denied or uncertain on questioning.
 const concerns: Partial<Record<Symptom, Label>> = {
+  jaundice: L(
+    'a concern about possible yellowing of the eyes or skin',
+    'شكوى تتعلق باحتمال اصفرار العينين أو الجلد',
+  ),
   heartburn: L('a concern about a burning sensation', 'شكوى تتعلق بإحساس بالحرقة'),
   dysphagia: L('a concern about difficulty swallowing', 'شكوى تتعلق بصعوبة البلع'),
   odynophagia: L('a concern about pain on swallowing', 'شكوى تتعلق بألم عند البلع'),
@@ -88,7 +92,7 @@ export function present(v: View, c: Complaint | undefined, lang: Lang, scopedOnl
       text,
       sources,
       version,
-      templateVersion: '13',
+      templateVersion: '14',
       complaintId: c?.id,
       kind: 'reported',
     })

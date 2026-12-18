@@ -40,7 +40,7 @@ export const emesisChecks = [
       'new confusion or difficulty waking during this episode',
       'تشوّش جديد أو صعوبة في الإيقاظ خلال النوبة',
     ),
-    { also: withBowel },
+    { also: [...withBowel, 'jaundice', 'abdomen'] },
   ),
   urgent(
     'giBreathing',
@@ -53,7 +53,7 @@ export const emesisChecks = [
       'severe breathing difficulty or rapid or shallow breathing now',
       'صعوبة شديدة في التنفس أو تنفس سريع أو سطحي الآن',
     ),
-    { also: withBowel },
+    { also: [...withBowel, 'jaundice', 'abdomen'] },
   ),
 ]
 export const emesisSafety = [
@@ -109,7 +109,7 @@ export const emesisSafety = [
       'خلال هالنوبة حسّيت بأي ألم أو ضغط أو ضيق في صدرك؟',
     ),
     L('chest pain, pressure or tightness during this episode', 'ألم أو ضغط أو ضيق في الصدر خلال النوبة'),
-    { also: [...also, ...upperPaths], ref: 'acute' },
+    { also: [...also, ...upperPaths, 'abdomen'], ref: 'acute' },
   ),
   urgent(
     'giHeadache',
@@ -160,7 +160,7 @@ export const emesisSafety = [
     L('Abdominal pain now', 'ألم البطن الآن'),
     L('Do you have any abdominal pain right now?', 'هل عندك أي ألم في البطن الآن؟'),
     L('abdominal pain now', 'ألم في البطن الآن'),
-    { also: [...withBowel, 'abdomen'], ref: 'abdomen', priority: 'important' },
+    { also: [...withBowel, 'abdomen', 'jaundice'], ref: 'abdomen', priority: 'important' },
   ),
 ]
 
@@ -173,7 +173,7 @@ export const emesisHistory = [
       'خلال هالنوبة، حسّيت بغثيان كأنك بتستفرغ؟',
     ),
     L('nausea during this episode', 'غثيان خلال النوبة'),
-    { also: vomitingPath },
+    { also: [...vomitingPath, 'jaundice', 'abdomen'] },
   ),
   nausea(
     'nauseaPattern',
@@ -307,7 +307,7 @@ export const emesisHistory = [
       'خلال هالنوبة، هل استفرغت فعلًا وطلع محتوى المعدة بقوة؟',
     ),
     L('vomiting during this episode', 'قيء خلال النوبة'),
-    { also: withBowel },
+    { also: [...withBowel, 'jaundice'] },
   ),
   vomiting(
     'emesisDescription',
@@ -330,7 +330,7 @@ export const emesisHistory = [
       'Reported vomiting frequency, interval and last occurrence were {}.',
       'الإفادة عن تكرار القيء والفترة وآخر مرة {}.',
     ),
-    { when: is('giVomit'), also: withLoose, field: free },
+    { when: is('giVomit'), also: [...withLoose, 'jaundice'], field: free },
   ),
   vomiting(
     'prolongedVomit',
@@ -517,7 +517,7 @@ export const emesisHistory = [
       'حسّيت بأي ألم في بطنك في أي وقت من هالنوبة، بما فيه الآن؟',
     ),
     L('abdominal pain during this episode', 'ألم في البطن خلال النوبة'),
-    { also: withBowel },
+    { also: [...withBowel, 'jaundice'] },
   ),
   related(
     'giPainTiming',
@@ -530,7 +530,7 @@ export const emesisHistory = [
       'Abdominal pain location and sequence were described as {}.',
       'وصف موضع ألم البطن وتسلسل الأعراض {}.',
     ),
-    { field: free, also: withBowel, ref: 'abdomen', when: is('giPain') },
+    { field: free, also: [...withBowel, 'jaundice'], ref: 'abdomen', when: is('giPain') },
   ),
   related(
     'giSpinning',
@@ -547,7 +547,7 @@ export const emesisHistory = [
     L('Fever this episode', 'حمّى خلال النوبة'),
     L('Have you felt feverish during this episode?', 'حسّيت بحرارة خلال هالنوبة؟'),
     L('feeling feverish during this episode', 'إحساس بالحمّى خلال النوبة'),
-    { also: [...also, ...bowelPaths, ...swallowPaths], ref: 'emesisHistory' },
+    { also: [...also, ...bowelPaths, ...swallowPaths, 'jaundice', 'abdomen'], ref: 'emesisHistory' },
   ),
   exposure(
     'giMeal',
@@ -580,14 +580,14 @@ export const emesisHistory = [
       'Reported exposures and treatment timing around onset were {}.',
       'الإفادة عن التعرّضات وتوقيت العلاج حول بداية الأعراض {}.',
     ),
-    { field: free, also: [...withLoose, ...upperPaths] },
+    { field: free, also: [...withLoose, ...upperPaths, 'jaundice', 'abdomen'] },
   ),
   group('history', 'emesis')(
     'giOperation',
     L('Past abdominal surgery', 'جراحة سابقة في البطن'),
     L('Have you ever had an operation on your abdomen?', 'سبق أجريت عملية في البطن؟'),
     L('prior abdominal surgery', 'جراحة سابقة في البطن'),
-    { relevantTo: [...emesisPaths, 'abdomen', 'diarrhoea', ...transitPaths] },
+    { relevantTo: [...emesisPaths, 'abdomen', 'jaundice', 'diarrhoea', ...transitPaths] },
   ),
   group('history', 'emesis')(
     'giOperationDetails',
@@ -597,7 +597,7 @@ export const emesisHistory = [
     {
       field: free,
       when: is('giOperation'),
-      relevantTo: [...emesisPaths, 'abdomen', 'diarrhoea', ...transitPaths],
+      relevantTo: [...emesisPaths, 'abdomen', 'jaundice', 'diarrhoea', ...transitPaths],
     },
   ),
 ]
