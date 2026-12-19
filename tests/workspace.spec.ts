@@ -3073,3 +3073,198 @@ for (const lang of ['en', 'ar'] as const) {
     },
   )
 }
+
+for (const lang of ['en', 'ar'] as const) {
+  test(
+    'offline back and muscle histories with reversible evidence in ' + lang,
+    async ({ page, context, isMobile }) => {
+      const ar = lang === 'ar'
+      const yes = ar ? 'نعم' : 'Yes',
+        no = ar ? 'لا' : 'No',
+        dir = ar ? 'rtl' : 'ltr'
+      const pain = ar ? 'خصائص الألم' : 'Pain profile'
+      const initial = ar ? 'التقييم الأولي' : 'Initial assessment'
+      const medicines = ar ? 'الأدوية' : 'Medicines'
+      const exposure = ar ? 'التعرّضات' : 'Exposures'
+      const daily = ar ? 'القدرة على النشاط اليومي' : 'Daily function'
+      const activity: string[] = []
+      page.on('console', () => activity.push('console'))
+      page.on('pageerror', () => activity.push('error'))
+      context.on('request', (r) => {
+        if (new URL(r.url()).origin !== 'http://127.0.0.1:4173') activity.push('external')
+      })
+      await page.emulateMedia({ reducedMotion: 'reduce' })
+      await page.goto('/')
+      if (isMobile) expect(page.viewportSize()?.width).toBe(360)
+      await page.getByRole('button', { name: 'Languages' }).press('Enter')
+      const settings = page.locator('dialog .langrow')
+      if (ar) {
+        await settings.nth(2).getByText('العربية').click()
+        await settings.first().getByText('العربية').click()
+      } else await settings.nth(1).getByText('English').click()
+      await page.keyboard.press('Escape')
+      await expect(page.locator('html')).toHaveAttribute('dir', dir)
+      await page.evaluate(() => document.fonts.ready)
+      await context.setOffline(true)
+      context.on('request', () => activity.push('offline request'))
+      const picker = page.locator('.episodebar select')
+      const add = async (term: string, id: string) => {
+        if (await picker.isVisible()) await page.locator('.episodebar button').click()
+        await page.locator('#complaint').fill(term)
+        await page.locator('[data-path=' + id + ']').press('Enter')
+        await expect(page.locator(id === 'backPain' ? '#q-backSaddle' : '#q-muscleSudden')).toBeFocused()
+        await expect(page.locator('.question .prompt')).toHaveAttribute('lang', lang)
+        await width(page)
+        return picker.inputValue()
+      }
+      const fill = async (key: string, value: string) =>
+        (await question(page, key)).locator('input').fill(value)
+      const presentation = tab(page, ar ? 'العرض' : 'Presentation')
+      const report = page.locator('.narrative')
+      const mode = page.locator('.format select')
+      const warnings = page.locator('.safety .warning')
+      const lower = ar ? 'أسفل الظهر' : 'low back'
+      const shoulder = ar ? 'الكتفان' : 'both shoulders'
+      const thigh = ar ? 'الفخذ الأيمن' : 'right thigh'
+      const relief = ar ? 'خمس دقائق' : 'five minutes'
+      const side = ar ? 'الساق اليسرى' : 'the left leg'
+      const back = await add(ar ? 'ظهري يعورني' : 'backache', 'backPain')
+      await (await choice(page, 'backSaddle', yes)).press('Space')
+      await expect(page.locator('.strip')).toBeInViewport()
+      await chooseAnswer(page, 'backEpisode', yes)
+      await section(page, pain)
+      await fill('backSites', lower)
+      await fill('backPeak', '7')
+      await fill('backCurrent', '0')
+      await chooseAnswer(page, 'backLegPain', yes)
+      await chooseAnswer(page, 'backLegSide', side)
+      await width(page)
+
+      const weak = await add(ar ? 'عضلاتي ضعيفة' : 'weak muscles', 'muscleWeakness')
+      await chooseAnswer(page, 'muscleLoss', yes)
+      await chooseAnswer(page, 'muscleAche', no)
+      await section(page, daily)
+      await fill('weakSites', shoulder)
+      await chooseAnswer(page, 'weakUse', ar ? 'تقلّ القوة' : 'declines')
+      await fill('weakRest', relief)
+      await section(page, medicines)
+      await chooseAnswer(page, 'statinUse', yes)
+      await section(page, exposure)
+      await chooseAnswer(page, 'statinDuring', no)
+      await expect(page.locator('.strip')).toBeInViewport()
+
+      const ache = await add(ar ? 'عضلاتي تعورني' : 'myalgia', 'musclePain')
+      await expect(await choice(page, 'muscleLoss', yes)).toHaveAttribute('aria-pressed', 'false')
+      await chooseAnswer(page, 'muscleAche', yes)
+      await chooseAnswer(page, 'muscleDark', yes)
+      await section(page, pain)
+      await fill('muscleSites', thigh)
+      await fill('musclePeak', '8')
+      await fill('muscleCurrent', '3')
+      await chooseAnswer(page, 'muscleLoad', ar ? 'بعد النشاط فقط' : 'after activity only')
+      await expect(await question(page, 'muscleRecovery')).toBeVisible()
+      await section(page, medicines)
+      await expect(await choice(page, 'statinUse', yes)).toHaveAttribute('aria-pressed', 'true')
+      await section(page, exposure)
+      await expect(await choice(page, 'statinDuring', no)).toHaveAttribute('aria-pressed', 'false')
+      await chooseAnswer(page, 'statinDuring', yes)
+      await page.locator('.strip').press('Enter')
+      await expect(page.locator('#safety')).toBeFocused()
+      await expect(warnings).toHaveCount(3)
+      const spine = warnings.filter({ hasText: 'spinalBladder' })
+      const kidney = warnings.filter({ hasText: 'muscleKidney' })
+      const statin = warnings.filter({ hasText: 'muscleStatin' })
+      await expect(statin.locator('.link')).toHaveCount(3)
+      await spine.locator('.option').press('Enter')
+      await expect(page.locator('.strip')).toBeVisible()
+      await expect(page.locator('.safetyQuestions')).toContainText(
+        ar ? 'توقيت التغيّرات العصبية' : 'Timing of neurological changes',
+      )
+      await width(page)
+
+      await presentation.click()
+      for (const format of ['brief', 'standard', 'long']) {
+        await mode.selectOption(format)
+        await expect(report).toHaveAttribute('dir', dir)
+        for (const value of [
+          lower,
+          shoulder,
+          thigh,
+          side,
+          ar ? '0 من ١٠' : '0/10',
+          ar ? '3 من ١٠' : '3/10',
+        ])
+          await expect(report).toContainText(value)
+        await expect(report).not.toContainText(/rhabdo|compression|stroke|انضغاط|سكتة|انحلال/i)
+        await width(page)
+      }
+      await report.locator('.statement').filter({ hasText: side }).press('Enter')
+      const evidence = report.locator('.evidence')
+      await expect(evidence).toContainText('backLegSide')
+      await evidence.locator('button').filter({ hasText: 'backLegPain · r' }).press('Enter')
+      await expect(picker).toHaveValue(back)
+      await expect(page.locator('#q-backLegPain')).toBeFocused()
+      await chooseAnswer(page, 'backLegPain', no)
+      await expect(page.locator('#questionIndex option[value=backLegSide]')).toHaveCount(0)
+      await presentation.click()
+      await mode.selectOption('reasoning')
+      const education = page.locator('.education')
+      await expect(education).toHaveAttribute('dir', dir)
+      await expect(report).toHaveCount(0)
+      await education.locator('summary').filter({ hasText: 'muscleBreathing' }).press('Enter')
+      await expect(education).toContainText('neurology-myasthenia-lambert-eaton.md')
+      await expect(education).toContainText(relief)
+      await width(page)
+      await education.locator('button').filter({ hasText: 'weakUse · r' }).press('Enter')
+      await expect(picker).toHaveValue(weak)
+      await expect(page.locator('#q-weakUse')).toBeFocused()
+      await chooseAnswer(page, 'weakUse', ar ? 'لا تتغيّر القوة' : 'stays the same')
+      await expect(page.locator('#questionIndex option[value=weakRest]')).toHaveCount(0)
+      await presentation.click()
+      await expect(education).not.toContainText(relief)
+      await spine.locator('.link').press('Enter')
+      await expect(picker).toHaveValue(back)
+      await chooseAnswer(page, 'backSaddle', no)
+      await presentation.click()
+      await expect(warnings).toHaveCount(2)
+      await statin.locator('.link').first().press('Enter')
+      await expect(picker).toHaveValue(ache)
+      await expect(page.locator('#q-statinUse')).toBeFocused()
+      await chooseAnswer(page, 'statinUse', no)
+      await presentation.click()
+      await expect(warnings).toHaveCount(1)
+      await kidney.locator('.link').press('Enter')
+      await expect(picker).toHaveValue(ache)
+      await expect(page.locator('#q-muscleDark')).toBeFocused()
+      await chooseAnswer(page, 'muscleDark', no)
+      await expect(page.locator('.strip')).toHaveCount(0)
+      await section(page, medicines)
+      await chooseAnswer(page, 'statinUse', yes)
+      await section(page, exposure)
+      await expect(await choice(page, 'statinDuring', yes)).toHaveAttribute('aria-pressed', 'false')
+      await picker.selectOption(weak)
+      await section(page, initial)
+      await expect(await choice(page, 'muscleAche', no)).toHaveAttribute('aria-pressed', 'true')
+      await presentation.click()
+      await expect(warnings).toHaveCount(0)
+      await expect(page.locator('.log')).toBeVisible()
+      for (const format of ['brief', 'standard', 'long']) {
+        await mode.selectOption(format)
+        for (const value of [lower, shoulder, thigh]) await expect(report).toContainText(value)
+        for (const old of [side, relief, ar ? 'الستاتين قرب' : 'statin use around'])
+          await expect(report).not.toContainText(old)
+        await width(page)
+      }
+      expect(await stores(page)).toEqual([0, 0, 0, 0, 0, ''])
+      expect(await context.cookies()).toEqual([])
+      await page.locator('.tools .clear').click()
+      await expect(page.locator('.episodebar,.education,.narrative,.strip,.log')).toHaveCount(0)
+      for (const value of [lower, shoulder, thigh])
+        await expect(page.locator('body')).not.toContainText(value)
+      expect(await stores(page)).toEqual([0, 0, 0, 0, 0, ''])
+      expect(await context.cookies()).toEqual([])
+      expect(page.url()).toBe('http://127.0.0.1:4173/')
+      expect(activity).toEqual([])
+    },
+  )
+}

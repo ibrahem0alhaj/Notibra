@@ -27,6 +27,7 @@ const normalize = (s: string) =>
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim()
 
+export const musclePaths: Symptom[] = ['muscleWeakness', 'musclePain']
 export const jointPaths: Symptom[] = ['jointPain', 'jointSwelling', 'morningStiffness']
 export const waterPaths: Symptom[] = ['polyuria', 'polydipsia']
 export const metabolicPaths: Symptom[] = [...waterPaths, 'weightLoss', 'urinaryFrequency']
@@ -632,6 +633,56 @@ export const catalog = {
       'حرقان الصدر',
       'حرقة بعد الأكل',
       'حرقان بالمعدة',
+    ],
+  },
+  backPain: {
+    id: 'backPain',
+    label: L('Back pain', 'ألم الظهر'),
+    aliases: [
+      'backache',
+      'back ache',
+      'low back pain',
+      'lower back pain',
+      'upper back pain',
+      'LBP',
+      'وجع الظهر',
+      'ألم أسفل الظهر',
+      'ألم أعلى الظهر',
+      'ظهري يعورني',
+      'ظهري يوجعني',
+    ],
+  },
+  muscleWeakness: {
+    id: 'muscleWeakness',
+    label: L('Muscle weakness', 'ضعف العضلات'),
+    aliases: [
+      'weak muscles',
+      'loss of strength',
+      'muscular weakness',
+      'weakness',
+      'my muscles feel weak',
+      'ضعف عضلي',
+      'ضعف في العضلات',
+      'عضلاتي ضعيفة',
+      'ما فيني حيل',
+      'قوتي قلّت',
+    ],
+  },
+  musclePain: {
+    id: 'musclePain',
+    label: L('Muscle pain', 'ألم العضلات'),
+    aliases: [
+      'myalgia',
+      'muscle ache',
+      'aching muscles',
+      'muscle aches',
+      'sore muscles',
+      'muscular pain',
+      'ألم عضلي',
+      'آلام العضلات',
+      'وجع العضلات',
+      'عضلاتي تعورني',
+      'عضلاتي توجعني',
     ],
   },
   jointPain: {

@@ -21,7 +21,7 @@ import {
   separateEpisode,
   outputOpening,
   voidingCounts,
-  jointPainScores,
+  painScores,
   terminology,
   templateVersion,
   type FactualFormat,
@@ -239,15 +239,23 @@ export function present(
       }
     }
     if (section === 'pain') {
-      const worst = answer('jointPeak')
-      const current = answer('jointCurrent')
-      if (worst?.source === 'patient' && current?.source === 'patient') {
-        add(section, jointPainScores(Number(worst.value), Number(current.value), lang), [
+      for (const area of ['joint', 'back', 'muscle'] as const) {
+        const worst = answer(area + 'Peak')
+        const current = answer(area + 'Current')
+        if (worst?.source !== 'patient' || current?.source !== 'patient') continue
+        add(section, painScores(area, Number(worst.value), Number(current.value), lang), [
           worst.id,
           current.id,
         ])
         consumed.add(worst.key)
         consumed.add(current.key)
+      }
+      const radiation = answer('backLegPain')
+      const side = answer('backLegSide')
+      if (radiation?.value === true && side && radiation.source === side.source) {
+        add(section, observation(byKey.get(side.key)!, side), [radiation.id, side.id])
+        consumed.add(radiation.key)
+        consumed.add(side.key)
       }
       const site = answer('site'),
         quality = answer('quality'),

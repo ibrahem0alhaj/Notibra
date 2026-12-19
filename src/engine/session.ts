@@ -237,6 +237,8 @@ export function assess(e: Encounter, c?: Complaint) {
     ['swallowPeak', 'swallowLatest'],
     ['burnPeak', 'burnCurrent'],
     ['voidPeak', 'voidLatest'],
+    ['musclePeak', 'muscleCurrent'],
+    ['backPeak', 'backCurrent'],
     ['jointPeak', 'jointCurrent'],
   ]) {
     const worst = value(maximum),
@@ -246,31 +248,32 @@ export function assess(e: Encounter, c?: Complaint) {
       conflicts.add(present)
     }
   }
-  if (value('jointPeak') === 0 && value('jointAche') === true) {
-    conflicts.add('jointPeak')
-    conflicts.add('jointAche')
-  }
-  for (const key of ['jointSevere', 'jointBlocked']) {
-    if (value(key) === true && (value('jointCurrent') === 0 || value('jointPeak') === 0)) {
-      if (value('jointCurrent') === 0) conflicts.add('jointCurrent')
-      conflicts.add(key)
+  for (const [peakKey, episodeKey] of [
+    ['musclePeak', 'muscleAche'],
+    ['backPeak', 'backEpisode'],
+    ['jointPeak', 'jointAche'],
+    ['voidPeak', 'voidPain'],
+    ['burnPeak', 'burnEpisode'],
+    ['swallowPeak', 'swallowPain'],
+  ]) {
+    if (value(peakKey) === 0 && value(episodeKey) === true) {
+      conflicts.add(peakKey)
+      conflicts.add(episodeKey)
     }
   }
-  if (value('voidPeak') === 0 && value('voidPain') === true) {
-    conflicts.add('voidPeak')
-    conflicts.add('voidPain')
-  }
-  if (value('burnPeak') === 0 && value('burnEpisode') === true) {
-    conflicts.add('burnPeak')
-    conflicts.add('burnEpisode')
+  for (const [key, nowKey, peakKey] of [
+    ['jointSevere', 'jointCurrent', 'jointPeak'],
+    ['jointBlocked', 'jointCurrent', 'jointPeak'],
+    ['muscleSevere', 'muscleCurrent', 'musclePeak'],
+  ]) {
+    if (value(key) === true && (value(nowKey) === 0 || value(peakKey) === 0)) {
+      if (value(nowKey) === 0) conflicts.add(nowKey)
+      conflicts.add(key)
+    }
   }
   if (value('burnCurrent') === 0 && value('chestBurnNow') === true) {
     conflicts.add('burnCurrent')
     conflicts.add('chestBurnNow')
-  }
-  if (value('swallowPeak') === 0 && value('swallowPain') === true) {
-    conflicts.add('swallowPeak')
-    conflicts.add('swallowPain')
   }
   if (legPeak === 0) {
     for (const key of ['suddenLegPain', 'legRestPain']) {
@@ -290,6 +293,12 @@ export function assess(e: Encounter, c?: Complaint) {
   }
   // Withhold contradictory statements, but keep direct positive safety signals.
   for (const [positive, denied] of [
+    ['muscleSudden', 'muscleLoss'],
+    ['muscleAscending', 'muscleLoss'],
+    ['muscleRapid', 'muscleLoss'],
+    ['muscleSevere', 'muscleAche'],
+    ['backFever', 'backEpisode'],
+    ['backTrauma', 'backEpisode'],
     ['jointSevere', 'jointAche'],
     ['jointBlocked', 'jointAche'],
     ['jointShape', 'jointInjured'],

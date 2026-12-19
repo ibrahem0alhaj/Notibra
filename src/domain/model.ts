@@ -1,4 +1,4 @@
-export const version = '0.9.0'
+export const version = '0.10.0'
 export type Lang = 'en' | 'ar'
 export type Label = Record<Lang, string>
 export const L = (en: string, ar: string): Label => ({ en, ar })
@@ -98,6 +98,9 @@ export type Symptom =
   | 'abdomen'
   | 'polyuria'
   | 'polydipsia'
+  | 'muscleWeakness'
+  | 'musclePain'
+  | 'backPain'
   | 'jointPain'
   | 'jointSwelling'
   | 'morningStiffness'
@@ -143,6 +146,17 @@ export type Predicate =
   | { op: 'not'; term: Predicate }
   | { op: 'any' | 'all'; terms: Predicate[] }
 export type Source =
+  | 'muscleHistory'
+  | 'muscleProgression'
+  | 'muscleBreathing'
+  | 'suddenDeficit'
+  | 'muscleStatin'
+  | 'muscleBreakdown'
+  | 'muscleKidney'
+  | 'muscleHeat'
+  | 'backHistory'
+  | 'spinalBladder'
+  | 'spinalCompression'
   | 'jointHistory'
   | 'jointInflammation'
   | 'jointInfection'

@@ -1,6 +1,6 @@
 # Notibra
 
-A browser-local medical history workspace for **fictional adult practice only**. M06-01 introduces a compact complaint picker and a one-question interview. The 44 English and Arabic histories cover joint pain, joint swelling, morning stiffness, weight loss, weight gain, changes in urine volume, thirst and drinking, painful urination, urinary frequency, urinary urgency, dizziness, vertigo, possible yellowing, difficulty swallowing, pain on swallowing, heartburn, constipation, change in bowel habit, abdominal distension or bloating, possible melaena, rectal bleeding, diarrhoea, nausea, vomiting, possible blood in vomit, snoring, breathing during sleep, wheeze, breathing-related chest pain, sputum, haemoptysis, reported blue or grey colour change, claudication, reduced exercise tolerance, orthopnoea, peripheral oedema, chest pain, palpitations, possible blackouts, breathlessness, cough, fever, abdominal pain and headache. No clinical validation, triage, diagnosis, treatment advice or real-patient approval. Never wait for a form to finish before involving appropriate supervising or emergency staff.
+A browser-local medical history workspace for **fictional adult practice only**. M06-01 introduces a compact complaint picker and a one-question interview. The 47 English and Arabic histories cover back pain, muscle weakness, muscle pain, joint pain, joint swelling, morning stiffness, weight loss, weight gain, changes in urine volume, thirst and drinking, painful urination, urinary frequency, urinary urgency, dizziness, vertigo, possible yellowing, difficulty swallowing, pain on swallowing, heartburn, constipation, change in bowel habit, abdominal distension or bloating, possible melaena, rectal bleeding, diarrhoea, nausea, vomiting, possible blood in vomit, snoring, breathing during sleep, wheeze, breathing-related chest pain, sputum, haemoptysis, reported blue or grey colour change, claudication, reduced exercise tolerance, orthopnoea, peripheral oedema, chest pain, palpitations, possible blackouts, breathlessness, cough, fever, abdominal pain and headache. No clinical validation, triage, diagnosis, treatment advice or real-patient approval. Never wait for a form to finish before involving appropriate supervising or emergency staff.
 
 ## Body map
 
@@ -68,6 +68,13 @@ Critical findings can extend either oral format. Sparse cases can read alike. Ch
 1. Start a fictional chest pain history with English controls and Arabic questions. Deny current pain, confirm an episode lasting more than 15 minutes and set breathlessness to **Patient unsure**. Confirm radiation and select the patient's left upper arm. Enter “3.6 cm” as an example of mixed text.
 2. Switch just the report to Arabic. In each factual format check the specific denial, **أكثر من ١٥ دقيقة**, the patient's left side and the order of the number and unit. Follow the sentence back to its evidence. In the reasoning summary, breathlessness should appear as a gap.
 3. Switch the interface to Arabic and the questions to English. Acknowledge the duration warning, then correct radiation to **لا**. Its map detail should leave the report. The duration warning should remain until its own answer is corrected. See [AR-01 verification](docs/TEST_REPORT.md#ar-01-arabic-quality).
+
+## Try the fictional back and muscle histories
+
+1. Choose **Back pain**. Record new numbness between the legs, then confirm back pain. Try a peak of 7/10, current pain of 0/10 and spread down the left leg. In Review, find the missing timing of the neurological change.
+2. Add **Muscle weakness**. Record reduced strength without pain. Under **Daily function**, try declining strength with repeated use and describe recovery. Record statin use under **Medicines** and answer No to use near this episode under **Exposures**.
+3. Add **Muscle pain**. Record pain and very dark urine. The medication history carries over. Confirm use near this second episode. Follow the three links in the medication warning to check the evidence.
+4. Compare the three factual formats and the separate Clinical Reasoning Summary in English and Arabic. Correct the spread and repeated-use answers. Check that the old side and recovery disappear. Reverse the numbness, shared medication and urine answers in turn. The warnings clear independently. Clear the session.
 
 ## Try the fictional joint histories
 

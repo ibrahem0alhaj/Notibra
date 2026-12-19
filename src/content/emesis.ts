@@ -1,5 +1,6 @@
 import { L, type Symptom } from '../domain/model.ts'
 import {
+  musclePaths,
   weightPaths,
   metabolicPaths,
   waterPaths,
@@ -97,7 +98,7 @@ export const emesisSafety = [
       'هل كمية البول أقل من عادتك أو انقطع البول تمامًا؟',
     ),
     L('reduced or absent urine output', 'قلّة البول أو انقطاعه'),
-    { also: [...withBowel, ...urinaryPaths, ...waterPaths], ref: 'fluidLoss' },
+    { also: [...withBowel, ...urinaryPaths, ...waterPaths, ...musclePaths], ref: 'fluidLoss' },
   ),
   urgent(
     'standingDizzy',

@@ -1,6 +1,6 @@
 import { L, type Label, type Informant, type Lang, type Symptom } from '../domain/model.ts'
 
-export const templateVersion = '22'
+export const templateVersion = '23'
 export const formats = {
   brief: L('Brief Case Presentation', 'عرض موجز للحالة'),
   standard: L('Standard Consultant Presentation', 'عرض الحالة للاستشاري'),
@@ -43,6 +43,9 @@ export const terminology = new Map([
 export const concerns: Partial<Record<Symptom, Label>> = {
   polyuria: L('a possible increase in total urine output', 'احتمال زيادة إجمالي كمية البول'),
   polydipsia: L('possible excessive thirst', 'احتمال وجود عطش شديد'),
+  muscleWeakness: L('possible muscle weakness', 'احتمال وجود ضعف عضلي'),
+  musclePain: L('possible muscle pain', 'احتمال وجود ألم عضلي'),
+  backPain: L('possible back pain', 'احتمال وجود ألم في الظهر'),
   jointPain: L('possible joint pain', 'احتمال وجود ألم في المفاصل'),
   jointSwelling: L('possible joint swelling', 'احتمال وجود تورّم في المفاصل'),
   morningStiffness: L('possible morning joint stiffness', 'احتمال تيبّس المفاصل صباحًا'),
@@ -88,6 +91,9 @@ export const concerns: Partial<Record<Symptom, Label>> = {
 export const presentingFeatures: Partial<Record<Symptom, string>> = {
   polyuria: 'voidDailyAmount',
   polydipsia: 'excessThirst',
+  muscleWeakness: 'muscleLoss',
+  musclePain: 'muscleAche',
+  backPain: 'backEpisode',
   jointPain: 'jointAche',
   jointSwelling: 'jointSwell',
   morningStiffness: 'jointMorning',
@@ -192,8 +198,15 @@ export function voidingCounts(daytime: boolean, current: number, usual: number, 
   return `The patient reports about ${current} ${unit} per night to urinate, compared with ${usual} before this episode.`
 }
 
-export function jointPainScores(peak: number, current: number, lang: Lang) {
+const painNames = {
+  joint: L('Joint pain', 'ألم المفاصل'),
+  back: L('Back pain', 'ألم الظهر'),
+  muscle: L('Muscle pain', 'ألم العضلات'),
+}
+
+export function painScores(site: keyof typeof painNames, peak: number, current: number, lang: Lang) {
+  const name = painNames[site][lang]
   return lang === 'ar'
-    ? 'بلغت شدّة ألم المفاصل في ذروته ' + peak + ' من ١٠، وتبلغ حاليًا ' + current + ' من ١٠.'
-    : 'Joint pain peaked at ' + peak + '/10 and is now ' + current + '/10.'
+    ? 'بلغت شدّة ' + name + ' في ذروته ' + peak + ' من ١٠، وتبلغ حاليًا ' + current + ' من ١٠.'
+    : name + ' peaked at ' + peak + '/10 and is now ' + current + '/10.'
 }

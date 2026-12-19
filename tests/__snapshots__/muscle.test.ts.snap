@@ -1,0 +1,311 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`bilingual multi-complaint snapshots link active facts to the correct episode in all four formats > ar brief 1`] = `
+"chief.1+1.backEpisode | أُبلغ عن ألم في الظهر خلال هذه النوبة.
+1.backSaddle | نُفي وجود خدر جديد في منطقة العجان أو حولها خلال هذه النوبة.
+1.backPeak+1.backCurrent | بلغت شدّة ألم الظهر في ذروته 6 من ١٠، وتبلغ حاليًا 0 من ١٠.
+1.backLegPain+1.backLegSide | امتدّ ألم الظهر إلى الساق اليسرى.
+1.backSites | موضع ألم الظهر بحسب الإفادة «⁨low back⁩».
+chief.2+2.muscleLoss | أُبلغ عن نقص قوة العضلات خلال هذه النوبة.
+2.muscleAche | نُفي وجود ألم في العضلات خلال هذه النوبة.
+2.statinDuring | نُفي وجود استعمال الستاتين قرب بداية هذه الأعراض.
+2.weakSites | وُصف توزّع الضعف كما يلي «⁨both shoulders⁩».
+2.weakUse | عند تكرار الحركة، تقلّ القوة.
+chief.3+3.muscleAche | أُبلغ عن ألم في العضلات خلال هذه النوبة.
+3.muscleDark | أُبلغ عن تغيّر لون البول إلى داكن جدًا خلال هذه النوبة.
+3.statinDuring | أُبلغ عن استعمال الستاتين قرب بداية هذه الأعراض.
+3.musclePeak+3.muscleCurrent | بلغت شدّة ألم العضلات في ذروته 8 من ١٠، وتبلغ حاليًا 4 من ١٠.
+3.muscleSites | بحسب المرافق، وُصفت مواضع ألم العضلات كما يلي «⁨right thigh⁩».
+shared.statinUse | أُبلغ عن استعمال أحد أدوية الستاتين حاليًا أو سابقًا."
+`;
+
+exports[`bilingual multi-complaint snapshots link active facts to the correct episode in all four formats > ar long 1`] = `
+"chief.1+1.backEpisode | أُبلغ عن ألم في الظهر خلال هذه النوبة.
+1.backSaddle | نُفي وجود خدر جديد في منطقة العجان أو حولها خلال هذه النوبة.
+1.backPeak+1.backCurrent | بلغت شدّة ألم الظهر في ذروته 6 من ١٠، وتبلغ حاليًا 0 من ١٠.
+1.backLegPain+1.backLegSide | امتدّ ألم الظهر إلى الساق اليسرى.
+1.backSites | موضع ألم الظهر بحسب الإفادة «⁨low back⁩».
+1.backBelowKnee | نُفي وجود امتداد الألم إلى ما تحت الركبة.
+chief.2+2.muscleLoss | أُبلغ عن نقص قوة العضلات خلال هذه النوبة.
+2.muscleAche | نُفي وجود ألم في العضلات خلال هذه النوبة.
+2.statinDuring | نُفي وجود استعمال الستاتين قرب بداية هذه الأعراض.
+2.weakSites | وُصف توزّع الضعف كما يلي «⁨both shoulders⁩».
+2.weakUse | عند تكرار الحركة، تقلّ القوة.
+2.weakRest | الاستجابة للراحة بحسب الإفادة «⁨five minutes⁩».
+2.weakReach | أُبلغ عن صعوبة رفع الذراعين فوق الرأس بسبب الضعف.
+2.weakChair | نُفي وجود صعوبة القيام من الكرسي بسبب الضعف.
+chief.3+3.muscleAche | أُبلغ عن ألم في العضلات خلال هذه النوبة.
+3.muscleDark | أُبلغ عن تغيّر لون البول إلى داكن جدًا خلال هذه النوبة.
+3.statinTiming | توقيت الأعراض بالنسبة لاستعمال الستاتين بحسب الإفادة «⁨after a change⁩».
+3.statinDuring | أُبلغ عن استعمال الستاتين قرب بداية هذه الأعراض.
+3.musclePeak+3.muscleCurrent | بلغت شدّة ألم العضلات في ذروته 8 من ١٠، وتبلغ حاليًا 4 من ١٠.
+3.muscleSites | بحسب المرافق، وُصفت مواضع ألم العضلات كما يلي «⁨right thigh⁩».
+shared.statinUse | أُبلغ عن استعمال أحد أدوية الستاتين حاليًا أو سابقًا."
+`;
+
+exports[`bilingual multi-complaint snapshots link active facts to the correct episode in all four formats > ar reasoning 1`] = `
+[
+  [
+    "ألم الظهر وامتداده إلى الساق",
+    "قد يمتدّ الألم إلى ما تحت الركبة عند تهيّج جذر عصبي. قارن توزّع الألم بتغيّره مع الحركة أو الانحناء للأمام. لا يكفي النمط وحده لتحديد السبب.",
+    "backHistory",
+    [
+      "1.backEpisode",
+      "1.backLegPain",
+    ],
+    [
+      "1.backBelowKnee",
+    ],
+    [
+      "1.backSites",
+      "1.backLegSide",
+    ],
+    [
+      "backMovement",
+      "backFlexion",
+      "backMorning",
+      "backNight",
+    ],
+  ],
+  [
+    "الضعف والمهام اليومية",
+    "تؤثّر بعض الاضطرابات العضلية في الكتفين والوركين على الجانبين. قارن صعوبة القيام ورفع الذراعين بضعف القبضة وأثر الألم في الحركة. لا تثبت الصعوبة المبلّغ عنها وحدها نقص القوة.",
+    "muscleHistory",
+    [
+      "2.muscleLoss",
+      "2.weakReach",
+    ],
+    [
+      "2.weakChair",
+    ],
+    [
+      "2.weakSites",
+      "2.muscleAche",
+    ],
+    [
+      "muscleSwallow",
+      "weakSymmetry",
+      "weakGrip",
+      "muscleLimit",
+      "muscleRash",
+    ],
+  ],
+  [
+    "القوة مع تكرار الحركة",
+    "قد يزداد الضعف مع تكرار الحركة في بعض الاضطرابات العصبية العضلية. اسأل عن تدلّي الجفن وازدواج الرؤية والبلع. يستدعي أي تغيّر في التنفّس تقييمًا فوريًا.",
+    "muscleBreathing",
+    [
+      "2.muscleLoss",
+      "2.weakUse",
+    ],
+    [],
+    [
+      "2.weakRest",
+    ],
+    [
+      "muscleSwallow",
+      "doubleVision",
+      "dyspNow",
+      "weakLids",
+    ],
+  ],
+  [
+    "ألم العضلات وتوقيت الأدوية",
+    "قد يصيب الألم المرتبط بالستاتين مجموعات عضلية كبيرة على الجانبين. قارن المواضع والتوقيت بأي استعمال للستاتين. لا يحدّد الألم وحده السبب.",
+    "muscleStatin",
+    [
+      "3.muscleAche",
+    ],
+    [],
+    [
+      "3.muscleSites",
+      "shared.statinUse",
+      "3.statinDuring",
+      "3.statinTiming",
+    ],
+    [
+      "muscleLoss",
+      "muscleBoth",
+    ],
+  ],
+]
+`;
+
+exports[`bilingual multi-complaint snapshots link active facts to the correct episode in all four formats > ar standard 1`] = `
+"chief.1+1.backEpisode | أُبلغ عن ألم في الظهر خلال هذه النوبة.
+1.backSaddle | نُفي وجود خدر جديد في منطقة العجان أو حولها خلال هذه النوبة.
+1.backPeak+1.backCurrent | بلغت شدّة ألم الظهر في ذروته 6 من ١٠، وتبلغ حاليًا 0 من ١٠.
+1.backLegPain+1.backLegSide | امتدّ ألم الظهر إلى الساق اليسرى.
+1.backSites | موضع ألم الظهر بحسب الإفادة «⁨low back⁩».
+1.backBelowKnee | نُفي وجود امتداد الألم إلى ما تحت الركبة.
+chief.2+2.muscleLoss | أُبلغ عن نقص قوة العضلات خلال هذه النوبة.
+2.muscleAche | نُفي وجود ألم في العضلات خلال هذه النوبة.
+2.statinDuring | نُفي وجود استعمال الستاتين قرب بداية هذه الأعراض.
+2.weakSites | وُصف توزّع الضعف كما يلي «⁨both shoulders⁩».
+2.weakUse | عند تكرار الحركة، تقلّ القوة.
+2.weakRest | الاستجابة للراحة بحسب الإفادة «⁨five minutes⁩».
+2.weakReach | أُبلغ عن صعوبة رفع الذراعين فوق الرأس بسبب الضعف.
+2.weakChair | نُفي وجود صعوبة القيام من الكرسي بسبب الضعف.
+chief.3+3.muscleAche | أُبلغ عن ألم في العضلات خلال هذه النوبة.
+3.muscleDark | أُبلغ عن تغيّر لون البول إلى داكن جدًا خلال هذه النوبة.
+3.statinTiming | توقيت الأعراض بالنسبة لاستعمال الستاتين بحسب الإفادة «⁨after a change⁩».
+3.statinDuring | أُبلغ عن استعمال الستاتين قرب بداية هذه الأعراض.
+3.musclePeak+3.muscleCurrent | بلغت شدّة ألم العضلات في ذروته 8 من ١٠، وتبلغ حاليًا 4 من ١٠.
+3.muscleSites | بحسب المرافق، وُصفت مواضع ألم العضلات كما يلي «⁨right thigh⁩».
+shared.statinUse | أُبلغ عن استعمال أحد أدوية الستاتين حاليًا أو سابقًا."
+`;
+
+exports[`bilingual multi-complaint snapshots link active facts to the correct episode in all four formats > en brief 1`] = `
+"chief.1+1.backEpisode | The patient reports back pain during this episode.
+1.backSaddle | The patient denies new numbness in the saddle area during this episode.
+1.backPeak+1.backCurrent | Back pain peaked at 6/10 and is now 0/10.
+1.backLegPain+1.backLegSide | Back pain radiated down the left leg.
+1.backSites | The site of back pain was described as «⁨low back⁩».
+chief.2+2.muscleLoss | The patient reports reduced muscle strength during this episode.
+2.muscleAche | The patient denies muscle pain during this episode.
+2.statinDuring | The patient denies statin use around the onset of these symptoms.
+2.weakSites | The distribution of weakness was described as «⁨both shoulders⁩».
+2.weakUse | With repeated movement, the reported strength declines.
+chief.3+3.muscleAche | The patient reports muscle pain during this episode.
+3.muscleDark | The patient reports urine turning very dark during this episode.
+3.statinDuring | The patient reports statin use around the onset of these symptoms.
+3.musclePeak+3.muscleCurrent | Muscle pain peaked at 8/10 and is now 4/10.
+3.muscleSites | Collateral account — The sites of muscle pain were described as «⁨right thigh⁩».
+shared.statinUse | The patient reports current or previous statin use."
+`;
+
+exports[`bilingual multi-complaint snapshots link active facts to the correct episode in all four formats > en long 1`] = `
+"chief.1+1.backEpisode | The patient reports back pain during this episode.
+1.backSaddle | The patient denies new numbness in the saddle area during this episode.
+1.backPeak+1.backCurrent | Back pain peaked at 6/10 and is now 0/10.
+1.backLegPain+1.backLegSide | Back pain radiated down the left leg.
+1.backSites | The site of back pain was described as «⁨low back⁩».
+1.backBelowKnee | The patient denies radiation below the knee.
+chief.2+2.muscleLoss | The patient reports reduced muscle strength during this episode.
+2.muscleAche | The patient denies muscle pain during this episode.
+2.statinDuring | The patient denies statin use around the onset of these symptoms.
+2.weakSites | The distribution of weakness was described as «⁨both shoulders⁩».
+2.weakUse | With repeated movement, the reported strength declines.
+2.weakRest | The response to rest was described as «⁨five minutes⁩».
+2.weakReach | The patient reports difficulty reaching overhead because of weakness.
+2.weakChair | The patient denies difficulty rising from a chair because of weakness.
+chief.3+3.muscleAche | The patient reports muscle pain during this episode.
+3.muscleDark | The patient reports urine turning very dark during this episode.
+3.statinTiming | Timing relative to statin use was described as «⁨after a change⁩».
+3.statinDuring | The patient reports statin use around the onset of these symptoms.
+3.musclePeak+3.muscleCurrent | Muscle pain peaked at 8/10 and is now 4/10.
+3.muscleSites | Collateral account — The sites of muscle pain were described as «⁨right thigh⁩».
+shared.statinUse | The patient reports current or previous statin use."
+`;
+
+exports[`bilingual multi-complaint snapshots link active facts to the correct episode in all four formats > en reasoning 1`] = `
+[
+  [
+    "Back pain and leg radiation",
+    "Pain travelling below the knee can occur with nerve root irritation. Compare the distribution with changes on movement or leaning forward. The pattern alone cannot identify the cause.",
+    "backHistory",
+    [
+      "1.backEpisode",
+      "1.backLegPain",
+    ],
+    [
+      "1.backBelowKnee",
+    ],
+    [
+      "1.backSites",
+      "1.backLegSide",
+    ],
+    [
+      "backMovement",
+      "backFlexion",
+      "backMorning",
+      "backNight",
+    ],
+  ],
+  [
+    "Weakness and daily tasks",
+    "Some muscle disorders affect the shoulders and hips on both sides. Compare rising from a chair and reaching overhead with grip and pain-limited activity. Reported difficulty alone cannot establish loss of power.",
+    "muscleHistory",
+    [
+      "2.muscleLoss",
+      "2.weakReach",
+    ],
+    [
+      "2.weakChair",
+    ],
+    [
+      "2.weakSites",
+      "2.muscleAche",
+    ],
+    [
+      "muscleSwallow",
+      "weakSymmetry",
+      "weakGrip",
+      "muscleLimit",
+      "muscleRash",
+    ],
+  ],
+  [
+    "Strength with repeated use",
+    "Some neuromuscular disorders cause weakness that increases with use. Ask about eyelid drooping, double vision and swallowing. Review any breathing change immediately.",
+    "muscleBreathing",
+    [
+      "2.muscleLoss",
+      "2.weakUse",
+    ],
+    [],
+    [
+      "2.weakRest",
+    ],
+    [
+      "muscleSwallow",
+      "doubleVision",
+      "dyspNow",
+      "weakLids",
+    ],
+  ],
+  [
+    "Muscle pain and medication timing",
+    "Statin-associated pain can involve large muscle groups on both sides. Compare the sites and timing with any statin exposure. Pain alone does not identify the cause.",
+    "muscleStatin",
+    [
+      "3.muscleAche",
+    ],
+    [],
+    [
+      "3.muscleSites",
+      "shared.statinUse",
+      "3.statinDuring",
+      "3.statinTiming",
+    ],
+    [
+      "muscleLoss",
+      "muscleBoth",
+    ],
+  ],
+]
+`;
+
+exports[`bilingual multi-complaint snapshots link active facts to the correct episode in all four formats > en standard 1`] = `
+"chief.1+1.backEpisode | The patient reports back pain during this episode.
+1.backSaddle | The patient denies new numbness in the saddle area during this episode.
+1.backPeak+1.backCurrent | Back pain peaked at 6/10 and is now 0/10.
+1.backLegPain+1.backLegSide | Back pain radiated down the left leg.
+1.backSites | The site of back pain was described as «⁨low back⁩».
+1.backBelowKnee | The patient denies radiation below the knee.
+chief.2+2.muscleLoss | The patient reports reduced muscle strength during this episode.
+2.muscleAche | The patient denies muscle pain during this episode.
+2.statinDuring | The patient denies statin use around the onset of these symptoms.
+2.weakSites | The distribution of weakness was described as «⁨both shoulders⁩».
+2.weakUse | With repeated movement, the reported strength declines.
+2.weakRest | The response to rest was described as «⁨five minutes⁩».
+2.weakReach | The patient reports difficulty reaching overhead because of weakness.
+2.weakChair | The patient denies difficulty rising from a chair because of weakness.
+chief.3+3.muscleAche | The patient reports muscle pain during this episode.
+3.muscleDark | The patient reports urine turning very dark during this episode.
+3.statinTiming | Timing relative to statin use was described as «⁨after a change⁩».
+3.statinDuring | The patient reports statin use around the onset of these symptoms.
+3.musclePeak+3.muscleCurrent | Muscle pain peaked at 8/10 and is now 4/10.
+3.muscleSites | Collateral account — The sites of muscle pain were described as «⁨right thigh⁩».
+shared.statinUse | The patient reports current or previous statin use."
+`;
