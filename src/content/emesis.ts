@@ -1,5 +1,8 @@
 import { L, type Symptom } from '../domain/model.ts'
 import {
+  weightPaths,
+  metabolicPaths,
+  waterPaths,
   urinaryPaths,
   dizzyPaths,
   upperPaths,
@@ -42,7 +45,7 @@ export const emesisChecks = [
       'new confusion or difficulty waking during this episode',
       'تشوّش جديد أو صعوبة في الإيقاظ خلال النوبة',
     ),
-    { also: [...withBowel, 'jaundice', 'abdomen', ...urinaryPaths] },
+    { also: [...withBowel, 'jaundice', 'abdomen', ...urinaryPaths, ...weightPaths, ...waterPaths] },
   ),
   urgent(
     'giBreathing',
@@ -55,7 +58,7 @@ export const emesisChecks = [
       'severe breathing difficulty or rapid or shallow breathing now',
       'صعوبة شديدة في التنفس أو تنفس سريع أو سطحي الآن',
     ),
-    { also: [...withBowel, 'jaundice', 'abdomen', ...urinaryPaths] },
+    { also: [...withBowel, 'jaundice', 'abdomen', ...urinaryPaths, ...weightPaths, ...waterPaths] },
   ),
 ]
 export const emesisSafety = [
@@ -77,7 +80,7 @@ export const emesisSafety = [
       'هل كل ما تشرب ترجع السوائل حتى لو كانت رشفات صغيرة؟',
     ),
     L('inability to keep even small sips down', 'تعذّر الاحتفاظ حتى برشفات صغيرة من السوائل'),
-    { also: withLoose },
+    { also: [...withLoose, ...waterPaths] },
   ),
   urgent(
     'bloodyLoose',
@@ -94,14 +97,14 @@ export const emesisSafety = [
       'هل كمية البول أقل من عادتك أو انقطع البول تمامًا؟',
     ),
     L('reduced or absent urine output', 'قلّة البول أو انقطاعه'),
-    { also: [...withBowel, ...urinaryPaths], ref: 'fluidLoss' },
+    { also: [...withBowel, ...urinaryPaths, ...waterPaths], ref: 'fluidLoss' },
   ),
   urgent(
     'standingDizzy',
     L('Persistent dizziness on standing', 'دوخة مستمرة عند الوقوف'),
     L('When you stand up, do you get dizzy and stay dizzy?', 'إذا وقفت، تجيك دوخة وتستمر معك؟'),
     L('persistent dizziness on standing', 'استمرار الدوخة عند الوقوف'),
-    { also: withLoose, ref: 'fluidLoss' },
+    { also: [...withLoose, ...waterPaths], ref: 'fluidLoss' },
   ),
   urgent(
     'giChest',
@@ -309,7 +312,7 @@ export const emesisHistory = [
       'خلال هالنوبة، هل استفرغت فعلًا وطلع محتوى المعدة بقوة؟',
     ),
     L('vomiting during this episode', 'قيء خلال النوبة'),
-    { also: [...withBowel, 'jaundice', ...dizzyPaths, ...urinaryPaths] },
+    { also: [...withBowel, 'jaundice', ...dizzyPaths, ...urinaryPaths, ...waterPaths, 'weightLoss'] },
   ),
   vomiting(
     'emesisDescription',
@@ -519,7 +522,7 @@ export const emesisHistory = [
       'حسّيت بأي ألم في بطنك في أي وقت من هالنوبة، بما فيه الآن؟',
     ),
     L('abdominal pain during this episode', 'ألم في البطن خلال النوبة'),
-    { also: [...withBowel, 'jaundice'] },
+    { also: [...withBowel, 'jaundice', ...metabolicPaths] },
   ),
   related(
     'giPainTiming',
@@ -558,6 +561,7 @@ export const emesisHistory = [
         'abdomen',
         ...dizzyPaths,
         ...urinaryPaths,
+        'weightLoss',
       ],
       ref: 'emesisHistory',
     },

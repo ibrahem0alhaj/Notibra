@@ -1,4 +1,4 @@
-import { urinaryPaths, stoolPaths, bowelPaths, emesisPaths } from './catalog.ts'
+import { waterPaths, urinaryPaths, stoolPaths, bowelPaths, emesisPaths } from './catalog.ts'
 import { L } from '../domain/model.ts'
 import { group, free, choice } from './builder.ts'
 import { is } from './sources.ts'
@@ -62,7 +62,7 @@ export const painPathways = [
       'إذا السؤال ينطبق عليك ومناسب نناقشه على انفراد، هل فيه احتمال حمل؟',
     ),
     L('a possibility of pregnancy', 'احتمال حمل'),
-    { also: [...emesisPaths, ...urinaryPaths] },
+    { also: [...emesisPaths, ...urinaryPaths, ...waterPaths, 'weightGain'] },
   ),
   gi(
     'painStart',

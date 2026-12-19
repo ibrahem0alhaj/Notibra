@@ -1,0 +1,349 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`§23 fictional polyuria and polydipsia case with a separate frequency episode, eight evidence snapshots and corrected edits > ar brief 1`] = `
+"chief.1+1.voidDailyAmount | أفاد المريض بأن إجمالي كمية البول خلال ٢٤ ساعة أكثر من المعتاد.
+1.waterStart | بدأت الأعراض «⁨2026-04⁩».
+1.duration | بلغت مدة الشكوى حسب الإفادة «⁨10 days⁩».
+1.voidFrequency+1.excessThirst | أُبلغ عن زيادة عدد مرات التبوّل عن المعتاد وزيادة ملحوظة في العطش خلال هذه النوبة.
+1.nightVoids+1.usualNightVoids | بلغ عدد مرّات الاستيقاظ للتبوّل ليلًا نحو 3 خلال النوبة، مقابل 0 في المعتاد.
+1.voidVolume | كانت كمية البول في كل مرّة أكبر مقارنة بالمعتاد.
+1.voidEstimate | أساس تقدير كمية البول حسب الإفادة «⁨3.6 L / 24 h⁩».
+1.outputAbrupt | نُفي وجود بداية مفاجئة لزيادة كمية البول الإجمالية.
+1.giVomit | أُبلغ عن قيء خلال النوبة.
+1.drinkingMore | أُبلغ عن شرب سوائل أكثر من المعتاد خلال هذه الفترة.
+chief.2+2.voidFrequency | أُبلغ عن زيادة عدد مرات التبوّل عن المعتاد.
+2.excessThirst | نُفي وجود زيادة ملحوظة في العطش خلال هذه النوبة.
+2.voidVolume | كانت كمية البول في كل مرّة أقلّ مقارنة بالمعتاد.
+2.voidDailyAmount | إجمالي كمية البول خلال ٢٤ ساعة حسب الإفادة مماثل للمعتاد.
+chief.3+3.excessThirst | أُبلغ عن زيادة ملحوظة في العطش خلال هذه النوبة.
+chief.4+4.voidDailyAmount | أفاد المرافق بأن إجمالي كمية البول خلال ٢٤ ساعة مماثل للمعتاد في نوبة منفصلة."
+`;
+
+exports[`§23 fictional polyuria and polydipsia case with a separate frequency episode, eight evidence snapshots and corrected edits > ar long 1`] = `
+"shared.occupation | المهنة حسب الإفادة «⁨fictional occupation⁩».
+chief.1+1.voidDailyAmount | أفاد المريض بأن إجمالي كمية البول خلال ٢٤ ساعة أكثر من المعتاد.
+1.waterStart | بدأت الأعراض «⁨2026-04⁩».
+1.duration | بلغت مدة الشكوى حسب الإفادة «⁨10 days⁩».
+1.voidFrequency+1.excessThirst | أُبلغ عن زيادة عدد مرات التبوّل عن المعتاد وزيادة ملحوظة في العطش خلال هذه النوبة.
+1.nightVoids+1.usualNightVoids | بلغ عدد مرّات الاستيقاظ للتبوّل ليلًا نحو 3 خلال النوبة، مقابل 0 في المعتاد.
+1.voidVolume | كانت كمية البول في كل مرّة أكبر مقارنة بالمعتاد.
+1.voidDrinks | وُصفت كمية السوائل وتوقيت تناولها كما يلي «⁨about 4 L / 24 h⁩».
+1.voidEstimate | أساس تقدير كمية البول حسب الإفادة «⁨3.6 L / 24 h⁩».
+1.outputAbrupt | نُفي وجود بداية مفاجئة لزيادة كمية البول الإجمالية.
+1.giVomit | أُبلغ عن قيء خلال النوبة.
+1.thirstRelief | بعد الشرب يعود العطش بسرعة.
+1.drinkingMore | أُبلغ عن شرب سوائل أكثر من المعتاد خلال هذه الفترة.
+1.waterFatigue | نُفي وجود تعب غير معتاد خلال النوبة.
+chief.2+2.voidFrequency | أُبلغ عن زيادة عدد مرات التبوّل عن المعتاد.
+2.excessThirst | نُفي وجود زيادة ملحوظة في العطش خلال هذه النوبة.
+2.voidVolume | كانت كمية البول في كل مرّة أقلّ مقارنة بالمعتاد.
+2.voidDailyAmount | إجمالي كمية البول خلال ٢٤ ساعة حسب الإفادة مماثل للمعتاد.
+chief.3+3.excessThirst | أُبلغ عن زيادة ملحوظة في العطش خلال هذه النوبة.
+3.mouthDry | نُفي وجود جفاف الفم خلال النوبة.
+chief.4+4.voidDailyAmount | أفاد المرافق بأن إجمالي كمية البول خلال ٢٤ ساعة مماثل للمعتاد في نوبة منفصلة.
+shared.kidneyDisease | نُفي وجود تاريخ مرضي لأمراض الكلى."
+`;
+
+exports[`§23 fictional polyuria and polydipsia case with a separate frequency episode, eight evidence snapshots and corrected edits > ar reasoning 1`] = `
+[
+  [
+    "زيادة كمية البول وتكرار التبوّل",
+    "قارن إجمالي كمية البول بعدد المرّات والكمية في كل مرّة. استوضح أساس التقدير. لا تكفي الزيادة النسبية لإثبات البوال بالقياس.",
+    "outputHistory",
+    [
+      "1.voidDailyAmount",
+    ],
+    [],
+    [
+      "1.voidEstimate",
+      "1.voidFrequency",
+      "1.voidVolume",
+      "1.outputAbrupt",
+      "1.voidDrinks",
+    ],
+    [
+      "outputMedicines",
+      "headOrPituitary",
+    ],
+  ],
+  [
+    "العطش وفقد السوائل",
+    "قد يرتبط العطش بفقد السوائل أو الغذاء أو الأدوية أو اضطراب استقلابي. قارن الشرب الفعلي والتعرّق وكمية البول قبل بحث الأسباب.",
+    "thirstHistory",
+    [
+      "1.excessThirst",
+    ],
+    [],
+    [
+      "1.drinkingMore",
+      "1.voidDrinks",
+      "1.thirstRelief",
+      "1.voidDailyAmount",
+    ],
+    [
+      "outputMedicines",
+      "mouthDry",
+      "waterVision",
+    ],
+  ],
+  [
+    "احتمال ارتفاع سكر الدم",
+    "قد يظهر العطش الشديد وتكرار التبوّل مع ارتفاع سكر الدم. اسأل عن التعب وتغيّر الوزن. لا تكفي الأعراض وحدها لتشخيص السكري.",
+    "diabetesSaudi",
+    [
+      "1.excessThirst",
+      "1.voidFrequency",
+    ],
+    [
+      "1.waterFatigue",
+    ],
+    [
+      "1.voidDailyAmount",
+      "1.giVomit",
+    ],
+    [
+      "deepBreathing",
+      "giPain",
+    ],
+  ],
+  [
+    "تكرار التبوّل وكمية البول",
+    "قد تتكرّر مرات التبوّل مع خروج كميات قليلة. قارن العدد نهارًا وليلًا بالمعتاد وراجع الكمية في كل مرّة والإجمالي. لا يثبت التكرار وحده زيادة إنتاج البول.",
+    "bladderHistory",
+    [
+      "2.voidFrequency",
+    ],
+    [],
+    [
+      "2.voidVolume",
+      "2.voidDailyAmount",
+    ],
+    [
+      "voidUrgency",
+      "urinaryStart",
+      "usualDayVoids",
+      "dayVoids",
+      "usualNightVoids",
+      "nightVoids",
+    ],
+  ],
+  [
+    "العطش وفقد السوائل",
+    "قد يرتبط العطش بفقد السوائل أو الغذاء أو الأدوية أو اضطراب استقلابي. قارن الشرب الفعلي والتعرّق وكمية البول قبل بحث الأسباب.",
+    "thirstHistory",
+    [
+      "3.excessThirst",
+    ],
+    [],
+    [
+      "3.mouthDry",
+    ],
+    [
+      "voidDailyAmount",
+      "thirstRelief",
+      "voidDrinks",
+      "outputMedicines",
+      "drinkingMore",
+      "waterVision",
+    ],
+  ],
+]
+`;
+
+exports[`§23 fictional polyuria and polydipsia case with a separate frequency episode, eight evidence snapshots and corrected edits > ar standard 1`] = `
+"chief.1+1.voidDailyAmount | أفاد المريض بأن إجمالي كمية البول خلال ٢٤ ساعة أكثر من المعتاد.
+1.waterStart | بدأت الأعراض «⁨2026-04⁩».
+1.duration | بلغت مدة الشكوى حسب الإفادة «⁨10 days⁩».
+1.voidFrequency+1.excessThirst | أُبلغ عن زيادة عدد مرات التبوّل عن المعتاد وزيادة ملحوظة في العطش خلال هذه النوبة.
+1.nightVoids+1.usualNightVoids | بلغ عدد مرّات الاستيقاظ للتبوّل ليلًا نحو 3 خلال النوبة، مقابل 0 في المعتاد.
+1.voidVolume | كانت كمية البول في كل مرّة أكبر مقارنة بالمعتاد.
+1.voidDrinks | وُصفت كمية السوائل وتوقيت تناولها كما يلي «⁨about 4 L / 24 h⁩».
+1.voidEstimate | أساس تقدير كمية البول حسب الإفادة «⁨3.6 L / 24 h⁩».
+1.outputAbrupt | نُفي وجود بداية مفاجئة لزيادة كمية البول الإجمالية.
+1.giVomit | أُبلغ عن قيء خلال النوبة.
+1.thirstRelief | بعد الشرب يعود العطش بسرعة.
+1.drinkingMore | أُبلغ عن شرب سوائل أكثر من المعتاد خلال هذه الفترة.
+1.waterFatigue | نُفي وجود تعب غير معتاد خلال النوبة.
+chief.2+2.voidFrequency | أُبلغ عن زيادة عدد مرات التبوّل عن المعتاد.
+2.excessThirst | نُفي وجود زيادة ملحوظة في العطش خلال هذه النوبة.
+2.voidVolume | كانت كمية البول في كل مرّة أقلّ مقارنة بالمعتاد.
+2.voidDailyAmount | إجمالي كمية البول خلال ٢٤ ساعة حسب الإفادة مماثل للمعتاد.
+chief.3+3.excessThirst | أُبلغ عن زيادة ملحوظة في العطش خلال هذه النوبة.
+3.mouthDry | نُفي وجود جفاف الفم خلال النوبة.
+chief.4+4.voidDailyAmount | أفاد المرافق بأن إجمالي كمية البول خلال ٢٤ ساعة مماثل للمعتاد في نوبة منفصلة.
+shared.kidneyDisease | نُفي وجود تاريخ مرضي لأمراض الكلى."
+`;
+
+exports[`§23 fictional polyuria and polydipsia case with a separate frequency episode, eight evidence snapshots and corrected edits > en brief 1`] = `
+"chief.1+1.voidDailyAmount | The patient reports that total urine volume over 24 hours was more than usual.
+1.waterStart | Symptoms first appeared «⁨2026-04⁩».
+1.duration | The reported duration was «⁨10 days⁩».
+1.voidFrequency+1.excessThirst | The patient reports more frequent urination than usual and markedly increased thirst during this episode.
+1.nightVoids+1.usualNightVoids | The patient reports about 3 awakenings per night to urinate, compared with 0 before this episode.
+1.voidVolume | Compared with usual, the amount per void was larger.
+1.voidEstimate | The basis for the volume estimate was «⁨3.6 L / 24 h⁩».
+1.outputAbrupt | The patient denies abrupt onset of the increase in total urine output.
+1.giVomit | The patient reports vomiting during this episode.
+1.drinkingMore | The patient reports drinking more than usual during this period.
+chief.2+2.voidFrequency | The patient reports more frequent urination than usual.
+2.excessThirst | The patient denies markedly increased thirst during this episode.
+2.voidVolume | Compared with usual, the amount per void was smaller.
+2.voidDailyAmount | Total urine volume over 24 hours was reported as similar to usual.
+chief.3+3.excessThirst | The patient reports markedly increased thirst during this episode.
+chief.4+4.voidDailyAmount | The informant reports that total urine volume over 24 hours was similar to usual during a separate episode."
+`;
+
+exports[`§23 fictional polyuria and polydipsia case with a separate frequency episode, eight evidence snapshots and corrected edits > en long 1`] = `
+"shared.occupation | The reported occupation is «⁨fictional occupation⁩».
+chief.1+1.voidDailyAmount | The patient reports that total urine volume over 24 hours was more than usual.
+1.waterStart | Symptoms first appeared «⁨2026-04⁩».
+1.duration | The reported duration was «⁨10 days⁩».
+1.voidFrequency+1.excessThirst | The patient reports more frequent urination than usual and markedly increased thirst during this episode.
+1.nightVoids+1.usualNightVoids | The patient reports about 3 awakenings per night to urinate, compared with 0 before this episode.
+1.voidVolume | Compared with usual, the amount per void was larger.
+1.voidDrinks | Fluid intake and timing were described as «⁨about 4 L / 24 h⁩».
+1.voidEstimate | The basis for the volume estimate was «⁨3.6 L / 24 h⁩».
+1.outputAbrupt | The patient denies abrupt onset of the increase in total urine output.
+1.giVomit | The patient reports vomiting during this episode.
+1.thirstRelief | After drinking, thirst returns quickly.
+1.drinkingMore | The patient reports drinking more than usual during this period.
+1.waterFatigue | The patient denies unusual fatigue during this episode.
+chief.2+2.voidFrequency | The patient reports more frequent urination than usual.
+2.excessThirst | The patient denies markedly increased thirst during this episode.
+2.voidVolume | Compared with usual, the amount per void was smaller.
+2.voidDailyAmount | Total urine volume over 24 hours was reported as similar to usual.
+chief.3+3.excessThirst | The patient reports markedly increased thirst during this episode.
+3.mouthDry | The patient denies a dry mouth during this episode.
+chief.4+4.voidDailyAmount | The informant reports that total urine volume over 24 hours was similar to usual during a separate episode.
+shared.kidneyDisease | The patient denies a history of kidney disease."
+`;
+
+exports[`§23 fictional polyuria and polydipsia case with a separate frequency episode, eight evidence snapshots and corrected edits > en reasoning 1`] = `
+[
+  [
+    "Increased output and urinary frequency",
+    "Compare the total volume with the number of trips and the amount each time. Ask how the estimate was made. A relative increase does not confirm measured polyuria.",
+    "outputHistory",
+    [
+      "1.voidDailyAmount",
+    ],
+    [],
+    [
+      "1.voidEstimate",
+      "1.voidFrequency",
+      "1.voidVolume",
+      "1.outputAbrupt",
+      "1.voidDrinks",
+    ],
+    [
+      "outputMedicines",
+      "headOrPituitary",
+    ],
+  ],
+  [
+    "Thirst and fluid losses",
+    "Thirst may reflect fluid losses, diet, medicines or a metabolic disorder. Compare actual intake, sweating and urine output before considering a cause.",
+    "thirstHistory",
+    [
+      "1.excessThirst",
+    ],
+    [],
+    [
+      "1.drinkingMore",
+      "1.voidDrinks",
+      "1.thirstRelief",
+      "1.voidDailyAmount",
+    ],
+    [
+      "outputMedicines",
+      "mouthDry",
+      "waterVision",
+    ],
+  ],
+  [
+    "Possible hyperglycaemia",
+    "Marked thirst and frequent urination can occur with high blood glucose. Ask about fatigue and weight change. Symptoms alone cannot diagnose diabetes.",
+    "diabetesSaudi",
+    [
+      "1.excessThirst",
+      "1.voidFrequency",
+    ],
+    [
+      "1.waterFatigue",
+    ],
+    [
+      "1.voidDailyAmount",
+      "1.giVomit",
+    ],
+    [
+      "deepBreathing",
+      "giPain",
+    ],
+  ],
+  [
+    "Urinary frequency and volume",
+    "Frequent trips may involve small amounts. Compare daytime and night counts with baseline, the amount per void and total output. Frequency alone cannot establish increased urine production.",
+    "bladderHistory",
+    [
+      "2.voidFrequency",
+    ],
+    [],
+    [
+      "2.voidVolume",
+      "2.voidDailyAmount",
+    ],
+    [
+      "voidUrgency",
+      "urinaryStart",
+      "usualDayVoids",
+      "dayVoids",
+      "usualNightVoids",
+      "nightVoids",
+    ],
+  ],
+  [
+    "Thirst and fluid losses",
+    "Thirst may reflect fluid losses, diet, medicines or a metabolic disorder. Compare actual intake, sweating and urine output before considering a cause.",
+    "thirstHistory",
+    [
+      "3.excessThirst",
+    ],
+    [],
+    [
+      "3.mouthDry",
+    ],
+    [
+      "voidDailyAmount",
+      "thirstRelief",
+      "voidDrinks",
+      "outputMedicines",
+      "drinkingMore",
+      "waterVision",
+    ],
+  ],
+]
+`;
+
+exports[`§23 fictional polyuria and polydipsia case with a separate frequency episode, eight evidence snapshots and corrected edits > en standard 1`] = `
+"chief.1+1.voidDailyAmount | The patient reports that total urine volume over 24 hours was more than usual.
+1.waterStart | Symptoms first appeared «⁨2026-04⁩».
+1.duration | The reported duration was «⁨10 days⁩».
+1.voidFrequency+1.excessThirst | The patient reports more frequent urination than usual and markedly increased thirst during this episode.
+1.nightVoids+1.usualNightVoids | The patient reports about 3 awakenings per night to urinate, compared with 0 before this episode.
+1.voidVolume | Compared with usual, the amount per void was larger.
+1.voidDrinks | Fluid intake and timing were described as «⁨about 4 L / 24 h⁩».
+1.voidEstimate | The basis for the volume estimate was «⁨3.6 L / 24 h⁩».
+1.outputAbrupt | The patient denies abrupt onset of the increase in total urine output.
+1.giVomit | The patient reports vomiting during this episode.
+1.thirstRelief | After drinking, thirst returns quickly.
+1.drinkingMore | The patient reports drinking more than usual during this period.
+1.waterFatigue | The patient denies unusual fatigue during this episode.
+chief.2+2.voidFrequency | The patient reports more frequent urination than usual.
+2.excessThirst | The patient denies markedly increased thirst during this episode.
+2.voidVolume | Compared with usual, the amount per void was smaller.
+2.voidDailyAmount | Total urine volume over 24 hours was reported as similar to usual.
+chief.3+3.excessThirst | The patient reports markedly increased thirst during this episode.
+3.mouthDry | The patient denies a dry mouth during this episode.
+chief.4+4.voidDailyAmount | The informant reports that total urine volume over 24 hours was similar to usual during a separate episode.
+shared.kidneyDisease | The patient denies a history of kidney disease."
+`;

@@ -1,4 +1,4 @@
-import { upperPaths, swallowPaths, bowelPaths, stoolPaths } from './catalog.ts'
+import { waterPaths, upperPaths, swallowPaths, bowelPaths, stoolPaths } from './catalog.ts'
 import { L, type Symptom } from '../domain/model.ts'
 import { choice, free, group } from './builder.ts'
 import { is, possible } from './sources.ts'
@@ -449,14 +449,17 @@ export const expectoration = [
     L('Night sweats', 'تعرّق ليلي'),
     L('Have you been sweating at night lately?', 'هل صرت تتعرّق في الليل مؤخرًا؟'),
     L('recent night sweats', 'تعرّق ليلي مؤخرًا'),
-    { also: respiratoryOverlap, ref: 'tbSaudi' },
+    { also: [...respiratoryOverlap, 'weightLoss'], ref: 'tbSaudi' },
   ),
   associated(
     'weightLoss',
     L('Unintended weight loss', 'نقص الوزن دون قصد'),
     L('Have you lost weight without trying recently?', 'نقص وزنك مؤخرًا بدون ما تقصد؟'),
     L('recent unintended weight loss', 'نقص الوزن مؤخرًا دون قصد'),
-    { also: [...respiratoryOverlap, ...bowelPaths, ...upperPaths, 'jaundice'], priority: 'critical' },
+    {
+      also: [...respiratoryOverlap, ...bowelPaths, ...upperPaths, 'jaundice', ...waterPaths],
+      priority: 'critical',
+    },
   ),
   associated(
     'legSymptoms',

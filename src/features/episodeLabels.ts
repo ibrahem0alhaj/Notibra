@@ -22,6 +22,8 @@ const contextKeys = [
   'onset',
   'painStart',
   'respOnset',
+  'weightStart',
+  'waterStart',
   'urinaryStart',
   'giOnset',
   'looseOnset',

@@ -1,4 +1,4 @@
-# Architecture · SUM-01
+# Architecture · M03-06
 
 The original inline SVG and native checkbox list use the same 48 view-specific region IDs in `src/content/anatomy.ts`. The geometry stays fixed in RTL. Only the selected view is local to BodyMap. Regions and optional text share an account revision in the encounter. Clearing the last region and text returns the answer to unasked. Origin and spread have independent evidence IDs. Chest and pleuritic radiation use the existing gated `whereTo` answer, including its stale-answer review. Other episodes use `bodySpread`. The map never infers answers to warning or location predicates. Labels are rendered in the requested language when displayed.
 
@@ -11,6 +11,14 @@ Chief offers six shortcuts. Browse reads the catalog and search uses the full bi
 Workspace remembers each episode’s last section and the question key within each section. QuestionIndex lists eligible questions with their current answer or review status. Only the focused card mounts. A navigation jump records the prior episode, section, question, tab and scroll position. Return checks eligibility again after edits. A removed question falls back to the first eligible question in that section and a removed section falls back to the initial assessment. Partial numbers belong to the unasked account revision and cannot populate the presentation. Warnings, gaps and formats continue to use the encounter overview across all episodes.
 
 The encounter ID stays internal. For repeated complaints, [episodeLabels](../src/features/episodeLabels.ts) selects a short, distinct location or timing detail from active, undisputed answers. It quotes free text in its original language. If no detail distinguishes an episode, the label uses recording order. Reordering the history leaves that order unchanged. Edits can change a label while navigation, evidence and warning acknowledgement continue to use stable IDs.
+
+## Endocrine histories
+
+[Weight](../src/content/weight.ts) separates the presenting change (`weightDown` or `weightUp`) from intent, amount and measurement evidence. The older associated symptom key `weightLoss` specifically asks about unintended loss. It cannot supply direction or intent for a different complaint. Sudden gain with a denial of gain puts the two statements into review. The direct warning stays visible.
+
+[Thirst and urine volume](../src/content/waterBalance.ts) reuse [urinary questions](../src/content/urinary.ts) with episode-local answers. Ambiguous search terms offer both frequency and volume. A single episode can document thirst, actual drinking, frequency, volume per void and 24-hour change independently. The metabolic rules can also run in urinary frequency and weight loss. Their components must belong to one episode. The existing current breathlessness and swelling pair remains available in weight gain.
+
+Kidney and diabetes histories, head injury or pituitary history and family history of high output have encounter scope where applicable. Changing the shared head or pituitary history invalidates the relative timing in each affected episode. Original estimates remain text. The native question selector isolates free text for reading mixed units in RTL. See [sources and limitations](CLINICAL_CONTENT.md#m03-06-endocrine-histories).
 
 ## Urinary histories
 
@@ -108,11 +116,11 @@ Both paths reuse episode definitions for neurological changes, chest pain, heada
 
 The time pattern gates spell length, frequency and intervals. The postural branch explores the delay on rising. A positional spinning question requires affirmative spinning and onset with head movement. Worsening alone cannot open it. A finished single spell with ongoing symptoms, continuous current symptoms with a denial, and severe nausea with nausea denied require clarification. Direct safety signals stay visible. No rule parses a quoted duration or infers that symptoms began together.
 
-## Four presentation formats · template v19
+## Four presentation formats · template v20
 
 The selector lives in Workspace, survives a jump to an answer and resets with the encounter. The report language remains independent of interface and interview language. The sidebar preview always uses factual sentences. The long case preserves the full narrative. The brief and standard formats select active answer IDs before composing sentences, so grouping cannot pull in unrelated answers. Both retain critical items, warning inputs, core history and representation of each answered episode. Selected children bring their active parents. Within the remaining space, positive findings and salient context precede details and lower-priority negatives. Optional material generally stays in the long case. The soft budgets of 14 and 36 observations approximate oral lengths. No case is padded or cut off mid-sentence.
 
-An explicit episode-wide answer can open the report in place of a tentative concern. [The mapping](../src/content/formats.ts) is restricted to ungated binary questions on that pathway. The opening links to both the complaint and answer and consumes the answer once. A missing or disputed answer leaves the concern alone. Onset and duration follow as separate statements in the same editable section. A repeated complaint is identified without implying which episode happened first.
+An explicit episode-wide answer can open the report in place of a tentative concern. [The mapping](../src/content/formats.ts) permits 15 direct binary questions and one ungated comparison. For urine volume, the opening preserves the source and the reported direction over 24 hours, including similar, lower or variable output. The opening links to both the complaint and answer and consumes the answer once. A missing or disputed answer leaves the concern alone. Onset and duration follow as separate statements in the same editable section. A repeated complaint is identified without implying which episode happened first.
 
 The two oral formats retain the direct answer, pain severity and usual and current urinary counts when recorded. Specific episode denials compete for remaining space in the brief report. Only selected patient answers within one episode can form a combined chest pain description, paired urinary counts or a sentence contrasting associated symptoms. Each linked answer keeps its own revision ID. Other sources retain their attribution.
 

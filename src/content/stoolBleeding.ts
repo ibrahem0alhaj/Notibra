@@ -1,6 +1,6 @@
 import { L, type Symptom } from '../domain/model.ts'
 import { group, choice, free } from './builder.ts'
-import { upperPaths, habitPaths, transitPaths, bowelPaths, stoolPaths } from './catalog.ts'
+import { waterPaths, upperPaths, habitPaths, transitPaths, bowelPaths, stoolPaths } from './catalog.ts'
 import { is, possible } from './sources.ts'
 
 const dark = group('urgent', 'stoolNhs', 'critical', 'melaena')
@@ -591,7 +591,7 @@ export const stoolHistory = [
     L('Reported weight loss and timing were {}.', 'الإفادة عن مقدار نقص الوزن وتوقيته {}.'),
     {
       ...text,
-      also: [...withDark, 'diarrhoea', ...transitPaths, ...upperPaths, 'jaundice'],
+      also: [...withDark, 'diarrhoea', ...transitPaths, ...upperPaths, 'jaundice', ...waterPaths],
       when: is('weightLoss'),
     },
   ),

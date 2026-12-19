@@ -27,6 +27,9 @@ const normalize = (s: string) =>
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim()
 
+export const waterPaths: Symptom[] = ['polyuria', 'polydipsia']
+export const metabolicPaths: Symptom[] = [...waterPaths, 'weightLoss', 'urinaryFrequency']
+export const weightPaths: Symptom[] = ['weightLoss', 'weightGain']
 export const urinaryPaths: Symptom[] = ['dysuria', 'urinaryFrequency', 'urinaryUrgency']
 export const dizzyPaths: Symptom[] = ['dizziness', 'vertigo']
 export const swallowPaths: Symptom[] = ['dysphagia', 'odynophagia']
@@ -630,6 +633,35 @@ export const catalog = {
       'حرقان بالمعدة',
     ],
   },
+  weightLoss: {
+    id: 'weightLoss',
+    label: L('Weight loss', 'نقص الوزن'),
+    aliases: [
+      'lost weight',
+      'losing weight',
+      'unintentional weight loss',
+      'weight down',
+      'نزول الوزن',
+      'فقدان الوزن',
+      'نقص وزني',
+      'نحفت',
+      'وزني ينزل',
+    ],
+  },
+  weightGain: {
+    id: 'weightGain',
+    label: L('Weight gain', 'زيادة الوزن'),
+    aliases: [
+      'gained weight',
+      'gaining weight',
+      'weight up',
+      'putting on weight',
+      'زاد وزني',
+      'زيادة في الوزن',
+      'وزني يزيد',
+      'سمنت',
+    ],
+  },
   dysuria: {
     id: 'dysuria',
     label: L('Dysuria · painful urination', 'ألم أو حرقة عند التبوّل'),
@@ -655,6 +687,7 @@ export const catalog = {
       'frequency',
       'frequent urination',
       'peeing often',
+      'peeing a lot',
       'passing urine more often',
       'urinating often',
       'تكرار البول',
@@ -662,6 +695,45 @@ export const catalog = {
       'أتبول كثير',
       'أروح الحمام كثير',
       'أدخل الحمام كثير',
+    ],
+  },
+  polyuria: {
+    id: 'polyuria',
+    label: L('Urine volume change', 'تغيّر كمية البول'),
+    aliases: [
+      'polyuria',
+      'increased urine volume',
+      'زيادة كمية البول',
+      'excessive urination',
+      'large volumes of urine',
+      'increased urine output',
+      'passing more urine',
+      'peeing a lot',
+      'بوال',
+      'كثرة البول',
+      'كثرة التبول',
+      'أتبول كثير',
+      'كمية البول زادت',
+      'بول كثير',
+    ],
+  },
+  polydipsia: {
+    id: 'polydipsia',
+    label: L('Thirst and drinking', 'العطش وشرب السوائل'),
+    aliases: [
+      'polydipsia',
+      'thirst',
+      'excessive thirst',
+      'always thirsty',
+      'drinking a lot',
+      'عطش',
+      'عطش شديد',
+      'العطش الشديد',
+      'عطاش',
+      'كثرة العطش',
+      'أعطش كثير',
+      'دايم عطشان',
+      'أشرب موية كثير',
     ],
   },
   urinaryUrgency: {

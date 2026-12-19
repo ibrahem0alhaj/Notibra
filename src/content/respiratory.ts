@@ -38,7 +38,7 @@ export const respiratory = [
     L('Current breathlessness', 'ضيق النفس الحالي'),
     L('Are you short of breath right now?', 'هل نفسك ضيق الآن؟'),
     L('current breathlessness', 'ضيق نفس حاليًا'),
-    { also: breathingChecks },
+    { also: [...breathingChecks, 'weightGain'] },
   ),
   dy(
     'dyspRest',

@@ -1,6 +1,6 @@
-import { L, type Label, type Lang, type Symptom } from '../domain/model.ts'
+import { L, type Label, type Informant, type Lang, type Symptom } from '../domain/model.ts'
 
-export const templateVersion = '19'
+export const templateVersion = '20'
 export const formats = {
   brief: L('Brief Case Presentation', 'عرض موجز للحالة'),
   standard: L('Standard Consultant Presentation', 'عرض الحالة المعتاد للاستشاري'),
@@ -41,6 +41,10 @@ export const terminology = new Map([
 
 // A selected history may still be denied or uncertain on questioning.
 export const concerns: Partial<Record<Symptom, Label>> = {
+  polyuria: L('a possible increase in total urine output', 'احتمال زيادة إجمالي كمية البول'),
+  polydipsia: L('possible excessive thirst', 'احتمال وجود عطش شديد'),
+  weightLoss: L('possible weight loss', 'احتمال نقص الوزن'),
+  weightGain: L('possible weight gain', 'احتمال زيادة الوزن'),
   dysuria: L('possible pain or burning on urination', 'احتمال وجود ألم أو حرقة عند التبوّل'),
   urinaryFrequency: L('a possible increase in urinary frequency', 'احتمال زيادة عدد مرّات التبوّل'),
   urinaryUrgency: L('possible urinary urgency', 'احتمال وجود إلحاح بولي'),
@@ -79,6 +83,10 @@ export const concerns: Partial<Record<Symptom, Label>> = {
 // Only an episode-wide, direct answer can replace a tentative concern.
 // A current symptom, related finding or gated detail cannot stand in for it.
 export const presentingFeatures: Partial<Record<Symptom, string>> = {
+  polyuria: 'voidDailyAmount',
+  polydipsia: 'excessThirst',
+  weightLoss: 'weightDown',
+  weightGain: 'weightUp',
   dysuria: 'voidPain',
   urinaryFrequency: 'voidFrequency',
   urinaryUrgency: 'voidUrgency',
@@ -116,12 +124,26 @@ export const introduction = {
   repeated: L('A separate episode concerns ', 'وتتعلّق نوبة منفصلة ب'),
 }
 
+// Total volume is a direct comparison with baseline. Preserve its direction and
+// source even when the patient reports no increase or no consistent pattern.
+export function outputOpening(source: Informant, amount: string, repeated: boolean, lang: Lang) {
+  const attribution = {
+    patient: L('The patient reports', 'أفاد المريض'),
+    collateral: L('The informant reports', 'أفاد المرافق'),
+    student: L('The student records', 'وثّق الطالب'),
+  }[source][lang]
+  const episode = repeated ? L(' during a separate episode', ' في نوبة منفصلة')[lang] : ''
+  return lang === 'ar'
+    ? attribution + ' بأن إجمالي كمية البول خلال ٢٤ ساعة ' + amount + episode + '.'
+    : attribution + ' that total urine volume over 24 hours was ' + amount + episode + '.'
+}
+
 // Only for authored binary phrases. Keep the time qualifier exactly once.
 // Never apply these substitutions to the original complaint or a free-text answer.
 export function separateEpisode(phrase: string, lang: Lang) {
   return lang === 'ar'
-    ? phrase.replace(/ (خلال|أثناء) (هذه )?النوبة$/, '') + ' خلال نوبة منفصلة'
-    : phrase.replace(/ during (this|the) episode$/, '') + ' during a separate episode'
+    ? phrase.replace(/ (خلال|أثناء) (هذه )?(النوبة|الفترة)$/, '') + ' خلال نوبة منفصلة'
+    : phrase.replace(/ during (this|the) (episode|period)$/, '') + ' during a separate episode'
 }
 
 export function chestLocation(site: string, diffuse: boolean, lang: Lang) {

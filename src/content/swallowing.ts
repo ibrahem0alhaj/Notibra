@@ -119,7 +119,7 @@ export const swallowChecks = [
       'خلال هالنوبة، واجهت صعوبة تبدأ البلع أو تنزّل اللي تبلعه، بصرف النظر عن الألم؟',
     ),
     L('difficulty swallowing during this episode', 'صعوبة البلع خلال النوبة'),
-    upper,
+    { also: [...upper.also, 'weightLoss'] },
   ),
   check(
     'swallowPain',

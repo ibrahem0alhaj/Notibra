@@ -8,8 +8,9 @@ import {
   type Rule,
   type Predicate,
 } from '../domain/model.ts'
+import { endocrineSources } from './endocrineSources.ts'
 import { urinarySources } from './urinarySources.ts'
-import { urinaryPaths, dizzyPaths } from './catalog.ts'
+import { metabolicPaths, waterPaths, urinaryPaths, dizzyPaths } from './catalog.ts'
 import { dizzinessSources } from './dizzinessSources.ts'
 import { abdominalSources } from './abdominalSources.ts'
 import { upperGiSources } from './upperGiSources.ts'
@@ -22,6 +23,7 @@ const nice = {
   accessed,
 }
 export const sources: Record<Exclude<Source, 'practice'>, Citation> = {
+  ...endocrineSources,
   ...urinarySources,
   ...dizzinessSources,
   ...abdominalSources,
@@ -2815,10 +2817,113 @@ const urinaryAlerts = [
 ]
 const urinaryRules = [...giDangerAlerts, ...urinaryAlerts]
 
+const unplannedLoss = alert(
+  'unplannedLoss',
+  { op: 'any', terms: [is('lossIntent', 'unplanned'), is('lossIntent', 'partial')] },
+  ['lossReview', 'lossHistory'],
+  'Some or all of the loss was unintended. Discuss it with the supervisor and clarify progression and other symptoms promptly, even without a measured weight.',
+  'كان بعض النقص أو كلّه غير مقصود. ناقش ذلك مع المشرف واستوضح دون تأخير تطوّره والأعراض الأخرى حتى إن لم يتوفر قياس للوزن.',
+  'important',
+)
+const lossAssociated = alert(
+  'lossAssociated',
+  {
+    op: 'all',
+    terms: [
+      is('weightDown'),
+      { op: 'any', terms: [is('giFever'), is('nightSweats'), is('swallowTrouble')] },
+    ],
+  },
+  ['lossHistory', 'lossReview'],
+  'Associated symptoms during weight loss may reflect serious illness. Seek prompt supervisor review and clarify their timing, intake and whether the loss was intended.',
+  'قد تشير الأعراض المصاحبة لنقص الوزن إلى مرض خطير. اطلب مراجعة المشرف سريعًا واستوضح توقيتها وكمية الطعام وما إذا كان النقص مقصودًا.',
+  'important',
+)
+const unplannedGain = alert(
+  'unplannedGain',
+  { op: 'any', terms: [is('gainIntent', 'unplanned'), is('gainIntent', 'partial')] },
+  'gainHistory',
+  'Unintended gain may be related to medicines or fluid retention. Review the speed of change, swelling and breathing with the supervisor.',
+  'قد ترتبط زيادة الوزن غير المقصودة بالأدوية أو احتباس السوائل. راجع سرعة التغيّر والتورّم والتنفس مع المشرف.',
+  'important',
+)
+
+// All components belong to one episode. A visit count alone supplies neither
+// a volume comparison nor evidence of thirst, even with both complaints selected.
+const urinaryChange: Predicate = {
+  op: 'any',
+  terms: [is('voidFrequency'), is('voidDailyAmount', 'more')],
+}
+const metabolicAlerts = [
+  alert(
+    'thirstAndUrination',
+    { op: 'all', terms: [is('excessThirst'), urinaryChange] },
+    ['diabetesUrgency', 'diabetesSaudi', 'outputHistory'],
+    'Marked thirst with increased urination may accompany high blood glucose or a water-balance disorder. Seek urgent supervisor review. Clarify timing, total volume, tiredness and weight change.',
+    'قد يرافق العطش الشديد مع زيادة التبوّل ارتفاع سكر الدم أو اضطراب توازن الماء. اطلب مراجعة المشرف عاجلًا واستوضح التوقيت وإجمالي كمية البول والتعب وتغيّر الوزن.',
+  ),
+  alert(
+    'metabolicDanger',
+    { op: 'any', terms: [is('deepBreathing'), is('fruityBreath'), is('unusualSleepiness')] },
+    ['metabolicDanger', 'diabetesSaudi'],
+    'Changes in breathing, breath odour or alertness can signal a metabolic emergency, even without known diabetes. Involve the supervisor or emergency team immediately and clarify onset.',
+    'قد يشير تغيّر التنفس أو رائحة النفَس أو مستوى الوعي إلى حالة استقلابية طارئة حتى دون تشخيص سابق بالسكري. أشرك المشرف أو فريق الطوارئ فورًا واستوضح وقت البداية.',
+  ),
+  alert(
+    'metabolicDeterioration',
+    {
+      op: 'all',
+      terms: [
+        is('excessThirst'),
+        urinaryChange,
+        { op: 'any', terms: [is('rapidDecline'), is('giPain'), is('giVomit')] },
+      ],
+    },
+    ['diabetesUrgency', 'metabolicDanger', 'diabetesSaudi'],
+    'Worsening or abdominal symptoms alongside thirst and increased urination may indicate a serious metabolic disturbance. Seek emergency help now and clarify overlap and breathing without delaying escalation.',
+    'قد يدل التدهور أو أعراض البطن مع العطش وزيادة التبوّل على اضطراب استقلابي خطير. اطلب مساعدة الطوارئ الآن واستوضح التزامن والتنفس دون تأخير التصعيد.',
+  ),
+]
+const outputAlerts = [
+  alert(
+    'abruptOutput',
+    is('outputAbrupt'),
+    'outputHistory',
+    'An abrupt increase in urine volume warrants prompt supervisor review. Clarify the time of onset, recent events and ability to replace fluid losses.',
+    'تستدعي الزيادة المفاجئة في كمية البول مراجعة المشرف سريعًا. استوضح وقت البداية والأحداث الأخيرة والقدرة على تعويض السوائل المفقودة.',
+    'important',
+  ),
+  alert(
+    'waterAccess',
+    is('fluidAccess'),
+    ['waterBalance', 'fluidLoss'],
+    'Difficulty obtaining fluids when very thirsty may increase the risk of dehydration. Involve the supervisor urgently and check intake, output and alertness.',
+    'قد تزيد صعوبة الحصول على السوائل عند العطش الشديد خطر الجفاف. أشرك المشرف عاجلًا واستوضح الشرب وكمية البول ومستوى الوعي.',
+  ),
+  alert(
+    'waterWeight',
+    is('weightLoss'),
+    ['lossReview', 'diabetesUrgency'],
+    'Recent unintended weight loss needs prompt assessment. Review the timing, appetite, thirst and urine output with the supervisor.',
+    'يحتاج نقص الوزن الحديث غير المقصود إلى تقييم سريع. راجع التوقيت والشهية والعطش وكمية البول مع المشرف.',
+    'important',
+  ),
+]
+const waterRules = [
+  ...giDangerAlerts,
+  ...metabolicAlerts,
+  ...outputAlerts,
+  ...emesisAlerts.filter((r) => ['giIntake', 'giLoss'].includes(r.id)),
+]
+
 // Each alert is indexed only for the pathways with applicable trigger questions.
 export const pathwayAlerts = {
+  polydipsia: waterRules,
+  polyuria: waterRules,
+  weightLoss: [...giDangerAlerts, ...metabolicAlerts, unplannedLoss, lossAssociated],
+  weightGain: [...giDangerAlerts, gainAlert, currentSwellingBreath, unplannedGain],
   dysuria: urinaryRules,
-  urinaryFrequency: urinaryRules,
+  urinaryFrequency: [...urinaryRules, ...metabolicAlerts],
   urinaryUrgency: urinaryRules,
   dizziness: dizzinessChecks,
   vertigo: dizzinessChecks,
@@ -2894,6 +2999,11 @@ export const pathwayAlerts = {
   other: [],
 }
 export const alerts = [
+  ...metabolicAlerts,
+  ...outputAlerts,
+  unplannedLoss,
+  lossAssociated,
+  unplannedGain,
   ...urinaryAlerts,
   ...dizzyAlerts,
   ...yellowAlerts,
@@ -2951,6 +3061,42 @@ export function referenceFor(q: Question, symptom?: Symptom): Source {
   if (symptom === 'syncope' && q.key === 'duration') return 'syncope'
   // The optional map cites a worked history example, independent of the pathway.
   if (q.section === 'anatomy') return symptom === 'chest' || symptom === 'pleuritic' ? 'msd' : q.ref
+  if (metabolicPaths.includes(symptom)) {
+    if (q.key === 'diabetes') return 'diabetesSaudi'
+    if (q.key === 'giPain' || (q.key === 'giVomit' && symptom !== 'urinaryFrequency'))
+      return 'metabolicDanger'
+    if (
+      symptom !== 'urinaryFrequency' &&
+      ['voidFrequency', 'voidDailyAmount', 'voidEstimate'].includes(q.key)
+    )
+      return 'outputHistory'
+  }
+  if (waterPaths.includes(symptom)) {
+    if (['weightLoss', 'weightLossDetail'].includes(q.key)) return 'lossHistory'
+    if (['giAlertness', 'giBreathing', 'standingDizzy', 'lessUrine'].includes(q.key)) return 'fluidLoss'
+    if (
+      [
+        'pregnancy',
+        'kidneyDisease',
+        'voidNightChange',
+        'voidNightPattern',
+        'nightVoids',
+        'usualNightVoids',
+      ].includes(q.key)
+    )
+      return 'waterBalance'
+    if (q.key === 'duration' || q.key === 'waterStart')
+      return symptom === 'polydipsia' ? 'thirstHistory' : 'outputHistory'
+    if (q.section === 'urinary' && q.symptom !== 'polyuria') return 'outputHistory'
+  }
+  if (symptom === 'weightGain' || symptom === 'weightLoss') {
+    if (['giAlertness', 'giBreathing'].includes(q.key)) return 'fluidLoss'
+    if (symptom === 'weightGain') {
+      if (['oedemaNow', 'dyspNow'].includes(q.key)) return 'oedemaNhs'
+      if (q.scope === 'complaint' || q.key === 'kidneyDisease') return 'gainHistory'
+    }
+    if (['duration', 'giFever', 'nightSweats', 'swallowTrouble'].includes(q.key)) return 'lossHistory'
+  }
   if (urinaryPaths.includes(symptom)) {
     if (q.key === 'duration') return 'dysuriaHistory'
     if (q.key === 'pregnancy') return 'urinaryPregnancyHistory'
