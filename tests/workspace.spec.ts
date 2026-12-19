@@ -2000,6 +2000,145 @@ for (const lang of ['en', 'ar'] as const) {
 
 for (const lang of ['en', 'ar'] as const) {
   test(
+    'Not applicable covers only the marked chest pain episode in ' + lang,
+    async ({ page, context, isMobile }) => {
+      const ar = lang === 'ar'
+      const yes = ar ? 'نعم' : 'Yes'
+      const no = ar ? 'لا' : 'No'
+      const na = ar ? 'لا ينطبق' : 'Not applicable'
+      const unasked = ar ? 'لم يُسأل' : 'Not asked'
+      const nausea = ar ? 'الغثيان' : 'Nausea'
+      const first = ar ? 'الإدخال ١' : 'Entry 1'
+      const second = ar ? 'الإدخال ٢' : 'Entry 2'
+      const review = tab(page, ar ? 'المراجعة' : 'Review')
+      const present = tab(page, ar ? 'العرض' : 'Presentation')
+      const picker = page.locator('.episodebar select')
+      const activity: string[] = []
+      page.on('console', () => activity.push('console'))
+      page.on('pageerror', () => activity.push('error'))
+      await page.goto('/')
+      await page.getByRole('button', { name: 'Languages' }).click()
+      const settings = page.locator('dialog .langrow')
+      if (ar) {
+        await settings.nth(2).getByText('العربية').click()
+        await settings.first().getByText('العربية').click()
+      } else await settings.nth(1).getByText('English').click()
+      await page.keyboard.press('Escape')
+      await expect(page.locator('html')).toHaveAttribute('dir', ar ? 'rtl' : 'ltr')
+      await page.evaluate(() => document.fonts.ready)
+      context.on('request', () => activity.push('network'))
+      await context.setOffline(true)
+      const chest = page.locator('[data-path=chest]')
+      await chest.click()
+      const a = await picker.inputValue()
+      await chooseAnswer(page, 'now', yes)
+      await page.locator('.episodebar button').click()
+      await chest.click()
+      const b = await picker.inputValue()
+      const gaps = page.locator('#clarify ~ button')
+      const safety = page.locator('.safety .chips button')
+      const coverage = page.locator('section:has(.coverage)')
+      const symptoms = coverage.locator('details button').filter({ hasText: nausea })
+      const warning = page.locator('.warning .link').filter({ hasText: first })
+      const narrative = page.locator('.narrative')
+      await review.click()
+      const missing = await gaps.count()
+      const unassessed = await safety.count()
+      const associated = await coverage.locator('details button').count()
+      for (const [index, status] of [unasked, na, no, na, unasked].entries()) {
+        if (index > 0) {
+          if (status === no) await chooseAnswer(page, 'nausea', no)
+          else await page.locator('#q-nausea .state').selectOption(status === na ? 'na' : 'unasked')
+          await review.click()
+        }
+        // Two complaints and one independent current-pain answer are already documented.
+        const covered = Number(status !== unasked)
+        const count = missing - covered
+        const progress = `${3 + covered}/${missing + 3}`
+        await expect(page.locator(isMobile ? '.case.mobile bdi' : '.left .progress span')).toHaveText(
+          isMobile ? progress : progress.replace('/', ' / '),
+        )
+        await expect(coverage.locator('h3')).toContainText(progress)
+        await expect(coverage.locator('.chips')).toContainText(
+          (ar ? 'مراجعة علامات الخطر' : 'Safety review') +
+            ' · ' +
+            (1 + covered) +
+            '/' +
+            (1 + unassessed),
+        )
+        await expect(coverage.locator('.chips')).toContainText(
+          (ar ? 'الأعراض المصاحبة' : 'Associated symptoms') + ' · ' + covered + '/' + associated,
+        )
+        await expect(review).toContainText(String(count))
+        await expect(gaps).toHaveCount(count)
+        await expect(safety).toHaveCount(unassessed - covered)
+        for (const list of [gaps, safety]) {
+          const rows = list.filter({ hasText: nausea })
+          await expect(rows.first()).toContainText(first)
+          await expect(rows.filter({ hasText: second })).toHaveCount(1 - covered)
+        }
+        await expect(page.locator('.strip')).toBeInViewport()
+        await expect(warning).toContainText(ar ? 'ألم الصدر الحالي' : 'Current chest pain')
+        await coverage.locator('summary').press('Enter')
+        await expect(symptoms.locator('bdi')).toHaveText([unasked, status])
+        await width(page)
+        await symptoms.filter({ hasText: second }).press('Enter')
+        await expect(picker).toHaveValue(b)
+        await expect(page.locator('#q-nausea')).toBeFocused()
+        await expect(page.locator('.questionIndex bdi')).toHaveText(`${covered}/${associated / 2}`)
+        await present.click()
+        await expect(
+          narrative.getByRole('button', { name: /Needs clarification|بحاجة إلى توضيح/ }),
+        ).toContainText(String(count))
+        if (status === no) {
+          await narrative.getByText(ar ? /لا يوجد غثيان/ : /denies associated nausea/).click()
+          const evidence = narrative.locator('.evidence button')
+          await expect(evidence).toContainText(second)
+          await evidence.press('Enter')
+          await expect(picker).toHaveValue(b)
+          await expect(page.locator('#q-nausea')).toBeFocused()
+          await expect(await choice(page, 'nausea', no)).toHaveAttribute('aria-pressed', 'true')
+        } else {
+          await expect(narrative).not.toContainText(/nausea|غثيان|denies|لا يوجد/)
+          await tab(page, ar ? 'المقابلة' : 'Interview').click()
+        }
+      }
+      await chooseAnswer(page, 'nausea', yes)
+      await review.click()
+      await expect(page.locator('.warning')).toHaveCount(2)
+      await warning.press('Enter')
+      await expect(picker).toHaveValue(a)
+      await expect(page.locator('#q-now')).toBeFocused()
+      await review.click()
+      await page.locator('.warning .link').filter({ hasText: second }).press('Enter')
+      await expect(picker).toHaveValue(b)
+      await expect(page.locator('#q-nausea')).toBeFocused()
+      await page.locator('#q-nausea .state').selectOption('na')
+      await present.click()
+      await expect(page.locator('.warning')).toHaveCount(1)
+      await narrative.getByText(ar ? /ألم في الصدر حاليًا/ : /ongoing chest pain/).click()
+      await narrative.locator('.evidence button').press('Enter')
+      await expect(picker).toHaveValue(a)
+      await expect(page.locator('#q-now')).toBeFocused()
+      await page.locator('#questionIndex').selectOption('sweat')
+      await page.locator('#q-sweat .state').selectOption('na')
+      await review.click()
+      const sweat = ar ? 'التعرق الشديد' : 'Marked sweating'
+      const row = coverage.getByRole('button').filter({ hasText: sweat })
+      await expect(row).toContainText(na)
+      await expect(row).toContainText(first)
+      await expect(gaps.filter({ hasText: sweat })).toHaveCount(1)
+      await row.press('Enter')
+      await expect(page.locator('#q-sweat')).toBeFocused()
+      await expect(picker).toHaveValue(a)
+      await page.locator('.tools .clear').click()
+      await expect(page.locator('.strip, .episodebar')).toHaveCount(0)
+      expect(await stores(page)).toEqual([0, 0, 0, 0, 0, ''])
+      expect(activity).toEqual([])
+    },
+  )
+
+  test(
     'clean startup, repeated complaints and corrected evidence in all four formats in ' + lang,
     async ({ page, context, isMobile }) => {
       const ar = lang === 'ar'

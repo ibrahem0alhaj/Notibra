@@ -193,7 +193,8 @@ test('disagreement, missing states, explicit contrasts and zero stay distinct ac
     const [first, second] = reasoning(all, 'ar')
     const [acute, stable] = first.comparisons
     expect(acute.differences).toEqual([])
-    expect(acute.gaps.find((i) => i.q.key === 'breath')?.view.read('breath')?.status).toBe(status)
+    expect(all.episodes[0].view.read('breath')?.status).toBe(status)
+    expect(acute.gaps.some((i) => i.q.key === 'breath')).toBe(status !== 'na')
     expect(stable.differences).toHaveLength(2)
     expect(second.comparisons[0].context).toEqual([all.episodes[1].view.read('restTime')!.id])
   }

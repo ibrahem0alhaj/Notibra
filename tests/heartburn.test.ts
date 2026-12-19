@@ -24,15 +24,10 @@ test('heartburn and chest candidates are tentative in English and Arabic', () =>
     expect(view().visible.some((q) => q.key === 'burnLocation')).toBe(
       ['unknown', 'unsure'].includes(status),
     )
-    expect(all().safety.map((i) => i.q.key)).toEqual(
-      expect.arrayContaining([
-        'now',
-        'dyspNow',
-        'chestBurnNow',
-        'swallowTrouble',
-        'haemNow',
-        'haemBlack',
-      ]),
+    const safety = all().safety.map((i) => i.q.key)
+    expect(safety.includes('chestBurnNow')).toBe(status !== 'na')
+    expect(safety).toEqual(
+      expect.arrayContaining(['now', 'dyspNow', 'swallowTrouble', 'haemNow', 'haemBlack']),
     )
     expect(text()).toBe('The patient presents with a concern about a burning sensation.')
     expect(text('ar')).toContain('شكوى تتعلق بإحساس بالحرقة')

@@ -43,6 +43,66 @@ test('the queue and coverage count each eligible address once, regardless of ord
       }
   }
 })
+test('Not applicable covers just its episode without providing clinical evidence', () => {
+  let e = pair()
+  const [a, b] = e.complaints
+  e = record(e, a, 'now', input(true))
+  const before = overview(e)
+  const warning = before.warnings[0]
+  e = acknowledge(e, warning.fingerprint)
+  const nausea = byKey.get('nausea')!
+  for (const status of ['na', 'answered', 'na', 'unasked'] as const) {
+    e = record(e, b, nausea.key, status === 'answered' ? input(false) : { status })
+    const all = overview(e)
+    const missing = status === 'unasked'
+    expect(all.total).toBe(before.total)
+    expect(all.done).toBe(before.done + (missing ? 0 : 1))
+    for (const list of [all.gaps, all.safety, all.queue]) {
+      expect(list.filter((i) => i.q === nausea).map((i) => i.c)).toEqual(missing ? [a, b] : [a])
+    }
+    expect(all.warnings).toEqual([{ ...warning, seen: true }])
+    const answer = all.episodes[1].view.read(nausea.key)!
+    expect(answer.status).toBe(status)
+    for (const lang of ['en', 'ar'] as const) {
+      for (const format of ['brief', 'standard', 'long'] as const) {
+        const lines = presentAll(all, lang, format)
+        const original = presentAll(before, lang, format)
+        if (status !== 'answered') {
+          expect(lines).toEqual(original)
+          continue
+        }
+        const denial = lines.find((line) => line.sources.includes(answer.id))
+        expect(denial?.complaintId).toBe(b.id)
+        expect(denial?.text).toMatch(
+          lang === 'en' ? /denies associated nausea/ : /(?:لا يوجد|نفي) غثيان/,
+        )
+      }
+    }
+  }
+})
+
+test('only an active, agreed Not applicable status counts toward documentation', () => {
+  let e = pair()
+  const [a, b] = e.complaints
+  const before = overview(e)
+  e = record(e, a, 'smoke', { status: 'na' })
+  expect(overview(e).done).toBe(before.done + 1)
+  expect(assess(e, b).read('smoke')?.status).toBe('na')
+  e = record(e, b, 'smoke', input(false), 'collateral')
+  expect(overview(e).done).toBe(before.done)
+  expect(overview(e).conflicts.map((i) => i.q.key)).toEqual(['smoke'])
+  e = record(e, a, 'exertion', input(true))
+  e = record(e, a, 'rest', { status: 'na' })
+  expect(overview(e).done).toBe(before.done + 2)
+  e = record(e, a, 'exertion', input(false))
+  e = record(e, a, 'exertion', input(true))
+  const view = assess(e, a)
+  expect(view.stale).toContain(byKey.get('rest'))
+  expect(view.queue).toContain(byKey.get('rest'))
+  expect(view.read('rest')).toBeUndefined()
+  expect(overview(e).done).toBe(before.done + 1)
+})
+
 test('independent accounts block facts and descendants until explicit reconciliation', () => {
   let e = pair()
   const [a, b] = e.complaints

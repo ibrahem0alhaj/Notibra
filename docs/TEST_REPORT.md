@@ -1,3 +1,31 @@
+# BUG-01 Not Applicable coverage
+
+Verified public `ibrahem0alhaj/Notibra`, HTTPS origin, default branch and matching remote HEAD and main. The clean Cloud checkout was at `4275e1b`. M04-02 [#25](https://github.com/ibrahem0alhaj/Notibra/pull/25) merged at `a1ec619` with passing [PR CI](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50451620404) and [main CI](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50451666244). The backlog update [#26](https://github.com/ibrahem0alhaj/Notibra/pull/26) merged with passing [PR CI](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50452079808) and [main CI](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50452179937). Branched `codex/bug-01-not-applicable` from that main commit, `aa2af9ccf56e55993fe13b8f00b7203c0dc21259`.
+
+## Reproduction and result
+
+In the production build, add two fictional chest pain episodes. Answer **Yes** to current chest pain in Entry 1 to keep an independent warning active. Leave nausea unanswered in both. Change only Entry 2 in Review of systems. The same counts appeared in English and Arabic.
+
+| Entry 2 nausea | Documentation | Associated symptoms across both (Entry 2 alone) | Safety review | Gaps | Nausea in clarification and unassessed safety lists |
+|---|---|---|---|---|---|
+| Both unasked, before and after fix | 3/100 | 0/16 (0/8) | 1/24 | 97 | Both entries |
+| Not applicable, observed on main | 3/100 | 0/16 (0/8) | 1/24 | 97 | Both entries |
+| Not applicable, expected and verified after fix | 4/100 | 1/16 (1/8) | 2/24 | 96 | Entry 1 only |
+| No, then Not applicable again, after fix | 4/100 | 1/16 (1/8) | 2/24 | 96 | Entry 1 only |
+| Cleared to Not asked, after fix | 3/100 | 0/16 (0/8) | 1/24 | 97 | Both entries |
+
+On main, the missing list itself showed **Entry 2 · Nausea · Not applicable** / **الإدخال ٢ · الغثيان · لا ينطبق**. The correction keeps that status in Review of systems. **Entry 1 · Nausea · Not asked** / **الإدخال ١ · الغثيان · لم يُسأل** remains a gap. Only **No** / **لا** produces a denial. Switching back removes it. Marked sweating is outside Review of systems, so its Not applicable answer now links back from Documentation. The current chest pain warning persisted. A second warning appeared with an affirmative nausea answer and disappeared when its evidence changed. Warning and sentence links returned to the correct questions and episodes.
+
+## Verification
+
+- On Node 24.22.3 with the existing locked dependencies, `npm run check` passed type checking, lint, content validation (1,029 questions, 432 branches, 181 warnings), 161 Vitest tests across 25 files and the production build. `npm audit --audit-level=high` found zero vulnerabilities.
+- Both new encounter tests failed on main's coverage calculation. After the fix, 17 existing assertions still expected Not applicable in gaps, including safety and teaching. Updated those checks to require exclusion while retaining the other status checks. Corrected the new test to recognize both existing Arabic denial phrases. The three factual formats retain the same sentences and evidence as the unanswered case when nausea is Not applicable. Shared answers count once. Disputed accounts and stale answers still need review.
+- The first focused Playwright launch found the reproduction server still on port 4173. Stopped that server. All four focused runs passed. The full `npm run test:e2e` passed 94 production Chromium 156 tests in 3.6 minutes, 47 on desktop and 47 on emulated mobile.
+- Inspected production Review captures in English and Arabic RTL at 1280 × 720 and 360 × 800. The loaded app worked offline with keyboard navigation, visible warnings and no horizontal page overflow. No requests, console activity or page errors occurred during the tested interactions. Clearing the session removed both episodes and the warning. Browser storage, cookies, caches and service worker registrations were empty.
+- At 125% text on both widths, set current chest pain to Yes in Entry 1 and Not applicable in Entry 2. Acknowledging the first warning and switching languages in either direction preserved the warning, acknowledgement and second episode's status. The review link opened Entry 2. Clearing restored just that gap. The page and status row fit at both widths.
+- A separate Node check paired two fictional episodes of each of the 34 catalog complaints. It set all initially visible questions to Not applicable (2,548 episode entries and 1,318 shared entries across the cases). Coverage reached the original total with zero gaps or warnings. All four bilingual outputs matched the initial histories. Clearing restored the original gap, queue and safety lists. This check did not traverse every conditional branch.
+- No changes to clinical content, references, warning rules or report wording. No new source retrieval. Independent clinical and bilingual review, physical devices and spoken screen reader testing remain open.
+
 # M04-02 presentation editing and timeline · 2026-12-19
 
 Verified public `ibrahem0alhaj/Notibra`, the HTTPS origin, default branch, remote HEAD and main. M06-02 [#24](https://github.com/ibrahem0alhaj/Notibra/pull/24) merged the clean checkout's `4275e1b` into `4f162442e27e8814393602804420027c75630dda`. I initially confused the passing [PR check](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50449503996) with the running main check. I removed the empty local branch before editing, verified [main CI](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50449615077) passed, fetched main again and recreated `codex/m04-02-presentation-timeline` at that SHA.

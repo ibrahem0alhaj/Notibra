@@ -28,7 +28,7 @@ test('stool search proposes concerns, including ambiguous language, without asse
     for (const status of ['unknown', 'unsure', 'na', 'declined', 'unasked'] as const) {
       write(key, { status })
       expect(all().total > total).toBe(['unknown', 'unsure'].includes(status))
-      expect(all().safety.map((i) => i.q.key)).toContain(key)
+      expect(all().safety.some((i) => i.q.key === key)).toBe(status !== 'na')
       expect(all().alertCount).toBe(0)
       expect(text()).toBe(chief)
       expect(text() + text('ar')).not.toMatch(

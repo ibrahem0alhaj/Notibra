@@ -33,7 +33,7 @@ test('bilingual colour concerns, visibility and uncertainty never assign a diagn
   set('colourDescription', 'maybe blue lips with chest pain')
   for (const status of ['unknown', 'unsure', 'declined', 'na', 'unasked'] as const) {
     write('blueNow', { status })
-    expect(all().safety.map((x) => x.q.key)).toContain('blueNow')
+    expect(all().safety.some((x) => x.q.key === 'blueNow')).toBe(status !== 'na')
     expect(all().warnings).toEqual([])
     expect(text()).not.toMatch(/denies|cyanosis|oxygen|hypox|diagnos|normal|SpO2|reassur/i)
     expect(text('ar')).not.toMatch(/لا يوجد|زرقة|أكسجين|تشخيص|طبيعي/)

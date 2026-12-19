@@ -9,7 +9,7 @@ Initial adult GI coverage (#16), the four bilingual formats (#18) and initial di
 1. **UI-01 · UI cleanup only** under §18. The [workflow update](https://github.com/ibrahem0alhaj/Notibra/pull/21) merged and main CI passed on rerun. UI-01 merged in #22. Its [navigation focus fix](TEST_REPORT.md) merged in #23 and main CI passed.
 2. **M06-02 · Accessible body map** under §§4 and 32. Front and back views, patient-side labels, symptom origin and spread, and an equivalent keyboard-accessible list. Merged in [#24](https://github.com/ibrahem0alhaj/Notibra/pull/24) and main CI passed.
 3. **M04-02 · Presentation editing and timeline** under §§11, 13, 28 and 32. Merged in [#25](https://github.com/ibrahem0alhaj/Notibra/pull/25). See the [verification record](TEST_REPORT.md). Exports have their own task.
-4. **[BUG-01 · Not Applicable coverage](TASKS.md#bug-01-not-applicable)** is the first small follow-up. M04-02 already merged in #25, so BUG-01 cannot precede it. This one exception to alternation leaves M03-05 next in the clinical sequence.
+4. **[BUG-01 · Not Applicable coverage](TASKS.md#bug-01-not-applicable)** follows M04-02. [Reproduced and fixed](TEST_REPORT.md#bug-01-not-applicable-coverage) for owner review. This exception to alternation leaves M03-05 next in the clinical sequence.
 5. **M03-05 · Adult renal and genitourinary histories** beginning with dysuria, frequency and urgency.
 6. **[SUM-01 · Summary quality](TASKS.md#sum-01-summary-quality)** after M03-05 and before M03-06, using the M04-02 presentation behavior and BUG-01 coverage rules.
 7. **M03-06 · Endocrine histories** including dedicated weight change histories and the fictional polyuria and polydipsia case. Reuse applicable renal evidence without merging unrelated episodes.

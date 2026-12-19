@@ -25,7 +25,7 @@ test('confirm a complaint without inferring loss, a rhythm diagnosis or a witnes
   expect(text('ar')).toContain('اشتباه')
   for (const status of ['unknown', 'unsure', 'declined', 'na', 'unasked'] as const) {
     write('loss', { status })
-    expect(all().safety.some(({ q }) => q.key === 'loss')).toBe(true)
+    expect(all().safety.some(({ q }) => q.key === 'loss')).toBe(status !== 'na')
     expect(view().visible.some((q) => q.key === 'witnessed')).toBe(
       ['unknown', 'unsure'].includes(status),
     )
