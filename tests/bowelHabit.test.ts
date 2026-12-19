@@ -22,9 +22,8 @@ test('bilingual bowel searches are tentative, including an ambiguous alternating
     for (const status of ['unasked', 'unknown', 'unsure', 'declined', 'na'] as const) {
       write('noGasNow', { status })
       write('noStoolNow', { status })
-      expect(all().safety.map((i) => i.q.key)).toEqual(
-        expect.arrayContaining(['noGasNow', 'noStoolNow']),
-      )
+      const safety = all().safety.map((i) => i.q.key)
+      for (const key of ['noGasNow', 'noStoolNow']) expect(safety.includes(key)).toBe(status !== 'na')
       expect(all().alertCount).toBe(0)
       expect(text()).toMatch(/concern about [a ]*possible/)
       expect(text('ar')).toContain('احتمال')

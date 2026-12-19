@@ -76,7 +76,7 @@ test('uncertainty opens description only, changed parent never silently restores
     const visible = view().visible.map((q) => q.key)
     expect(visible.includes('emesisDescription')).toBe(['unknown', 'unsure'].includes(status))
     expect(visible).not.toContain('vomitFrequency')
-    expect(view().gaps.map((q) => q.key)).toContain('giVomit')
+    expect(view().gaps.some((q) => q.key === 'giVomit')).toBe(status !== 'na')
     expect(text()).not.toMatch(/reports|denies/)
   }
   set('giVomit', true)

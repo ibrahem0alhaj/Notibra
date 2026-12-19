@@ -30,9 +30,10 @@ test('bilingual swallowing searches offer choices without confirming either symp
       const explore = ['unknown', 'unsure'].includes(status)
       expect(all().total > start).toBe(explore)
       expect(view().visible.some((q) => q.key === 'swallowPainSite')).toBe(explore)
-      expect(view().safety.map((q) => q.key)).toEqual(
-        expect.arrayContaining(['swallowTrouble', 'swallowPain', 'salivaBlocked', 'now', 'dyspNow']),
-      )
+      const safety = view().safety.map((q) => q.key)
+      expect(safety).toEqual(expect.arrayContaining(['salivaBlocked', 'now', 'dyspNow']))
+      for (const key of ['swallowTrouble', 'swallowPain'])
+        expect(safety.includes(key)).toBe(status !== 'na')
       expect(all().alertCount).toBe(0)
       expect(text()).toMatch(/^The patient presents with a concern about [^.]+\.$/)
       expect(text('ar')).toContain('شكوى تتعلق')

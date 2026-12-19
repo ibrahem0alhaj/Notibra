@@ -28,7 +28,7 @@ test('confirmed search selects a concern only, with bilingual prompts and refere
     expect(text('ar')).toContain('شكوى')
     for (const status of ['unknown', 'unsure', 'declined', 'na', 'unasked'] as const) {
       write(key, { status })
-      expect(all().safety.map((i) => i.q.key)).toContain(key)
+      expect(all().safety.some((i) => i.q.key === key)).toBe(status !== 'na')
       expect(
         all().items.some((i) => i.q.key === (path === 'wheeze' ? 'soundPhase' : 'inspirationDetail')),
       ).toBe(['unknown', 'unsure'].includes(status))

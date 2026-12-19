@@ -24,7 +24,7 @@ test('blood search does not assign a source and missing answers provide no posit
   const baseline = all().total
   for (const status of ['unknown', 'unsure', 'na', 'declined', 'unasked'] as const) {
     write('haemNow', { status })
-    expect(all().safety.map((i) => i.q.key)).toContain('haemNow')
+    expect(all().safety.some((i) => i.q.key === 'haemNow')).toBe(status !== 'na')
     expect(all().total > baseline).toBe(['unknown', 'unsure'].includes(status))
     expect(all().items.some((i) => i.q.key === 'haemOrder')).toBe(false)
     expect(all().warnings).toHaveLength(0)

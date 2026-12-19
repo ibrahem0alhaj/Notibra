@@ -390,7 +390,11 @@ export function assess(e: Encounter, c?: Complaint) {
     return safetyInput ? 'critical' : q.priority
   }
   const gaps = visible
-    .filter((q) => read(q.key)?.status !== 'answered' || conflicts.has(q.key))
+    .filter((q) => {
+      // An active Not applicable documents the question without supplying a clinical value.
+      const status = read(q.key)?.status
+      return conflicts.has(q.key) || (status !== 'answered' && status !== 'na')
+    })
     .sort(
       (a, b) =>
         priority[rank(a)] - priority[rank(b)] ||

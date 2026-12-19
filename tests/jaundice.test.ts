@@ -20,9 +20,9 @@ test('colour searches and uncertain observations never establish jaundice', () =
       ['unknown', 'unsure'].includes(status),
     )
     expect(all().alertCount).toBe(0)
-    expect(all().safety.map((i) => i.q.key)).toEqual(
-      expect.arrayContaining(['yellowEyes', 'giAlertness', 'newBleeding']),
-    )
+    const safety = all().safety.map((i) => i.q.key)
+    expect(safety.includes('yellowEyes')).toBe(status !== 'na')
+    expect(safety).toEqual(expect.arrayContaining(['giAlertness', 'newBleeding']))
   }
   set('yellowAccount', 'hard to see')
   set('darkUrine', true)

@@ -27,7 +27,7 @@ test('bilingual aliases and prompts describe concerns, never confirmed findings'
     set('respOnset', 'possible blood and green mucus last year')
     for (const status of ['unknown', 'unsure', 'declined', 'na', 'unasked'] as const) {
       write('bloodNow', { status })
-      expect(all().safety.map((i) => i.q.key)).toContain('bloodNow')
+      expect(all().safety.some((i) => i.q.key === 'bloodNow')).toBe(status !== 'na')
       expect(all().items.some((i) => i.q.key === 'bloodAmount')).toBe(
         ['unknown', 'unsure'].includes(status),
       )

@@ -28,9 +28,9 @@ test('Arabic and English distension histories keep unassessed changes separate f
     write('feltBloat', { status })
     const explore = status === 'unsure' || status === 'unknown'
     expect(all().total).toBe(baseline + (explore ? 2 : 0))
-    expect(view().safety.map((q) => q.key)).toEqual(
-      expect.arrayContaining(['visibleNow', 'feltBloat', 'visibleEarlier']),
-    )
+    const safety = view().safety.map((q) => q.key)
+    expect(safety).toContain('visibleEarlier')
+    for (const key of ['visibleNow', 'feltBloat']) expect(safety.includes(key)).toBe(status !== 'na')
     expect(all().alertCount).toBe(0)
     expect(text()).toBe(
       'The patient presents with a concern about bloating or a possible change in abdominal size.',

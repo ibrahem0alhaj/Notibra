@@ -36,7 +36,7 @@ test('lying flat and waking are independent, including zero pillows, unavailable
   for (const status of ['unasked', 'unknown', 'unsure', 'declined', 'na'] as const) {
     write('flat', { status })
     expect(all().total).toBe(baseline)
-    expect(all().safety.map((i) => i.q.key)).toContain('flat')
+    expect(all().safety.some((i) => i.q.key === 'flat')).toBe(status !== 'na')
     expect(text()).not.toMatch(/lying flat|pillows|denies/)
   }
   set('wake', true)

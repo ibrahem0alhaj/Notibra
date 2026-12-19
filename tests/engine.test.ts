@@ -32,7 +32,7 @@ describe('evidence semantics', () => {
       expect(evaluate(neg, view().read)).toBe('unknown')
       expect(evaluate(is('breath', false), view().read)).toBe('unknown')
       expect(evaluate({ op: 'state', key: 'breath', value: status }, view().read)).toBe(true)
-      expect(view().safety.map((q) => q.key)).toContain('breath')
+      expect(view().safety.some((q) => q.key === 'breath')).toBe(status !== 'na')
       expect(view().warnings).toHaveLength(0)
     }
     set('breath', false)
@@ -53,7 +53,7 @@ describe('evidence semantics', () => {
     for (const status of ['unknown', 'declined', 'unsure', 'na', 'unasked'] as const) {
       answer('cough', { status })
       expect(report()).not.toContain('cough')
-      expect(view().gaps.map((q) => q.key)).toContain('cough')
+      expect(view().gaps.some((q) => q.key === 'cough')).toBe(status !== 'na')
       expect(view().read('cough')?.status).toBe(status)
     }
     expect(() => set('peak', 11)).toThrow()

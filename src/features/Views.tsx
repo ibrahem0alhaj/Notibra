@@ -25,7 +25,7 @@ import {
 } from '../domain/model'
 import { byKey } from '../content/questions'
 import { sources, alerts } from '../content/sources'
-import { type Overview } from '../engine/overview'
+import { type Item, type Overview } from '../engine/overview'
 import { entryLabel, type Scope } from './episodeLabels'
 import { suggest, catalog } from '../content/catalog'
 import { formats, guidance, type Format } from '../content/formats'
@@ -237,6 +237,17 @@ export function Warnings({
 export function Gaps({ ui, all, jump, scope }: Props) {
   const critical = all.items.filter(({ q, view }) => view.rank(q) === 'critical').length
   const associated = all.items.filter(({ q }) => q.section === 'associated')
+  const otherNotApplicable = all.items.filter(
+    ({ q, view }) => q.section !== 'associated' && view.read(q.key)?.status === 'na',
+  )
+  function reviewRow({ q, c, view, id }: Item) {
+    return (
+      <button className="row" key={id} onClick={() => jump(q, c)}>
+        {scope(c, ui)} · {q.label[ui]} ·{' '}
+        <bdi>{view.conflicts.has(q.key) ? t.conflict[ui] : display(q, view.read(q.key), ui)}</bdi>
+      </button>
+    )
+  }
   return (
     <>
       {!!all.stale.length && (
@@ -294,16 +305,10 @@ export function Gaps({ ui, all, jump, scope }: Props) {
             <summary>
               {L('Review of systems · associated symptoms', 'مراجعة الأجهزة · الأعراض المصاحبة')[ui]}
             </summary>
-            {associated.map(({ q, c, view, id }) => (
-              <button className="row" key={id} onClick={() => jump(q, c)}>
-                {scope(c, ui)} · {q.label[ui]} ·{' '}
-                <bdi>
-                  {view.conflicts.has(q.key) ? t.conflict[ui] : display(q, view.read(q.key), ui)}
-                </bdi>
-              </button>
-            ))}
+            {associated.map(reviewRow)}
           </details>
         )}
+        {otherNotApplicable.map(reviewRow)}
         {!!all.conflicts.length && (
           <div className="danger">
             <strong>{t.conflict[ui]}</strong>

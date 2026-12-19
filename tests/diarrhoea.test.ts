@@ -22,7 +22,7 @@ test('diarrhoea prompts and ambiguous blood searches in both languages remain te
     write('looseEpisode', { status })
     write('bloodyLoose', { status })
     expect(all().total > baseline).toBe(['unknown', 'unsure'].includes(status))
-    expect(all().safety.map((i) => i.q.key)).toContain('bloodyLoose')
+    expect(all().safety.some((i) => i.q.key === 'bloodyLoose')).toBe(status !== 'na')
     expect(all().warnings).toHaveLength(0)
     expect(text()).toBe('The patient presents with a concern about possible diarrhoea.')
   }
