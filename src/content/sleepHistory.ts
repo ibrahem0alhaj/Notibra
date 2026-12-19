@@ -112,7 +112,7 @@ export const sleepHistory = [
     'snoreReport',
     L('Reported snoring', 'الشخير حسب الإفادة'),
     L('Has the sound during sleep been described as snoring?', 'هل أحد وصف صوت النوم بأنه شخير؟'),
-    L('a sound described as snoring during sleep', 'صوت وُصف بالشخير أثناء النوم'),
+    L('a sleep-related sound described as snoring', 'صوت وُصف بالشخير أثناء النوم'),
     { also },
   ),
   sound(

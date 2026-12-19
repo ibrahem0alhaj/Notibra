@@ -78,7 +78,7 @@ export const questions: Question[] = [
     'occupation',
     L('Occupation', 'المهنة'),
     L('What kind of work do you do?', 'وش طبيعة عملك؟'),
-    L('Reported occupation: {}.', 'المهنة المذكورة: {}.'),
+    L('The reported occupation is {}.', 'المهنة حسب الإفادة {}.'),
     { field: free, priority: 'optional' },
   ),
   context(
@@ -332,7 +332,7 @@ export const questions: Question[] = [
     'onset',
     L('Symptom onset', 'بداية الأعراض'),
     L('When did this pain first start?', 'متى بدأ الألم أول مرة؟'),
-    L('Chest pain first began {}.', 'بدأ ألم الصدر {}.'),
+    L('Chest pain began {}.', 'بدأ ألم الصدر {}.'),
     { ...chestPain, field: free },
   ),
   pain(
@@ -353,7 +353,7 @@ export const questions: Question[] = [
     'site',
     L('Location', 'المكان'),
     L('Where exactly in your chest is it?', 'وين مكان الألم بالضبط في صدرك؟'),
-    L('Pain location: {}.', 'موضع الألم هو {}.'),
+    L('The pain was {}.', 'كان الألم {}.'),
     {
       ...chestPain,
       field: choice({
@@ -814,7 +814,7 @@ export const questions: Question[] = [
     'concern',
     L('Concerns', 'المخاوف'),
     L('What worries you most?', 'وش أكثر شيء يقلقك؟'),
-    L('The main concern is {}.', 'أبرز ما يثير القلق: {}.'),
+    L('The main concern is {}.', 'أبرز ما يثير القلق هو {}.'),
     { field: free },
   ),
   ice(
@@ -831,7 +831,7 @@ export const questions: Question[] = [
       'How long has this problem been going on, approximately?',
       'تقريبًا من متى وأنت تعاني من هالمشكلة؟',
     ),
-    L('Reported overall duration is {}.', 'مدة الشكوى المذكورة {}.'),
+    L('The reported duration was {}.', 'بلغت مدة الشكوى حسب الإفادة {}.'),
     {
       field: free,
       also: [

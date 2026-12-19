@@ -1,3 +1,43 @@
+# SUM-01 Bilingual summary quality
+
+Verified the clean Cloud checkout on `work` at `aa2af9c`, public `ibrahem0alhaj/Notibra`, HTTPS origin, default branch and matching remote HEAD and main. [M03-05 #28](https://github.com/ibrahem0alhaj/Notibra/pull/28) merged. Its [PR run at 8768b4a](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50455340793) and [main run at 6ca928c](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50455773693) passed before branching `codex/sum-01-summary-quality` from `6ca928c61d15b754a3538160e0a15d600b4a07d6`.
+
+## Eight outputs per fictional case
+
+Each column uses one unchanged encounter in English and Arabic across all four formats. The linked snapshots list the episode and contributing question keys beside each factual statement. The separate teaching snapshots include the wording, source key, supporting facts, differences, context and gaps.
+
+A comparison of the staged snapshots found identical ordered evidence in each language pair. Brief, standard and long used 14, 16 and 18 distinct answers in the chest pain case and 16, 17 and 17 in the urinary case. Each answer appeared once per history. Both reasoning pairs matched on references, evidence and gaps.
+
+| Format | [Chest pain and headache](../tests/__snapshots__/presentations.test.ts.snap) | [Four urinary episodes](../tests/__snapshots__/urinary.test.ts.snap) |
+|---|---|---|
+| Brief | Keeps the reported duration, current chest pain denial, character, course, location, exertion, relief after 4 minutes, walking threshold, both peaks (7/10 and 3/10), light sensitivity and shared diabetes once. Cough and sound sensitivity denials fall outside the 14-answer target. | Keeps pain at the start of urination in episode 1, daytime counts of 8 versus 5 and night-time counts of 1 versus 0 in episode 2, urgency and flank pain in episode 3, and an explicit denial of painful urination with reported feverishness in episode 4. Preserves smaller amounts per void and similar 24-hour output. Core and warning evidence already exceed the soft target, so discharge is omitted. |
+| Standard | Adds the cough and sound sensitivity denials. The second belongs only to the headache episode. | Adds the discharge history to episode 1. All four episodes fit. |
+| Comprehensive | Adds the occupation and concern in the original words. Unknown breathlessness produces no finding in any history. | Same facts as standard here. Declined pregnancy history supplies no finding. No diagnosis inferred from urinary symptoms. |
+| Clinical Reasoning | Exertion and relief support the cited comparison with exertional angina (`stable`). Light sensitivity supports the migraine comparison (`head`). The explicit sound denial appears as a difference. Missing headache details stay separate. | Episodes 1–3 cite AAFP (`dysuriaAlternatives`), NIDDK (`bladderHistory`) and OpenStax (`bladderPatterns`). Discharge is a counterpoint in episode 1. Flank pain and feverishness from different episodes cannot jointly trigger a comparison. Episode 4 contributes none. |
+
+| Recorded evidence | English | العربية |
+|---|---|---|
+| Patient account of site, character and course | The patient describes intermittent, pressure-like pain in the centre of the chest. | وُصف الألم في منتصف الصدر بأنه ضاغط ومتقطع. |
+| Light present, sound denied | The patient reports sensitivity to light but denies sensitivity to sound. | أُبلغ عن حساسية للضوء ونُفي وجود حساسية للصوت. |
+| Separate episode with an explicit denial | The patient denies pain or burning on urination during a separate episode. | نُفي وجود ألم أو حرقة عند التبوّل خلال نوبة منفصلة. |
+
+## Corrections and evidence
+
+- [Presentation tests](../tests/presentations.test.ts) check all 12 direct openings, patient and informant attribution, conflicts, approximate timing, separate accounts and zero severity. A sparse brief includes the sound denial. Unasked, unknown, unsure, declined and inapplicable answers produce no denial and supply no counterevidence. Critical items and warning inputs survive the oral targets.
+- [Urinary corrections](../tests/urinary.test.ts) first put feverishness and flank pain together in one episode, then reverse the relevant answers. Retired evidence and unsupported comparisons disappear. [Repeated complaint tests](../tests/editing.test.ts) correct only the second dysuria episode. Across eight outputs the first opening and comparison remain current, and the second changes. Generating histories and cited teaching leaves the encounter unchanged.
+- [Production browser tests](../tests/workspace.spec.ts) follow the denial by keyboard to the fourth episode, then the paired counts to the second episode's recorded zero. They check inactive detail removal, warning changes, citation access, factual preview isolation, offline activity, browser stores and clearing. [Editing checks](../tests/editing.spec.ts) preserve the separate drafts after correction, show differences and exercise keeping and regenerating edits.
+- Additional offline Chromium inspection at 1280 and 360 px used two frequency episodes, Arabic quoted onset and a separate denial. Checked all four formats in both languages, RTL and horizontal fit. A long English publisher squeezed the Arabic reference heading into fragments. After grouping the citation text, both headings wrapped at word boundaries. Changed the night count from 1 to 3 through its evidence link. The Arabic long case retained the draft and showed the old and new numbers. Clearing removed it. No requests, console messages or page errors were observed after going offline.
+
+## Local checks and limits
+
+Node 24.22.3, npm 11.19.1, Chromium 156.0.8078.79. Reused installed packages with the existing lockfile.
+
+- Two initial snapshot mismatches and three older wording assertions reflected the revised report text. Reviewed the episode keys and phrasing before updating expectations. `node_modules/.bin/vitest run tests/{presentations,urinary,editing,engine,timeline,encounter}.test.ts` passed 45 of 45.
+- The initial browser assertion expected a single responsive preview. Changed it to check all previews for leaked teaching. `npm run test:e2e -- -g "offline urinary|manual wording"` passed 8 of 8. Full `npm run test:e2e` passed 98 of 98 before and after the final citation and wording changes. The last run took 3.4 minutes with one worker and no retries.
+- `npm run check` passed type checking, lint, content validation, 177 tests in 26 files and production build before and after citation and wording polish. `npm audit --audit-level=high` reported zero vulnerabilities.
+
+Template v19 leaves clinical rules and references unchanged. Four [urinary sources](CLINICAL_CONTENT.md#m03-05-urinary-histories) still rely on owner-supplied excerpts pending full comparison. Oral lengths are estimates. No timed readings, physical-device trials, screen-reader assessment or independent clinical, Arabic or local escalation approval. Fictional practice only. Exports and the wider Arabic review remain separate.
+
 # M03-05 Urinary histories
 
 ## Checkpoint and scope

@@ -10,8 +10,8 @@ Initial adult GI coverage (#16), the four bilingual formats (#18) and initial di
 2. **M06-02 · Accessible body map** under §§4 and 32. Front and back views, patient-side labels, symptom origin and spread, and an equivalent keyboard-accessible list. Merged in [#24](https://github.com/ibrahem0alhaj/Notibra/pull/24) and main CI passed.
 3. **M04-02 · Presentation editing and timeline** under §§11, 13, 28 and 32. Merged in [#25](https://github.com/ibrahem0alhaj/Notibra/pull/25). See the [verification record](TEST_REPORT.md). Exports have their own task.
 4. **[BUG-01 · Not Applicable coverage](TASKS.md#bug-01-not-applicable)** [merged in #27](https://github.com/ibrahem0alhaj/Notibra/pull/27). PR and main CI passed.
-5. **[M03-05 · Adult dysuria, frequency and urgency](TEST_REPORT.md#m03-05-urinary-histories)**. Initial drafts await owner review.
-6. **[SUM-01 · Summary quality](TASKS.md#sum-01-summary-quality)** after M03-05 and before M03-06, using the M04-02 presentation behavior and BUG-01 coverage rules.
+5. **[M03-05 · Adult dysuria, frequency and urgency](TEST_REPORT.md#m03-05-urinary-histories)** merged in [#28](https://github.com/ibrahem0alhaj/Notibra/pull/28). PR and main CI passed.
+6. **[SUM-01 · Summary quality](TASKS.md#sum-01-summary-quality)** awaits owner review before M03-06. See the [format comparisons](TEST_REPORT.md#sum-01-bilingual-summary-quality).
 7. **M03-06 · Endocrine histories** including dedicated weight change histories and the fictional polyuria and polydipsia case. Reuse applicable renal evidence without merging unrelated episodes.
 8. **[AR-01 · Arabic quality](TASKS.md#ar-01-arabic-quality)** after M03-06 and before M03-07, including the revised summaries.
 9. **M03-07 · First clinical group** from the [remaining inventory](#required-inventory-beyond-the-slice).

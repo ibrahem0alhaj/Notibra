@@ -55,6 +55,8 @@ In the fictional chest pain exercise above, open **Presentation** before correct
 | Comprehensive Long Case | The default full factual narrative. Enter an occupation and a patient concern to compare with the shorter reports. |
 | Clinical Reasoning Summary | Separate teaching. Compare the cited exertional pattern with the recorded answers. Change relief to No, inspect the contrast and then deny exertion. The comparison and dependent facts disappear. |
 
+To check a repeated concern, add two fictional episodes of painful urination. Answer **Yes** to pain or burning in one and **No** in the other. Select the denial in each factual report to inspect its source. Change its status to **Not asked** and check that the denial disappears. See the [English and Arabic comparisons](docs/TEST_REPORT.md#sum-01-bilingual-summary-quality).
+
 Critical findings can extend either oral format. Sparse cases can read alike. Check **Needs clarification** separately and follow a link to the original episode. Hypotheses never populate the history. The teaching examples are limited and unvalidated. A missing match says nothing about safety.
 
 ## Edit a presentation

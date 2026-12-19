@@ -32,7 +32,7 @@ test('stool search proposes concerns, including ambiguous language, without asse
       expect(all().alertCount).toBe(0)
       expect(text()).toBe(chief)
       expect(text() + text('ar')).not.toMatch(
-        /melaena|patient reports|patient denies|تفيد القصة|بحسب الإفادة/i,
+        /melaena|patient reports|patient denies|تفيد القصة|بحسب الإفادة|نُفي|أُبلغ/i,
       )
     }
   }

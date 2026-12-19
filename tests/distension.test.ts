@@ -32,9 +32,7 @@ test('Arabic and English distension histories keep unassessed changes separate f
     expect(safety).toContain('visibleEarlier')
     for (const key of ['visibleNow', 'feltBloat']) expect(safety.includes(key)).toBe(status !== 'na')
     expect(all().alertCount).toBe(0)
-    expect(text()).toBe(
-      'The patient presents with a concern about bloating or a possible change in abdominal size.',
-    )
+    expect(text()).toBe('The presenting concern is bloating or a possible change in abdominal size.')
   }
   set('feltBloat', true)
   set('bloatSensation', 'tight in evenings')

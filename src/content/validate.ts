@@ -1,6 +1,14 @@
 import { starts, durations, dateProblems, approximate } from './timeline.ts'
 import { teaching } from './teaching.ts'
-import { formats, guidance, terminology } from './formats.ts'
+import {
+  attribution,
+  concerns,
+  formats,
+  guidance,
+  introduction,
+  presentingFeatures,
+  terminology,
+} from './formats.ts'
 import { catalog } from './catalog.ts'
 import { questions } from './questions.ts'
 import { sources, alerts, pathwayAlerts, concurrentAlerts, referenceFor } from './sources.ts'
@@ -127,6 +135,20 @@ export function validate(bank = questions, warnings = alerts) {
   }
   for (const r of warnings) rule(r)
   for (const text of [...Object.values(formats), ...Object.values(guidance)]) label(text, 'format')
+  for (const text of [...Object.values(concerns), ...Object.values(introduction)]) label(text, 'opening')
+  for (const role of Object.values(attribution)) {
+    label(role.positive, 'positive')
+    label(role.negative, 'negative')
+  }
+  for (const { id } of Object.values(catalog)) {
+    const key = presentingFeatures[id]
+    if (!key) continue
+    const q = seen.get(key)
+    check(
+      q?.scope === 'complaint' && !q.gate && q.field.type === 'binary' && applies(q, id),
+      id + ' opening',
+    )
+  }
   const visit = seen.get('visitDate')
   check(
     visit?.scope === 'encounter' && visit.field.type === 'text' && !visit.gate && !visit.relevantTo,

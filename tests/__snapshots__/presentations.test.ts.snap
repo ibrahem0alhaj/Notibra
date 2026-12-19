@@ -2,37 +2,35 @@
 
 exports[`four formats, two languages, one fictional history with stable episode and answer provenance > ar brief 1`] = `
 "shared.age | العمر 56 سنة.
-chief1+1.duration | الشكوى الرئيسية هي ألم الصدر، والمدة المذكورة «⁨about three days⁩».
-1.now | ورد في القصة نفي ألم في الصدر حاليًا.
+chief1 | تتعلّق الاستشارة بألم الصدر.
+1.duration | بلغت مدة الشكوى حسب الإفادة «⁨about three days⁩».
+1.now | نُفي وجود ألم في الصدر حاليًا.
 1.site+1.quality+1.course | وُصف الألم في منتصف الصدر بأنه ضاغط ومتقطع.
 1.peak | بلغت أقصى شدة للألم 7 من ١٠.
 1.exertion+1.rest+1.restTime | يبدأ ألم الصدر مع المجهود ويخف بالراحة بعد 4 دقائق.
 1.walk | يبدأ الألم بعد المشي مسافة 350 متر تقريبًا.
 chief2 | ومن الشكاوى الأخرى صداع.
 2.peak | بلغت أقصى شدة للألم 3 من ١٠.
-2.light | تفيد القصة بوجود حساسية للضوء.
-shared.diabetes | تفيد القصة بوجود السكري."
+2.light | أُبلغ عن حساسية للضوء.
+shared.diabetes | يشمل التاريخ المرضي حسب الإفادة السكري."
 `;
 
 exports[`four formats, two languages, one fictional history with stable episode and answer provenance > ar long 1`] = `
 "shared.age | العمر 56 سنة.
-shared.occupation | المهنة المذكورة: «⁨fictional librarian⁩».
-chief1 | الشكوى الرئيسية هي ألم الصدر.
-1.now | بحسب الإفادة، لا يوجد ألم في الصدر حاليًا.
-1.site | موضع الألم هو منتصف الصدر.
-1.quality | يوصف الألم بأنه ضاغط.
+shared.occupation | المهنة حسب الإفادة «⁨fictional librarian⁩».
+chief1 | تتعلّق الاستشارة بألم الصدر.
+1.duration | بلغت مدة الشكوى حسب الإفادة «⁨about three days⁩».
+1.now | نُفي وجود ألم في الصدر حاليًا.
+1.site+1.quality+1.course | وُصف الألم في منتصف الصدر بأنه ضاغط ومتقطع.
 1.peak | بلغت أقصى شدة للألم 7 من ١٠.
-1.course | الألم متقطع.
 1.exertion+1.rest+1.restTime | يبدأ ألم الصدر مع المجهود ويخف بالراحة بعد 4 دقائق.
 1.walk | يبدأ الألم بعد المشي مسافة 350 متر تقريبًا.
-1.cough | بحسب الإفادة، لا يوجد السعال.
-1.duration | مدة الشكوى المذكورة «⁨about three days⁩».
+1.cough | نُفي وجود السعال.
 chief2 | ومن الشكاوى الأخرى صداع.
 2.peak | بلغت أقصى شدة للألم 3 من ١٠.
-2.light | تفيد القصة بوجود حساسية للضوء.
-2.sound | بحسب الإفادة، لا يوجد حساسية للصوت.
-shared.diabetes | تفيد القصة بوجود السكري.
-shared.concern | أبرز ما يثير القلق: «⁨fictional concern⁩»."
+2.light+2.sound | أُبلغ عن حساسية للضوء ونُفي وجود حساسية للصوت.
+shared.diabetes | يشمل التاريخ المرضي حسب الإفادة السكري.
+shared.concern | أبرز ما يثير القلق هو «⁨fictional concern⁩»."
 `;
 
 exports[`four formats, two languages, one fictional history with stable episode and answer provenance > ar reasoning 1`] = `
@@ -76,52 +74,50 @@ exports[`four formats, two languages, one fictional history with stable episode 
 
 exports[`four formats, two languages, one fictional history with stable episode and answer provenance > ar standard 1`] = `
 "shared.age | العمر 56 سنة.
-chief1+1.duration | الشكوى الرئيسية هي ألم الصدر، والمدة المذكورة «⁨about three days⁩».
-1.now | ورد في القصة نفي ألم في الصدر حاليًا.
+chief1 | تتعلّق الاستشارة بألم الصدر.
+1.duration | بلغت مدة الشكوى حسب الإفادة «⁨about three days⁩».
+1.now | نُفي وجود ألم في الصدر حاليًا.
 1.site+1.quality+1.course | وُصف الألم في منتصف الصدر بأنه ضاغط ومتقطع.
 1.peak | بلغت أقصى شدة للألم 7 من ١٠.
 1.exertion+1.rest+1.restTime | يبدأ ألم الصدر مع المجهود ويخف بالراحة بعد 4 دقائق.
 1.walk | يبدأ الألم بعد المشي مسافة 350 متر تقريبًا.
-1.cough | ورد في القصة نفي السعال.
+1.cough | نُفي وجود السعال.
 chief2 | ومن الشكاوى الأخرى صداع.
 2.peak | بلغت أقصى شدة للألم 3 من ١٠.
-2.light | تفيد القصة بوجود حساسية للضوء.
-2.sound | ورد في القصة نفي حساسية للصوت.
-shared.diabetes | تفيد القصة بوجود السكري."
+2.light+2.sound | أُبلغ عن حساسية للضوء ونُفي وجود حساسية للصوت.
+shared.diabetes | يشمل التاريخ المرضي حسب الإفادة السكري."
 `;
 
 exports[`four formats, two languages, one fictional history with stable episode and answer provenance > en brief 1`] = `
 "shared.age | The patient is 56 years old.
-chief1+1.duration | The presenting concern is chest pain, reported to have lasted «⁨about three days⁩».
+chief1 | The presenting concern is chest pain.
+1.duration | The reported duration was «⁨about three days⁩».
 1.now | The patient denies ongoing chest pain.
 1.site+1.quality+1.course | The patient describes intermittent, pressure-like pain in the centre of the chest.
 1.peak | Peak severity was 7/10.
-1.exertion+1.rest+1.restTime | Physical exertion brings on chest pain, relieved by rest after 4 min.
+1.exertion+1.rest+1.restTime | Exertion brings on the chest pain and rest relieves it after 4 min.
 1.walk | Pain begins after walking approximately 350 m.
 chief2 | The history also includes headache.
 2.peak | Peak severity was 3/10.
 2.light | The patient reports sensitivity to light.
-shared.diabetes | The patient reports diabetes."
+shared.diabetes | The reported medical history includes diabetes."
 `;
 
 exports[`four formats, two languages, one fictional history with stable episode and answer provenance > en long 1`] = `
 "shared.age | The patient is 56 years old.
-shared.occupation | Reported occupation: «⁨fictional librarian⁩».
-chief1 | The patient presents with chest pain.
+shared.occupation | The reported occupation is «⁨fictional librarian⁩».
+chief1 | The presenting concern is chest pain.
+1.duration | The reported duration was «⁨about three days⁩».
 1.now | The patient denies ongoing chest pain.
-1.site | Pain location: centre of the chest.
-1.quality | The pain is described as pressure-like.
+1.site+1.quality+1.course | The patient describes intermittent, pressure-like pain in the centre of the chest.
 1.peak | Peak severity was 7/10.
-1.course | The pain is intermittent.
-1.exertion+1.rest+1.restTime | Physical exertion brings on chest pain, relieved by rest after 4 min.
+1.exertion+1.rest+1.restTime | Exertion brings on the chest pain and rest relieves it after 4 min.
 1.walk | Pain begins after walking approximately 350 m.
 1.cough | The patient denies cough.
-1.duration | Reported overall duration is «⁨about three days⁩».
 chief2 | The history also includes headache.
 2.peak | Peak severity was 3/10.
-2.light | The patient reports sensitivity to light.
-2.sound | The patient denies sensitivity to sound.
-shared.diabetes | The patient reports diabetes.
+2.light+2.sound | The patient reports sensitivity to light but denies sensitivity to sound.
+shared.diabetes | The reported medical history includes diabetes.
 shared.concern | The main concern is «⁨fictional concern⁩»."
 `;
 
@@ -166,16 +162,16 @@ exports[`four formats, two languages, one fictional history with stable episode 
 
 exports[`four formats, two languages, one fictional history with stable episode and answer provenance > en standard 1`] = `
 "shared.age | The patient is 56 years old.
-chief1+1.duration | The presenting concern is chest pain, reported to have lasted «⁨about three days⁩».
+chief1 | The presenting concern is chest pain.
+1.duration | The reported duration was «⁨about three days⁩».
 1.now | The patient denies ongoing chest pain.
 1.site+1.quality+1.course | The patient describes intermittent, pressure-like pain in the centre of the chest.
 1.peak | Peak severity was 7/10.
-1.exertion+1.rest+1.restTime | Physical exertion brings on chest pain, relieved by rest after 4 min.
+1.exertion+1.rest+1.restTime | Exertion brings on the chest pain and rest relieves it after 4 min.
 1.walk | Pain begins after walking approximately 350 m.
 1.cough | The patient denies cough.
 chief2 | The history also includes headache.
 2.peak | Peak severity was 3/10.
-2.light | The patient reports sensitivity to light.
-2.sound | The patient denies sensitivity to sound.
-shared.diabetes | The patient reports diabetes."
+2.light+2.sound | The patient reports sensitivity to light but denies sensitivity to sound.
+shared.diabetes | The reported medical history includes diabetes."
 `;

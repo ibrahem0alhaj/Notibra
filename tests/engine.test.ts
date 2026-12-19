@@ -42,7 +42,7 @@ describe('evidence semantics', () => {
   })
   test('empty, uncertainty, zero and explicit denial never collapse', () => {
     const { view, report, set, answer } = setup()
-    expect(report()).toBe('The patient presents with chest pain.')
+    expect(report()).toBe('The presenting concern is chest pain.')
     expect(display(byKey.get('cough')!, view().read('cough'), 'en')).toBe('Not asked')
     set('peak', 0)
     set('cough', false)

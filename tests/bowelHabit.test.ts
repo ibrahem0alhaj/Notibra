@@ -25,9 +25,9 @@ test('bilingual bowel searches are tentative, including an ambiguous alternating
       const safety = all().safety.map((i) => i.q.key)
       for (const key of ['noGasNow', 'noStoolNow']) expect(safety.includes(key)).toBe(status !== 'na')
       expect(all().alertCount).toBe(0)
-      expect(text()).toMatch(/concern about [a ]*possible/)
+      expect(text()).toMatch(/presenting concern is (a )?possible/)
       expect(text('ar')).toContain('احتمال')
-      expect(text() + text('ar')).not.toMatch(/denies|inability|تعذّر|لا يوجد/)
+      expect(text() + text('ar')).not.toMatch(/denies|inability|تعذّر|لا يوجد|نُفي|أُبلغ/)
     }
   }
 })
@@ -68,7 +68,7 @@ test('fictional constipation separates effort, zero in the last week, last passa
     const line = lines(lang).find((l) => l.sources.includes(view().read('aidResponse')!.id))!
     expect(line.text).toContain(lang === 'ar' ? 'بحسب المرافق' : 'Collateral account')
     expect(line.complaintId).toBe(view().read('aidResponse')!.scope)
-    expect(line.templateVersion).toBe('18')
+    expect(line.templateVersion).toBe('19')
     expect(
       lines(lang)
         .flatMap((l) => l.sources)

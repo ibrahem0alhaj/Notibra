@@ -36,7 +36,7 @@ test('bilingual colour concerns, visibility and uncertainty never assign a diagn
     expect(all().safety.some((x) => x.q.key === 'blueNow')).toBe(status !== 'na')
     expect(all().warnings).toEqual([])
     expect(text()).not.toMatch(/denies|cyanosis|oxygen|hypox|diagnos|normal|SpO2|reassur/i)
-    expect(text('ar')).not.toMatch(/لا يوجد|زرقة|أكسجين|تشخيص|طبيعي/)
+    expect(text('ar')).not.toMatch(/لا يوجد|نُفي|أُبلغ|زرقة|أكسجين|تشخيص|طبيعي/)
   }
   expect(text()).toMatch(/lighter at the edges.*only on palms.*difficult.*dim room/)
   expect(text('ar')).toContain('صعبة')

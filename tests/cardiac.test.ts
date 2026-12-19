@@ -22,7 +22,7 @@ test('confirm a complaint without inferring loss, a rhythm diagnosis or a witnes
   expect(all().queue[0].q.key).toBe('loss')
   expect(text()).toMatch(/possible loss of consciousness/)
   expect(text()).not.toMatch(/reports|denies|syncope|witness|seizure/i)
-  expect(text('ar')).toContain('اشتباه')
+  expect(text('ar')).toContain('احتمال فقدان الوعي')
   for (const status of ['unknown', 'unsure', 'declined', 'na', 'unasked'] as const) {
     write('loss', { status })
     expect(all().safety.some(({ q }) => q.key === 'loss')).toBe(status !== 'na')

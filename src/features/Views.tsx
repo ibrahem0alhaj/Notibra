@@ -408,10 +408,12 @@ function Teaching({ all, ui, lang, jump, scope, ...editing }: Props & Editing & 
                   )}
                   <details>
                     <summary>
-                      {t.sources[lang]} ·{' '}
-                      <bdi>
-                        {citation.publisher} · {item.ref}
-                      </bdi>
+                      <span>
+                        {t.sources[lang]} ·{' '}
+                        <bdi lang="en" dir="ltr">
+                          {citation.publisher} · {item.ref}
+                        </bdi>
+                      </span>
                     </summary>
                     <div lang="en" dir="ltr">
                       <p>

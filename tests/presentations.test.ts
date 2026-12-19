@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest'
-import { formats, type FactualFormat } from '../src/content/formats'
+import { history } from './history'
+import { formats, presentingFeatures, type FactualFormat } from '../src/content/formats'
 import { teaching } from '../src/content/teaching'
 import { byKey } from '../src/content/questions'
 import { sources } from '../src/content/sources'
@@ -271,4 +272,120 @@ test('all critical and cross-episode trigger answers survive the oral budgets', 
     expect(presentAll(all, 'ar', format).flatMap((l) => l.sources)).toEqual(ids)
   }
   expect(reasoning(all, 'ar').at(-1)).toMatchObject({ covered: false, comparisons: [] })
+})
+
+test('episode openings use the direct answer once, preserve its source and revert to a concern on dispute', () => {
+  for (const [path, key] of Object.entries(presentingFeatures)) {
+    const h = history(path as Symptom, path as Symptom)
+    h.set(key, true)
+    h.set(key, false, 1, 'collateral')
+    const all = h.all()
+    const [first, second] = all.episodes
+    const disputed = record(h.encounter(), second.c, key, { status: 'answered', value: true })
+    const conflict = overview(disputed)
+    expect(conflict.conflicts.map((i) => i.c)).toEqual([second.c])
+    for (const lang of languages) {
+      for (const format of factual) {
+        const lines = presentAll(all, lang, format)
+        expect(lines.map((l) => l.sources)).toEqual([
+          [first.c.id, first.view.read(key)!.id],
+          [second.c.id, second.view.read(key)!.id],
+        ])
+        expect(lines[0].text).toContain(lang === 'ar' ? 'أُبلغ عن' : 'patient reports')
+        expect(lines[1].text).toContain(lang === 'ar' ? 'ينفي المرافق' : 'informant denies')
+        expect(lines[1].text).toContain(lang === 'ar' ? 'نوبة منفصلة' : 'a separate episode')
+        expect(lines[1].text).not.toMatch(
+          /during (this|the) episode|during sleep during|خلال (هذه )?النوبة|أثناء النوبة/,
+        )
+        const corrected = presentAll(conflict, lang, format)
+        expect(corrected[0]).toEqual(lines[0])
+        expect(corrected[1].sources).toEqual([second.c.id])
+        expect(corrected[1].text).not.toMatch(/denies|reports|ينفي|نُفي|أُبلغ/)
+      }
+      expect(reasoning(conflict, lang)[1].comparisons).toEqual([])
+    }
+  }
+})
+
+test('a sparse brief retains explicit associated denials and never fills gaps with negatives', () => {
+  const h = history('headache', 'headache')
+  h.set('light', true)
+  h.set('sound', false)
+  h.set('light', true, 1)
+  h.set('peak', 0, 1)
+  for (const status of ['unasked', 'unknown', 'unsure', 'declined', 'na'] as const) {
+    h.write('sound', { status }, 1)
+    const all = h.all()
+    const [first, second] = all.episodes
+    const negative = first.view.read('sound')!.id
+    const other = second.view.read('sound')!.id
+    for (const lang of languages) {
+      for (const format of factual) {
+        const lines = presentAll(all, lang, format)
+        const paired = lines.find((l) => l.sources.includes(negative))!
+        expect(paired.complaintId).toBe(first.c.id)
+        expect(paired.sources).toEqual([first.view.read('light')!.id, negative])
+        expect(paired.text).toContain(
+          lang === 'ar' ? 'ونُفي وجود حساسية للصوت' : 'but denies sensitivity to sound',
+        )
+        const sibling = lines.filter((l) => l.complaintId === second.c.id)
+        expect(sibling.flatMap((l) => l.sources)).not.toContain(other)
+        expect(sibling.map((l) => l.text).join(' ')).not.toMatch(/sound|denies|الصوت|نُفي/)
+        expect(sibling.map((l) => l.text).join(' ')).toMatch(/0\/10|0 من ١٠/)
+      }
+      const [a, b] = reasoning(all, lang).map((x) => x.comparisons[0])
+      expect([a.ref, b.ref]).toEqual(['head', 'head'])
+      expect(a.differences).toEqual([negative])
+      expect(b.differences).toEqual([])
+      expect(b.gaps.some((g) => g.q.key === 'sound' && g.c === second.c)).toBe(status !== 'na')
+    }
+  }
+})
+
+test('baseline comparisons require two current answers from the same patient account and episode', () => {
+  const h = history('urinaryFrequency', 'urinaryFrequency')
+  h.set('usualNightVoids', 0)
+  h.set('nightVoids', 1, 1)
+  h.set('usualNightVoids', 2, 1, 'collateral')
+  h.set('dayVoids', 1)
+  h.set('usualDayVoids', 4)
+  const all = h.all()
+  for (const lang of languages)
+    for (const format of factual) {
+      const lines = presentAll(all, lang, format)
+      const night = lines.filter((l) => /الاستيقاظ|awakenings/.test(l.text))
+      expect(night).toHaveLength(3)
+      expect(night.every((l) => l.sources.length === 1)).toBe(true)
+      expect(
+        night.find((l) => l.sources.includes(h.view(1).read('usualNightVoids')!.id))!.text,
+      ).toContain(lang === 'ar' ? 'بحسب المرافق' : 'Collateral account')
+      const day = lines.find((l) => l.sources.includes(h.view().read('dayVoids')!.id))!
+      expect(day.sources).toEqual([h.view().read('dayVoids')!.id, h.view().read('usualDayVoids')!.id])
+      expect(day.text).toContain(lang === 'ar' ? 'مقابل نحو 4' : '1 void per day, compared with about 4')
+    }
+})
+
+test('location, character and timing retain independent sources in every factual format', () => {
+  const h = history('chest')
+  h.set('site', 'diffuse')
+  h.set('quality', 'sharp')
+  h.set('course', 'intermittent', 0, 'collateral')
+  h.write('onset', { status: 'answered', value: '٢٠٢٦-٠٣', approximate: true }, 0, 'collateral')
+  h.set('duration', 'three days')
+  for (const lang of languages)
+    for (const format of factual) {
+      const lines = presentAll(h.all(), lang, format)
+      const [lead, start, duration, pain, course] = lines
+      expect(lead.sources).toEqual([h.encounter().complaints[0].id])
+      expect(start.text).toContain(lang === 'ar' ? 'بحسب المرافق' : 'Collateral account')
+      expect(start.text).toContain(lang === 'ar' ? 'نحو' : 'approximately')
+      expect(start.text).toContain('٢٠٢٦-٠٣')
+      expect(duration.sources).toEqual([h.view().read('duration')!.id])
+      expect(pain.sources).toEqual([h.view().read('site')!.id, h.view().read('quality')!.id])
+      expect(pain.text).toContain(
+        lang === 'ar' ? 'في كامل الصدر بأنه حاد' : 'sharp pain across the chest',
+      )
+      expect(course.text).toContain(lang === 'ar' ? 'بحسب المرافق' : 'Collateral account')
+      expect(course.sources).toEqual([h.view().read('course')!.id])
+    }
 })
