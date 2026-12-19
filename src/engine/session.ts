@@ -236,6 +236,7 @@ export function assess(e: Encounter, c?: Complaint) {
     ['legPeak', 'legCurrent'],
     ['swallowPeak', 'swallowLatest'],
     ['burnPeak', 'burnCurrent'],
+    ['voidPeak', 'voidLatest'],
   ]) {
     const worst = value(maximum),
       now = value(present)
@@ -243,6 +244,10 @@ export function assess(e: Encounter, c?: Complaint) {
       conflicts.add(maximum)
       conflicts.add(present)
     }
+  }
+  if (value('voidPeak') === 0 && value('voidPain') === true) {
+    conflicts.add('voidPeak')
+    conflicts.add('voidPain')
   }
   if (value('burnPeak') === 0 && value('burnEpisode') === true) {
     conflicts.add('burnPeak')

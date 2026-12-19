@@ -1,3 +1,37 @@
+# M03-05 Urinary histories
+
+## Checkpoint and scope
+
+Verified the clean Cloud checkout at `aa2af9c` on `work`, the public repository `ibrahem0alhaj/Notibra`, HTTPS origin, default branch and matching remote HEAD and main. [BUG-01 #27](https://github.com/ibrahem0alhaj/Notibra/pull/27) merged with head `2ac350e`. Its [PR workflow](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50453375801) and [main workflow](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50453452308) both completed successfully before branching `codex/m03-05-urinary-history` from `1776690d74f53aa2876ed0e3ebed86f31c504002`.
+
+Version 0.7.0 covers only fictional adult dysuria, urinary frequency and urinary urgency. Node 24.22.3, npm 11.19.1 and local Chromium 156.0.8078.79. Reused valid installed packages with unchanged dependencies.
+
+## Engineering checks
+
+- M03-05a passed 31 focused Vitest cases across urinary, engine, pathways, presentations and timeline. Fixed duplicate semantic labels, the new section icon mapping and an overly broad fixture type during validation.
+- M03-05b added encounter coverage. The first run passed 44 of 45. The generic branch fixture entered free text for an answered choice. It now selects a valid option. `node_modules/.bin/vitest run tests/urinary.test.ts tests/engine.test.ts tests/pathways.test.ts tests/presentations.test.ts tests/timeline.test.ts tests/encounter.test.ts` passed 45 of 45. Mapped nausea specifically to the OpenStax assessment passage and kept vomiting under NIDDK.
+- `npm run check` passed type checking, lint, content validation, 172 tests in 26 files and a production build. The bank has 1,083 questions, 459 conditional prompts, 187 warning rules, 37 teaching topics and 117 references across 115 URLs. `npm audit --audit-level=high` found zero vulnerabilities.
+- `npm run test:e2e -- -g "offline urinary" --max-failures=1` passed all four production cases. Full `npm run test:e2e` passed 98 of 98 both before and after the nausea citation correction. The final run took 3.5 minutes with one worker and no retries.
+
+## English and Arabic evidence
+
+[Urinary tests](../tests/urinary.test.ts) compare the same four fictional episodes in both languages. The [eight snapshots](../tests/__snapshots__/urinary.test.ts.snap) pair each factual statement with its episode and question keys. The reasoning snapshots show cited comparisons, supporting answers, counterpoints, context and gaps. Free text stays in its original language.
+
+| Evidence | English | العربية |
+|---|---|---|
+| Long, standard and brief · episode 1, `voidPhase` | Pain was felt at the start of urination. | توقيت الألم مع بداية التبوّل. |
+| Same reports · episode 2, `voidVolume` | Compared with usual, the amount per void was smaller. | كمية البول في كل مرّة مقارنة بالمعتاد كانت أقلّ. |
+| Long · episode 4, `voidPain` | The patient denies pain or burning on urination during this episode. | بحسب الإفادة، لا يوجد ألم أو حرقة عند التبوّل خلال النوبة. |
+| Reasoning · episode 1, `voidPain`, discharge as counterpoint, `dysuriaAlternatives` | Painful urination and possible causes | ألم التبوّل وأسبابه المحتملة |
+
+- Separate onset, duration and recurrence evidence survives repeated symptoms. A definite out-of-order Arabic-digit month raises a timeline conflict. An approximate month remains qualified. Changing the shared procedure answer invalidates the procedure detail and both episode timing answers. Kidney, stone and procedure histories appear once. Zero, unknown, unsure, declined, not applicable, disagreement and explicit denial have distinct effects.
+- All eight warning rules on each pathway were exercised, including each alternative, missing and split pairs, uncertain and negative corrections and independent triggers. A disputed safety answer returns to review. A fresh revision needs a fresh acknowledgement. Flank pain and feverishness in different episodes never support a joint comparison. Neither frequency nor a small void establishes reduced output.
+- [Production browser cases](../tests/workspace.spec.ts) entered two dysuria episodes around separate frequency and urgency histories. On desktop and 360 × 800 mobile in both languages, keyboard activation followed amount per void from each factual format to frequency and the reasoning evidence to urgency. Changing urgency removed the dependent leakage statement. Warning links returned to inability to pass urine in the last episode and flank pain in the first. Correcting one preserved the other. Declined discharge supplied no factual assertion. Reversing pain removed its phase and preserved the independent onset.
+- The same cases observed no external requests during startup, no requests after going offline, no console or page errors, empty local and session storage, IndexedDB, Cache Storage, service worker registrations and cookies. The fictional marker stayed out of the URL and title. Clearing removed the marker, episodes, warnings and output. This covers the tested browser paths only.
+- Additional offline Playwright inspection at 1280 and 360 px checked keyboard focus, RTL, a possible-pregnancy warning with ongoing symptoms and the owner-supplied excerpt label in references and reasoning. At both widths in both languages, the references view distinguished all four supplied excerpts from the four accessed sources and displayed the eight warning explanations. No horizontal overflow. At 360 px the sticky warning partly covered the scrolled section heading, and the expanded citation heading wrapped mid-word. The focused question, warning and reference were readable. Physical devices and assistive technology remain untested.
+
+The Cloud network denied the NHS request with HTTP 403. The network policy prevented adding the four sites. [The evidence register](CLINICAL_CONTENT.md#m03-05-urinary-histories) distinguishes the four owner-supplied passages from four original sections checked in publisher repositories. Independent full-page checks for the supplied material, clinical and Arabic review, and Saudi escalation criteria remain pending. No patient data or clinical approval.
+
 # BUG-01 Not Applicable coverage
 
 Verified public `ibrahem0alhaj/Notibra`, HTTPS origin, default branch and matching remote HEAD and main. The clean Cloud checkout was at `4275e1b`. M04-02 [#25](https://github.com/ibrahem0alhaj/Notibra/pull/25) merged at `a1ec619` with passing [PR CI](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50451620404) and [main CI](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50451666244). The backlog update [#26](https://github.com/ibrahem0alhaj/Notibra/pull/26) merged with passing [PR CI](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50452079808) and [main CI](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50452179937). Branched `codex/bug-01-not-applicable` from that main commit, `aa2af9ccf56e55993fe13b8f00b7203c0dc21259`.

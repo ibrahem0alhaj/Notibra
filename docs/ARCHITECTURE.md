@@ -1,4 +1,4 @@
-# Architecture · BUG-01
+# Architecture · M03-05
 
 The original inline SVG and native checkbox list use the same 48 view-specific region IDs in `src/content/anatomy.ts`. The geometry stays fixed in RTL. Only the selected view is local to BodyMap. Regions and optional text share an account revision in the encounter. Clearing the last region and text returns the answer to unasked. Origin and spread have independent evidence IDs. Chest and pleuritic radiation use the existing gated `whereTo` answer, including its stale-answer review. Other episodes use `bodySpread`. The map never infers answers to warning or location predicates. Labels are rendered in the requested language when displayed.
 
@@ -11,6 +11,12 @@ Chief offers six shortcuts. Browse reads the catalog and search uses the full bi
 Workspace remembers each episode’s last section and the question key within each section. QuestionIndex lists eligible questions with their current answer or review status. Only the focused card mounts. A navigation jump records the prior episode, section, question, tab and scroll position. Return checks eligibility again after edits. A removed question falls back to the first eligible question in that section and a removed section falls back to the initial assessment. Partial numbers belong to the unasked account revision and cannot populate the presentation. Warnings, gaps and formats continue to use the encounter overview across all episodes.
 
 The encounter ID stays internal. For repeated complaints, [episodeLabels](../src/features/episodeLabels.ts) selects a short, distinct location or timing detail from active, undisputed answers. It quotes free text in its original language. If no detail distinguishes an episode, the label uses recording order. Reordering the history leaves that order unchanged. Edits can change a label while navigation, evidence and warning acknowledgement continue to use stable IDs.
+
+## Urinary histories
+
+[Template 18](../src/content/urinary.ts) reuses question definitions across three pathways. A selected complaint supplies the original wording only. The presence of each symptom, timing, baseline, pregnancy possibility and catheter use are episode answers. The shared history of a recent urinary procedure can enable a timing question in each episode. Correcting that history invalidates the dependent answers across episodes. The six urinary warning predicates read only one episode at a time.
+
+[Source records](../src/content/urinarySources.ts) carry either a publisher access date or a date for a supplied excerpt. Validation checks this distinction. The references and reasoning views label the evidence route in both languages. Displaying a citation requires no network access.
 
 ## Fact lifecycle
 

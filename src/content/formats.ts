@@ -1,6 +1,6 @@
 import { L } from '../domain/model.ts'
 
-export const templateVersion = '17'
+export const templateVersion = '18'
 export const formats = {
   brief: L('Brief Case Presentation', 'عرض موجز للحالة'),
   standard: L('Standard Consultant Presentation', 'عرض الحالة المعتاد للاستشاري'),

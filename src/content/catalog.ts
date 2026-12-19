@@ -27,6 +27,7 @@ const normalize = (s: string) =>
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim()
 
+export const urinaryPaths: Symptom[] = ['dysuria', 'urinaryFrequency', 'urinaryUrgency']
 export const dizzyPaths: Symptom[] = ['dizziness', 'vertigo']
 export const swallowPaths: Symptom[] = ['dysphagia', 'odynophagia']
 export const upperPaths: Symptom[] = [...swallowPaths, 'heartburn']
@@ -627,6 +628,57 @@ export const catalog = {
       'حرقان الصدر',
       'حرقة بعد الأكل',
       'حرقان بالمعدة',
+    ],
+  },
+  dysuria: {
+    id: 'dysuria',
+    label: L('Dysuria · painful urination', 'ألم أو حرقة عند التبوّل'),
+    aliases: [
+      'dysuria',
+      'painful urination',
+      'burning urination',
+      'burning when I pee',
+      'pain passing urine',
+      'عسر التبول',
+      'حرقان البول',
+      'حرقة البول',
+      'حرقة عند التبول',
+      'حرقان مع البول',
+      'يحرقني البول',
+      'ألم عند التبول',
+    ],
+  },
+  urinaryFrequency: {
+    id: 'urinaryFrequency',
+    label: L('Urinary frequency', 'تكرار التبوّل'),
+    aliases: [
+      'frequency',
+      'frequent urination',
+      'peeing often',
+      'passing urine more often',
+      'urinating often',
+      'تكرار البول',
+      'كثرة التبول',
+      'أتبول كثير',
+      'أروح الحمام كثير',
+      'أدخل الحمام كثير',
+    ],
+  },
+  urinaryUrgency: {
+    id: 'urinaryUrgency',
+    label: L('Urinary urgency', 'الإلحاح البولي'),
+    aliases: [
+      'urgency',
+      'urgent urination',
+      'sudden urge to pee',
+      'sudden urge to urinate',
+      'cannot wait to pee',
+      'إلحاح البول',
+      'إلحاح بولي',
+      'استعجال البول',
+      'ما أقدر أمسك البول',
+      'ما أقدر أصبر على البول',
+      'تجيني رغبة مفاجئة في التبول',
     ],
   },
   dizziness: {

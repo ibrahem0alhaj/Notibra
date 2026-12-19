@@ -1,5 +1,6 @@
 import { L, type Symptom } from '../domain/model.ts'
 import {
+  urinaryPaths,
   dizzyPaths,
   upperPaths,
   swallowPaths,
@@ -41,7 +42,7 @@ export const emesisChecks = [
       'new confusion or difficulty waking during this episode',
       'تشوّش جديد أو صعوبة في الإيقاظ خلال النوبة',
     ),
-    { also: [...withBowel, 'jaundice', 'abdomen'] },
+    { also: [...withBowel, 'jaundice', 'abdomen', ...urinaryPaths] },
   ),
   urgent(
     'giBreathing',
@@ -54,7 +55,7 @@ export const emesisChecks = [
       'severe breathing difficulty or rapid or shallow breathing now',
       'صعوبة شديدة في التنفس أو تنفس سريع أو سطحي الآن',
     ),
-    { also: [...withBowel, 'jaundice', 'abdomen'] },
+    { also: [...withBowel, 'jaundice', 'abdomen', ...urinaryPaths] },
   ),
 ]
 export const emesisSafety = [
@@ -93,7 +94,7 @@ export const emesisSafety = [
       'هل كمية البول أقل من عادتك أو انقطع البول تمامًا؟',
     ),
     L('reduced or absent urine output', 'قلّة البول أو انقطاعه'),
-    { also: withBowel, ref: 'fluidLoss' },
+    { also: [...withBowel, ...urinaryPaths], ref: 'fluidLoss' },
   ),
   urgent(
     'standingDizzy',
@@ -174,7 +175,7 @@ export const emesisHistory = [
       'خلال هالنوبة، حسّيت بغثيان كأنك بتستفرغ؟',
     ),
     L('nausea during this episode', 'غثيان خلال النوبة'),
-    { also: [...vomitingPath, 'jaundice', 'abdomen', ...dizzyPaths] },
+    { also: [...vomitingPath, 'jaundice', 'abdomen', ...dizzyPaths, ...urinaryPaths] },
   ),
   nausea(
     'nauseaPattern',
@@ -308,7 +309,7 @@ export const emesisHistory = [
       'خلال هالنوبة، هل استفرغت فعلًا وطلع محتوى المعدة بقوة؟',
     ),
     L('vomiting during this episode', 'قيء خلال النوبة'),
-    { also: [...withBowel, 'jaundice', ...dizzyPaths] },
+    { also: [...withBowel, 'jaundice', ...dizzyPaths, ...urinaryPaths] },
   ),
   vomiting(
     'emesisDescription',
@@ -471,7 +472,7 @@ export const emesisHistory = [
       'متى آخر مرة تبولت؟ وش كان لون البول وكميته تقريبًا؟',
     ),
     L('Last urination was described as {}.', 'وصف آخر تبول {}.'),
-    { field: free, also: withLoose, ref: 'emesisHistory' },
+    { field: free, also: [...withLoose, ...urinaryPaths], ref: 'emesisHistory' },
   ),
   intake(
     'giThirst',
@@ -549,7 +550,15 @@ export const emesisHistory = [
     L('Have you felt feverish during this episode?', 'حسّيت بحرارة خلال هالنوبة؟'),
     L('feeling feverish during this episode', 'إحساس بالحمّى خلال النوبة'),
     {
-      also: [...also, ...bowelPaths, ...swallowPaths, 'jaundice', 'abdomen', ...dizzyPaths],
+      also: [
+        ...also,
+        ...bowelPaths,
+        ...swallowPaths,
+        'jaundice',
+        'abdomen',
+        ...dizzyPaths,
+        ...urinaryPaths,
+      ],
       ref: 'emesisHistory',
     },
   ),

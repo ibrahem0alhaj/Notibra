@@ -1,3 +1,4 @@
+import { urinaryPaths } from './catalog.ts'
 import { L } from '../domain/model.ts'
 import { choice, free, group } from './builder.ts'
 import { is, possible } from './sources.ts'
@@ -36,6 +37,7 @@ export const distensionChecks = [
     L('Unable to pass urine now', 'تعذّر التبوّل الآن'),
     L('Are you unable to pass any urine at all right now?', 'هل يتعذّر عليك التبوّل تمامًا الآن؟'),
     L('a current inability to pass any urine', 'تعذّر التبوّل تمامًا الآن'),
+    { also: urinaryPaths },
   ),
   urgent(
     'reportedLump',

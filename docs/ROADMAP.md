@@ -9,8 +9,8 @@ Initial adult GI coverage (#16), the four bilingual formats (#18) and initial di
 1. **UI-01 · UI cleanup only** under §18. The [workflow update](https://github.com/ibrahem0alhaj/Notibra/pull/21) merged and main CI passed on rerun. UI-01 merged in #22. Its [navigation focus fix](TEST_REPORT.md) merged in #23 and main CI passed.
 2. **M06-02 · Accessible body map** under §§4 and 32. Front and back views, patient-side labels, symptom origin and spread, and an equivalent keyboard-accessible list. Merged in [#24](https://github.com/ibrahem0alhaj/Notibra/pull/24) and main CI passed.
 3. **M04-02 · Presentation editing and timeline** under §§11, 13, 28 and 32. Merged in [#25](https://github.com/ibrahem0alhaj/Notibra/pull/25). See the [verification record](TEST_REPORT.md). Exports have their own task.
-4. **[BUG-01 · Not Applicable coverage](TASKS.md#bug-01-not-applicable)** follows M04-02. [Reproduced and fixed](TEST_REPORT.md#bug-01-not-applicable-coverage) for owner review. This exception to alternation leaves M03-05 next in the clinical sequence.
-5. **M03-05 · Adult renal and genitourinary histories** beginning with dysuria, frequency and urgency.
+4. **[BUG-01 · Not Applicable coverage](TASKS.md#bug-01-not-applicable)** [merged in #27](https://github.com/ibrahem0alhaj/Notibra/pull/27). PR and main CI passed.
+5. **[M03-05 · Adult dysuria, frequency and urgency](TEST_REPORT.md#m03-05-urinary-histories)**. Initial drafts await owner review.
 6. **[SUM-01 · Summary quality](TASKS.md#sum-01-summary-quality)** after M03-05 and before M03-06, using the M04-02 presentation behavior and BUG-01 coverage rules.
 7. **M03-06 · Endocrine histories** including dedicated weight change histories and the fictional polyuria and polydipsia case. Reuse applicable renal evidence without merging unrelated episodes.
 8. **[AR-01 · Arabic quality](TASKS.md#ar-01-arabic-quality)** after M03-06 and before M03-07, including the revised summaries.
@@ -35,7 +35,7 @@ Keep these deliverables visible across milestones. They do not change the order 
 
 ## Required inventory beyond the slice
 
-The full clinical inventories in §§4–6 and 9 are minimum scope. See [clinical content](CLINICAL_CONTENT.md) for the 34 dedicated adult drafts and [earlier checkpoints](TASKS.md#earlier-checkpoints) for batch history. All nine cardiovascular, eight respiratory and 14 GI topics have initial adult coverage. Dyspnoea is shared. Right upper quadrant and epigastric histories are part of abdominal pain. The syncope witness branch leaves neurological loss of consciousness and seizures open. Dedicated weight loss, fatigue and psychiatric sleep histories remain pending. Associated prompts alone do not count as dedicated pathways. Depth, differential teaching and independent review remain open.
+The full clinical inventories in §§4–6 and 9 are minimum scope. See [clinical content](CLINICAL_CONTENT.md) for the 37 dedicated adult drafts and [earlier checkpoints](TASKS.md#earlier-checkpoints) for batch history. All nine cardiovascular, eight respiratory and 14 GI topics have initial adult coverage. Dyspnoea is shared. Right upper quadrant and epigastric histories are part of abdominal pain. The syncope witness branch leaves neurological loss of consciousness and seizures open. Dedicated weight loss, fatigue and psychiatric sleep histories remain pending. Associated prompts alone do not count as dedicated pathways. Depth, differential teaching and independent review remain open.
 
 | §5 system | Dedicated adult drafts | Remaining dedicated histories or extensions |
 |---|---|---|
@@ -43,7 +43,7 @@ The full clinical inventories in §§4–6 and 9 are minimum scope. See [clinica
 | Respiratory | Cough, dyspnoea (same pathway as above), sputum, haemoptysis, wheeze, pleuritic pain, snoring, sleep-related breathing symptoms | Deeper airway, sleep and thoracic histories, risk and urgency review |
 | Gastrointestinal | Abdominal pain, nausea, vomiting, possible haematemesis, possible melaena, rectal bleeding, diarrhoea, constipation, change in bowel habit, abdominal distension, dysphagia, odynophagia, heartburn, jaundice (reported yellowing only) | Deepen every other abdominal location including left upper quadrant, periumbilical, lateral, lower quadrants, suprapubic, pelvic, diffuse and migrating pain. Retain broader pain descriptors, prior care, exposure and risk histories, timing, special populations and review of all overlaps |
 | Neurology | Headache, dizziness, vertigo | Deepen all three histories. Seizures, broader loss of consciousness, weakness, numbness, tremor, gait, memory, speech, visual symptoms, altered mental status |
-| Renal and GU | — | Dysuria, haematuria, frequency, urgency, nocturia, retention, incontinence, flank pain, reduced output, polyuria, frothy urine |
+| Renal and GU | Dysuria, urinary frequency, urinary urgency | Haematuria, nocturia, retention, incontinence, flank pain, reduced output, polyuria, frothy urine |
 | Endocrine | — | Weight gain and loss, heat and cold intolerance, thirst, excessive urination, increased appetite, fatigue, neck swelling, sweating, menstrual changes |
 | MSK and rheumatology | — | Joint pain and swelling, morning stiffness, back pain, muscle weakness and pain, restricted movement, skin findings, Raynaud phenomenon, oral ulcers |
 | Haematology and oncology | — | Bruising, bleeding, fatigue, pallor, lymphadenopathy, night sweats, unintentional weight loss, recurrent infections |

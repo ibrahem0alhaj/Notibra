@@ -29,7 +29,8 @@ export function validate(bank = questions, warnings = alerts) {
     check(
       Object.values(s).every(Boolean) &&
         s.url.startsWith('https://') &&
-        Number.isFinite(Date.parse(s.accessed)),
+        !!s.accessed !== !!s.excerptReceived &&
+        Number.isFinite(Date.parse(s.accessed ?? s.excerptReceived)),
       s.title,
     )
     label(s.rationale, s.title)

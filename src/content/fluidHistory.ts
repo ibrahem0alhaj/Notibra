@@ -1,4 +1,4 @@
-import { stoolPaths, emesisPaths, sleepPaths } from './catalog.ts'
+import { urinaryPaths, stoolPaths, emesisPaths, sleepPaths } from './catalog.ts'
 import { L, type Predicate, type Symptom } from '../domain/model.ts'
 import { choice, free, group, number } from './builder.ts'
 import { is, oneLeg } from './sources.ts'
@@ -550,7 +550,9 @@ export const fluidHistory = [
     L('Kidney disease', 'أمراض الكلى'),
     L('Has a clinician ever diagnosed you with kidney disease?', 'سبق شخّص لك طبيب مرض في الكلى؟'),
     L('a history of kidney disease', 'تاريخ مرضي لأمراض الكلى'),
-    { relevantTo: ['orthopnoea', 'oedema', 'claudication', 'exercise', ...emesisPaths] },
+    {
+      relevantTo: ['orthopnoea', 'oedema', 'claudication', 'exercise', ...emesisPaths, ...urinaryPaths],
+    },
   ),
   history(
     'liverDisease',

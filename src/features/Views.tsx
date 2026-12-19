@@ -142,7 +142,15 @@ export function ReferenceList({ ui }: { ui: Lang }) {
             {s.title} ({s.date}) · {s.part}
           </p>
           <p>
-            {s.setting} · Accessed {s.accessed}
+            {s.setting} ·{' '}
+            {s.accessed ? (
+              'Accessed ' + s.accessed
+            ) : (
+              <bdi lang={ui} dir={direction(ui)}>
+                {L('Owner-supplied excerpt received', 'تاريخ استلام مقتطف من صاحب المشروع')[ui]}{' '}
+                {s.excerptReceived}
+              </bdi>
+            )}
           </p>
           <p dir={direction(ui)} lang={ui}>
             {s.rationale[ui]}
@@ -410,7 +418,20 @@ function Teaching({ all, ui, lang, jump, scope, ...editing }: Props & Editing & 
                         {citation.title} ({citation.date}) · {citation.part}
                       </p>
                       <p>{citation.setting}</p>
-                      <small>Teaching source checked {item.checked}</small>
+                      <small>
+                        {citation.excerptReceived ? (
+                          <bdi lang={lang} dir={direction(lang)}>
+                            {
+                              L('Owner-supplied excerpt reviewed', 'تاريخ مراجعة مقتطف من صاحب المشروع')[
+                                lang
+                              ]
+                            }{' '}
+                            {item.checked}
+                          </bdi>
+                        ) : (
+                          'Teaching source checked ' + item.checked
+                        )}
+                      </small>
                       <small>{citation.url}</small>
                     </div>
                   </details>

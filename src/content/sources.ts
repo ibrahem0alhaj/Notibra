@@ -8,7 +8,8 @@ import {
   type Rule,
   type Predicate,
 } from '../domain/model.ts'
-import { dizzyPaths } from './catalog.ts'
+import { urinarySources } from './urinarySources.ts'
+import { urinaryPaths, dizzyPaths } from './catalog.ts'
 import { dizzinessSources } from './dizzinessSources.ts'
 import { abdominalSources } from './abdominalSources.ts'
 import { upperGiSources } from './upperGiSources.ts'
@@ -21,6 +22,7 @@ const nice = {
   accessed,
 }
 export const sources: Record<Exclude<Source, 'practice'>, Citation> = {
+  ...urinarySources,
   ...dizzinessSources,
   ...abdominalSources,
   ...upperGiSources,
@@ -2759,8 +2761,65 @@ const dizzyAlerts = [
 ]
 const dizzinessChecks = [...dizzyAlerts, ...chestAlerts.filter((r) => r.id === 'ongoing')]
 
+// Guard direct danger independently of the index symptom and its timing.
+// A current pregnancy possibility alone cannot date an earlier urinary episode.
+const urinaryAlerts = [
+  alert(
+    'urinaryEmergency',
+    { op: 'any', terms: [is('noUrineNow'), is('severeAbd')] },
+    ['retentionEmergency', 'stomach'],
+    'Complete inability to pass urine now or severe abdominal pain can signal an emergency. Seek immediate help and clarify the last void and pain timing.',
+    'قد يدلّ تعذّر التبوّل تمامًا الآن أو ألم البطن الشديد على حالة طارئة. اطلب المساعدة فورًا واستوضح آخر تبوّل وتوقيت الألم.',
+  ),
+  alert(
+    'urinarySystemic',
+    { op: 'any', terms: [is('giFever'), is('giChills'), is('flankPain'), is('giVomit')] },
+    ['bladderHistory', 'urinaryAdvice', 'renalAssessment'],
+    'Feverishness, chills, pain below the ribs or vomiting can accompany serious illness. Involve the supervisor immediately and clarify timing and current symptoms.',
+    'قد يرافق الشعور بالحمّى أو القشعريرة أو الألم أسفل الأضلاع أو القيء مرضًا خطيرًا. أشرك المشرف فورًا واستوضح التوقيت والأعراض الحالية.',
+  ),
+  alert(
+    'urinaryBlood',
+    is('possibleUrineBlood'),
+    'urinaryAdvice',
+    'Possible visible blood needs urgent assessment, even if the source is unclear. Check timing, pain and ability to pass urine.',
+    'يستدعي احتمال وجود دم مرئي تقييمًا عاجلًا حتى لو كان مصدره غير واضح. استوضح التوقيت والألم والقدرة على التبوّل.',
+  ),
+  alert(
+    'urinaryOutput',
+    is('lessUrine'),
+    'fluidLoss',
+    'Reduced or absent urine output can signal serious illness. Clarify the last passage and current ability urgently.',
+    'قد تشير قلّة البول أو انقطاعه إلى مرض خطير. استوضح على وجه الاستعجال آخر تبوّل والقدرة الحالية على التبوّل.',
+  ),
+  alert(
+    'urinaryPregnancy',
+    { op: 'all', terms: [is('urinaryOngoing'), is('pregnancy')] },
+    ['urinaryAdvice', 'urinaryPregnancyHistory'],
+    'Ongoing urinary symptoms with possible pregnancy need urgent supervisory assessment. Clarify timing privately without assuming pregnancy.',
+    'استمرار الأعراض البولية مع احتمال الحمل يستدعي تقييمًا عاجلًا من المشرف. استوضح التوقيت على انفراد دون افتراض وجود حمل.',
+  ),
+  alert(
+    'urinaryCatheter',
+    {
+      op: 'all',
+      terms: [
+        is('catheterDuring'),
+        { op: 'any', terms: [is('voidPain'), is('voidFrequency'), is('voidUrgency')] },
+      ],
+    },
+    'urinaryAdvice',
+    'A catheter and urinary symptoms were reported in this episode. Seek urgent review and clarify overlap, drainage and current symptoms.',
+    'ورد استعمال قسطرة مع أعراض بولية خلال هذه النوبة. اطلب مراجعة عاجلة واستوضح التزامن وتصريف البول والأعراض الحالية.',
+  ),
+]
+const urinaryRules = [...giDangerAlerts, ...urinaryAlerts]
+
 // Each alert is indexed only for the pathways with applicable trigger questions.
 export const pathwayAlerts = {
+  dysuria: urinaryRules,
+  urinaryFrequency: urinaryRules,
+  urinaryUrgency: urinaryRules,
   dizziness: dizzinessChecks,
   vertigo: dizzinessChecks,
   jaundice: [
@@ -2835,6 +2894,7 @@ export const pathwayAlerts = {
   other: [],
 }
 export const alerts = [
+  ...urinaryAlerts,
   ...dizzyAlerts,
   ...yellowAlerts,
   temperatureAlert,
@@ -2891,6 +2951,15 @@ export function referenceFor(q: Question, symptom?: Symptom): Source {
   if (symptom === 'syncope' && q.key === 'duration') return 'syncope'
   // The optional map cites a worked history example, independent of the pathway.
   if (q.section === 'anatomy') return symptom === 'chest' || symptom === 'pleuritic' ? 'msd' : q.ref
+  if (urinaryPaths.includes(symptom)) {
+    if (q.key === 'duration') return 'dysuriaHistory'
+    if (q.key === 'pregnancy') return 'urinaryPregnancyHistory'
+    if (['giFever', 'giChills', 'giVomit'].includes(q.key)) return 'bladderHistory'
+    if (['giNausea', 'lastUrine', 'kidneyDisease'].includes(q.key)) return 'renalAssessment'
+    if (q.key === 'noUrineNow') return 'retentionEmergency'
+    if (q.key === 'severeAbd') return 'stomach'
+    if (q.key === 'giAlertness') return 'fluidLoss'
+  }
   if (dizzyPaths.includes(symptom)) {
     if (['giHeadache', 'giHeadTiming', 'giNausea', 'giVomit', 'loss'].includes(q.key))
       return 'dizzyHistory'

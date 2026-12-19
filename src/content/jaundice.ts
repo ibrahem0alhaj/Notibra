@@ -1,3 +1,4 @@
+import { urinaryPaths } from './catalog.ts'
 import { L, type Symptom } from '../domain/model.ts'
 import { group, choice, free } from './builder.ts'
 import { is, possible } from './sources.ts'
@@ -62,7 +63,7 @@ export const yellowChecks = [
       'حسّيت بقشعريرة أو جاتك رجفة خلال هالفترة؟',
     ),
     L('chills or shaking during this episode', 'قشعريرة أو رجفة خلال هذه الفترة'),
-    { also: ['abdomen'] },
+    { also: ['abdomen', ...urinaryPaths] },
   ),
 ]
 export const yellowHistory = [
