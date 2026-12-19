@@ -261,6 +261,7 @@ export function QuestionCard({
               aria-label={q.label[ui]}
               value={value === undefined ? draft : String(value)}
               type="number"
+              dir="ltr"
               inputMode="numeric"
               aria-invalid={!!draft}
               min={field.min}
@@ -278,7 +279,7 @@ export function QuestionCard({
             />
             {field.unit[ui]}{' '}
             {draft && (
-              <small className="danger">
+              <small className="danger" dir="ltr">
                 {field.min} – {field.max}
               </small>
             )}

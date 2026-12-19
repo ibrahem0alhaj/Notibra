@@ -66,7 +66,10 @@ export const waterHistory = [
   output(
     'waterStart',
     L('First symptom and onset', 'العَرَض الأول وبدايته'),
-    L('When did you first notice anything different this time?', 'متى أول مرّة لاحظت شي مختلف هالمرّة؟'),
+    L(
+      'When did you first notice anything different this time?',
+      'متى بدأت تلاحظ إن فيه شي مختلف هالمرّة؟',
+    ),
     L('Symptoms first appeared {}.', 'بدأت الأعراض {}.'),
     { ...both, ...text },
   ),
@@ -75,7 +78,7 @@ export const waterHistory = [
     L('Sequence and course', 'التسلسل والمسار'),
     L(
       'What came first? How did thirst, drinking and urination compare over time, and what is still happening?',
-      'وش بدأ أول؟ كيف كان العطش والشرب والتبوّل مع الوقت، ووش اللي مستمر للحين؟',
+      'وش لاحظت أول شي؟ وكيف تغيّر عطشك وشربك وتبوّلك مع الوقت؟ وش باقي منها للحين؟',
     ),
     L('The sequence and course were described as {}.', 'وُصف تسلسل الأعراض ومسارها كما يلي {}.'),
     { ...both, ...text },
@@ -83,8 +86,11 @@ export const waterHistory = [
   output(
     'outputAbrupt',
     L('Sudden increase in output', 'زيادة مفاجئة في كمية البول'),
-    L('Did the increase in your total urine amount start suddenly?', 'زادت كمية البول الإجمالية فجأة؟'),
-    L('abrupt onset of the increase in total urine output', 'بداية مفاجئة لزيادة كمية البول الإجمالية'),
+    L(
+      'Did the increase in your total urine amount start suddenly?',
+      'الزيادة في مجموع كمية البول، بدأت فجأة؟',
+    ),
+    L('abrupt onset of the increase in total urine output', 'زيادة مفاجئة في إجمالي كمية البول'),
     { ...increased, priority: 'critical' },
   ),
   output(

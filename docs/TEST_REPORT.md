@@ -1,3 +1,32 @@
+# AR-01 Arabic quality
+
+Branched `codex/ar-01-arabic-quality` from clean Cloud branch `work` at `499d88fccdb326119ab1fcd30b48115373cfd093`. Public `ibrahem0alhaj/Notibra`, HTTPS origin, default branch, remote HEAD and main matched. [M03-06 #30](https://github.com/ibrahem0alhaj/Notibra/pull/30) merged. Verified inclusion of `5321461` and success of its [PR workflow](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50461063944) and the [main workflow](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50461522175) before branching.
+
+## Wording and evidence
+
+- Compared Arabic prompts, labels, alerts and report phrases against their English meaning and [selected original passages](CLINICAL_CONTENT.md#ar-01-arabic-quality). Revised 34 patient prompts, five labels, 13 question report phrases, 12 warning explanations and four teaching passages. The 1,138 question definitions and 196 warning rules matched the base after excluding Arabic strings and version metadata. This includes answer keys, options, numeric bounds, conditions, warning priorities and references.
+- A one-off local sweep activated question prerequisites, then exercised both binary values, every coded option, numeric endpoints and fictional free text. The first attempt omitted required wording for the unclassified complaint. With fictional wording supplied, 1,857 cases produced matching ordered factual sources, teaching references, evidence and gap IDs in English and Arabic. All 1,138 keys appeared in the long case across fixtures. Five conflicting cases were counted separately when checking inclusion. No unresolved template slots.
+- [Arabic regression cases](../tests/arabic.test.ts) cover two episodes, opposite patient sides, current pain versus a past episode, an approximate month, an unsure answer, swallowing inability, possible blood, zero pain at last void and separately attributed minutes and metres. Correcting spread removed its evidence and left the duration warning active. No unanswered state supplied a denial.
+- Reviewed the brief, standard, long and teaching snapshots for [chest pain and headache](../tests/__snapshots__/presentations.test.ts.snap), [urinary symptoms](../tests/__snapshots__/urinary.test.ts.snap) and [thirst and volume](../tests/__snapshots__/waterBalance.test.ts.snap). Only Arabic prose changed. Denials retain their scope, all three factual reports exclude teaching hypotheses, and the reasoning summary distinguishes frequency from volume and diet from fluid loss.
+
+## Browser verification
+
+In Chromium 156.0.8078.79 at 360 and 1280 px, a Latin unit appeared before its number beside an Arabic map label. Inspected screenshots and measured rendered positions before and after isolating the note. The report now shows “3.6 cm” in order beside the patient's left upper arm. Stored text and region IDs stayed unchanged.
+
+The first focused Playwright launch found the local inspection server still using port 4173. Stopped that server and reran `npx playwright test tests/workspace.spec.ts -g "switch independently offline"` successfully on both projects. The [test](../tests/workspace.spec.ts) covers keyboard operation, nested direction changes, warning acknowledgement, evidence navigation, correction, empty browser stores and clearing.
+
+A separate local production check exercised all eight interface, question and report language combinations in each of the four formats at 360 × 800, 1280 × 900 and 768 × 1024 with 125% text at the tablet width. All 96 checks preserved the selected prompt language, report direction, explicit answers and two active warnings. No horizontal page overflow, requests after going offline, console messages or page errors in that sweep.
+
+Additional Arabic checks at 360 and 1280 px covered inability to swallow liquids, sudden headache reaching its peak within five minutes, possible blood in vomit and the number of loose stools in 24 hours. Unsure answers triggered none of these warnings. In each positive case the warning linked back to the focused question and reversed on correction. The stool count warning was absent at five, present at six and absent again at five.
+
+## AR-01 local gates
+
+Node 24.22.3, npm 11.19.1 and the installed lockfile dependencies passed `npm ls --depth=0`. Only the package version changed in the lockfile. The initial focused Vitest run passed 83 tests, followed by 36 across Arabic and the snapshot suites. `npm run check` passed type checking, lint, content validation (1,138 questions, 478 conditional prompts, 196 warnings), 196 tests in 29 files and the production build. `npm audit --audit-level=high` found zero vulnerabilities.
+
+`npm run test:e2e` passed all 104 production browser tests in 8.8 minutes, 52 on desktop and 52 at 360 px. Prettier passed for changed source and test files. Checked the added internal documentation links and staged diff.
+
+This was a targeted language review with fictional adult cases. Independent Saudi bilingual, clinical and local escalation review remain open. No physical device, hardware screen reader, other browser engine or export validation in this milestone.
+
 # M03-06 Endocrine histories
 
 Verified a clean Cloud checkout on `work` at `980a577`, public `ibrahem0alhaj/Notibra`, HTTPS origin and default branch main. [SUM-01 #29](https://github.com/ibrahem0alhaj/Notibra/pull/29) was initially open. Confirmed merge and inclusion of its head in main, the [passing PR workflow at 3055ee0](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50457644520) and the [passing push workflow at 9343dd0](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50458417619) before branching `codex/m03-06-endocrine` from matching remote HEAD and main at `9343dd012d212af74a93e97f7a94201b94d7ea30`.

@@ -32,7 +32,7 @@ export const weightChecks = [
     L('Intent of weight loss', 'القصد من نقص الوزن'),
     L(
       'How much of that loss, if any, were you aiming for?',
-      'كنت تقصد تنقص كل هالوزن، أو جزء منه، أو ما كنت تقصد تنقص؟',
+      'كنت ناوي تنزّل وزنك بهالمقدار كلّه، أو بجزء منه، أو نزل من غير قصد؟',
     ),
     L('The weight loss was {}.', 'كان نقص الوزن {}.'),
     { when: is('weightDown'), field: intent, ref: 'lossReview' },
@@ -42,7 +42,7 @@ export const weightChecks = [
     L('Intent of weight gain', 'القصد من زيادة الوزن'),
     L(
       'How much of that gain, if any, were you aiming for?',
-      'كنت تقصد تزيد كل هالوزن، أو جزء منه، أو ما كنت تقصد تزيد؟',
+      'كنت ناوي تزيد وزنك بهالمقدار كلّه، أو بجزء منه، أو زاد من غير قصد؟',
     ),
     L('The weight gain was {}.', 'كان اكتساب الوزن {}.'),
     { when: is('weightUp'), field: intent },
@@ -53,7 +53,7 @@ export const weightHistory = [
   loss(
     'weightStart',
     L('First noticed', 'أول ملاحظة'),
-    L('When did you first notice a change this time?', 'متى أول مرّة لاحظت التغيّر هالمرّة؟'),
+    L('When did you first notice a change this time?', 'متى انتبهت إن وزنك بدأ يتغيّر هالمرّة؟'),
     L('The change was first noticed {}.', 'لوحظ التغيّر أول مرة {}.'),
     { ...both, ...text },
   ),
@@ -62,7 +62,7 @@ export const weightHistory = [
     L('Amount lost and interval', 'مقدار النقص ومدّته'),
     L(
       'About how much did you lose, in what units and over what period?',
-      'تقريبًا كم نقص وزنك، وبأي وحدة وخلال كم من الوقت؟',
+      'كم نقص وزنك تقريبًا؟ بأي وحدة حسبته، وخلال كم من الوقت؟',
     ),
     L('Reported weight loss and interval were {}.', 'مقدار نقص الوزن ومدّته حسب الإفادة {}.'),
     { ...text, when: is('weightDown') },
@@ -72,7 +72,7 @@ export const weightHistory = [
     L('Amount gained and interval', 'مقدار الزيادة ومدّتها'),
     L(
       'About how much did you gain, in what units and over what period?',
-      'تقريبًا كم زاد وزنك، وبأي وحدة وخلال كم من الوقت؟',
+      'كم زاد وزنك تقريبًا؟ بأي وحدة حسبته، وخلال كم من الوقت؟',
     ),
     L('Reported weight gain and interval were {}.', 'مقدار زيادة الوزن ومدّتها حسب الإفادة {}.'),
     { ...text, when: is('weightUp') },

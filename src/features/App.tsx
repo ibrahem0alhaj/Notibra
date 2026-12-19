@@ -534,7 +534,7 @@ function Workspace({
                           {
                             L(
                               'Start an anonymous adult history. Select a pathway to tailor the interview.',
-                              'ابدأ قصة لشخص بالغ دون تحديد الهوية. اختر مسارًا لتخصيص المقابلة.',
+                              'ابدأ بأخذ التاريخ المرضي لشخص بالغ دون تسجيل بيانات تعريفية. اختر مسارًا لتخصيص المقابلة.',
                             )[ui]
                           }
                         </p>
@@ -692,6 +692,7 @@ function Workspace({
                         key={code}
                         className="option"
                         lang={code}
+                        dir={direction(code)}
                         aria-pressed={languages[k as keyof typeof languages] === code}
                         onClick={() => change({ ...languages, [k]: code })}
                       >

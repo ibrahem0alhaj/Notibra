@@ -161,7 +161,10 @@ export function ReferenceList({ ui }: { ui: Lang }) {
       <p>{L('Warning rules · Draft adaptations', 'قواعد التنبيه · مسودات مقتبسة بالمعنى')[ui]}</p>
       {alerts.map((a) => (
         <p key={a.id}>
-          {a.id} · {a.refs.join(', ')} · {a.reason[ui]}
+          <bdi dir="ltr">
+            {a.id} · {a.refs.join(', ')}
+          </bdi>{' '}
+          · {a.reason[ui]}
         </p>
       ))}
     </div>
@@ -196,7 +199,10 @@ export function Warnings({
             </button>
           ))}
           <p>
-            {rule.reason[ui]} <small>({rule.refs.join(', ')})</small>
+            {rule.reason[ui]}{' '}
+            <small>
+              <bdi dir="ltr">({rule.refs.join(', ')})</bdi>
+            </small>
           </p>
           {seen ? (
             <b>{t.seen[ui]}</b>
@@ -265,7 +271,7 @@ export function Gaps({ ui, all, jump, scope }: Props) {
             {
               L(
                 'Excluded until the branch returns and you reconfirm.',
-                'مستبعدة لحين عودة الفرع وتأكيدك مجددًا.',
+                'تُستبعد هذه الإجابات إلى أن تصبح الأسئلة ذات صلة مجددًا وتعيد تأكيد الإجابات.',
               )[ui]
             }
           </p>
@@ -543,7 +549,7 @@ export function Report({
           {format !== 'reasoning' &&
             L(
               'Reported history only. Select a sentence to inspect its sources.',
-              'التاريخ المروي فقط. اختر جملة لعرض مصادرها.',
+              'يقتصر العرض على التاريخ المرضي كما ورد في الإفادات. اختر جملة لمراجعة مصادرها.',
             )[lang]}{' '}
           {L('Quoted text stays in the original language.', 'يبقى النص المقتبس بلغته الأصلية.')[lang]}
         </small>

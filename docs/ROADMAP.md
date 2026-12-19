@@ -12,8 +12,8 @@ Initial adult GI coverage (#16), the four bilingual formats (#18) and initial di
 4. **[BUG-01 · Not Applicable coverage](TASKS.md#bug-01-not-applicable)** [merged in #27](https://github.com/ibrahem0alhaj/Notibra/pull/27). PR and main CI passed.
 5. **[M03-05 · Adult dysuria, frequency and urgency](TEST_REPORT.md#m03-05-urinary-histories)** merged in [#28](https://github.com/ibrahem0alhaj/Notibra/pull/28). PR and main CI passed.
 6. **[SUM-01 · Summary quality](TASKS.md#sum-01-summary-quality)** merged in [#29](https://github.com/ibrahem0alhaj/Notibra/pull/29). PR and main CI passed. See the [format comparisons](TEST_REPORT.md#sum-01-bilingual-summary-quality).
-7. **[M03-06 · Endocrine histories](TEST_REPORT.md#m03-06-endocrine-histories)** awaits owner review. Weight loss, gain, urine volume and thirst include the fictional §23 case and checks for shared history and separate episodes.
-8. **[AR-01 · Arabic quality](TASKS.md#ar-01-arabic-quality)** after M03-06 and before M03-07, including the revised summaries.
+7. **[M03-06 · Endocrine histories](TEST_REPORT.md#m03-06-endocrine-histories)** merged in [#30](https://github.com/ibrahem0alhaj/Notibra/pull/30). PR and main CI passed. Weight loss, gain, urine volume and thirst include the fictional §23 case and checks for shared history and separate episodes.
+8. **[AR-01 · Arabic quality](TASKS.md#ar-01-arabic-quality)** awaits owner review. See [wording and RTL evidence](TEST_REPORT.md#ar-01-arabic-quality) and [remaining review](CLINICAL_CONTENT.md#ar-01-arabic-quality).
 9. **M03-07 · First clinical group** from the [remaining inventory](#required-inventory-beyond-the-slice).
 10. **[UI-02 · Interview and body map](TASKS.md#ui-02-interview-and-body-map)** after the first M03-07 group and before the next clinical group. Keep this visual review separate from UI-01 and M06-02.
 11. **M03-07 onward · Remaining systems and specialties**. Resume the [clinical inventory](#required-inventory-beyond-the-slice) after UI-02. Include unfinished histories and extensions from earlier systems.

@@ -25,7 +25,7 @@ export const swallowChecks = [
     L('Unable to swallow saliva now', 'تعذّر بلع الريق الآن'),
     L(
       'Are you unable to swallow your own saliva right now? Please do not try to show me.',
-      'هل يتعذّر عليك بلع ريقك الآن؟ ما يحتاج تحاول تبلع عشان تورّيني.',
+      'الحين، هل يتعذّر عليك تبلع ريقك؟ لا تحاول تبلع عشان تورّيني.',
     ),
     L('being unable to swallow saliva now', 'تعذّر بلع الريق حاليًا'),
     upper,
@@ -49,7 +49,7 @@ export const swallowChecks = [
     L('Food still feels stuck', 'إحساس بأن الطعام ما زال عالقًا'),
     L(
       'Does food still feel stuck right now after you swallowed it?',
-      'هل تحس الآن إن لقمة بلعتها لا زالت عالقة؟',
+      'تحسّ إن فيه لقمة بلعتها ولسّه عالقة الحين؟',
     ),
     L('a feeling that swallowed food is still stuck now', 'إحساس بأن الطعام المبلوع ما زال عالقًا الآن'),
     { ...upper, ref: 'pillHistory' },
@@ -116,7 +116,7 @@ export const swallowChecks = [
     L('Difficulty swallowing', 'صعوبة البلع'),
     L(
       'During this episode, has it been hard to start a swallow or get things down, apart from any pain?',
-      'خلال هالنوبة، واجهت صعوبة تبدأ البلع أو تنزّل اللي تبلعه، بصرف النظر عن الألم؟',
+      'هالمرّة، صعب عليك تبدأ تبلع أو تحسّ إن اللي تبلعه ينزل بصعوبة، سواء فيه ألم أو لا؟',
     ),
     L('difficulty swallowing during this episode', 'صعوبة البلع خلال النوبة'),
     { also: [...upper.also, 'weightLoss'] },
@@ -143,7 +143,7 @@ export const swallowChecks = [
     L('Unable to swallow liquids now', 'تعذّر بلع السوائل الآن'),
     L(
       'From what has already happened, are you unable to swallow any liquids now? Do not try a drink.',
-      'حسب اللي صار معك، هل يتعذّر عليك بلع أي سائل الآن؟ لا تجرّب الشرب.',
+      'حسب اللي صار معك، هل يتعذّر عليك الحين تبلع أي سوائل حتى لو بكمية بسيطة؟ لا تجرّب تشرب.',
     ),
     L('an inability to swallow any liquid now', 'تعذّر بلع أي سائل الآن'),
     upper,

@@ -36,22 +36,22 @@ export const respiratory = [
   dy(
     'dyspNow',
     L('Current breathlessness', 'ضيق النفس الحالي'),
-    L('Are you short of breath right now?', 'هل نفسك ضيق الآن؟'),
+    L('Are you short of breath right now?', 'تحس بضيق في التنفّس الحين؟'),
     L('current breathlessness', 'ضيق نفس حاليًا'),
     { also: [...breathingChecks, 'weightGain'] },
   ),
   dy(
     'dyspRest',
     L('Breathless at rest now', 'ضيق النفس في الراحة الآن'),
-    L('Are you short of breath even at rest now?', 'هل يضيق نفسك الآن حتى وأنت مرتاح؟'),
+    L('Are you short of breath even at rest now?', 'الحين، تحس بضيق نفس حتى وأنت مرتاح؟'),
     L('current breathlessness at rest', 'ضيق نفس حالي أثناء الراحة'),
     { when: is('dyspNow'), also: breathingChecks },
   ),
   dy(
     'dyspPain',
-    L('Chest discomfort with dyspnoea', 'ألم الصدر مع ضيق النفس'),
+    L('Chest discomfort with dyspnoea', 'ألم أو ضغط في الصدر مع ضيق النفس'),
     L('Do you get pain or pressure in your chest with this?', 'هل مع ضيق النفس ألم أو ضغط بالصدر؟'),
-    L('chest discomfort with breathlessness', 'انزعاج في الصدر مع ضيق النفس'),
+    L('chest discomfort with breathlessness', 'ألم أو ضغط في الصدر مع ضيق النفس'),
     { also: positional },
   ),
   dy(
@@ -99,8 +99,8 @@ export const respiratory = [
   breath(
     'flat',
     L('Breathing lying flat', 'التنفس عند الاستلقاء'),
-    L('Is breathing harder when you lie flat?', 'هل يزيد ضيق النفس إذا انسدحت على ظهرك؟'),
-    L('worse breathing when lying flat', 'زيادة ضيق النفس عند الاستلقاء'),
+    L('Is breathing harder when you lie flat?', 'إذا انسدحت بشكل مسطّح، يزيد عليك ضيق النفس؟'),
+    L('worse breathing when lying flat', 'زيادة ضيق النفس عند الاستلقاء بشكل مسطّح'),
     { ref: 'chronicHF', also: [...positional, ...sleepPaths], priority: 'critical' },
   ),
   breath(

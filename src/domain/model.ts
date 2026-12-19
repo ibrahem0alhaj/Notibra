@@ -1,4 +1,4 @@
-export const version = '0.8.0'
+export const version = '0.8.1'
 export type Lang = 'en' | 'ar'
 export type Label = Record<Lang, string>
 export const L = (en: string, ar: string): Label => ({ en, ar })

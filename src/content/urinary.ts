@@ -56,7 +56,7 @@ export const urinaryChecks = [
     ),
     L(
       'possible visible blood in the urine during this episode',
-      'ما يشبه الدم المرئي في البول خلال النوبة',
+      'رؤية ما يشبه الدم في البول خلال النوبة',
     ),
   ),
   initial(
@@ -86,10 +86,7 @@ export const urinaryHistory = [
   history(
     'urinaryStart',
     L('Onset of this episode', 'بداية هذه النوبة'),
-    L(
-      'When did you first notice the urinary symptoms this time?',
-      'متى أول مرّة لاحظت أعراض البول هالمرّة؟',
-    ),
+    L('When did you first notice the urinary symptoms this time?', 'متى بدأت معك أعراض التبوّل هالمرّة؟'),
     L('The urinary symptoms began {}.', 'بدأت الأعراض البولية {}.'),
     text,
   ),
@@ -422,9 +419,9 @@ export const dysuriaHistory = [
     L('Worst pain', 'أشدّ ألم'),
     L(
       'At its worst this time, how strong was it from 0 (none) to 10 (worst imaginable)?',
-      'في أشدّه هالمرّة، كم كان من صفر بدون ألم إلى عشرة أشدّ ألم تتخيّله؟',
+      'وقت ما كان ألم التبوّل في أشدّه هالمرّة، كم تعطيه من صفر يعني ما فيه ألم، إلى عشرة يعني أشدّ ألم تتخيّله؟',
     ),
-    L('Peak discomfort on urination was {}/10.', 'أقصى شدة للانزعاج مع التبوّل {}/١٠.'),
+    L('Peak discomfort on urination was {}/10.', 'بلغت شدة ألم التبوّل في ذروته {} من ١٠.'),
     { field: rating, ...painful },
   ),
   pain(
@@ -432,11 +429,11 @@ export const dysuriaHistory = [
     L('Pain at last void', 'الألم في آخر تبوّل'),
     L(
       'The last time you passed urine in this episode, how much did it hurt on the same 0 to 10 scale?',
-      'آخر تبوّل في هالنوبة، كم كان الألم من صفر إلى عشرة؟',
+      'آخر مرّة تبوّلت فيها خلال هالفترة، كم كان الألم على نفس المقياس من صفر إلى عشرة؟',
     ),
     L(
       'Discomfort at the last void in this episode was {}/10.',
-      'شدّة الانزعاج في آخر تبوّل خلال النوبة {}/١٠.',
+      'بلغت شدة الألم عند آخر تبوّل خلال النوبة {} من ١٠.',
     ),
     { field: rating, ...painful },
   ),
@@ -526,7 +523,7 @@ export const frequencyHistory = [
     L('Total amount over 24 hours', 'إجمالي الكمية خلال ٢٤ ساعة'),
     L(
       'Thinking about a whole day and night this time, how did the total amount compare with usual?',
-      'إذا فكّرت في يوم كامل مع الليل هالمرّة، كيف كان مجموع كمية البول مقارنة بعادتك؟',
+      'هالفترة، كيف كانت كمية البول خلال ٢٤ ساعة كاملة، نهار وليل، مقارنة بعادتك؟',
     ),
     L(
       'Total urine volume over 24 hours was reported as {}.',
@@ -547,9 +544,9 @@ export const frequencyHistory = [
     L('Basis for the estimate', 'أساس تقدير الكمية'),
     L(
       'How did you estimate this? If you measured it, what amount, unit and time period do you recall?',
-      'كيف قدّرت الكمية؟ إذا قستها، كم كانت وبأي وحدة وخلال أي فترة؟',
+      'كيف قدّرت كمية البول؟ وإذا قستها، كم كانت، وبأي وحدة، وعلى مدى كم ساعة أو يوم؟',
     ),
-    L('The basis for the volume estimate was {}.', 'أساس تقدير كمية البول حسب الإفادة {}.'),
+    L('The basis for the volume estimate was {}.', 'وُصف تقدير كمية البول كما يلي {}.'),
     {
       ...text,
       ref: 'renalAssessment',

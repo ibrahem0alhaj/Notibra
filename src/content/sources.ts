@@ -1181,14 +1181,14 @@ export const chestAlerts = [
     is('now'),
     'acute',
     'Ongoing chest pain needs prompt assessment for serious causes.',
-    'ألم الصدر المستمر يحتاج إلى تقييم عاجل للأسباب الخطيرة.',
+    'يستدعي وجود ألم في الصدر الآن تقييمًا عاجلًا لاحتمال وجود سبب خطير.',
   ),
   alert(
     'duration',
     is('prolonged'),
     'acute',
     'An episode over 15 minutes may reflect an acute coronary event.',
-    'قد ترتبط النوبة التي تتجاوز ١٥ دقيقة بحدث تاجي حاد.',
+    'قد يشير ألم الصدر الذي يستمر أكثر من ١٥ دقيقة إلى حدث تاجي حاد.',
   ),
   alert(
     'spread',
@@ -1327,7 +1327,7 @@ export const headacheAlerts = [
     is('rapidPeak'),
     'head',
     'Headache of sudden onset peaking within five minutes may have a serious secondary cause.',
-    'الصداع المفاجئ الذي يبلغ ذروته خلال خمس دقائق قد يكون له سبب ثانوي خطير.',
+    'قد يكون للصداع المفاجئ الذي يبلغ ذروته في غضون خمس دقائق سبب ثانوي خطير.',
   ),
   alert(
     'neurological',
@@ -1600,14 +1600,14 @@ const expectorationAlerts = [
     { op: 'any', terms: [is('bloodNow'), is('bloodOther')] },
     ['bloodNhs', 'bloodHistory'],
     'Even spots of possible blood can be serious. Clarify the source, timing, amount and breathing urgently.',
-    'حتى نقاط الدم المحتمل قد تكون خطيرة. استوضح المصدر والتوقيت والكمية والتنفس عاجلًا.',
+    'قد يكون ظهور ما يشبه الدم خطيرًا حتى لو اقتصر على بضع نقاط. استوضح المصدر والتوقيت والكمية وحالة التنفّس على وجه الاستعجال.',
   ),
   alert(
     'bleedingChange',
     { op: 'any', terms: [is('bloodBeyond'), is('bloodFaster')] },
     ['bloodNhs', 'bloodReview'],
     'More than a few spots or streaks, or increasing bleeding, can threaten the airway. Seek emergency assessment immediately. Do not wait to estimate an amount.',
-    'قد يهدّد مجرى التنفس نزف متزايد أو يزيد على بضع نقاط أو خطوط. اطلب تقييمًا طارئًا فورًا دون انتظار تقدير الكمية.',
+    'قد يهدّد النزف المحتمل مجرى التنفّس إذا كان يتزايد أو تجاوز بضع نقاط أو خطوط. اطلب تقييمًا طارئًا فورًا دون انتظار تقدير الكمية.',
   ),
   alert(
     'bloodOverlap',
@@ -1628,7 +1628,7 @@ const expectorationAlerts = [
     is('vomitBlood'),
     'vomitingBlood',
     'Blood or coffee-ground material in vomit needs urgent assessment. Seek emergency help immediately if unwell, faint, confused or breathing rapidly.',
-    'الدم أو ما يشبه تفل القهوة في القيء يستدعي تقييمًا عاجلًا. اطلب مساعدة طارئة فورًا عند التوعّك أو الشعور بالإغماء أو التشوش أو سرعة التنفس.',
+    'يستدعي ظهور ما يشبه الدم أو تفل القهوة في القيء تقييمًا عاجلًا. اطلب مساعدة طارئة فورًا عند التوعّك أو الشعور بقرب الإغماء أو التشوّش أو سرعة التنفّس.',
   ),
   alert(
     'respiratoryChange',
@@ -1801,7 +1801,7 @@ const stoolPairs = [
     { op: 'all', terms: [is('rectalNow'), is('haemNow')] },
     ['giBleeding', 'vomitingBlood'],
     'Possible blood from the anus and in vomit are both reported now. Seek emergency assessment immediately. The source is uncertain.',
-    'ورد احتمال خروج دم من الشرج ووجود دم في القيء الآن. اطلب تقييمًا طارئًا فورًا. المصدر غير مؤكد.',
+    'أُبلغ الآن عن خروج ما يشبه الدم من الشرج وعن احتمال وجود دم في القيء. اطلب تقييمًا طارئًا فورًا. مصدر النزف المحتمل غير مؤكّد.',
   ),
 ]
 const passagePairs = [
@@ -2323,7 +2323,7 @@ const looseAlerts = [
     { op: 'gt', key: 'looseCount', value: 5 },
     'diarrhoeaNiddk',
     'Six or more loose stools in 24 hours warrant prompt assessment. Check intake and urine now. Fewer stools can still be serious.',
-    'يستدعي تكرار البراز الرخو ست مرات أو أكثر خلال ٢٤ ساعة تقييمًا عاجلًا. استوضح السوائل والبول الآن. قد تكون الحالة خطيرة حتى مع مرات أقل.',
+    'يستدعي خروج براز رخو أو مائي ست مرّات أو أكثر خلال ٢٤ ساعة تقييمًا عاجلًا. استوضح الآن كمية السوائل المتناولة وكمية البول. قد تكون الحالة خطيرة حتى لو كان العدد أقلّ.',
     'important',
   ),
   alert(
@@ -2498,7 +2498,7 @@ const upperAlerts = [
     { op: 'any', terms: [is('salivaBlocked'), is('droolNow'), is('foodStuckNow'), is('noDrinksNow')] },
     ['swallowHistory', 'swallowAirway', 'pillHistory'],
     'Swallowing may be severely impaired. Seek emergency help now and check breathing. Do not ask for a trial swallow.',
-    'قد تكون القدرة على البلع متأثّرة بشدة. اطلب مساعدة طارئة الآن وتحقّق من التنفّس. لا تطلب تجربة البلع.',
+    'قد تكون القدرة على البلع متأثّرة بشدة. اطلب مساعدة طارئة الآن وتحقّق من التنفّس. لا تطلب من المريض أن يجرّب البلع.',
   ),
   alert(
     'swallowConcern',
@@ -2844,7 +2844,7 @@ const unplannedGain = alert(
   { op: 'any', terms: [is('gainIntent', 'unplanned'), is('gainIntent', 'partial')] },
   'gainHistory',
   'Unintended gain may be related to medicines or fluid retention. Review the speed of change, swelling and breathing with the supervisor.',
-  'قد ترتبط زيادة الوزن غير المقصودة بالأدوية أو احتباس السوائل. راجع سرعة التغيّر والتورّم والتنفس مع المشرف.',
+  'قد ترتبط زيادة الوزن غير المقصودة، ولو جزئيًا، بالأدوية أو احتباس السوائل. راجع سرعة التغيّر والتورّم والتنفّس مع الطبيب المشرف.',
   'important',
 )
 
@@ -2860,7 +2860,7 @@ const metabolicAlerts = [
     { op: 'all', terms: [is('excessThirst'), urinaryChange] },
     ['diabetesUrgency', 'diabetesSaudi', 'outputHistory'],
     'Marked thirst with increased urination may accompany high blood glucose or a water-balance disorder. Seek urgent supervisor review. Clarify timing, total volume, tiredness and weight change.',
-    'قد يرافق العطش الشديد مع زيادة التبوّل ارتفاع سكر الدم أو اضطراب توازن الماء. اطلب مراجعة المشرف عاجلًا واستوضح التوقيت وإجمالي كمية البول والتعب وتغيّر الوزن.',
+    'قد يصاحب ارتفاع سكر الدم أو اختلال توازن الماء عطش شديد مع زيادة عدد مرّات التبوّل أو كمية البول. راجع الحالة مع الطبيب المشرف على وجه الاستعجال. استوضح التوقيت وإجمالي كمية البول والتعب وتغيّر الوزن.',
   ),
   alert(
     'metabolicDanger',
@@ -2881,7 +2881,7 @@ const metabolicAlerts = [
     },
     ['diabetesUrgency', 'metabolicDanger', 'diabetesSaudi'],
     'Worsening or abdominal symptoms alongside thirst and increased urination may indicate a serious metabolic disturbance. Seek emergency help now and clarify overlap and breathing without delaying escalation.',
-    'قد يدل التدهور أو أعراض البطن مع العطش وزيادة التبوّل على اضطراب استقلابي خطير. اطلب مساعدة الطوارئ الآن واستوضح التزامن والتنفس دون تأخير التصعيد.',
+    'قد يشير التدهور السريع أو ألم البطن أو القيء مع العطش وزيادة عدد مرّات التبوّل أو كمية البول إلى اضطراب استقلابي خطير. اطلب مساعدة الطوارئ الآن. استوضح التزامن وحالة التنفّس دون تأخير طلب المساعدة.',
   ),
 ]
 const outputAlerts = [

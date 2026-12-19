@@ -59,6 +59,12 @@ To check a repeated concern, add two fictional episodes of painful urination. An
 
 Critical findings can extend either oral format. Sparse cases can read alike. Check **Needs clarification** separately and follow a link to the original episode. Hypotheses never populate the history. The teaching examples are limited and unvalidated. A missing match says nothing about safety.
 
+## Check Arabic wording and direction
+
+1. Start a fictional chest pain history with English controls and Arabic questions. Deny current pain, confirm an episode lasting more than 15 minutes and set breathlessness to **Patient unsure**. Confirm radiation and select the patient's left upper arm. Enter “3.6 cm” as an example of mixed text.
+2. Switch just the report to Arabic. In each factual format check the specific denial, **أكثر من ١٥ دقيقة**, the patient's left side and the order of the number and unit. Follow the sentence back to its evidence. In the reasoning summary, breathlessness should appear as a gap.
+3. Switch the interface to Arabic and the questions to English. Acknowledge the duration warning, then correct radiation to **لا**. Its map detail should leave the report. The duration warning should remain until its own answer is corrected. See [AR-01 verification](docs/TEST_REPORT.md#ar-01-arabic-quality).
+
 ## Try fictional weight change and thirst histories
 
 1. Choose **Weight loss** or **نقص الوزن**. Confirm a loss, select only partly intentional and enter “4 kg over 3 months” in **Weight history**. Record whether there were measurements. Add **Weight gain** or **زيادة الوزن** as a separate episode, confirm gain and record a sudden increase. Correct the first loss to **No**. Its amount and intent should leave the report. The separate sudden gain warning should remain. Clear the session.
