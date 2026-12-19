@@ -1,10 +1,18 @@
 # Work register
 
-**Next · M03-05** · After M06-01 merges and both workflows pass, start adult renal and genitourinary histories. Follow §0A and ROADMAP for the alternating order. Clinical approval remains separate.
+**Next · [UI-01](#ui-01-acceptance)** after the workflow and roadmap docs PR merges and main CI is green. See [delivery order](ROADMAP.md#delivery-order) and the [current checkpoint](HANDOVER.md). Engineering completion does not confer clinical approval.
+
+## UI-01 acceptance
+
+Inspect the current app first. Verify already-correct behavior and fix only gaps against [master §18](../Notibra_Master_Prompt_FINAL.txt). Use fictional data on desktop and 360 px mobile in English and Arabic (RTL).
+
+- Check startup and navigation. The mobile header has no random `#` code. No practice-use reminder or substitute appears anywhere in either language. Keep the fictional-data and independent review limits documented.
+- Check complaint and warning labels through all four presentations. No visible `#number` suffixes. Distinguish repeated complaints with readable context where needed. Follow evidence links back to the correct answer and episode before and after a correction.
+- Preserve internal IDs, warning activation, reversal and acknowledgement, keyboard access, focus, privacy safeguards and session clearing. Keep the Clinical Reasoning Summary separate. Exclude the body map and other feature work.
 
 ## Earlier checkpoints
 
-M06-01 · From verified public main 9c3ae4d after #19 and both workflows. Compact bilingual complaint selection, one active question, per-episode navigation and return to earlier answers. See [test report](TEST_REPORT.md).
+M06-01 · Complete in [#20](https://github.com/ibrahem0alhaj/Notibra/pull/20) at `cf0f87c`. Branch `codex/m06-01-focused-interview` started from verified public main `9c3ae4d5e258390dec73dd81ff53ca8496072f1c` after [#19](https://github.com/ibrahem0alhaj/Notibra/pull/19) and both workflows passed. Added compact bilingual complaint selection, one active question, per-episode navigation and return to earlier answers. Fixed lint and desktop RTL warning clipping. Both browser sizes passed after search polish. See [test report](TEST_REPORT.md).
 
 M03-04a/b · From verified public main 115c7ca after #18 and both workflows. Source-checked adult dizziness, then vertigo. Focused runs passed 25 and 31 tests respectively. See [test report](TEST_REPORT.md) and [remaining inventory](ROADMAP.md).
 
@@ -75,11 +83,15 @@ M01 plan executed in §0A order. Verify private base, establish locked toolchain
 | M03-04 P1 | M04-01 checkpoint | 4–8, 22–23, 26–35 | Begin adult dizziness and vertigo. Check sources, onset, course, triggers, associated symptoms and warnings. Protect headache and blackout histories and verify corrections and all four outputs | Implemented on codex/m03-04-neurology. See TEST_REPORT and the rows below | Draft, independent review pending |
 | M03-04a P1 | M04-01 | 4–8, 22–23, 26–35 | Adult dizziness, postural triggers, near-fainting, course and direct warnings. Protect headache and blackout evidence | Implemented. dizziness.test.ts, cardiac.test.ts, pathways.test.ts, presentations.test.ts | Source-checked draft, bilingual and clinical review pending |
 | M03-04b P1 | M03-04a | 4–8, 22–23, 26–35 | Adult vertigo, perceived motion, position, ear changes, competing comparisons, corrections and exclusions | Implemented. dizziness.test.ts, presentations.test.ts and offline workspace.spec.ts | Source-checked draft, bilingual and clinical review pending |
-| M04-02 P1 | M04-01 | 11, 13, 16, 28, 31–32 | Editing, stale diffs, timeline and confirmed local copy, print, PDF and DOCX with RTL | Planned after endocrine group | Pending |
+| M06-01 P1 | M02, M03-04 checkpoint | 16–19, 31–32, 34 | Six shortcuts, full bilingual search and browse, one question, retained answers, progress, focus, sections and warnings. Test touch, keyboard, RTL, reduced motion and four formats | Complete in #20. focused.spec.ts and workspace.spec.ts | Unchanged drafts. Independent review pending |
+| UI-01 P1 | M06-01, merged workflow docs and green main CI | 13, 18, 27–32, 34 | [UI cleanup checks](#ui-01-acceptance) | Next, verify before editing | Unchanged drafts |
+| M06-02 P1 | UI-01 | 4, 6, 18, 32, 34 | Local front/back map with patient-side labels. Distinguish symptom origin and spread. Verify synchronized edits and evidence across multiple regions and the equivalent keyboard and screen-reader list in EN/AR | Planned separately | Pending |
+| M04-02 P1 | M04-01, M06-02 | 11, 13, 16, 28, 32, 34 | Edit four bilingual formats, validate terminology, compare stale edits without overwriting them, preserve provenance and separate reasoning. Edit timeline by form and graphic, retaining approximate, unknown and conflicting dates | Planned | Pending |
+| M03-05 P1 | M04-02 | 4–8, 22–23, 26–35 | Begin adult dysuria, frequency and urgency. Verify sources, timing, shared context, privacy, urgent changes, reversals and four formats in both languages | Planned | Pending |
+| M03-06 P1 | M03-05 | 4–8, 22–23, 27–30, 34 | Verify endocrine histories, weight changes and the fictional polyuria and polydipsia case. Preserve separate episodes and evidence | Planned | Pending |
+| M03-07 onward P1 | M03-06 | 4–9, 22–23, 27–30, 34 | Cover the [remaining inventory](ROADMAP.md#required-inventory-beyond-the-slice) with sourced bilingual histories and §0A batch checks | Planned | Pending |
+| M04-03 P1 | M04-02 | 13, 28, 31–32, 34 | Verify local selection, privacy confirmation, copy, print, PDF and DOCX including RTL pagination and exclusions | Deferred separately | Pending |
 | M05-01 P1 | M02 | 9–10, 15, 30 | Full histories, specialties and referenced calculators with boundary cases | Partial history | Pending |
-| M06-01 P1 | M02, M03-04 checkpoint | 16–19, 31–32, 34 | Six shortcuts, full bilingual search and browse, one question, retained answers, progress, focus, sections and warnings. Test touch, keyboard, RTL, reduced motion and four formats | Implemented on codex/m06-01-focused-interview. focused.spec.ts and workspace.spec.ts | Unchanged drafts. Independent review pending |
-| M03-05 P1 | M06-01 checkpoint | 4–8, 22–23, 26–35 | Begin adult dysuria, frequency and urgency. Verify timing, shared context, privacy, urgent changes, reversals and four formats in both languages | Next after M06-01 | Pending |
-| M06-02 P1 | M06-01, renal checkpoint | 4, 6, 18, 32 | Body map and accessible list with shared region and radiation evidence | Planned | Pending |
-| M06-03 P1 | M02, sourced cases | 7, 14, 17, 30, 34 | OSCE practice and consultant rehearsal with disclosure and isolation tests | Planned | Pending |
-| M06-04 P1 | M02–05 as applicable | 16–21, 28–32, 34 | Remaining modes, accessibility, offline PWA, privacy and productivity including case management | Partial UI | Pending |
+| M06-03 P1 | M04-01 | 7, 14, 30 | Check referenced consultant preparation against recorded facts. Keep teaching answers separate from factual notes | Deferred | Pending |
+| M06-04 P1 | M02–05 as applicable | 16–21, 28–32, 34 | Verify remaining modes, bilingual accessibility, productivity, opt-in encrypted case storage, clearing, isolation, offline PWA and update privacy per [deferred scope](ROADMAP.md#deferred-scope) | Partial UI | Pending |
 | M07-01 P0 | Prior scope | 22–26, 34–35 | Integrated audits, outstanding work and independent review dossier | Unstarted | Blocked for real use |
