@@ -2,6 +2,12 @@
 
 A browser-local medical history workspace for **fictional adult practice only**. M06-01 introduces a compact complaint picker and a one-question interview. The 34 English and Arabic histories cover dizziness, vertigo, possible yellowing, difficulty swallowing, pain on swallowing, heartburn, constipation, change in bowel habit, abdominal distension or bloating, possible melaena, rectal bleeding, diarrhoea, nausea, vomiting, possible blood in vomit, snoring, breathing during sleep, wheeze, breathing-related chest pain, sputum, haemoptysis, reported blue or grey colour change, claudication, reduced exercise tolerance, orthopnoea, peripheral oedema, chest pain, palpitations, possible blackouts, breathlessness, cough, fever, abdominal pain and headache. No clinical validation, triage, diagnosis, treatment advice or real-patient approval. Never wait for a form to finish before involving appropriate supervising or emergency staff.
 
+## Body map
+
+Choose a complaint, then open **Body map** in History sections. Mark one or more starting locations using the figure or the matching checkbox list. Switch between Front and Back without clearing selections. Left and right always refer to the patient. Use Tab to reach a checkbox and Space to toggle it. Add optional detail for locations between regions.
+
+Use **Radiation or spread** for destinations. For chest or breathing-related chest pain, answer **Pain radiation** first. A positive answer opens **Site of radiation** in Initial assessment. Select a sentence in the factual presentation to trace its evidence and edit that account. Map entries describe reported locations only. Answer the separate clinical questions independently.
+
 ## In Codex Cloud
 
 Use the existing Cloud checkout at `/workspace/Notibra`, Node 24 LTS and npm. No account, API key, remote database or personal installation is needed to run the application.

@@ -32,6 +32,8 @@ const core = new Set([
   'rest',
   'restTime',
   'course',
+  'bodyOrigin',
+  'bodySpread',
   'whereTo',
   'allergy',
   'reaction',

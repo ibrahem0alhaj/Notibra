@@ -1,5 +1,5 @@
 import { dizzyChecks, dizzyHistory, lightheadedHistory, vertigoHistory } from './dizziness.ts'
-import { dizzyPaths, upperPaths, bowelPaths, emesisPaths, sleepPaths } from './catalog.ts'
+import { catalog, dizzyPaths, upperPaths, bowelPaths, emesisPaths, sleepPaths } from './catalog.ts'
 import { L, type Question } from '../domain/model.ts'
 import { group, choice, free, number } from './builder.ts'
 import { is } from './sources.ts'
@@ -41,6 +41,9 @@ const painPaths = { also: ['pleuritic', 'abdomen'] } satisfies Pick<Question, 'a
 const exercise = is('exertion')
 const critical = { priority: 'critical', ref: 'acute' } as const
 const severity = number(0, 10, '/ 10', 'من ١٠')
+const mappedSymptoms = Object.values(catalog)
+  .map((p) => p.id)
+  .filter((id) => id !== 'chest' && id !== 'pleuritic')
 export const questions: Question[] = [
   context(
     'age',
@@ -837,6 +840,20 @@ export const questions: Question[] = [
       ],
       ref: 'practice',
     },
+  ),
+  group('anatomy', 'abdomen', 'optional', 'other')(
+    'bodyOrigin',
+    L('Symptom origin', 'موضع بداية العرض'),
+    L('Where did the symptom start?', 'أين بدأ العرض؟'),
+    L('Symptom origin — {}.', 'موضع بداية العرض — {}.'),
+    { field: free, also: ['chest', 'pleuritic', ...mappedSymptoms] },
+  ),
+  group('anatomy', 'abdomen', 'optional', 'other')(
+    'bodySpread',
+    L('Radiation or spread', 'امتداد العرض أو انتشاره'),
+    L('Where did it spread, if anywhere?', 'إلى أين امتد العرض إن انتشر؟'),
+    L('Symptom spread — {}.', 'انتشار العرض — {}.'),
+    { field: free, also: mappedSymptoms },
   ),
   other(
     'otherStart',
