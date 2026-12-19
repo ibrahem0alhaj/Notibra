@@ -6,7 +6,7 @@ Use [master §0A](../Notibra_Master_Prompt_FINAL.txt) for standing rules, [TASKS
 
 Initial adult GI coverage (#16), the four bilingual formats (#18) and initial dizziness and vertigo histories (#19) preceded **M06-01**, the focused interview and mobile design, now complete (#20). Independent clinical review remains open.
 
-1. **UI-01 · UI cleanup only** under §18. The [workflow update](https://github.com/ibrahem0alhaj/Notibra/pull/21) merged and main CI passed on rerun. UI-01 awaits owner review.
+1. **UI-01 · UI cleanup only** under §18. The [workflow update](https://github.com/ibrahem0alhaj/Notibra/pull/21) merged and main CI passed on rerun. UI-01 merged in #22. Its [navigation focus fix](TEST_REPORT.md) awaits owner review.
 2. **M06-02 · Accessible body map** under §§4 and 32. Front and back views, patient-side labels, symptom origin and spread, and an equivalent keyboard-accessible list. This is a separate task.
 3. **M04-02 · Presentation editing and timeline** under §§11, 13, 28 and 32. Preserve all four bilingual formats and keep the Clinical Reasoning Summary separate from factual presentations. Cover stale edits and approximate dates. Exports have their own task.
 4. **M03-05 · Adult renal and genitourinary histories** beginning with dysuria, frequency and urgency.

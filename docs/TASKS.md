@@ -1,6 +1,6 @@
 # Work register
 
-**[UI-01](#ui-01-acceptance) · Awaiting owner review.** M06-02 is a separate task after UI-01 merges and main CI passes. See [delivery order](ROADMAP.md#delivery-order) and the [current checkpoint](HANDOVER.md). Engineering completion does not confer clinical approval.
+**[UI-01](#ui-01-acceptance) · Focus fix awaiting owner review.** M06-02 remains separate until the fix merges and main CI passes. See [delivery order](ROADMAP.md#delivery-order) and the [current checkpoint](HANDOVER.md). Engineering completion does not confer clinical approval.
 
 ## UI-01 acceptance
 
@@ -86,7 +86,7 @@ M01 plan executed in §0A order. Verify private base, establish locked toolchain
 | M03-04a P1 | M04-01 | 4–8, 22–23, 26–35 | Adult dizziness, postural triggers, near-fainting, course and direct warnings. Protect headache and blackout evidence | Implemented. dizziness.test.ts, cardiac.test.ts, pathways.test.ts, presentations.test.ts | Source-checked draft, bilingual and clinical review pending |
 | M03-04b P1 | M03-04a | 4–8, 22–23, 26–35 | Adult vertigo, perceived motion, position, ear changes, competing comparisons, corrections and exclusions | Implemented. dizziness.test.ts, presentations.test.ts and offline workspace.spec.ts | Source-checked draft, bilingual and clinical review pending |
 | M06-01 P1 | M02, M03-04 checkpoint | 16–19, 31–32, 34 | Six shortcuts, full bilingual search and browse, one question, retained answers, progress, focus, sections and warnings. Test touch, keyboard, RTL, reduced motion and four formats | Complete in #20. focused.spec.ts and workspace.spec.ts | Unchanged drafts. Independent review pending |
-| UI-01 P1 | M06-01, merged workflow docs and green main CI | 13, 18, 27–32, 34 | [UI cleanup checks](#ui-01-acceptance) | Implemented on `codex/ui-01-cleanup` for [review](TEST_REPORT.md) | Unchanged drafts |
+| UI-01 P1 | M06-01, merged workflow docs and green main CI | 13, 18, 27–32, 34 | [UI cleanup checks](#ui-01-acceptance) | Merged in [#22](https://github.com/ibrahem0alhaj/Notibra/pull/22). [Navigation focus fix](TEST_REPORT.md) under review | Unchanged drafts |
 | M06-02 P1 | UI-01 | 4, 6, 18, 32, 34 | Local front/back map with patient-side labels. Distinguish symptom origin and spread. Verify synchronized edits and evidence across multiple regions and the equivalent keyboard and screen-reader list in EN/AR | Planned separately | Pending |
 | M04-02 P1 | M04-01, M06-02 | 11, 13, 16, 28, 32, 34 | Edit four bilingual formats, validate terminology, compare stale edits without overwriting them, preserve provenance and separate reasoning. Edit timeline by form and graphic, retaining approximate, unknown and conflicting dates | Planned | Pending |
 | M03-05 P1 | M04-02 | 4–8, 22–23, 26–35 | Begin adult dysuria, frequency and urgency. Verify sources, timing, shared context, privacy, urgent changes, reversals and four formats in both languages | Planned | Pending |

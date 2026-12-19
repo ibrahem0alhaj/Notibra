@@ -93,8 +93,10 @@ test('keyboard entry, skip, correction and return across sections and episodes',
   await next.press('Enter')
   await expect(page.locator('#q-prolonged')).toBeFocused()
   await next.press('Enter')
+  await expect(page.locator('#q-radiation')).toBeFocused()
   await expect(index.locator('[value=prolonged]')).toContainText('Not asked')
   await back.press('Enter')
+  await expect(page.locator('#q-prolonged')).toBeFocused()
   await expect(index).toHaveValue('prolonged')
   await index.selectOption('last')
   await expect(card.getByRole('textbox')).toHaveValue('Fictional Monday')
@@ -160,4 +162,26 @@ test('one-handed entry, partial numeric draft, RTL and warning access', async ({
   await tap('.strip')
   await expect(page.locator('.alarm')).toBeVisible()
   await fits(page)
+})
+
+test('switching episodes preserves focus moved to the warning before the next frame', async ({
+  page,
+}) => {
+  await page.goto('/')
+  await page.locator('[data-path=chest]').click()
+  await page.locator('#q-now').getByRole('button', { name: 'Yes', exact: true }).click()
+  await page.getByRole('button', { name: 'Add complaint' }).click()
+  await page.locator('[data-path=chest]').click()
+  await expect(page.locator('#q-now')).toBeFocused()
+
+  // Put a keyboard focus change between the switch and the next paint.
+  await page.clock.install({ time: 0 })
+  await page.clock.pauseAt(10000)
+  await page.locator('.episodebar select').selectOption({ index: 0 })
+  const strip = page.locator('.strip')
+  await strip.focus()
+  await page.clock.runFor(32)
+  await expect(strip).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(page.locator('.warning').getByRole('button', { name: 'Mark as seen' })).toBeVisible()
 })

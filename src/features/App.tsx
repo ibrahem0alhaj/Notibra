@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useMemo } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, useMemo } from 'react'
 import {
   Activity,
   ArrowLeft,
@@ -132,6 +132,7 @@ function Workspace({
   const [query, setQuery] = useState(''),
     [filter, setFilter] = useState('')
   const [back, setBack] = useState<{ tab: Tab; page: Page; y: number; id?: string; key?: string }>()
+  const [destination, setDestination] = useState<{ y: number }>()
   // Remember question keys, since branching can insert or remove earlier prompts.
   const [positions, setPositions] = useState<Record<string, string>>({})
   const [lastSection, setLastSection] = useState<Record<string, Section>>({})
@@ -162,6 +163,17 @@ function Workspace({
   const gaps = total - done
   const forward = pages[pages.indexOf(page) + 1]
   const previous = pages[pages.indexOf(page) - 1]
+  // Focus once when navigation commits. Waiting for the next frame can steal
+  // focus from a control the user has already reached with the keyboard.
+  useLayoutEffect(() => {
+    if (!destination) return
+    window.scrollTo(0, destination.y)
+    const card = document.querySelector<HTMLElement>('main .question')
+    const el = card ?? document.getElementById('heading')
+    el?.focus({ preventScroll: true })
+    card?.scrollIntoView({ block: 'nearest' })
+  }, [destination])
+
   function open(m: Overlay) {
     setModal(m)
     setFilter('')
@@ -183,16 +195,7 @@ function Workspace({
     setActive(episode?.id)
     if (next === 'interview') remember(target, episode, key)
     if (!key) setBack(undefined)
-    focusDestination(0)
-  }
-  function focusDestination(y: number) {
-    requestAnimationFrame(() => {
-      window.scrollTo(0, y)
-      const card = document.querySelector<HTMLElement>('main .question')
-      const el = card ?? document.getElementById('heading')
-      el?.focus({ preventScroll: true })
-      card?.scrollIntoView({ block: 'nearest' })
-    })
+    setDestination({ y: 0 })
   }
   function bookmark() {
     setBack({ tab, page, y: window.scrollY, id: c?.id, key: focused?.key })
@@ -471,7 +474,7 @@ function Workspace({
                 setPage(target)
                 setTab(back.tab)
                 setBack(undefined)
-                focusDestination(removed ? 0 : back.y)
+                setDestination({ y: removed ? 0 : back.y })
               }}
             >
               <ArrowLeft className="forward" />

@@ -2046,8 +2046,10 @@ for (const lang of ['en', 'ar'] as const) {
       const location = ar ? 'الجانب الأيمن من الصدر' : 'right chest'
       await chooseAnswer(page, 'site', location)
       await picker.selectOption({ index: 0 })
+      await expect(page.locator('#q-now')).toBeFocused()
       await expect(page.locator('.strip')).toContainText(location)
       await page.locator('.strip').press('Enter')
+      await expect(page.locator('.safety')).toBeVisible()
       const warning = page
         .locator('.warning')
         .filter({ hasText: ar ? 'ألم الصدر الحالي' : 'Current chest pain' })
