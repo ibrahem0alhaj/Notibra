@@ -24,13 +24,14 @@ import {
 import { byKey } from '../content/questions'
 import { sources, alerts } from '../content/sources'
 import { type Overview } from '../engine/overview'
-import { complaintName, suggest, catalog } from '../content/catalog'
+import { entryLabel, type Scope } from './episodeLabels'
+import { suggest, catalog } from '../content/catalog'
 import { formats, guidance, type Format } from '../content/formats'
 import { reasoning } from '../engine/reasoning'
 import { display } from '../presentation/report'
 import { labels as t, ranks, direction } from './language'
 type Jump = (q: Question, c?: Complaint) => void
-type Props = { all: Overview; ui: Lang; jump: Jump }
+type Props = { all: Overview; ui: Lang; jump: Jump; scope: Scope }
 const shortcuts = [
   catalog.chest,
   catalog.dyspnoea,
@@ -129,9 +130,7 @@ export function Chief({
 export function ReferenceList({ ui }: { ui: Lang }) {
   return (
     <div className="references">
-      <p>
-        {t.unreviewed[ui]} · v{version}
-      </p>
+      <p dir="ltr">v{version}</p>
       {Object.entries(sources).map(([key, s]) => (
         <section lang="en" dir="ltr" key={key}>
           <h3>
@@ -158,13 +157,11 @@ export function ReferenceList({ ui }: { ui: Lang }) {
     </div>
   )
 }
-function scope(c: Complaint | undefined, ui: Lang) {
-  return c ? complaintName(c, ui) : t.shared[ui]
-}
 export function Warnings({
   ui,
   all,
   jump,
+  scope,
   e,
   mark,
 }: Props & { e: Encounter; mark: (fingerprint: string) => void }) {
@@ -206,14 +203,12 @@ export function Warnings({
       <div className="chips">
         {all.safety.map(({ q, c, id }) => (
           <button key={id} onClick={() => jump(q, c)}>
-            {c && '#' + c.episode + ' · '}
+            {c && scope(c, ui) + ' · '}
             {q.label[ui]}
           </button>
         ))}
       </div>
-      <small>
-        {t.incomplete[ui]} {t.unreviewed[ui]}
-      </small>
+      <small>{t.incomplete[ui]}</small>
       {!!e.seen.length && (
         <details className="log">
           <summary>
@@ -222,7 +217,7 @@ export function Warnings({
           <strong>{t.seen[ui]}</strong>
           {e.seen.map((log) => (
             <p key={log.fingerprint}>
-              r{log.revision} · {log.episodes.map((n) => '#' + n).join(' + ')} ·{' '}
+              r{log.revision} · {log.episodes.map((n) => entryLabel(n, ui)).join(' + ')} ·{' '}
               {alerts.find((r) => r.id === log.ruleId)?.reason[ui]}
               {log.triggers.map(({ key, answer }) => (
                 <small key={answer.id}>
@@ -237,7 +232,7 @@ export function Warnings({
     </div>
   )
 }
-export function Gaps({ ui, all, jump }: Props) {
+export function Gaps({ ui, all, jump, scope }: Props) {
   const critical = all.items.filter(({ q, view }) => view.rank(q) === 'critical').length
   const associated = all.items.filter(({ q }) => q.section === 'associated')
   return (
@@ -340,7 +335,7 @@ export function Gaps({ ui, all, jump }: Props) {
     </>
   )
 }
-function Teaching({ all, lang, jump }: Omit<Props, 'ui'> & { lang: Lang }) {
+function Teaching({ all, lang, jump, scope }: Omit<Props, 'ui'> & { lang: Lang }) {
   return (
     <div className="teaching">
       {reasoning(all, lang).map(({ c, covered, comparisons }) => (
@@ -378,7 +373,7 @@ function Teaching({ all, lang, jump }: Omit<Props, 'ui'> & { lang: Lang }) {
                       <div key={label.en}>
                         <small>{label[lang]}</small>
                         {ids.map((id) => (
-                          <AnswerLink key={id} id={id} all={all} ui={lang} jump={jump} />
+                          <AnswerLink key={id} id={id} all={all} ui={lang} jump={jump} scope={scope} />
                         ))}
                       </div>
                     ),
@@ -421,7 +416,7 @@ function Teaching({ all, lang, jump }: Omit<Props, 'ui'> & { lang: Lang }) {
     </div>
   )
 }
-function AnswerLink({ id, all, ui, jump }: Props & { id: string }) {
+function AnswerLink({ id, all, ui, jump, scope }: Props & { id: string }) {
   const { q, view, c: episode } = all.items.find((x) => x.view.read(x.q.key)?.id === id)!
   const a = view.read(q.key)!
   return (
@@ -434,7 +429,9 @@ function AnswerLink({ id, all, ui, jump }: Props & { id: string }) {
           <bdi>
             {q.key} · r{a.revision}
           </bdi>
-          {a.origin && a.origin !== episode?.episode && ' · ' + L('From', 'من')[ui] + ' #' + a.origin}
+          {a.origin &&
+            a.origin !== episode?.episode &&
+            ' · ' + L('From', 'من')[ui] + ' ' + entryLabel(a.origin, ui)}
         </small>
       </span>
       <ChevronRight className="forward" />
@@ -447,6 +444,7 @@ export function Report({
   lines,
   lang,
   jump,
+  scope,
   format,
   choose,
 }: { lines: Statement[]; lang: Lang; format: Format; choose: (format: Format) => void } & Props) {
@@ -511,7 +509,7 @@ export function Report({
           </p>
         )}
         {format === 'reasoning' ? (
-          <Teaching all={all} lang={lang} jump={jump} />
+          <Teaching all={all} lang={lang} jump={jump} scope={scope} />
         ) : (
           <>
             {lines.map((line, i) => {
@@ -545,12 +543,14 @@ export function Report({
                               {scope(c, ui)} <bdi>{c.wording}</bdi>
                               {c.merged.map((m) => (
                                 <small key={m.episode}>
-                                  + #{m.episode} <bdi>{m.wording}</bdi>
+                                  + {entryLabel(m.episode, ui)} <bdi>{m.wording}</bdi>
                                 </small>
                               ))}
                             </p>
                           )
-                        return <AnswerLink key={id} id={id} all={all} ui={ui} jump={jump} />
+                        return (
+                          <AnswerLink key={id} id={id} all={all} ui={ui} jump={jump} scope={scope} />
+                        )
                       })}
                     </div>
                   )}
@@ -563,7 +563,7 @@ export function Report({
     </section>
   )
 }
-export function WarningStrip({ ui, all, review }: { ui: Lang; all: Overview; review: () => void }) {
+export function WarningStrip({ ui, all, scope, review }: Omit<Props, 'jump'> & { review: () => void }) {
   const count = all.alertCount
   const first =
     all.warnings.find((w) => new Set(w.triggers.map((t) => t.c.id)).size > 1) ??
@@ -579,10 +579,8 @@ export function WarningStrip({ ui, all, review }: { ui: Lang; all: Overview; rev
               {first
                 ? first.triggers
                     .map(
-                      ({ c, q, answer }) =>
-                        '#' +
-                        c.episode +
-                        ' ' +
+                      ({ c, q, answer }, i, triggers) =>
+                        (triggers[i - 1]?.c.id === c.id ? '' : scope(c, ui) + ' · ') +
                         (q.scope === 'encounter' ? t.shared[ui] + ' · ' : '') +
                         q.label[ui] +
                         (q.field.type === 'binary' &&

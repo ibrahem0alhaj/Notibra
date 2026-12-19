@@ -1,17 +1,18 @@
 import { useState } from 'react'
 import { Plus, ArrowUp, ArrowDown, GitFork, Combine } from 'lucide-react'
 import { L, type Complaint, type Lang, type Encounter } from '../domain/model'
-import { complaintName, episodeOption } from '../content/catalog'
+import { entryLabel, type Scope } from './episodeLabels'
 import { merge, split, roots, move } from '../engine/episodes'
 import { assess } from '../engine/session'
 import { display } from '../presentation/report'
 import { labels as t } from './language'
 
-type Props = { e: Encounter; c: Complaint; ui: Lang }
+type Props = { e: Encounter; c: Complaint; ui: Lang; scope: Scope }
 export function Switcher({
   e,
   c,
   ui,
+  scope,
   select,
   add,
 }: Props & { select: (c: Complaint) => void; add: () => void }) {
@@ -24,7 +25,7 @@ export function Switcher({
       >
         {e.complaints.map((x) => (
           <option key={x.id} value={x.id}>
-            {episodeOption(x, ui)}
+            {scope(x, ui, 'option')}
           </option>
         ))}
       </select>
@@ -40,6 +41,7 @@ export function Episodes({
   e,
   c,
   ui,
+  scope,
   change,
   select,
 }: Props & {
@@ -65,8 +67,8 @@ export function Episodes({
       <small>
         {
           L(
-            'Arrange by reported onset. Numbers identify episodes, not dates.',
-            'رتّب حسب البداية المذكورة. الأرقام تميّز النوبات ولا تعبّر عن التواريخ.',
+            'Arrange by reported onset. Entry numbers reflect recording order.',
+            'رتّب حسب البداية المذكورة. أرقام الإدخالات تعكس ترتيب التسجيل.',
           )[ui]
         }
       </small>
@@ -76,7 +78,7 @@ export function Episodes({
           <div className="between episode" key={x.id}>
             <button className="link" aria-current={x === c} onClick={() => select(x)}>
               <span>
-                {complaintName(x, ui)}
+                {scope(x, ui, 'order')}
                 {duration?.status === 'answered' && (
                   <small>
                     <bdi>{duration.value}</bdi>
@@ -89,7 +91,7 @@ export function Episodes({
                 )}
                 {x.merged.map((m) => (
                   <small key={m.episode}>
-                    + #{m.episode} <bdi>{m.wording}</bdi>
+                    + {entryLabel(m.episode, ui)} <bdi>{m.wording}</bdi>
                   </small>
                 ))}
               </span>
@@ -101,7 +103,7 @@ export function Episodes({
                   className="icon"
                   disabled={!e.complaints[i + d]}
                   aria-label={
-                    (d === -1 ? L('Earlier', 'أسبق') : L('Later', 'لاحق'))[ui] + ' #' + x.episode
+                    (d === -1 ? L('Earlier', 'أسبق') : L('Later', 'لاحق'))[ui] + ' · ' + scope(x, ui)
                   }
                   onClick={() => change(move(e, x, d), c)}
                 >
@@ -116,7 +118,7 @@ export function Episodes({
         <details>
           <summary>
             <GitFork className="inline" />
-            {t.split[ui]} · #{c.episode}
+            {t.split[ui]} · {scope(c, ui)}
           </summary>
           <p>
             {
@@ -155,7 +157,7 @@ export function Episodes({
         <details>
           <summary>
             <Combine className="inline" />
-            {t.merge[ui]} · #{c.episode}
+            {t.merge[ui]} · {scope(c, ui)}
           </summary>
           <p>
             {
@@ -169,7 +171,7 @@ export function Episodes({
             <option value="">{t.start[ui]}</option>
             {candidates.map((x) => (
               <option key={x.id} value={x.id}>
-                {episodeOption(x, ui)}
+                {scope(x, ui, 'option')}
               </option>
             ))}
           </select>

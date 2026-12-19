@@ -1,4 +1,4 @@
-import { L, sections, type Section, type Symptom, type Lang, type Complaint } from '../domain/model.ts'
+import { L, sections, type Section, type Symptom } from '../domain/model.ts'
 export const chest = {
   id: 'chest' as const,
   label: L('Chest pain', 'ألم الصدر'),
@@ -708,17 +708,6 @@ export function suggest(input: string) {
 }
 export function suggestsChest(input: string) {
   return suggest(input).some((x) => x.id === 'chest')
-}
-function label(c: Complaint, lang: Lang) {
-  return (
-    c.symptom === 'other' ? L('Unclassified complaint', 'شكوى غير مصنفة') : catalog[c.symptom].label
-  )[lang]
-}
-export function complaintName(c: Complaint, lang: Lang) {
-  return label(c, lang) + ' · #' + c.episode
-}
-export function episodeOption(c: Complaint, lang: Lang) {
-  return '#' + c.episode + ' · ' + label(c, lang)
 }
 // Keep the presenting history immediately after initial assessment when
 // reusing questions from other sections (such as nausea or exposures).

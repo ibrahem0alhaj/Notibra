@@ -112,7 +112,7 @@ export const questions: Question[] = [
   ),
   context(
     'visitDate',
-    L('Fictional encounter date', 'تاريخ المقابلة الافتراضية'),
+    L('Encounter date', 'تاريخ المقابلة'),
     L('What date or approximate time should be recorded?', 'ما التاريخ أو الوقت التقريبي للمقابلة؟'),
     L('Encounter timing recorded as {}.', 'توقيت المقابلة {}.'),
     { field: free, priority: 'optional' },

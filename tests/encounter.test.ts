@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest'
+import { episodeLabels } from '../src/features/episodeLabels'
 import { addComplaint, blank, record, resolve, assess } from '../src/engine/session'
 import { merge, move, split } from '../src/engine/episodes'
 import { overview, acknowledge } from '../src/engine/overview'
@@ -124,4 +125,28 @@ test('choosing a collateral history changes defaults without relabelling earlier
   expect(text(e)).toContain('informant reports cough')
   expect(text(e)).toContain('student records absence of fever')
   expect(text(e)).toContain('patient denies a history of smoking')
+})
+
+test('episode labels use distinct active details or stable recording order without changing identity', () => {
+  let e = pair()
+  const [a, b] = e.complaints
+  const names = () => episodeLabels(overview(e).episodes)
+  expect(names()(a, 'en')).toBe('Chest pain · Entry 1')
+  expect(names()(b, 'ar')).toBe('ألم الصدر · الإدخال ٢')
+  e = move(e, b, -1)
+  expect(names()(b, 'en')).toBe('Chest pain · Entry 2')
+  e = record(e, a, 'site', input('left'))
+  e = record(e, b, 'site', input('right'))
+  expect(names()(a, 'en')).toBe('Chest pain · left chest')
+  expect(names()(b, 'ar')).toBe('ألم الصدر · الجانب الأيمن من الصدر')
+  e = record(e, b, 'site', input('left'))
+  e = record(e, b, 'duration', input('two days'))
+  expect(names()(a, 'en')).toBe('Chest pain · Entry 1')
+  expect(names()(b, 'ar')).toContain('two days')
+  expect(names()(b, 'en', 'order')).toBe('Chest pain')
+  e = record(e, b, 'duration', input('one week'), 'collateral')
+  expect(names()(b, 'en')).toBe('Chest pain · Entry 2')
+  e = merge(e, a, b)
+  expect(names()(e.complaints[0], 'en')).toBe('Chest pain')
+  expect(e.complaints[0].id).toBe(a.id)
 })

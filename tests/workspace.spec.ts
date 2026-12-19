@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test'
+import { catalog } from '../src/content/catalog'
 async function start(page: Page) {
   await page.goto('/')
   await page.locator('[data-path=chest]').click()
@@ -39,7 +40,10 @@ test('fictional adult, exercise threshold, safety, stale evidence and correction
 }) => {
   await page.goto('/')
   await section(page, 'Patient context')
-  await (await question(page, 'age')).locator('input').pressSequentially('56')
+  const age = await question(page, 'age')
+  await expect(age).toBeFocused()
+  await age.locator('input').pressSequentially('56')
+  await expect(age.locator('input')).toHaveValue('56')
   await section(page, 'Chief complaint')
   await page.locator('#complaint').fill('CP')
   await page.locator('[data-path=chest]').click()
@@ -214,10 +218,10 @@ test('two episodes, disagreement, explicit review, retained alerts, merge and sp
   await page.getByText(/Split episode ·/).click()
   await page.locator('.episodes input').first().check()
   await page.getByRole('button', { name: 'Split episode', exact: true }).click()
-  await expect(page.locator('.strip')).toContainText('#3')
+  await expect(page.locator('.strip')).toContainText('Chest pain · Entry 3')
   await page.locator('.episodebar select').selectOption({ index: 0 })
   await expect(await choice(page, 'now', 'Yes')).toHaveAttribute('aria-pressed', 'false')
-  await expect(page.locator('.strip')).toContainText('#3')
+  await expect(page.locator('.strip')).toContainText('Chest pain · Entry 3')
   await width(page)
   await page.getByRole('button', { name: 'Clear session' }).click()
   await expect(page.locator('.strip,.log,.episodebar')).toHaveCount(0)
@@ -242,8 +246,8 @@ test('joint alert, evidence links, RTL and session isolation across pathways', a
   await (await question(page, 'respOnset')).locator('input').fill(marker)
   await page.locator('.strip').click()
   const joint = page.locator('.warning').filter({ hasText: 'both reported now' })
-  await expect(joint).toContainText('Chest pain · #1')
-  await expect(joint).toContainText('Shortness of breath · #2')
+  await expect(joint).toContainText('Chest pain · Current chest pain')
+  await expect(joint).toContainText('Shortness of breath · Current breathlessness')
   await joint.getByText('Mark as seen').click()
   await page.getByRole('button', { name: 'Languages' }).click()
   const settings = page.locator('dialog .langrow')
@@ -317,11 +321,11 @@ test('dry cough removes sputum evidence, pain locations and scores stay scoped',
   await expect(report).toContainText('both temples')
   await expect(report).toContainText('10/10')
   await report.getByText(/6\/10/).click()
-  await expect(report.locator('.evidence')).toContainText('Abdominal pain · #3')
+  await expect(report.locator('.evidence')).toContainText('Abdominal pain · Patient')
   await report.locator('.evidence button').click()
   await expect((await question(page, 'lowerAbd')).locator('input')).toHaveValue('right side')
   await expect((await question(page, 'peak')).locator('input')).toHaveValue('6')
-  await expect(page.locator('.strip')).toContainText('#4')
+  await expect(page.locator('.strip')).toContainText('Headache · Sudden headache')
   await width(page)
 })
 
@@ -367,7 +371,7 @@ test('palpitations, a second possible blackout, shared evidence and bilingual re
   await expect(report).toContainText('fictional recovery marker')
   await expect(report.getByText(/sudden cardiac death before age 40/)).toHaveCount(1)
   const alert = page.locator('.warning').filter({ hasText: 'urgent cardiovascular assessment' })
-  await expect(alert).toContainText('Syncope / blackout · #2')
+  await expect(alert).toContainText('Syncope / blackout · Loss of consciousness')
   await expect(alert).toContainText('Shared history')
   await alert.getByText(/Loss of consciousness · Yes/).click()
   await expect(page.locator('#q-loss')).toBeFocused()
@@ -477,7 +481,7 @@ test('positional and nocturnal symptoms, report provenance and separate current 
   await expect(report).toContainText('about two hours')
   await expect(report).toContainText('a few moments')
   await report.getByText(/comfort was 0/).click()
-  await expect(report.locator('.evidence')).toContainText('Orthopnoea · #1')
+  await expect(report.locator('.evidence')).toContainText('Orthopnoea · Patient')
   await report.locator('.evidence button').click()
   await expect(page.locator('#q-pillows')).toBeFocused()
   await chooseAnswer(page, 'flat', 'No')
@@ -496,9 +500,9 @@ test('positional and nocturnal symptoms, report provenance and separate current 
   await chooseAnswer(page, 'oedemaNow', 'Yes')
   await page.locator('.strip').click()
   const joint = page.locator('.warning').filter({ hasText: 'both reported now' })
-  await expect(joint).toContainText('Peripheral oedema · #3')
-  await expect(joint).toContainText('Orthopnoea · #1')
-  await expect(joint).not.toContainText('#2')
+  await expect(joint).toContainText('Peripheral oedema · Swelling now')
+  await expect(joint).toContainText('Orthopnoea · Current breathlessness')
+  await expect(joint).not.toContainText('Shortness of breath')
   await joint.getByText('Mark as seen').click()
   await joint.getByText(/Current breathlessness/).click()
   await expect(page.locator('#q-dyspNow')).toBeFocused()
@@ -506,7 +510,7 @@ test('positional and nocturnal symptoms, report provenance and separate current 
   await expect(page.locator('.strip')).toHaveCount(0)
   await tab(page, 'Review').click()
   await expect(page.locator('.log')).toContainText('Seen this session')
-  await expect(page.locator('.safety .chips')).toContainText('#1 · Current breathlessness')
+  await expect(page.locator('.safety .chips')).toContainText('Orthopnoea · Current breathlessness')
   await width(page)
 })
 
@@ -663,7 +667,7 @@ for (const lang of ['en', 'ar'] as const) {
       await expect(report).not.toContainText(marker)
       await expect(page.locator('.strip')).toContainText(ar ? 'الأعمال اليومية' : 'everyday tasks')
       await report.getByText(/120/).click()
-      await expect(report.locator('.evidence')).toContainText('#1')
+      await expect(report.locator('.evidence')).toContainText(catalog.claudication.label[lang])
       await width(page)
       await report.locator('.evidence button').click()
       await expect(page.locator('#q-legDistance')).toBeFocused()
@@ -1221,8 +1225,8 @@ for (const lang of ['en', 'ar'] as const) {
         .locator('.safety .warning')
         .filter({ hasText: ar ? 'ورد احتمال وجود دم' : 'are both reported now' })
       await expect(pair.locator('button.link')).toHaveCount(2)
-      await expect(pair).toContainText('#2')
-      await expect(pair).toContainText('#3')
+      await expect(pair).toContainText(catalog.vomiting.label[lang])
+      await expect(pair).toContainText(catalog.haematemesis.label[lang])
       await report.getByText(new RegExp(marker)).click()
       await expect(report.locator('.evidence')).toContainText('haemTrend')
       await width(page)
@@ -1314,8 +1318,8 @@ for (const lang of ['en', 'ar'] as const) {
         .locator('.safety .warning')
         .filter({ hasText: ar ? 'ورد خروج براز أسود' : 'Black stool and abdominal pain' })
       await expect(pair.locator('button.link')).toHaveCount(2)
-      await expect(pair).toContainText('#1')
-      await expect(pair).toContainText('#2')
+      await expect(pair).toContainText(catalog.melaena.label[lang])
+      await expect(pair).toContainText(catalog.rectalBleeding.label[lang])
       await expect(report).toContainText(ar ? 'على المنديل فقط' : 'on wiping only')
       await expect(report).toContainText(marker)
       await pair.locator('button.link').first().click()
@@ -1454,8 +1458,8 @@ for (const lang of ['en', 'ar'] as const) {
         .locator('.safety .warning')
         .filter({ hasText: ar ? 'ورد تعذّر إخراج الغازات' : 'Inability to pass gas and abdominal pain' })
       await expect(pair.locator('button.link')).toHaveCount(2)
-      await expect(pair).toContainText('#1')
-      await expect(pair).toContainText('#2')
+      await expect(pair).toContainText(catalog.constipation.label[lang])
+      await expect(pair).toContainText(catalog.bowelHabit.label[lang])
       await expect(report).toHaveAttribute('dir', dir)
       await expect(report).toContainText(marker + ' intervals')
       await pair.locator('button.link').first().click()
@@ -1605,8 +1609,8 @@ for (const lang of ['en', 'ar'] as const) {
         .locator('.safety .warning')
         .filter({ hasText: ar ? 'وردت حرقة في الصدر وضيق نفس' : 'Chest burning and breathlessness' })
       await expect(pair.locator('button.link')).toHaveCount(2)
-      await expect(pair).toContainText('#2')
-      await expect(pair).toContainText('#3')
+      await expect(pair).toContainText(catalog.odynophagia.label[lang])
+      await expect(pair).toContainText(catalog.heartburn.label[lang])
       await expect(report).toHaveAttribute('dir', dir)
       await expect(report).not.toContainText(marker + ' intervals')
       await expect(report).toContainText(marker + ' throat')
@@ -1778,7 +1782,7 @@ for (const lang of ['en', 'ar'] as const) {
   )
 }
 
-for (const lang of ['en', 'ar']) {
+for (const lang of ['en', 'ar'] as const) {
   test(
     'four offline formats, cited contrasts and correction across episodes in ' + lang,
     async ({ page, context }) => {
@@ -1825,7 +1829,7 @@ for (const lang of ['en', 'ar']) {
         await width(page)
         await expect(narrative).toHaveAttribute('lang', lang)
         await expect(narrative).toHaveAttribute('dir', ar ? 'rtl' : 'ltr')
-        await expect(narrative).toContainText('#2')
+        await expect(narrative.locator('.scope').last()).toHaveText(catalog.headache.label[lang])
         await expect(narrative).not.toContainText(/angina|ذبحة/i)
         if (mode === 'long') await expect(narrative).toContainText(marker)
         else await expect(narrative).not.toContainText(marker)
@@ -1834,7 +1838,7 @@ for (const lang of ['en', 'ar']) {
           .filter({ hasText: ar ? 'ولا يخف' : 'rest does not relieve' })
           .click()
         await expect(narrative.locator('.evidence button')).toHaveCount(2)
-        await expect(narrative.locator('.evidence')).toContainText('#1')
+        await expect(narrative.locator('.evidence')).toContainText(catalog.chest.label[lang])
         await expect(page.locator('.strip')).toBeVisible()
       }
       await narrative.locator('.evidence button').last().click()
@@ -1943,7 +1947,7 @@ for (const lang of ['en', 'ar'] as const) {
         await expect(report).not.toContainText(/stroke|benign|سكتة|حميد|هبوط ضغط|hypotension/i)
         await report.locator('.statement').filter({ hasText: length }).click()
         await expect(report.locator('.evidence')).toContainText('spinLength')
-        await expect(report.locator('.evidence')).toContainText('#2')
+        await expect(report.locator('.evidence')).toContainText(catalog.vertigo.label[lang])
         await width(page)
       }
       await picker.selectOption('reasoning')
@@ -1988,6 +1992,113 @@ for (const lang of ['en', 'ar'] as const) {
       expect(await context.cookies()).toEqual([])
       expect(requests).toEqual([])
       expect(logs).toEqual([])
+    },
+  )
+}
+
+for (const lang of ['en', 'ar'] as const) {
+  test(
+    'clean startup, repeated complaints and corrected evidence in all four formats in ' + lang,
+    async ({ page, context, isMobile }) => {
+      const ar = lang === 'ar'
+      const yes = ar ? 'نعم' : 'Yes',
+        no = ar ? 'لا' : 'No'
+      const body = page.locator('body')
+      const reminders =
+        /fictional|practice|no clinical approval|real patient|for teaching only|تدريب|افتراضي|دون اعتماد سريري|مرضى حقيقيين|للتعليم فقط|#[\d٠-٩]|#[A-F\d]{5}/i
+      await page.goto('/')
+      if (ar) {
+        await page.getByRole('button', { name: 'Languages' }).click()
+        const rows = page.locator('dialog .langrow')
+        for (const i of [2, 0]) await rows.nth(i).getByText('العربية').click()
+        await page.keyboard.press('Escape')
+      }
+      await expect(page.locator('html')).toHaveAttribute('dir', ar ? 'rtl' : 'ltr')
+      await expect(body).not.toContainText(reminders)
+      await expect(page.locator('.subbar')).not.toContainText('#')
+      await expect(page.locator(isMobile ? '.privacy' : '.aside-note')).toContainText(
+        ar ? 'التحديث' : 'Reloading',
+      )
+      await page.evaluate(() => document.fonts.ready)
+      await context.setOffline(true)
+      await section(page, ar ? 'بيانات الحالة' : 'Patient context')
+      const date = await question(page, 'visitDate')
+      await date.locator('.icon').click()
+      await expect(date.locator('input')).not.toHaveAttribute('placeholder', reminders)
+      await expect(body).not.toContainText(reminders)
+      await section(page, ar ? 'الشكوى الرئيسية' : 'Chief complaint')
+      const chest = page.locator('[data-path=chest]')
+      const picker = page.locator('.episodebar select')
+      await chest.click()
+      await expect(picker.locator('option')).toHaveText([catalog.chest.label[lang]])
+      await chooseAnswer(page, 'now', no)
+      await page.locator('.episodebar button').click()
+      await chest.click()
+      await expect(picker.locator('option')).toHaveText(
+        ar
+          ? ['الإدخال ١ · ألم الصدر', 'الإدخال ٢ · ألم الصدر']
+          : ['Entry 1 · Chest pain', 'Entry 2 · Chest pain'],
+      )
+      const second = await picker.inputValue()
+      await chooseAnswer(page, 'now', yes)
+      await chooseAnswer(page, 'prolonged', yes)
+      await section(page, ar ? 'خصائص الألم' : 'Pain profile')
+      const location = ar ? 'الجانب الأيمن من الصدر' : 'right chest'
+      await chooseAnswer(page, 'site', location)
+      await picker.selectOption({ index: 0 })
+      await expect(page.locator('.strip')).toContainText(location)
+      await page.locator('.strip').press('Enter')
+      const warning = page
+        .locator('.warning')
+        .filter({ hasText: ar ? 'ألم الصدر الحالي' : 'Current chest pain' })
+      await warning.locator('.option').click()
+      await expect(warning).toContainText(ar ? 'تم الاطلاع' : 'Seen only')
+      await warning.locator('.link').press('Enter')
+      await expect(page.locator('#q-now')).toBeFocused()
+      await expect(picker).toHaveValue(second)
+      const present = tab(page, ar ? 'العرض' : 'Presentation')
+      for (const answer of [yes, no]) {
+        if (answer === no) await chooseAnswer(page, 'now', no)
+        for (const mode of ['brief', 'standard', 'long', 'reasoning']) {
+          // Start on the other episode so a jump to the active complaint cannot pass.
+          await picker.selectOption({ index: 0 })
+          await expect(picker).not.toHaveValue(second)
+          await present.click()
+          await page.locator('.format select').selectOption(mode)
+          const teaching = mode === 'reasoning'
+          const report = page.locator(teaching ? '.education' : '.narrative')
+          await expect(report).toHaveAttribute('dir', ar ? 'rtl' : 'ltr')
+          await expect(report.locator('.scope, .teaching h4')).toHaveText(
+            ar
+              ? ['ألم الصدر · الإدخال ١', 'ألم الصدر · ' + location]
+              : ['Chest pain · Entry 1', 'Chest pain · ' + location],
+          )
+          await expect(warning).toHaveCount(answer === yes ? 1 : 0)
+          if (!teaching) {
+            await report
+              .locator('.statement')
+              .filter({ hasText: ar ? 'ألم في الصدر حاليًا' : 'ongoing chest pain' })
+              .last()
+              .click()
+          }
+          const link = report
+            .locator(teaching ? '.teaching button' : '.evidence button')
+            .filter({ hasText: 'now · r' })
+          await expect(link).toContainText(location)
+          await expect(body).not.toContainText(reminders)
+          await width(page)
+          await link.press('Enter')
+          await expect(page.locator('#q-now')).toBeFocused()
+          await expect(picker).toHaveValue(second)
+          await expect(await choice(page, 'now', answer)).toHaveAttribute('aria-pressed', 'true')
+        }
+      }
+      await chooseAnswer(page, 'prolonged', no)
+      await expect(page.locator('.strip')).toHaveCount(0)
+      await page.locator('.tools .clear').click()
+      await expect(picker).toHaveCount(0)
+      await expect(body).not.toContainText(reminders)
+      expect(await stores(page)).toEqual([0, 0, 0, 0, 0, ''])
     },
   )
 }
