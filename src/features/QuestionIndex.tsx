@@ -24,19 +24,12 @@ export function QuestionIndex({
     // Native options cannot use <bdi>. Keep mixed-direction estimates with their units.
     return q.field.type === 'text' && answer?.status === 'answered' ? '\u2068' + text + '\u2069' : text
   }
-  const position = group.indexOf(current) + 1
   const answered = group.filter((q) => !view.gaps.includes(q)).length
   return (
     <div className="questionIndex">
-      <div className="between">
-        <label htmlFor="questionIndex">{L('Questions & answers', 'الأسئلة والإجابات')[ui]}</label>
-        <small aria-live="polite">
-          {labels.coverage[ui]}{' '}
-          <bdi>
-            {answered}/{group.length}
-          </bdi>
-        </small>
-      </div>
+      <label className="sr-only" htmlFor="questionIndex">
+        {L('Questions & answers', 'الأسئلة والإجابات')[ui]}
+      </label>
       <select
         id="questionIndex"
         value={current.key}
@@ -48,11 +41,19 @@ export function QuestionIndex({
           </option>
         ))}
       </select>
-      <progress
-        value={position}
-        max={group.length}
-        aria-label={L('Question position', 'موضع السؤال')[ui]}
-      />
+      <div className="between">
+        <progress
+          value={answered}
+          max={group.length}
+          aria-label={L('Section documentation', 'توثيق القسم')[ui]}
+        />
+        <small aria-live="polite">
+          {labels.coverage[ui]}{' '}
+          <bdi>
+            {answered}/{group.length}
+          </bdi>
+        </small>
+      </div>
     </div>
   )
 }

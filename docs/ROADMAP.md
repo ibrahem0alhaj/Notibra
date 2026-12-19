@@ -14,8 +14,8 @@ Initial adult GI coverage (#16), the four bilingual formats (#18) and initial di
 6. **[SUM-01 · Summary quality](TASKS.md#sum-01-summary-quality)** merged in [#29](https://github.com/ibrahem0alhaj/Notibra/pull/29). PR and main CI passed. See the [format comparisons](TEST_REPORT.md#sum-01-bilingual-summary-quality).
 7. **[M03-06 · Endocrine histories](TEST_REPORT.md#m03-06-endocrine-histories)** merged in [#30](https://github.com/ibrahem0alhaj/Notibra/pull/30). PR and main CI passed. Weight loss, gain, urine volume and thirst include the fictional §23 case and checks for shared history and separate episodes.
 8. **[AR-01 · Arabic quality](TASKS.md#ar-01-arabic-quality)** merged in [#31](https://github.com/ibrahem0alhaj/Notibra/pull/31). PR and main CI passed. See [wording and RTL evidence](TEST_REPORT.md#ar-01-arabic-quality) and [remaining review](CLINICAL_CONTENT.md#ar-01-arabic-quality).
-9. **[M03-07 · Adult joint histories](TEST_REPORT.md#m03-07-joint-histories)** awaits owner review. Two batches cover pain, swelling and morning stiffness, including §23 case 7.
-10. **[UI-02 · Interview and body map](TASKS.md#ui-02-interview-and-body-map)** after the first M03-07 group and before the next clinical group. Keep this visual review separate from UI-01 and M06-02.
+9. **[M03-07 · Adult joint histories](TEST_REPORT.md#m03-07-joint-histories)** merged in [#32](https://github.com/ibrahem0alhaj/Notibra/pull/32). PR and main CI passed. Two batches cover pain, swelling and morning stiffness, including §23 case 7.
+10. **[UI-02 · Interview and body map](TASKS.md#ui-02-interview-and-body-map)** awaits owner review. See [bilingual interview, review and map checks](TEST_REPORT.md#ui-02-interview-and-body-map).
 11. **M03-07 onward · Remaining systems and specialties**. Resume the [clinical inventory](#required-inventory-beyond-the-slice) after UI-02. Include unfinished histories and extensions from earlier systems.
 
 ## Deferred scope

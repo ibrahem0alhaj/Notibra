@@ -2,6 +2,8 @@ import { Timeline } from './Timeline'
 import { useEffect, useLayoutEffect, useRef, useState, useMemo } from 'react'
 import {
   MapPin,
+  ChevronsLeft,
+  ChevronsRight,
   Activity,
   ArrowLeft,
   ArrowRight,
@@ -139,7 +141,7 @@ function Workspace({
   const [query, setQuery] = useState(''),
     [filter, setFilter] = useState('')
   const [back, setBack] = useState<{ tab: Tab; page: Page; y: number; id?: string; key?: string }>()
-  const [destination, setDestination] = useState<{ y: number }>()
+  const [destination, setDestination] = useState<{ y: number; anchor?: string }>()
   // Remember question keys, since branching can insert or remove earlier prompts.
   const [positions, setPositions] = useState<Record<string, string>>({})
   const [lastSection, setLastSection] = useState<Record<string, Section>>({})
@@ -174,20 +176,39 @@ function Workspace({
       : ['bodySpread', 'whereTo'].includes(focused?.key)
         ? v.visible.find((q) => q.key === 'bodyOrigin')
         : undefined
+  const hasSafety = all.episodes.some((x) => x.c.symptom !== 'other')
+  const activeQuestion = tab === 'interview' && focused ? address(focused, c) : undefined
+  const suggestions = all.queue.filter(({ id }) => id !== activeQuestion)
   const index = group.indexOf(focused)
   const { total, done } = all
   const gaps = total - done
   const forward = pages[pages.indexOf(page) + 1]
   const previous = pages[pages.indexOf(page) - 1]
+  // Warning text can wrap to several lines in either language. Reserve the
+  // actual space occupied by sticky navigation, including enlarged text.
+  useLayoutEffect(() => {
+    const root = document.documentElement
+    const observer = new ResizeObserver((entries) => {
+      for (const { target } of entries) {
+        const key = target.matches('header') ? '--header-height' : '--tabs'
+        root.style.setProperty(key, target.getBoundingClientRect().height + 'px')
+      }
+    })
+    document.querySelectorAll('header, nav.bottom').forEach((el) => observer.observe(el))
+    return () => observer.disconnect()
+  }, [])
+
   // Focus once when navigation commits. Waiting for the next frame can steal
   // focus from a control the user has already reached with the keyboard.
   useLayoutEffect(() => {
     if (!destination) return
     window.scrollTo(0, destination.y)
     const card = document.querySelector<HTMLElement>('main .question')
-    const el = card ?? document.getElementById('heading')
+    const anchor = destination.anchor && document.getElementById(destination.anchor)
+    const el = anchor || card || document.getElementById('heading')
     el?.focus({ preventScroll: true })
-    card?.scrollIntoView({ block: 'nearest' })
+    if (anchor) anchor.scrollIntoView({ block: 'start' })
+    else card?.scrollIntoView({ block: 'nearest' })
   }, [destination])
 
   function open(m: Overlay) {
@@ -213,6 +234,10 @@ function Workspace({
     if (!key) setBack(undefined)
     setDestination({ y: 0 })
   }
+  function reviewAt(anchor: 'safety' | 'clarify') {
+    go('review')
+    setDestination({ y: 0, anchor })
+  }
   function bookmark() {
     setBack({ tab, page, y: window.scrollY, id: c?.id, key: focused?.key })
   }
@@ -229,10 +254,12 @@ function Workspace({
   function step(delta: number) {
     const target = group[index + delta]
     if (target) go('interview', page, target.key)
-    else if (delta > 0) {
-      if (forward) go('interview', forward)
-      else go('review')
-    } else if (previous) go('interview', previous)
+    else {
+      const section = delta > 0 ? forward : previous
+      if (!section) return go('review')
+      const questions = v.visible.filter((q) => q.section === section)
+      go('interview', section, questions.at(delta > 0 ? 0 : -1)?.key)
+    }
   }
   function choose(id: Symptom) {
     const next = addComplaint(e, id, query)
@@ -297,7 +324,12 @@ function Workspace({
     </>
   )
   const tabList = Object.entries(tabs).map(([key, Icon]) => (
-    <button aria-current={key === tab ? 'page' : undefined} key={key} onClick={() => go(key as Tab)}>
+    <button
+      aria-current={key === tab ? 'page' : undefined}
+      aria-label={key === 'review' ? t.review[ui] + ' · ' + t.missing[ui] + ' ' + gaps : undefined}
+      key={key}
+      onClick={() => go(key as Tab)}
+    >
       <Icon />
       {t[key as Tab][ui]}
       {key === 'review' && <span>{gaps}</span>}
@@ -309,7 +341,9 @@ function Workspace({
         <h3>
           <Lightbulb className="inline accent" /> {t.guide[ui]}
         </h3>
-        <p className="eyebrow">{L('Suggested next', 'الأسئلة المقترحة')[ui]}</p>
+        {!!suggestions.length && (
+          <p className="eyebrow">{L('Suggested next', 'الأسئلة المقترحة')[ui]}</p>
+        )}
         <div aria-live="polite">
           {!c && (
             <button className="row" onClick={() => go('interview', 'chief')}>
@@ -318,7 +352,7 @@ function Workspace({
               <ChevronRight className="forward" />
             </button>
           )}
-          {all.queue.slice(0, c ? 3 : 2).map(({ q, c: episode, id, view }, i) => (
+          {suggestions.slice(0, c ? 3 : 2).map(({ q, c: episode, id, view }, i) => (
             <button className="row" key={id} onClick={() => jump(q, episode)}>
               <span className="step">{i + (c ? 1 : 2)}</span>
               <span>
@@ -333,26 +367,12 @@ function Workspace({
             </button>
           ))}
         </div>
-        <button className="link spaced" onClick={() => go('review')}>
-          {t.missing[ui]} ({gaps}) <ArrowRight className="forward" />
-        </button>
+        {tab !== 'review' && (
+          <button className="link spaced" onClick={() => reviewAt('clarify')}>
+            {t.missing[ui]} ({gaps}) <ArrowRight className="forward" />
+          </button>
+        )}
       </section>
-      {all.episodes.some((x) => x.c.symptom !== 'other') && (
-        <button
-          className={'card mini-safety ' + (all.alertCount ? 'danger' : '')}
-          onClick={() => go('review')}
-        >
-          <ShieldAlert />
-          <span>
-            {t.safety[ui]}
-            <small>
-              {all.safety.length} {L('unassessed', 'غير محسومة')[ui]} · {all.alertCount}{' '}
-              {all.alertCount === 1 ? L('alert', 'تنبيه')[ui] : L('alerts', 'تنبيهات')[ui]}
-            </small>
-          </span>
-          <ChevronRight className="forward" />
-        </button>
-      )}
       <section className="card guide">
         <h3>
           <FileText className="inline accent" /> {t.live[ui]}
@@ -391,6 +411,13 @@ function Workspace({
     <QuestionCard
       key={address(q, c)}
       q={q}
+      relatedMap={
+        relatedMapQuestion && {
+          question: relatedMapQuestion,
+          answer: v.read(relatedMapQuestion.key),
+          open: () => jump(relatedMapQuestion),
+        }
+      }
       drafts={drafts}
       accounts={v.accounts(q)}
       current={v.raw(q)}
@@ -442,7 +469,7 @@ function Workspace({
             </button>
           </div>
         </div>
-        <WarningStrip ui={ui} all={all} scope={scope} review={() => go('review')} />
+        <WarningStrip ui={ui} all={all} scope={scope} review={() => reviewAt('safety')} />
       </header>
       <div className={'layout ' + (!left ? 'hideLeft ' : '') + (!right ? 'hideRight' : '')}>
         <aside className="left">{nav}</aside>
@@ -456,8 +483,11 @@ function Workspace({
             >
               <PanelLeft />
             </button>
+            <h1 id="heading" tabIndex={-1}>
+              {tab === 'interview' ? title(page)[ui] : t[tab][ui]}
+            </h1>
             <small className="case mobile">
-              {t.coverage[ui]}{' '}
+              <span className="sr-only">{t.coverage[ui]}</span>
               <bdi>
                 {done}/{total}
               </bdi>
@@ -498,9 +528,6 @@ function Workspace({
               {back.tab === 'interview' ? title(back.page)[ui] : t[back.tab][ui]}
             </button>
           )}
-          <h1 id="heading" tabIndex={-1}>
-            {tab === 'interview' ? title(page)[ui] : t[tab][ui]}
-          </h1>
           {c && tab === 'interview' && (
             <Switcher
               scope={scope}
@@ -511,16 +538,26 @@ function Workspace({
               add={() => go('interview', 'chief')}
             />
           )}
-          {c && tab !== 'interview' && (
+          {c?.symptom === 'other' && <p className="hint">{t.unsupported[ui]}</p>}
+          {tab === 'presentation' && c && (
             <small className="subtitle">
               {t.episodes[ui]} · {e.complaints.length}
             </small>
           )}
-          {c?.symptom === 'other' && <p className="hint">{t.unsupported[ui]}</p>}
-          {tab === 'interview' && all.episodes.some((x) => x.c.symptom !== 'other') && (
-            <button className="mobile safetyLink" onClick={() => go('review')}>
+          {tab === 'review' && c && (
+            <div className="between reviewLinks">
+              <small>
+                {t.episodes[ui]} · {e.complaints.length}
+              </small>
+              <button className="link" onClick={() => reviewAt('clarify')}>
+                {t.missing[ui]} ({gaps}) <ArrowRight className="forward" />
+              </button>
+            </div>
+          )}
+          {tab === 'interview' && hasSafety && !all.alertCount && (
+            <button className="safetyLink" onClick={() => reviewAt('safety')}>
               <ShieldAlert />
-              {t.safety[ui]} · {all.safety.length} {L('unassessed', 'غير محسومة')[ui]}{' '}
+              {t.safety[ui]} · {all.safety.length} {L('unassessed', 'غير محسومة')[ui]}
               <ChevronRight className="forward" />
             </button>
           )}
@@ -577,20 +614,17 @@ function Workspace({
                         remember(page, c, q.key)
                       }}
                     />
-                    {relatedMapQuestion && (
-                      <button className="link" onClick={() => jump(relatedMapQuestion)}>
-                        <MapPin />
-                        {relatedMapQuestion.label[ui]}
-                      </button>
-                    )}
                     {question(focused)}
                     <div className="between steps">
                       <button className="option" onClick={() => step(-1)}>
                         <ArrowLeft className="forward" />
                         {L('Back', 'السابق')[ui]}
                       </button>
-                      <span dir="ltr">
-                        {index + 1} / {group.length}
+                      <span>
+                        <span className="sr-only">{L('Question position', 'موضع السؤال')[ui]}</span>
+                        <bdi dir="ltr">
+                          {index + 1} / {group.length}
+                        </bdi>
                       </span>
                       <button className="primary" onClick={() => step(1)}>
                         {index + 1 < group.length
@@ -603,10 +637,13 @@ function Workspace({
                     </div>
                   </>
                 )}
-                <div className="between controls">
+                <nav
+                  className="between controls"
+                  aria-label={L('Adjacent sections', 'الأقسام المجاورة')[ui]}
+                >
                   {previous ? (
                     <button className="link" onClick={() => go('interview', previous)}>
-                      <ArrowLeft className="forward" />
+                      <ChevronsLeft className="forward" />
                       {title(previous)[ui]}
                     </button>
                   ) : (
@@ -617,9 +654,9 @@ function Workspace({
                     onClick={() => (forward ? go('interview', forward) : go('review'))}
                   >
                     {forward ? title(forward)[ui] : t.review[ui]}
-                    <ArrowRight className="forward" />
+                    <ChevronsRight className="forward" />
                   </button>
-                </div>
+                </nav>
               </>
             ) : (
               <>
@@ -645,7 +682,7 @@ function Workspace({
                     }
                   />
                 )}
-                {all.episodes.some((x) => x.c.symptom !== 'other') && (
+                {hasSafety && (
                   <Warnings {...viewProps} e={e} mark={(id) => update(acknowledge(e, id))} />
                 )}
                 <Gaps {...viewProps} />

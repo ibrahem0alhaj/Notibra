@@ -2059,6 +2059,8 @@ for (const lang of ['en', 'ar'] as const) {
           isMobile ? progress : progress.replace('/', ' / '),
         )
         await expect(coverage.locator('h3')).toContainText(progress)
+        await coverage.locator('.coverageHeader button').press('Enter')
+        await expect(coverage.locator('.coverage')).toBeVisible()
         await expect(coverage.locator('.chips')).toContainText(
           (ar ? 'مراجعة علامات الخطر' : 'Safety review') +
             ' · ' +
@@ -2256,7 +2258,8 @@ test('body map and keyboard list share bilingual episode evidence', async ({ pag
   await shape.click()
   await expect(check).toBeChecked()
   await check.press('Space')
-  await expect(shape).toHaveAttribute('fill', 'var(--light)')
+  await expect(shape).toHaveAttribute('aria-pressed', 'false')
+  await expect(shape).toHaveAttribute('fill', 'url(#surface)')
   await check.press('Space')
   await map.getByRole('button', { name: 'Back' }).press('Enter')
   await map.locator('[data-region=back-arm-right]').click()
@@ -2286,6 +2289,189 @@ test('body map and keyboard list share bilingual episode evidence', async ({ pag
   await width(page)
   expect(await stores(page)).toEqual([0, 0, 0, 0, 0, ''])
 })
+
+for (const lang of ['en', 'ar'] as const) {
+  test(
+    'body map layers, keyboard, review and repeated episode corrections · ' + lang,
+    async ({ page, context, isMobile }) => {
+      const ar = lang === 'ar'
+      const activity: string[] = []
+      page.on('console', () => activity.push('console'))
+      page.on('pageerror', () => activity.push('error'))
+      await page.emulateMedia({ reducedMotion: 'reduce' })
+      await page.goto('/')
+      await page.getByRole('button', { name: 'Languages' }).click()
+      const rows = page.locator('dialog .langrow')
+      if (ar) {
+        await rows.nth(2).getByText('العربية').click()
+        await rows.first().getByText('العربية').click()
+      } else await rows.nth(1).getByText('English').click()
+      await page.keyboard.press('Escape')
+      await page.evaluate(() => document.fonts.ready)
+      context.on('request', () => activity.push('network'))
+      await context.setOffline(true)
+      const chest = page.locator('[data-path=chest]')
+      await chest.click()
+      const picker = page.locator('.episodebar select')
+      const first = await picker.inputValue()
+      const safety = page.locator('#safety')
+      await page.locator('.safetyLink').press('Enter')
+      await expect(safety).toBeFocused()
+      await page.locator('.safetyQuestions summary').press('Enter')
+      await expect(page.locator('.safetyQuestions details button').first()).toBeVisible()
+      await page.locator('.reviewLinks button').press('Enter')
+      await expect(page.locator('#clarify')).toBeFocused()
+      const filter = page.getByRole('combobox', {
+        name: ar ? 'تصفية حسب الأولوية' : 'Filter by priority',
+      })
+      await filter.selectOption('critical')
+      const critical = page.locator('#clarify ~ button')
+      await expect(critical).toHaveCount(await page.locator('.safetyQuestions button').count())
+      await critical.filter({ hasText: ar ? 'انتشار الألم' : 'Pain radiation' }).press('Enter')
+      await expect(page.locator('#q-radiation')).toBeFocused()
+      await chooseAnswer(page, 'radiation', ar ? 'نعم' : 'Yes')
+      await expect(page.getByRole('alert').locator('.strip')).toBeInViewport()
+
+      const body = ar ? 'خريطة الجسم' : 'Body map'
+      const map = page.locator('.bodyMap')
+      const figure = map.getByRole('toolbar')
+      const list = map.getByRole('checkbox')
+      const origin = ar ? 'البداية' : 'Origin'
+      const spread = ar ? 'الانتشار' : 'Spread'
+      const left = ar ? 'يسار المريض' : 'Patient’s left'
+      const right = ar ? 'يمين المريض' : 'Patient’s right'
+      const front = ar ? 'الأمام' : 'Front'
+      const back = ar ? 'الخلف' : 'Back'
+      const view = (name: string) => map.getByRole('button', { name, exact: true })
+      await section(page, body)
+      await expect(page.locator('#q-bodyOrigin')).toBeFocused()
+      await expect(figure).toHaveAccessibleName(front + ' · ' + origin)
+      // A translated label must stay on the correct physical half of the drawing.
+      const checkSides = async (viewerLeft: string) => {
+        const regions = await figure.getByRole('button').evaluateAll((paths) =>
+          paths.map((p) => {
+            const svg = p.closest('svg')!.getBoundingClientRect()
+            const box = p.getBoundingClientRect()
+            return {
+              name: p.getAttribute('aria-label'),
+              left: box.x + box.width / 2 < svg.x + svg.width / 2,
+            }
+          }),
+        )
+        expect(regions).toHaveLength(24)
+        expect(regions.filter((r) => r.name?.endsWith(viewerLeft))).toHaveLength(11)
+        for (const region of regions) {
+          if (region.name?.includes(' · ')) expect(region.left).toBe(region.name.endsWith(viewerLeft))
+        }
+        expect(await map.locator('.regionList label').allTextContents()).toEqual(
+          regions.map((r) => r.name),
+        )
+      }
+      await checkSides(right)
+      await expect(figure).toHaveAccessibleDescription(ar ? /الأسهم/ : /Arrow keys/)
+      await expect(view(front)).toHaveAttribute('aria-pressed', 'true')
+      await expect(map.locator('.mapSides bdi')).toHaveText([right, left])
+      await expect(figure.getByRole('button', { pressed: false })).toHaveCount(24)
+      await expect(list).toHaveCount(24)
+      await view(back).focus()
+      await page.keyboard.press('Tab')
+      await expect(figure.locator('[data-region=front-head]')).toBeFocused()
+      await page.keyboard.press('ArrowDown')
+      const neck = view(ar ? 'الرقبة' : 'Neck')
+      await expect(neck).toBeFocused()
+      await page.keyboard.press('Space')
+      await expect(neck).toHaveAttribute('aria-pressed', 'true')
+      await expect(list.nth(1)).toBeChecked()
+      await page.keyboard.press('Enter')
+      await expect(list.nth(1)).not.toBeChecked()
+      await page.keyboard.press('End')
+      await expect(figure.locator('[data-region=front-foot-left]')).toBeFocused()
+      await page.keyboard.press('Tab')
+      await expect(list.first()).toBeFocused()
+
+      const name = (ar ? 'الصدر' : 'Chest') + ' · ' + left
+      const site = view(name)
+      const check = map.getByRole('checkbox', { name })
+      if (isMobile) await site.tap()
+      else await site.click()
+      await expect(check).toBeChecked()
+      await expect(figure.locator('.marks circle')).toHaveCount(1)
+      await map.getByRole('textbox').fill('Fictional-A')
+      await view(ar ? 'موضع انتشار الألم' : 'Site of radiation').press('Enter')
+      await expect(page.locator('#q-whereTo')).toBeFocused()
+      await expect(figure).toHaveAccessibleName(front + ' · ' + spread)
+      await expect(site).toHaveAttribute('aria-pressed', 'false')
+      await expect(check).not.toBeChecked()
+      await expect(check).toHaveAccessibleDescription(new RegExp(origin))
+      await check.press('Space')
+      await expect(site).toHaveAttribute('aria-pressed', 'true')
+      await expect(figure.locator('.marks circle')).toHaveCount(1)
+      await expect(figure.locator('.marks path')).toHaveCount(1)
+      await check.press('Space')
+      await expect(figure.locator('.marks path')).toHaveCount(0)
+      await expect(figure.locator('.marks circle')).toHaveCount(1)
+      await view(back).press('Enter')
+      await checkSides(left)
+      await expect(map.locator('.mapSides bdi')).toHaveText([left, right])
+      await expect(view(back)).toHaveAttribute('aria-pressed', 'true')
+      const arm = (ar ? 'العضد' : 'Upper arm') + ' · ' + right
+      await view(arm).press('Space')
+      await expect(map.getByRole('checkbox', { name: arm })).toBeChecked()
+      await expect(map.getByRole('status')).toContainText(arm)
+      await map.getByRole('textbox').fill('Fictional-B')
+      await width(page)
+
+      await page.locator('.episodebar button').click()
+      await chest.click()
+      const second = await picker.inputValue()
+      await section(page, body)
+      await expect(figure.locator('.marks > g')).toHaveCount(0)
+      await expect(map.getByRole('status')).not.toContainText(arm)
+      await view(ar ? 'الرأس' : 'Head').press('Enter')
+      await map.getByRole('textbox').fill('Fictional-C')
+      const report = tab(page, ar ? 'العرض' : 'Presentation')
+      const narrative = page.locator('.narrative')
+      const evidence = async (marker: string, id: string, key: string) => {
+        await report.click()
+        await narrative.locator('.statement').filter({ hasText: marker }).press('Enter')
+        const source = narrative.locator('.evidence button')
+        await expect(source).toContainText(key)
+        await source.press('Enter')
+        await expect(picker).toHaveValue(id)
+        await expect(page.locator('#q-' + key)).toBeFocused()
+        await expect(map.getByRole('textbox')).toHaveValue(marker)
+      }
+      await evidence('Fictional-B', first, 'whereTo')
+      await expect(view(arm)).toHaveAttribute('aria-pressed', 'true')
+      await evidence('Fictional-C', second, 'bodyOrigin')
+      await expect(list.first()).toBeChecked()
+      await evidence('Fictional-A', first, 'bodyOrigin')
+      await check.press('Space')
+      await expect(site).toHaveAttribute('aria-pressed', 'false')
+      await map.getByRole('textbox').clear()
+      await expect(page.locator('.state')).toHaveValue('unasked')
+      await report.click()
+      await expect(narrative).not.toContainText('Fictional-A')
+      await expect(narrative).toContainText('Fictional-B')
+      await expect(narrative).toContainText('Fictional-C')
+      await page.locator('.strip').press('Enter')
+      await expect(safety).toBeFocused()
+      await page.locator('.warning .link').press('Enter')
+      await expect(picker).toHaveValue(first)
+      await chooseAnswer(page, 'radiation', ar ? 'لا' : 'No')
+      await expect(page.locator('.strip')).toHaveCount(0)
+      await section(page, body)
+      await expect(map.getByRole('status')).not.toContainText(arm)
+      await report.click()
+      await expect(narrative).not.toContainText('Fictional-B')
+      await expect(narrative).toContainText('Fictional-C')
+      await page.locator('.tools .clear').click()
+      await expect(page.locator('body')).not.toContainText('Fictional-')
+      expect(await stores(page)).toEqual([0, 0, 0, 0, 0, ''])
+      expect(activity).toEqual([])
+    },
+  )
+}
 
 for (const lang of ['en', 'ar'] as const) {
   test(
