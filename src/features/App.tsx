@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, useMemo } from 'react'
 import {
+  MapPin,
   Activity,
   ArrowLeft,
   ArrowRight,
@@ -72,6 +73,7 @@ const icons = {
   sputum: NotebookPen,
   infection: Activity,
   associated: ListChecks,
+  anatomy: MapPin,
   other: NotebookPen,
   risk: ShieldAlert,
   history: History,
@@ -158,6 +160,13 @@ function Workspace({
   const group = v.visible.filter((q) => q.section === page)
   const position = (p: Page, episode = c) => (episode?.id ?? 'shared') + ':' + p
   const focused = group.find((q) => q.key === positions[position(page)]) ?? group[0]
+  const relatedMapQuestion =
+    focused?.key === 'bodyOrigin'
+      ? (v.visible.find((q) => q.key === 'whereTo' || q.key === 'bodySpread') ??
+        v.visible.find((q) => q.key === 'radiation'))
+      : ['bodySpread', 'whereTo'].includes(focused?.key)
+        ? v.visible.find((q) => q.key === 'bodyOrigin')
+        : undefined
   const index = group.indexOf(focused)
   const { total, done } = all
   const gaps = total - done
@@ -561,6 +570,12 @@ function Workspace({
                         remember(page, c, q.key)
                       }}
                     />
+                    {relatedMapQuestion && (
+                      <button className="link" onClick={() => jump(relatedMapQuestion)}>
+                        <MapPin />
+                        {relatedMapQuestion.label[ui]}
+                      </button>
+                    )}
                     {question(focused)}
                     <div className="between steps">
                       <button className="option" onClick={() => step(-1)}>

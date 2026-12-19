@@ -31,6 +31,7 @@ export const sections = {
   infection: L('Fever history', 'تاريخ الحمى'),
   associated: L('Associated symptoms', 'الأعراض المصاحبة'),
   other: L('Symptom history', 'تاريخ العرض'),
+  anatomy: L('Body map', 'خريطة الجسم'),
   risk: L('Risk factors', 'عوامل الخطورة'),
   history: L('Medical history', 'التاريخ الطبي'),
   medicines: L('Medicines', 'الأدوية'),
@@ -43,7 +44,8 @@ export type Section = keyof typeof sections
 export type Priority = 'critical' | 'important' | 'optional'
 export type Value = boolean | number | string
 export type Status = 'unasked' | 'answered' | 'unknown' | 'unsure' | 'declined' | 'na'
-export type Input = { status: 'answered'; value: Value } | { status: Exclude<Status, 'answered'> }
+export type Input =
+  { status: 'answered'; value: Value; regions?: string[] } | { status: Exclude<Status, 'answered'> }
 export const informants = {
   patient: L('Patient', 'المريض'),
   collateral: L('Collateral', 'مرافق'),

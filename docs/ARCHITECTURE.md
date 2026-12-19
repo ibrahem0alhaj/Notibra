@@ -1,4 +1,6 @@
-# Architecture · UI-01
+# Architecture · M06-02
+
+The original inline SVG and native checkbox list use the same 48 view-specific region IDs in `src/content/anatomy.ts`. The geometry stays fixed in RTL. Only the selected view is local to BodyMap. Regions and optional text share an account revision in the encounter. Clearing the last region and text returns the answer to unasked. Origin and spread have independent evidence IDs. Chest and pleuritic radiation use the existing gated `whereTo` answer, including its stale-answer review. Other episodes use `bodySpread`. The map never infers answers to warning or location predicates. Labels are rendered in the requested language when displayed.
 
 React renders a single static workspace. Vite builds relative assets with Tailwind CSS and local fonts. Vite preloads two local assets for the question bank and the reference and domain definitions. Interview actions require no additional imports. No runtime backend. The only canonical clinical state is the immutable Encounter held by Workspace. Navigation, language settings, theme, search text and incomplete numeric input are transient UI state. Clearing unmounts the entire workspace and assigns new random IDs. Theme and language can survive clear, never case data.
 

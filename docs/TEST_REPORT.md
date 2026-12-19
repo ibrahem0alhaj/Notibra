@@ -1,3 +1,12 @@
+# M06-02 accessible body map · 2026-12-19
+
+Started `codex/m06-02-body-map` from clean public main `cbff00f8241918b0e68d02b08c47b5316b30cfa4` after [#23](https://github.com/ibrahem0alhaj/Notibra/pull/23) merged and [main CI](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50444645689) passed.
+
+- Node 24.22.3 with locked dependencies. The first unit run rejected generic practice references. The map now explicitly identifies the registered pain histories as examples. No checks were relaxed. The full `npm run check` passed, including 1,029 questions, 432 gates, 181 warning rules, 152 tests and the production build. `npm audit --audit-level=high` found zero vulnerabilities.
+- All 82 production browser tests passed with `npm run test:e2e` on Chromium 156 on Linux (41 desktop, 41 mobile). Automated tests cover region toggles in both directions, patient sides, optional text, keyboard selection, evidence navigation, Arabic RTL, storage, revision replacement and removal of inactive spread. A separate repeated-headache check verified all three factual formats in both languages retained the three distinct source IDs.
+- Additional checks covered Arabic dark mode with 125% text at 360, 768 and 1280 px without horizontal page overflow. At 360 px keyboard traversal exposed all 24 back-view checkboxes. The Arabic accessibility tree included the named group, selected view and checked region. With the loaded app offline, the Arabic spread evidence returned to the correct region without network requests.
+- Fresh retrieval of external materials from NCBI, Open RN Pressbooks and MSD returned HTTP 403. No new clinical references or assertions were introduced. Physical devices, spoken screen reader output, formal accessibility and independent bilingual and clinical review remain open.
+
 # UI-01 navigation focus · 2026-12-19
 
 [PR #22](https://github.com/ibrahem0alhaj/Notibra/pull/22) merged at `bf0e65f32faf73a6be62f97068c6dc834dedfcd9`. [PR CI](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50442308265) and [main CI](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50442446458) timed out waiting for the mobile warning acknowledgement button. The first PR run also missed the desktop Back action. Started `codex/ui-01-navigation-focus` from that verified main commit to fix the failures.

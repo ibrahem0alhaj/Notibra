@@ -1,3 +1,4 @@
+import { regionText } from '../content/anatomy.ts'
 import {
   L,
   type Answer,
@@ -31,6 +32,7 @@ export function display(q: Question, a: Answer | undefined, lang: Lang) {
   if (a.status !== 'answered') return states[a.status][lang]
   if (typeof a.value === 'boolean') return (a.value ? yes : no)[lang]
   if (q.field.type === 'choice') return q.field.options[String(a.value)][lang]
+  if (a.regions?.length) return [regionText(a.regions, lang), a.value].filter(Boolean).join(' · ')
   return String(a.value)
 }
 function join(list: string[], lang: Lang) {
@@ -178,6 +180,7 @@ export function present(
     'infection',
     'associated',
     'other',
+    'anatomy',
     'risk',
     'history',
     'medicines',

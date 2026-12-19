@@ -1,3 +1,4 @@
+import { regions, mapped } from '../content/anatomy.ts'
 import { catalog } from '../content/catalog.ts'
 import { byKey, questions } from '../content/questions.ts'
 import { concurrentAlerts, pathwayAlerts } from '../content/sources.ts'
@@ -68,7 +69,8 @@ export function applies(q: Question, symptom?: Symptom) {
 function same(a: Answer, b: Input) {
   return (
     a.status === b.status &&
-    (a.status !== 'answered' || (b.status === 'answered' && a.value === b.value))
+    (a.status !== 'answered' ||
+      (b.status === 'answered' && a.value === b.value && a.regions?.join() === b.regions?.join()))
   )
 }
 function agreed(accounts?: Accounts) {
@@ -138,7 +140,17 @@ export function record(
 ): Encounter {
   const q = byKey.get(key)
   if (!q || !project(e, c).visible.includes(q)) throw Error('Inactive question')
-  if (
+  if (input.status === 'answered' && input.regions?.length) {
+    const ids = input.regions
+    if (
+      !mapped(key) ||
+      typeof input.value !== 'string' ||
+      input.value.length > 200 ||
+      new Set(ids).size !== ids.length ||
+      ids.some((id) => !regions.some((r) => r.id === id))
+    )
+      throw Error('Invalid map')
+  } else if (
     input.status === 'answered'
       ? !accepts(q, input.value)
       : !['unknown', 'unsure', 'na', 'unasked', 'declined'].includes(input.status)
@@ -156,7 +168,13 @@ export function record(
   const revision = e.revision + 1
   const scoped = q.scope === 'complaint'
   const data: Input =
-    input.status === 'answered' ? { status: input.status, value: input.value } : { status: input.status }
+    input.status === 'answered'
+      ? {
+          status: input.status,
+          value: input.value,
+          ...(input.regions?.length ? { regions: [...input.regions] } : {}),
+        }
+      : { status: input.status }
   const answer: Answer = {
     ...data,
     id: e.id + '@' + revision,

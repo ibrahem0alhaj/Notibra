@@ -1,3 +1,5 @@
+import { BodyMap } from './BodyMap'
+import { mapped } from '../content/anatomy'
 import { useState } from 'react'
 import { CircleHelp, MessageCircle, Check, CornerDownRight } from 'lucide-react'
 import {
@@ -95,7 +97,12 @@ export function QuestionCard({
       </div>
       {help && (
         <div className="hint">
-          {rationale(ref)[ui]}{' '}
+          {q.section === 'anatomy'
+            ? L(
+                'Record only reported locations, if relevant. Example from pain history:',
+                'سجّل فقط المواضع المذكورة إن كانت ذات صلة. مثال من تاريخ الألم:',
+              )[ui]
+            : rationale(ref)[ui]}{' '}
           {ref !== 'practice' && (
             <small>
               · <bdi>{ref}</bdi>
@@ -206,20 +213,29 @@ export function QuestionCard({
           </>
         )}
         {field.type === 'choice' && Object.entries(field.options).map(([v, text]) => pick(v, text[ui]))}
-        {field.type === 'text' && (
-          <input
-            dir="auto"
-            className="entry"
-            autoComplete="off"
-            spellCheck={false}
-            aria-label={q.label[ui]}
-            maxLength={200}
-            value={String(value ?? '')}
-            onChange={(event) => {
-              const text = event.target.value
-              save(text.trim() ? { status: 'answered', value: text } : { status: 'unasked' })
-            }}
+        {mapped(q.key) ? (
+          <BodyMap
+            ui={ui}
+            ids={a?.status === 'answered' && !a.stale ? (a.regions ?? []) : []}
+            note={String(value ?? '')}
+            save={save}
           />
+        ) : (
+          field.type === 'text' && (
+            <input
+              dir="auto"
+              className="entry"
+              autoComplete="off"
+              spellCheck={false}
+              aria-label={q.label[ui]}
+              maxLength={200}
+              value={String(value ?? '')}
+              onChange={(event) => {
+                const text = event.target.value
+                save(text.trim() ? { status: 'answered', value: text } : { status: 'unasked' })
+              }}
+            />
+          )
         )}
         {field.type === 'number' && (
           <label className="number">
