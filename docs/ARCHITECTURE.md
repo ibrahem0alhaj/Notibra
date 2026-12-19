@@ -1,4 +1,4 @@
-# Architecture · M03-06
+# Architecture · AR-01
 
 The original inline SVG and native checkbox list use the same 48 view-specific region IDs in `src/content/anatomy.ts`. The geometry stays fixed in RTL. Only the selected view is local to BodyMap. Regions and optional text share an account revision in the encounter. Clearing the last region and text returns the answer to unasked. Origin and spread have independent evidence IDs. Chest and pleuritic radiation use the existing gated `whereTo` answer, including its stale-answer review. Other episodes use `bodySpread`. The map never infers answers to warning or location predicates. Labels are rendered in the requested language when displayed.
 
@@ -116,7 +116,11 @@ Both paths reuse episode definitions for neurological changes, chest pain, heada
 
 The time pattern gates spell length, frequency and intervals. The postural branch explores the delay on rising. A positional spinning question requires affirmative spinning and onset with head movement. Worsening alone cannot open it. A finished single spell with ongoing symptoms, continuous current symptoms with a denial, and severe nausea with nausea denied require clarification. Direct safety signals stay visible. No rule parses a quoted duration or infers that symptoms began together.
 
-## Four presentation formats · template v20
+## Four presentation formats · template v21
+
+AR-01 keeps the interface, spoken prompts and report independent. Answer controls and factual evidence follow the interface. The teaching comparisons and their answer links follow the report. Each navigation arrow follows its own control's direction. The front and back views retain the patient's anatomy in both directions.
+
+[Display formatting](../src/presentation/report.ts) isolates original text from adjacent labels. A map detail has its own directional boundary inside the quoted region list so a Latin unit follows its number in an Arabic sentence. Approximate times keep the qualifier outside the original value. [Arabic measure forms](../src/content/formats.ts) apply only to structured minutes and metres. No formatting writes back to answers or changes warning evidence.
 
 The selector lives in Workspace, survives a jump to an answer and resets with the encounter. The report language remains independent of interface and interview language. The sidebar preview always uses factual sentences. The long case preserves the full narrative. The brief and standard formats select active answer IDs before composing sentences, so grouping cannot pull in unrelated answers. Both retain critical items, warning inputs, core history and representation of each answered episode. Selected children bring their active parents. Within the remaining space, positive findings and salient context precede details and lower-priority negatives. Optional material generally stays in the long case. The soft budgets of 14 and 36 observations approximate oral lengths. No case is padded or cut off mid-sentence.
 

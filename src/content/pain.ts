@@ -29,12 +29,12 @@ export const painPathways = [
   ),
   abdomen(
     'vomitBlood',
-    L('Blood in vomit', 'دم في القيء'),
+    L('Blood in vomit', 'دم محتمل أو ما يشبه تفل القهوة في القيء'),
     L(
       'During this episode, have you vomited anything like blood or coffee grounds?',
       'خلال هالنوبة استفرغت شيء يشبه الدم أو تفل القهوة؟',
     ),
-    L('vomit resembling blood or coffee grounds', 'قيء يشبه الدم أو تفل القهوة'),
+    L('vomit resembling blood or coffee grounds', 'مادة تشبه الدم أو تفل القهوة في القيء خلال النوبة'),
     { ref: 'stomach', also: ['sputum', 'haemoptysis', 'jaundice', ...emesisPaths] },
   ),
   abdomen(
@@ -175,9 +175,9 @@ export const painPathways = [
     L('Sudden headache peaking within 5 minutes', 'صداع مفاجئ يبلغ ذروته خلال خمس دقائق'),
     L(
       'Did the headache start suddenly and reach its worst within five minutes?',
-      'هل بدأ الصداع فجأة ووصل لأقصى شدة خلال خمس دقائق أو أقل؟',
+      'بدأ الصداع فجأة ووصل لأشدّ درجة خلال خمس دقايق أو أقل؟',
     ),
-    L('sudden headache peaking within five minutes', 'صداع مفاجئ بلغ ذروته خلال خمس دقائق'),
+    L('sudden headache peaking within five minutes', 'صداع مفاجئ بلغ ذروته في غضون خمس دقائق'),
   ),
   head(
     'newDeficit',
@@ -215,7 +215,7 @@ export const painPathways = [
     'trauma',
     L('Recent head injury', 'إصابة حديثة بالرأس'),
     L('Any injury to the head in the last three months?', 'هل تعرضت لإصابة بالرأس خلال آخر ثلاثة أشهر؟'),
-    L('head trauma within three months', 'إصابة بالرأس خلال ثلاثة أشهر'),
+    L('head trauma within three months', 'إصابة بالرأس خلال الأشهر الثلاثة الماضية'),
   ),
   head(
     'eye',

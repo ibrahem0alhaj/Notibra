@@ -88,7 +88,10 @@ export const questions: Question[] = [
   context(
     'informant',
     L('History source', 'مصدر القصة'),
-    L('Who is giving the history? No names, please.', 'من يروي القصة؟ دون ذكر أسماء.'),
+    L(
+      'Who is giving the history? No names, please.',
+      'مين بيعطينا المعلومات عن الحالة؟ ما نحتاج أسماء.',
+    ),
     L('History supplied by {}.', 'مصدر القصة {}.'),
     {
       field: choice({
@@ -101,7 +104,7 @@ export const questions: Question[] = [
   context(
     'reliability',
     L('Limits of the history', 'حدود المعلومات'),
-    L('Is anything uncertain or hard to recall?', 'هل في شيء مو متأكد منه أو صعب تتذكره؟'),
+    L('Is anything uncertain or hard to recall?', 'فيه شي مو متأكد منه أو صعب عليك تتذكّره؟'),
     L('Reported limitations include {}.', 'حدود المعلومات المذكورة تشمل {}.'),
     { field: free },
   ),
@@ -215,8 +218,8 @@ export const questions: Question[] = [
   ),
   first(
     'prolonged',
-    L('Prolonged pain', 'استمرار الألم'),
-    L('Has an episode lasted more than 15 minutes?', 'هل استمر الألم أكثر من ربع ساعة في أي مرة؟'),
+    L('Prolonged pain', 'ألم استمر أكثر من ١٥ دقيقة'),
+    L('Has an episode lasted more than 15 minutes?', 'في أي مرّة، استمر معك الألم أكثر من ١٥ دقيقة؟'),
     L('pain lasting over 15 minutes', 'استمرار الألم أكثر من ١٥ دقيقة'),
     chestPain,
   ),
@@ -225,7 +228,7 @@ export const questions: Question[] = [
     L('Pain radiation', 'انتشار الألم'),
     L(
       'Does it spread to either arm, your neck, jaw, back or upper abdomen?',
-      'هل ينتقل الألم لأي من الذراعين أو الرقبة أو الفك أو الظهر أو أعلى البطن؟',
+      'الألم يوصل لذراعك اليمين أو اليسار، أو لرقبتك أو فكّك أو ظهرك أو أعلى بطنك؟',
     ),
     L(
       'pain spreading to the arm, neck, jaw, back or upper abdomen',
@@ -236,7 +239,10 @@ export const questions: Question[] = [
   first(
     'whereTo',
     L('Site of radiation', 'موضع انتشار الألم'),
-    L('Where exactly does the pain travel?', 'لوين يوصل الألم بالضبط؟'),
+    L(
+      'Where exactly does the pain travel?',
+      'وين يوصل الألم بالضبط؟ إذا كان في جهة معيّنة، حدّدها حسب يمينك ويسارك أنت.',
+    ),
     L('The pain radiates to {}.', 'يمتد الألم إلى {}.'),
     { ...chestPain, field: free, when: is('radiation'), priority: 'important' },
   ),
@@ -264,8 +270,8 @@ export const questions: Question[] = [
   first(
     'syncope',
     L('Loss of consciousness', 'فقدان الوعي'),
-    L('Have you passed out with the pain?', 'هل فقدت الوعي مع الألم؟'),
-    L('associated syncope', 'إغماء مع الألم'),
+    L('Have you passed out with the pain?', 'مع الألم، فقدت الوعي ولو للحظات؟'),
+    L('associated syncope', 'فقدان الوعي مع الألم'),
     { ...chestPain, ref: 'msd' },
   ),
   exert(
@@ -285,14 +291,14 @@ export const questions: Question[] = [
   exert(
     'rest',
     L('Relief with rest', 'التحسن بالراحة'),
-    L('Does stopping to rest ease the pain?', 'إذا وقفت وارتحت، يخف الألم؟'),
+    L('Does stopping to rest ease the pain?', 'إذا وقّفت المجهود وارتحت، يخفّ الألم؟'),
     L('relief of exertional pain with rest', 'تحسن ألم الجهد بالراحة'),
     { ...chestPain, when: exercise },
   ),
   exert(
     'restTime',
     L('Time to relief', 'وقت التحسن'),
-    L('How many minutes until it eases?', 'بعد كم دقيقة من الراحة يخف؟'),
+    L('How many minutes until it eases?', 'من وقت ما تبدأ ترتاح، كم دقيقة لين يخفّ الألم؟'),
     L('Rest brings relief after {} min.', 'يخف الألم بعد {} دقيقة من الراحة.'),
     { ...chestPain, field: number(0, 1440, 'min', 'دقيقة'), when: is('rest') },
   ),
@@ -432,7 +438,7 @@ export const questions: Question[] = [
   pain(
     'pleuritic',
     L('Pleuritic pain', 'الألم مع التنفس'),
-    L('Is it worse when you breathe in deeply?', 'هل يزيد الألم مع النفس العميق؟'),
+    L('Is it worse when you breathe in deeply?', 'يزيد الألم لما تاخذ نفَس عميق؟'),
     L('pain worse on deep inspiration', 'زيادة الألم مع الشهيق العميق'),
     painPaths,
   ),
@@ -475,7 +481,7 @@ export const questions: Question[] = [
   assoc(
     'vomit',
     L('Vomiting', 'القيء'),
-    L('Have you vomited with it?', 'هل تقيأت مع الألم؟'),
+    L('Have you vomited with it?', 'استفرغت مع الألم؟'),
     L('associated vomiting', 'قيء مع الألم'),
     { ...critical, ...chestPain },
   ),
@@ -619,7 +625,7 @@ export const questions: Question[] = [
   ),
   history(
     'hypertension',
-    L('Hypertension', 'ضغط الدم'),
+    L('Hypertension', 'ارتفاع ضغط الدم'),
     L('Have you been diagnosed with high blood pressure?', 'هل شخّصوا عندك ارتفاع ضغط الدم؟'),
     L('hypertension', 'ارتفاع ضغط الدم'),
     { ref: 'stable' },
@@ -839,7 +845,7 @@ export const questions: Question[] = [
       'How long has this problem been going on, approximately?',
       'تقريبًا من متى وأنت تعاني من هالمشكلة؟',
     ),
-    L('The reported duration was {}.', 'بلغت مدة الشكوى حسب الإفادة {}.'),
+    L('The reported duration was {}.', 'مدة الشكوى بحسب الإفادة {}.'),
     {
       field: free,
       also: [
@@ -876,14 +882,17 @@ export const questions: Question[] = [
   group('anatomy', 'abdomen', 'optional', 'other')(
     'bodyOrigin',
     L('Symptom origin', 'موضع بداية العرض'),
-    L('Where did the symptom start?', 'أين بدأ العرض؟'),
+    L('Where did the symptom start?', 'وين في جسمك بدأ هالإحساس؟ حدّد الجهة حسب يمينك ويسارك أنت.'),
     L('Symptom origin — {}.', 'موضع بداية العرض — {}.'),
     { field: free, also: ['chest', 'pleuritic', ...mappedSymptoms] },
   ),
   group('anatomy', 'abdomen', 'optional', 'other')(
     'bodySpread',
     L('Radiation or spread', 'امتداد العرض أو انتشاره'),
-    L('Where did it spread, if anywhere?', 'إلى أين امتد العرض إن انتشر؟'),
+    L(
+      'Where did it spread, if anywhere?',
+      'إذا امتدّ لمكان ثاني، وين وصل؟ حدّد الجهة حسب يمينك ويسارك أنت.',
+    ),
     L('Symptom spread — {}.', 'انتشار العرض — {}.'),
     { field: free, also: mappedSymptoms },
   ),

@@ -1,8 +1,8 @@
-# Content register · 0.8.0
+# Content register · 0.8.1
 
 **Fictional adult practice only. All content and translations remain unreviewed clinical drafts.** The checked-in bank has 1,138 distinct bilingual question IDs, 478 conditional prompts and 196 warning rules. Every question has an English and Arabic prompt, label and report mapping. The release has 41 dedicated pathways and one generic fallback. There are 42 limited educational comparisons. No validated score or completed specialty. The command `npm run validate:content` prints per-pathway question IDs and references, sections, gate IDs, warning predicates, sources and review state. Counts below overlap where a definition is reused by different complaints.
 
-[Template v20](../src/content/formats.ts) adds four direct openings for [M03-06](#m03-06-endocrine-histories). The weight change and thirst openings use binary answers. Urine volume uses a reported comparison with baseline over 24 hours.
+[AR-01](#ar-01-arabic-quality) uses [template v21](../src/content/formats.ts). Template v20 added four direct openings for [M03-06](#m03-06-endocrine-histories). The weight change and thirst openings use binary answers. Urine volume uses a reported comparison with baseline over 24 hours.
 
 SUM-01 introduced template v19 for English and Arabic presentation. It changed report wording, grouping and oral selection only. The original 12 direct opening questions keep their existing scope and answer codes. Selection of a complaint alone cannot establish its presence. See the [fictional comparisons](TEST_REPORT.md#sum-01-bilingual-summary-quality). No new clinical predicates or sources. The limits of the [urinary references](#m03-05-urinary-histories) still apply.
 
@@ -59,6 +59,20 @@ M06-02 adds optional location documentation to each episode. Earlier rows retain
 | Shared encounter | 100 | 22 | 0 standalone | Context, risk, medical, surgical, medicines, allergies, family, social and patient perspective |
 
 The alert column counts episode rules. The same definition can apply in several interviews. Eighteen rules can join explicit current observations across episodes. Breathlessness can pair with chest pain, chest burning, swelling or a blue or grey change. Chest pain can also pair with a blue or grey change. Coughing up possible blood now can pair with current breathlessness, chest pain or a blue or grey change. Whistling now can pair with current breathlessness or a blue or grey change. Possible blood in vomit now can pair with current abdominal pain. Black stool or possible rectal bleeding now can each pair with current abdominal pain or possible blood in vomit now. Reported inability to pass gas, inability to pass stool and visible increase in abdominal size now can each pair with current abdominal pain. Programme totals count each ID once across all languages, pathways and repeated uses.
+
+## AR-01 Arabic quality
+
+Reviewed selected Saudi patient wording, professional Arabic, warning explanations and the [four presentations](TEST_REPORT.md#ar-01-arabic-quality). No new pathway, answer code, rule, source or escalation threshold. The following publisher passages were revisited on 2026-12-19. Source IDs refer to the existing [register](../src/content/sources.ts) and [endocrine references](../src/content/endocrineSources.ts).
+
+| Original passages | Wording checked |
+|---|---|
+| NICE CG95 §1.2.1 (`acute`) and CG150 §1.1.1 (`head`) | Distinguish chest pain lasting **more than** 15 minutes from pain present now. Preserve the question about sudden headache reaching maximum intensity **within** five minutes. |
+| NHS coughing up blood (`bloodNhs`, urgent and immediate advice), vomiting blood (`vomitingBlood`, appearance and immediate action) and sore throat (`swallowAirway`, immediate action) | Keep a reported resemblance to blood uncertain. Retain immediate escalation where indicated, inability to swallow and the existing precaution against a trial swallow. |
+| NIDDK symptoms and causes of diarrhea (`diarrhoeaNiddk`, additional symptoms for adults) | Six or more loose stools per day. The existing 24-hour question retains its boundary and the warning allows for serious illness at lower counts. |
+| MSD Manual definition of polyuria (`outputHistory`), MedlinePlus excessive thirst (`thirstHistory`, Causes) | Separate frequency from total output. Distinguish diet from loss of fluids when discussing possible contributors to thirst. |
+| Saudi Ministry of Health type 1 diabetes (`diabetesSaudi`, symptoms and ketoacidosis) and NHS type 1 diabetes (`diabetesUrgency`, symptoms and immediate action) | Preserve thirst with increased frequency or volume, rapid worsening and associated symptoms. No inferred diabetes diagnosis. |
+
+These checks cover selected source meanings. They do not independently validate the translations, the combinations of symptoms or local escalation practice. A Saudi bilingual clinician should review dialect and sensitive phrasing, denials of inability, timing and urgency, the distinction between possible and confirmed bleeding, weight intent and terminology in the reasoning summary. All material remains draft.
 
 ## M03-06 Endocrine histories
 

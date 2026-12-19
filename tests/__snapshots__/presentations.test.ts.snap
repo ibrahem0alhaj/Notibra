@@ -3,7 +3,7 @@
 exports[`four formats, two languages, one fictional history with stable episode and answer provenance > ar brief 1`] = `
 "shared.age | العمر 56 سنة.
 chief1 | تتعلّق الاستشارة بألم الصدر.
-1.duration | بلغت مدة الشكوى حسب الإفادة «⁨about three days⁩».
+1.duration | مدة الشكوى بحسب الإفادة «⁨about three days⁩».
 1.now | نُفي وجود ألم في الصدر حاليًا.
 1.site+1.quality+1.course | وُصف الألم في منتصف الصدر بأنه ضاغط ومتقطع.
 1.peak | بلغت أقصى شدة للألم 7 من ١٠.
@@ -12,14 +12,14 @@ chief1 | تتعلّق الاستشارة بألم الصدر.
 chief2 | ومن الشكاوى الأخرى صداع.
 2.peak | بلغت أقصى شدة للألم 3 من ١٠.
 2.light | أُبلغ عن حساسية للضوء.
-shared.diabetes | يشمل التاريخ المرضي حسب الإفادة السكري."
+shared.diabetes | بحسب الإفادة، يشمل التاريخ المرضي السكري."
 `;
 
 exports[`four formats, two languages, one fictional history with stable episode and answer provenance > ar long 1`] = `
 "shared.age | العمر 56 سنة.
 shared.occupation | المهنة حسب الإفادة «⁨fictional librarian⁩».
 chief1 | تتعلّق الاستشارة بألم الصدر.
-1.duration | بلغت مدة الشكوى حسب الإفادة «⁨about three days⁩».
+1.duration | مدة الشكوى بحسب الإفادة «⁨about three days⁩».
 1.now | نُفي وجود ألم في الصدر حاليًا.
 1.site+1.quality+1.course | وُصف الألم في منتصف الصدر بأنه ضاغط ومتقطع.
 1.peak | بلغت أقصى شدة للألم 7 من ١٠.
@@ -29,7 +29,7 @@ chief1 | تتعلّق الاستشارة بألم الصدر.
 chief2 | ومن الشكاوى الأخرى صداع.
 2.peak | بلغت أقصى شدة للألم 3 من ١٠.
 2.light+2.sound | أُبلغ عن حساسية للضوء ونُفي وجود حساسية للصوت.
-shared.diabetes | يشمل التاريخ المرضي حسب الإفادة السكري.
+shared.diabetes | بحسب الإفادة، يشمل التاريخ المرضي السكري.
 shared.concern | أبرز ما يثير القلق هو «⁨fictional concern⁩»."
 `;
 
@@ -37,7 +37,7 @@ exports[`four formats, two languages, one fictional history with stable episode 
 [
   [
     "الذبحة الصدرية الجهدية",
-    "قارن الألم بالإحساس بالعصر الذي يثيره الجهد ويخف خلال نحو خمس دقائق من الراحة. الألم المستمر أقل اتساقًا مع هذا النمط المستقر الذي لا يقيّم الخطر الحاد.",
+    "قارن وصف الألم بإحساس عاصر يثيره المجهود ويخفّ خلال نحو خمس دقائق من الراحة. الألم المتواصل أقلّ توافقًا مع هذا النمط المستقر. لا تصلح هذه المقارنة لتقييم الخطر الحاد.",
     "stable",
     [
       "1.exertion",
@@ -75,7 +75,7 @@ exports[`four formats, two languages, one fictional history with stable episode 
 exports[`four formats, two languages, one fictional history with stable episode and answer provenance > ar standard 1`] = `
 "shared.age | العمر 56 سنة.
 chief1 | تتعلّق الاستشارة بألم الصدر.
-1.duration | بلغت مدة الشكوى حسب الإفادة «⁨about three days⁩».
+1.duration | مدة الشكوى بحسب الإفادة «⁨about three days⁩».
 1.now | نُفي وجود ألم في الصدر حاليًا.
 1.site+1.quality+1.course | وُصف الألم في منتصف الصدر بأنه ضاغط ومتقطع.
 1.peak | بلغت أقصى شدة للألم 7 من ١٠.
@@ -85,7 +85,7 @@ chief1 | تتعلّق الاستشارة بألم الصدر.
 chief2 | ومن الشكاوى الأخرى صداع.
 2.peak | بلغت أقصى شدة للألم 3 من ١٠.
 2.light+2.sound | أُبلغ عن حساسية للضوء ونُفي وجود حساسية للصوت.
-shared.diabetes | يشمل التاريخ المرضي حسب الإفادة السكري."
+shared.diabetes | بحسب الإفادة، يشمل التاريخ المرضي السكري."
 `;
 
 exports[`four formats, two languages, one fictional history with stable episode and answer provenance > en brief 1`] = `

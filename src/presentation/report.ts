@@ -12,6 +12,7 @@ import {
   version,
 } from '../domain/model.ts'
 import {
+  arabicMeasure,
   attribution,
   chestLocation,
   introduction,
@@ -33,26 +34,32 @@ import type { View } from '../engine/session.ts'
 export const states: Record<Exclude<Status, 'answered'>, ReturnType<typeof L>> = {
   unasked: L('Not asked', 'لم يُسأل'),
   unknown: L('Unknown', 'غير معروف'),
-  unsure: L('Patient unsure', 'غير متأكد'),
+  unsure: L('Patient unsure', 'المريض غير متأكد'),
   declined: L('Declined', 'فضّل عدم الإجابة'),
   na: L('Not applicable', 'لا ينطبق'),
 }
 export const yes = L('Yes', 'نعم'),
   no = L('No', 'لا')
+// A leading number can detach from its Latin unit next to an Arabic label.
+// Isolate only at display time, including inside an already quoted map answer.
+function isolate(value: string) {
+  return '\u2068' + value + '\u2069'
+}
 export function display(q: Question, a: Answer | undefined, lang: Lang) {
   if (!a) return states.unasked[lang]
   if (a.status !== 'answered') return states[a.status][lang]
   if (typeof a.value === 'boolean') return (a.value ? yes : no)[lang]
   if (q.field.type === 'choice') return q.field.options[String(a.value)][lang]
-  if (a.regions?.length) return [regionText(a.regions, lang), a.value].filter(Boolean).join(' · ')
-  if (a.approximate) return (lang === 'ar' ? 'نحو ' : 'approximately ') + a.value
+  if (a.regions?.length)
+    return regionText(a.regions, lang) + (a.value ? ' · ' + isolate(String(a.value)) : '')
+  if (a.approximate) return (lang === 'ar' ? 'نحو ' : 'approximately ') + isolate(String(a.value))
   return String(a.value)
 }
 type Recorded = Extract<Answer, { status: 'answered' }>
 function quote(a: Recorded, text: string, lang: Lang) {
   const prefix = a.approximate ? (lang === 'ar' ? 'نحو ' : 'approximately ') : ''
   const original = a.approximate ? String(a.value) : text
-  return prefix + '«\u2068' + original + '\u2069»'
+  return prefix + '«' + isolate(original) + '»'
 }
 function join(list: string[], lang: Lang) {
   if (list.length < 2) return list.join('')
@@ -114,7 +121,12 @@ export function present(
         : a.source === 'student' && q.section !== 'profile'
           ? L('Student account — ', 'بحسب توثيق الطالب، ')
           : undefined
-    return (prefix?.[lang] ?? '') + q.report[lang].replace('{}', () => printed)
+    const unit = q.field.type === 'number' && q.field.unit.ar
+    const sentence =
+      ar && (unit === 'دقيقة' || unit === 'متر')
+        ? q.report.ar.replace('{} ' + unit, arabicMeasure(Number(a.value), unit))
+        : q.report[lang].replace('{}', () => printed)
+    return (prefix?.[lang] ?? '') + sentence
   }
   function finding(a: Recorded, phrase: string) {
     const verb = attribution[a.source][a.value === true ? 'positive' : 'negative']
@@ -136,7 +148,7 @@ export function present(
     } else {
       const name =
         c.symptom === 'other'
-          ? '«\u2068' + c.wording + '\u2069»'
+          ? '«' + isolate(c.wording) + '»'
           : (concerns[c.symptom]?.[lang] ?? catalog[c.symptom].label[lang].toLowerCase())
       const intro = repeated
         ? introduction.repeated
@@ -280,13 +292,7 @@ export function present(
           relief = ar ? ' ويخف بالراحة' : ' and rest relieves it'
           if (time) {
             const minutes = Number(time.value)
-            const interval =
-              minutes === 1
-                ? 'دقيقة واحدة'
-                : minutes === 2
-                  ? 'دقيقتين'
-                  : minutes + (minutes % 100 >= 3 && minutes % 100 <= 10 ? ' دقائق' : ' دقيقة')
-            relief += ar ? ' بعد ' + interval : ' after ' + minutes + ' min'
+            relief += ar ? ' بعد ' + arabicMeasure(minutes, 'دقيقة') : ' after ' + minutes + ' min'
             consumed.add('restTime')
             refs.push(time.id)
           }

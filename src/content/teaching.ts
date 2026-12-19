@@ -68,7 +68,7 @@ export const teaching = [
     L('Exertional angina', 'الذبحة الصدرية الجهدية'),
     L(
       'Compare the pain with constricting discomfort provoked by activity and relieved within about five minutes of rest. Continuous pain fits less well. This stable pattern cannot assess acute danger.',
-      'قارن الألم بالإحساس بالعصر الذي يثيره الجهد ويخف خلال نحو خمس دقائق من الراحة. الألم المستمر أقل اتساقًا مع هذا النمط المستقر الذي لا يقيّم الخطر الحاد.',
+      'قارن وصف الألم بإحساس عاصر يثيره المجهود ويخفّ خلال نحو خمس دقائق من الراحة. الألم المتواصل أقلّ توافقًا مع هذا النمط المستقر. لا تصلح هذه المقارنة لتقييم الخطر الحاد.',
     ),
     is('exertion'),
     ['rest'],
@@ -505,7 +505,7 @@ export const teaching = [
     L('Urinary frequency and volume', 'تكرار التبوّل وكمية البول'),
     L(
       'Frequent trips may involve small amounts. Compare daytime and night counts with baseline, the amount per void and total output. Frequency alone cannot establish increased urine production.',
-      'قد تتكرّر مرات التبوّل مع خروج كميات قليلة. قارن العدد نهارًا وليلًا بالمعتاد وراجع الكمية في كل مرّة والإجمالي. لا يثبت التكرار وحده زيادة إنتاج البول.',
+      'قد يزداد عدد مرّات التبوّل مع خروج كمية صغيرة في كل مرّة. قارن عدد المرّات نهارًا وليلًا بالمعتاد وراجع كمية البول في كل مرّة وإجمالي الكمية. لا يثبت التكرار وحده زيادة إنتاج البول.',
     ),
     is('voidFrequency'),
     [],
@@ -594,7 +594,7 @@ export const teaching = [
     L('Increased output and urinary frequency', 'زيادة كمية البول وتكرار التبوّل'),
     L(
       'Compare the total volume with the number of trips and the amount each time. Ask how the estimate was made. A relative increase does not confirm measured polyuria.',
-      'قارن إجمالي كمية البول بعدد المرّات والكمية في كل مرّة. استوضح أساس التقدير. لا تكفي الزيادة النسبية لإثبات البوال بالقياس.',
+      'ميّز بين إجمالي كمية البول وعدد مرّات التبوّل وكمية البول في كل مرّة. استوضح طريقة التقدير. لا تكفي الزيادة عن المعتاد وحدها لإثبات البُوال من دون قياس الكمية.',
     ),
     is('voidDailyAmount', 'more'),
     [],
@@ -615,7 +615,7 @@ export const teaching = [
     L('Thirst and fluid losses', 'العطش وفقد السوائل'),
     L(
       'Thirst may reflect fluid losses, diet, medicines or a metabolic disorder. Compare actual intake, sweating and urine output before considering a cause.',
-      'قد يرتبط العطش بفقد السوائل أو الغذاء أو الأدوية أو اضطراب استقلابي. قارن الشرب الفعلي والتعرّق وكمية البول قبل بحث الأسباب.',
+      'قد يرتبط العطش بفقد السوائل أو بنوعية الغذاء أو بالأدوية أو باضطراب استقلابي. راجع كمية السوائل المتناولة فعليًا والتعرّق وكمية البول قبل بحث الأسباب.',
     ),
     is('excessThirst'),
     [],

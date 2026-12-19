@@ -112,7 +112,7 @@ svg.inline {
   vertical-align: -4px;
   margin-inline-end: 5px;
 }
-:dir(rtl) .forward {
+:dir(rtl) > .forward {
   transform: scaleX(-1);
 }
 b,

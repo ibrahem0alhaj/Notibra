@@ -38,7 +38,7 @@ export const cardiac = [
   pal(
     'palPersistent',
     L('Persistent palpitations', 'خفقان مستمر'),
-    L('Has this episode continued without settling?', 'هل الخفقان مستمر من يوم بدأ من غير ما يهدأ؟'),
+    L('Has this episode continued without settling?', 'من يوم بدأ الخفقان، استمر معك بدون ما يهدأ؟'),
     L('palpitations that have not settled', 'استمرار الخفقان دون أن يهدأ'),
     { ref: 'palpitationsNhs', when: is('palNow') },
   ),
@@ -97,12 +97,12 @@ export const cardiac = [
   ),
   event(
     'episodePain',
-    L('Chest pain around the event', 'ألم الصدر وقت النوبة'),
+    L('Chest pain around the event', 'ألم الصدر قبيل النوبة أو خلالها أو بعدها مباشرة'),
     L(
       'Was there chest pain just before, during or just after this episode?',
       'حسّيت بألم بالصدر قبل النوبة مباشرة أو خلالها أو بعدها مباشرة؟',
     ),
-    L('chest pain around the episode', 'ألم في الصدر في وقت قريب من النوبة'),
+    L('chest pain around the episode', 'ألم في الصدر قبل النوبة مباشرة أو خلالها أو بعدها مباشرة'),
     { also, ref: 'syncope' },
   ),
   event(

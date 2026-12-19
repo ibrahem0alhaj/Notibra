@@ -1,6 +1,6 @@
 # Work register
 
-**M03-06 · Endocrine histories** awaits owner review. AR-01 follows merge and CI verification. See [delivery order](ROADMAP.md#delivery-order) and the [current checkpoint](HANDOVER.md). Engineering completion does not confer clinical approval.
+**AR-01 · Arabic quality** awaits owner review. The first M03-07 group follows merge and CI verification. See [delivery order](ROADMAP.md#delivery-order) and the [current checkpoint](HANDOVER.md). Engineering completion does not confer clinical approval.
 
 ## UI-01 acceptance
 
@@ -96,11 +96,11 @@ The table lists functional prerequisites. Follow the [roadmap](ROADMAP.md#delive
 | M03-05a P1 | BUG-01 | 4–8, 22–23, 26–35 | Adult dysuria, pain timing, sensitive history, independent and compound warnings, shared procedures | 31 focused checks in urinary, engine, pathways, presentations and timeline | Independent clinical, bilingual and local review pending |
 | M03-05b P1 | M03-05a | 4–8, 22–23, 26–35 | Adult frequency and urgency, usual versus episode pattern, urine volume, leakage and ability to defer | 45 focused tests including encounter checks and eight [bilingual snapshots](../tests/__snapshots__/urinary.test.ts.snap) | Independent clinical, bilingual and local review pending |
 | SUM-01 P1 | M04-02, BUG-01 | 12–13, 16, 27–28, 30, 34 | [Summary quality](#sum-01-summary-quality) | [Bilingual comparisons and regression evidence](TEST_REPORT.md#sum-01-bilingual-summary-quality) · [#29](https://github.com/ibrahem0alhaj/Notibra/pull/29) merged at `9343dd0`. Both workflows passed | Independent clinical and Arabic review pending |
-| M03-06 P1 | M03-05 | 4–8, 22–23, 27–30, 34 | Verify endocrine histories, weight changes and the fictional polyuria and polydipsia case. Preserve separate episodes and evidence | [Checks and eight outputs](TEST_REPORT.md#m03-06-endocrine-histories) · Owner review pending | [Draft, independent review pending](CLINICAL_CONTENT.md#m03-06-endocrine-histories) |
+| M03-06 P1 | M03-05 | 4–8, 22–23, 27–30, 34 | Verify endocrine histories, weight changes and the fictional polyuria and polydipsia case. Preserve separate episodes and evidence | [Checks and eight outputs](TEST_REPORT.md#m03-06-endocrine-histories) · [#30](https://github.com/ibrahem0alhaj/Notibra/pull/30) merged at `499d88f`. PR and main CI passed | [Draft, independent review pending](CLINICAL_CONTENT.md#m03-06-endocrine-histories) |
 | M03-06a P1 | M03-05 | 4–8, 22–23, 27–30, 34 | Weight loss and gain, intent, measurement basis, associated symptoms, independent warnings and corrections | [Weight tests](../tests/weight.test.ts) · 39 focused tests passed | Adult clinical, bilingual and local review pending |
 | M03-06b P1 | M03-06a | 4–8, 22–23, 27–30, 34 | Urine volume and thirst, renal overlap, episode boundaries, warning reversal and all four formats | [Water balance tests](../tests/waterBalance.test.ts) · 69 focused tests passed across both batches | Endocrine, renal, emergency, bilingual and local review pending |
-| AR-01 P1 | SUM-01 | 6, 8, 13, 16, 28, 32, 34 | [Arabic quality](#ar-01-arabic-quality) | Planned | Pending |
-| M03-07 onward P1 | M03-06 | 4–9, 22–23, 27–30, 34 | Cover the [remaining inventory](ROADMAP.md#required-inventory-beyond-the-slice) with sourced bilingual histories and §0A batch checks | Planned | Pending |
+| AR-01 P1 | SUM-01, M03-06 | 6, 8, 13, 16, 28, 32, 34 | [Arabic quality](#ar-01-arabic-quality) | [Wording, evidence and RTL checks](TEST_REPORT.md#ar-01-arabic-quality) · Owner review pending | [Clinical and Saudi bilingual review pending](CLINICAL_CONTENT.md#ar-01-arabic-quality) |
+| M03-07 onward P1 | M03-06, AR-01 | 4–9, 22–23, 27–30, 34 | Cover the [remaining inventory](ROADMAP.md#required-inventory-beyond-the-slice) with sourced bilingual histories and §0A batch checks | Planned | Pending |
 | UI-02 P1 | UI-01, M06-02 | 4, 6, 16, 18, 27, 32, 34 | [Interview and body map](#ui-02-interview-and-body-map) | Planned | Pending |
 | M04-03 P1 | M04-02 | 13, 28, 31–32, 34 | Verify local selection, privacy confirmation, copy, print, PDF and DOCX including RTL pagination and exclusions | Deferred separately | Pending |
 | M05-01 P1 | M02 | 9–10, 15, 30 | Full histories, specialties and referenced calculators with boundary cases | Partial history | Pending |

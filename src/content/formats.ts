@@ -1,9 +1,9 @@
 import { L, type Label, type Informant, type Lang, type Symptom } from '../domain/model.ts'
 
-export const templateVersion = '20'
+export const templateVersion = '21'
 export const formats = {
   brief: L('Brief Case Presentation', 'عرض موجز للحالة'),
-  standard: L('Standard Consultant Presentation', 'عرض الحالة المعتاد للاستشاري'),
+  standard: L('Standard Consultant Presentation', 'عرض الحالة للاستشاري'),
   long: L('Comprehensive Long Case', 'العرض التفصيلي الشامل للحالة'),
   reasoning: L('Clinical Reasoning Summary', 'ملخص الاستدلال السريري'),
 }
@@ -12,16 +12,16 @@ export type FactualFormat = Exclude<Format, 'reasoning'>
 export const guidance = {
   brief: L(
     'About 30–60 seconds. Critical findings take priority.',
-    'نحو ٣٠–٦٠ ثانية مع إعطاء الأولوية للمعطيات الحرجة.',
+    'من ٣٠ إلى ٦٠ ثانية تقريبًا، مع إعطاء الأولوية للمعطيات الحرجة.',
   ),
   standard: L(
     'About 2–3 minutes for ward rounds. Critical findings take priority.',
     'نحو دقيقتين إلى ثلاث دقائق للجولة السريرية مع إعطاء الأولوية للمعطيات الحرجة.',
   ),
-  long: L('All active, undisputed findings.', 'جميع المعطيات النشطة التي لا تعارض فيها.'),
+  long: L('All active, undisputed findings.', 'جميع المعطيات السارية التي لا تعارض فيها.'),
   reasoning: L(
     'These comparisons neither establish nor exclude a diagnosis. The sources describe selected patterns and cannot estimate individual likelihood. Review safety separately.',
-    'لا تثبت المقارنة تشخيصًا ولا تستبعده. تصف المراجع أنماطًا مختارة ولا تقدّر الاحتمال الفردي. راجع علامات الخطر بشكل مستقل.',
+    'لا تثبت هذه المقارنات أيّ تشخيص ولا تستبعده. تصف المراجع أنماطًا مختارة ولا تحدّد احتمال التشخيص لدى هذا المريض. راجع علامات الخطر على حدة.',
   ),
 }
 
@@ -117,7 +117,7 @@ export const attribution = {
 }
 
 export const introduction = {
-  history: L('The reported medical history includes ', 'يشمل التاريخ المرضي حسب الإفادة '),
+  history: L('The reported medical history includes ', 'بحسب الإفادة، يشمل التاريخ المرضي '),
   contrast: L(' but denies ', ' ونُفي وجود '),
   initial: L('The presenting concern is ', 'تتعلّق الاستشارة ب'),
   additional: L('The history also includes ', 'ومن الشكاوى الأخرى '),
@@ -149,6 +149,16 @@ export function separateEpisode(phrase: string, lang: Lang) {
 export function chestLocation(site: string, diffuse: boolean, lang: Lang) {
   if (lang === 'ar') return 'في ' + site
   return diffuse ? 'across the chest' : 'in the ' + site
+}
+
+// These measures follow بعد, نحو or مسافة in the authored templates.
+// Inflect only structured numbers, never units inside a quoted answer.
+export function arabicMeasure(value: number, unit: 'دقيقة' | 'متر') {
+  const minutes = unit === 'دقيقة'
+  if (value === 1) return minutes ? 'دقيقة واحدة' : 'متر واحد'
+  if (value === 2) return minutes ? 'دقيقتين' : 'مترين'
+  const plural = value % 100 >= 3 && value % 100 <= 10
+  return value + ' ' + (plural ? (minutes ? 'دقائق' : 'أمتار') : unit)
 }
 
 export function voidingCounts(daytime: boolean, current: number, usual: number, lang: Lang) {

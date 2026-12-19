@@ -2,7 +2,7 @@
 
 exports[`four bilingual formats trace a mixed history and remove only corrected episode evidence > ar brief 1`] = `
 "chief.1+1.voidPain | أُبلغ عن ألم أو حرقة عند التبوّل خلال النوبة.
-1.duration | بلغت مدة الشكوى حسب الإفادة «⁨two days⁩».
+1.duration | مدة الشكوى بحسب الإفادة «⁨two days⁩».
 1.voidPhase | حدث الألم مع بداية التبوّل.
 chief.2+2.voidFrequency | أُبلغ عن زيادة عدد مرات التبوّل عن المعتاد.
 2.dayVoids+2.usualDayVoids | بلغ عدد مرّات التبوّل أثناء اليقظة نحو 8 يوميًا خلال النوبة، مقابل نحو 5 في المعتاد.
@@ -18,7 +18,7 @@ chief.4+4.voidPain | نُفي وجود ألم أو حرقة عند التبوّ�
 
 exports[`four bilingual formats trace a mixed history and remove only corrected episode evidence > ar long 1`] = `
 "chief.1+1.voidPain | أُبلغ عن ألم أو حرقة عند التبوّل خلال النوبة.
-1.duration | بلغت مدة الشكوى حسب الإفادة «⁨two days⁩».
+1.duration | مدة الشكوى بحسب الإفادة «⁨two days⁩».
 1.voidPhase | حدث الألم مع بداية التبوّل.
 1.vaginalDischarge | أُبلغ عن إفرازات مهبلية غير معتادة خلال النوبة.
 chief.2+2.voidFrequency | أُبلغ عن زيادة عدد مرات التبوّل عن المعتاد.
@@ -55,7 +55,7 @@ exports[`four bilingual formats trace a mixed history and remove only corrected 
   ],
   [
     "تكرار التبوّل وكمية البول",
-    "قد تتكرّر مرات التبوّل مع خروج كميات قليلة. قارن العدد نهارًا وليلًا بالمعتاد وراجع الكمية في كل مرّة والإجمالي. لا يثبت التكرار وحده زيادة إنتاج البول.",
+    "قد يزداد عدد مرّات التبوّل مع خروج كمية صغيرة في كل مرّة. قارن عدد المرّات نهارًا وليلًا بالمعتاد وراجع كمية البول في كل مرّة وإجمالي الكمية. لا يثبت التكرار وحده زيادة إنتاج البول.",
     "bladderHistory",
     [
       "2.voidFrequency",
@@ -100,7 +100,7 @@ exports[`four bilingual formats trace a mixed history and remove only corrected 
 
 exports[`four bilingual formats trace a mixed history and remove only corrected episode evidence > ar standard 1`] = `
 "chief.1+1.voidPain | أُبلغ عن ألم أو حرقة عند التبوّل خلال النوبة.
-1.duration | بلغت مدة الشكوى حسب الإفادة «⁨two days⁩».
+1.duration | مدة الشكوى بحسب الإفادة «⁨two days⁩».
 1.voidPhase | حدث الألم مع بداية التبوّل.
 1.vaginalDischarge | أُبلغ عن إفرازات مهبلية غير معتادة خلال النوبة.
 chief.2+2.voidFrequency | أُبلغ عن زيادة عدد مرات التبوّل عن المعتاد.
