@@ -2882,6 +2882,13 @@ export const alerts = [
 // Keep the explanation aligned to the current episode when reusing a prompt.
 export function referenceFor(q: Question, symptom?: Symptom): Source {
   if (!symptom) return q.ref
+  // Use the same history references as the episode's specific timing prompts.
+  if (q.key === 'otherStart') {
+    if (symptom === 'jaundice') return 'yellowHistory'
+    if (symptom === 'heartburn') return 'burnHistory'
+    if (['haematemesis', 'melaena', 'rectalBleeding'].includes(symptom)) return 'giBleeding'
+  }
+  if (symptom === 'syncope' && q.key === 'duration') return 'syncope'
   // The optional map cites a worked history example, independent of the pathway.
   if (q.section === 'anatomy') return symptom === 'chest' || symptom === 'pleuritic' ? 'msd' : q.ref
   if (dizzyPaths.includes(symptom)) {

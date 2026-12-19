@@ -1,3 +1,4 @@
+import { timeline } from './timeline.ts'
 import type { Encounter, Complaint, Question, Rule, Answer } from '../domain/model.ts'
 import { concurrentAlerts, pathwayAlerts } from '../content/sources.ts'
 import { evaluate, keys } from './rules.ts'
@@ -9,6 +10,18 @@ type Warning = { rule: Rule; triggers: Trigger[]; fingerprint: string; seen: boo
 export function overview(e: Encounter) {
   const shared = assess(e)
   const episodes = e.complaints.map((c) => ({ c, view: assess(e, c) }))
+  const events = timeline(episodes, shared)
+  // Apply cross-episode checks before collecting gaps or selecting any report facts.
+  for (const { start, view, problems } of events) {
+    if (!problems.size) continue
+    // The encounter date is editable from the profile of any active episode.
+    const affected = view === shared ? [shared, ...episodes.map((x) => x.view)] : [view]
+    for (const target of affected) {
+      target.conflicts.add(start.key)
+      if (!target.gaps.includes(start)) target.gaps.push(start)
+      if (!target.queue.includes(start)) target.queue.push(start)
+    }
+  }
   const items: Item[] = [],
     stale: Item[] = [],
     warnings: Warning[] = []
@@ -90,6 +103,7 @@ export function overview(e: Encounter) {
   return {
     shared,
     episodes,
+    events,
     items,
     stale,
     conflicts,

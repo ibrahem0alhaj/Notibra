@@ -816,6 +816,7 @@ export const questions: Question[] = [
       field: free,
       also: [
         'chest',
+        'syncope',
         'dyspnoea',
         'cough',
         'fever',
@@ -859,8 +860,8 @@ export const questions: Question[] = [
     'otherStart',
     L('Onset', 'بداية العرض'),
     L('When did this begin?', 'متى بدأت المشكلة؟'),
-    L('The symptom began {}.', 'بدأ العرض {}.'),
-    { field: free },
+    L('Reported onset was {}.', 'بداية الشكوى حسب الإفادة {}.'),
+    { field: free, also: ['jaundice', 'haematemesis', 'melaena', 'rectalBleeding', 'heartburn'] },
   ),
   other(
     'otherCourse',

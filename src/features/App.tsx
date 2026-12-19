@@ -1,3 +1,4 @@
+import { Timeline } from './Timeline'
 import { useEffect, useLayoutEffect, useRef, useState, useMemo } from 'react'
 import {
   MapPin,
@@ -37,6 +38,7 @@ import { sectionFor, sectionOrder } from '../content/catalog'
 import { Switcher, Episodes } from './Episodes'
 import { overview, acknowledge } from '../engine/overview'
 import type { Format } from '../content/formats'
+import type { Edits } from '../presentation/edits'
 import { presentAll } from '../presentation/report'
 import { defaults, direction, labels as t, ranks } from './language'
 import pulse from '../pulse.svg?inline'
@@ -148,10 +150,12 @@ function Workspace({
   const c = current?.c,
     v = current?.view ?? all.shared
   const [format, setFormat] = useState<Format>('long')
+  const [edits, setEdits] = useState<Edits>({})
+  const [clinical, setClinical] = useState(false)
   // The sidebar is always a factual preview, including during teaching.
   const lines = useMemo(
-    () => presentAll(all, report, format === 'reasoning' ? 'brief' : format),
-    [all, report, format],
+    () => presentAll(all, report, format === 'reasoning' ? 'brief' : format, clinical),
+    [all, report, format, clinical],
   )
   const pages: Page[] = [
     'chief',
@@ -617,6 +621,7 @@ function Workspace({
             ) : (
               <>
                 {notChosen}
+                {c && tab === 'presentation' && <Timeline {...viewProps} e={e} update={update} />}
                 {tab === 'presentation' && (
                   <Report
                     {...viewProps}
@@ -624,6 +629,17 @@ function Workspace({
                     lang={report}
                     format={format}
                     choose={setFormat}
+                    clinical={clinical}
+                    setClinical={setClinical}
+                    edits={edits}
+                    changeEdit={(key, value) =>
+                      setEdits((prev) => {
+                        const next = { ...prev }
+                        if (value) next[key] = value
+                        else delete next[key]
+                        return next
+                      })
+                    }
                   />
                 )}
                 {all.episodes.some((x) => x.c.symptom !== 'other') && (

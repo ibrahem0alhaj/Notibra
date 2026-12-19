@@ -57,6 +57,18 @@ In the fictional chest pain exercise above, open **Presentation** before correct
 
 Critical findings can extend either oral format. Sparse cases can read alike. Check **Needs clarification** separately and follow a link to the original episode. Hypotheses never populate the history. The teaching examples are limited and unvalidated. A missing match says nothing about safety.
 
+## Edit a presentation
+
+In **Presentation**, choose a format and select **Edit section**. Changes stay in memory for that format, report language and episode. **Done** closes the editor. The manual version is unverified. Select a generated sentence above it to check recorded answers. **Use clinical terms where equivalent** changes selected structured phrases in the three histories and leaves quoted text alone. In the reasoning summary you can edit the teaching prose separately. Its evidence, gaps and references remain attached to the generated comparison.
+
+Correct an answer and return to the same format. Compare the previous and current wording with your draft. **Keep my edit** acknowledges the change while keeping the manual label. **Regenerate section** asks before removing the manual version. If a section disappears, review its draft below the generated report. Clearing or reloading discards all drafts.
+
+## Edit a fictional timeline
+
+In **Presentation → Clinical timeline**, select a complaint on the graphic or choose an event in **Form**. Enter a date, partial date or original expression, then mark estimates **Approximate**. Use **Unknown** for a reported unknown. Select a different source to add a separate account. **Interview** opens that question. The timeline and interview edit the same answers.
+
+Try a headache beginning in `2024-04` and a cough beginning in `2024-03`. Use the arrows or **Position** to move the cough earlier. Enter an encounter date before the headache and inspect the request for clarification. Correct it and check the report evidence. Select **Related complaints** to link episodes without asserting a cause. The graphic shows manual order with equal spacing. Calendar checks cover year, year-month and year-month-day. Review estimates, relative times and free wording yourself.
+
 ## Compare two fictional episodes
 
 1. Search for **دوخة** and choose dizziness. Mark new walking difficulty and symptoms on standing. Record an approximate delay. Follow the warning to the walking question.

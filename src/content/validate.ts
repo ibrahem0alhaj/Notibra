@@ -1,5 +1,6 @@
+import { starts, durations, dateProblems, approximate } from './timeline.ts'
 import { teaching } from './teaching.ts'
-import { formats, guidance } from './formats.ts'
+import { formats, guidance, terminology } from './formats.ts'
 import { catalog } from './catalog.ts'
 import { questions } from './questions.ts'
 import { sources, alerts, pathwayAlerts, concurrentAlerts, referenceFor } from './sources.ts'
@@ -125,6 +126,32 @@ export function validate(bank = questions, warnings = alerts) {
   }
   for (const r of warnings) rule(r)
   for (const text of [...Object.values(formats), ...Object.values(guidance)]) label(text, 'format')
+  const visit = seen.get('visitDate')
+  check(
+    visit?.scope === 'encounter' && visit.field.type === 'text' && !visit.gate && !visit.relevantTo,
+    'visitDate',
+  )
+  for (const path of [...Object.values(catalog).map((p) => p.id), 'other' as const]) {
+    for (const timing of [starts, durations]) {
+      const fields = bank.filter((q) => applies(q, path) && timing.has(q.key))
+      check(
+        fields.length === 1 &&
+          !fields[0].gate &&
+          fields[0].field.type === 'text' &&
+          fields[0].scope === 'complaint',
+        path + ' timing',
+      )
+    }
+  }
+  for (const text of [...Object.values(dateProblems), approximate]) label(text, 'timeline')
+  for (const [key, term] of terminology) {
+    check(seen.get(key)?.field.type === 'binary', key)
+    label(term, key)
+    check(
+      Object.values(term).every((phrase) => !phrase.includes('{}')),
+      key,
+    )
+  }
   const topics = new Set<string>()
   for (const t of teaching) {
     check(

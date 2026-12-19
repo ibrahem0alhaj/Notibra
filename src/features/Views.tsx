@@ -1,3 +1,5 @@
+import { SectionEditor, type Editing } from './SectionEditor'
+import { factualOriginal, teachingOriginal, groupStatements, sectionKey } from '../presentation/edits'
 import { useState } from 'react'
 import {
   AlertTriangle,
@@ -335,84 +337,92 @@ export function Gaps({ ui, all, jump, scope }: Props) {
     </>
   )
 }
-function Teaching({ all, lang, jump, scope }: Omit<Props, 'ui'> & { lang: Lang }) {
+function Teaching({ all, ui, lang, jump, scope, ...editing }: Props & Editing & { lang: Lang }) {
   return (
     <div className="teaching">
-      {reasoning(all, lang).map(({ c, covered, comparisons }) => (
-        <section key={c.id}>
-          <h4>{scope(c, lang)}</h4>
-          {!comparisons.length && (
-            <p>
-              {
-                (covered
-                  ? L(
-                      'No teaching pattern matches the available answers. Review the gaps below.',
-                      'لا تطابق الإجابات المتاحة أي نمط تعليمي هنا. راجع ما يحتاج إلى توضيح أدناه.',
-                    )
-                  : L(
-                      'No teaching patterns are available for this complaint.',
-                      'لا تتوفر أنماط تعليمية لهذه الشكوى.',
-                    ))[lang]
-              }
-            </p>
-          )}
-          {comparisons.map((item) => {
-            const citation = sources[item.ref]
-            const groups = [
-              [L('Supporting answers', 'معطيات داعمة'), item.support],
-              [L('Absent or contrasting features', 'سمات منفية أو مخالفة للنمط'), item.differences],
-              [L('Additional context', 'معلومات إضافية'), item.context],
-            ] as const
-            return (
-              <article key={item.id}>
-                <h5>{item.title}</h5>
-                <p>{item.pattern}</p>
-                {groups.map(
-                  ([label, ids]) =>
-                    ids.length > 0 && (
-                      <div key={label.en}>
-                        <small>{label[lang]}</small>
-                        {ids.map((id) => (
-                          <AnswerLink key={id} id={id} all={all} ui={lang} jump={jump} scope={scope} />
-                        ))}
-                      </div>
-                    ),
-                )}
-                {!!item.gaps.length && (
-                  <div>
-                    <small>{t.missing[lang]}</small>
-                    {item.gaps.map(({ q, c: episode, id, view }) => (
-                      <button key={id} className="row" onClick={() => jump(q, episode)}>
-                        {q.label[lang]} ·{' '}
-                        {view.conflicts.has(q.key)
-                          ? t.conflict[lang]
-                          : display(q, view.read(q.key), lang)}
-                        <ChevronRight className="forward" />
-                      </button>
-                    ))}
-                  </div>
-                )}
-                <details>
-                  <summary>
-                    {t.sources[lang]} ·{' '}
-                    <bdi>
-                      {citation.publisher} · {item.ref}
-                    </bdi>
-                  </summary>
-                  <div lang="en" dir="ltr">
-                    <p>
-                      {citation.title} ({citation.date}) · {citation.part}
-                    </p>
-                    <p>{citation.setting}</p>
-                    <small>Teaching source checked {item.checked}</small>
-                    <small>{citation.url}</small>
-                  </div>
-                </details>
-              </article>
-            )
-          })}
-        </section>
-      ))}
+      {reasoning(all, lang).map(({ c, covered, comparisons }) => {
+        const fallback = (
+          covered
+            ? L(
+                'No teaching pattern matches the available answers. Review the gaps below.',
+                'لا تطابق الإجابات المتاحة أي نمط تعليمي هنا. راجع ما يحتاج إلى توضيح أدناه.',
+              )
+            : L(
+                'No teaching patterns are available for this complaint.',
+                'لا تتوفر أنماط تعليمية لهذه الشكوى.',
+              )
+        )[lang]
+        const id = sectionKey('reasoning', lang, c.id, 'teaching')
+        return (
+          <section key={id}>
+            <h4>{scope(c, lang)}</h4>
+            {!comparisons.length && <p>{fallback}</p>}
+            {comparisons.map((item) => {
+              const citation = sources[item.ref]
+              const groups = [
+                [L('Supporting answers', 'معطيات داعمة'), item.support],
+                [L('Absent or contrasting features', 'سمات منفية أو مخالفة للنمط'), item.differences],
+                [L('Additional context', 'معلومات إضافية'), item.context],
+              ] as const
+              return (
+                <article key={item.id}>
+                  <h5>{item.title}</h5>
+                  <p>{item.pattern}</p>
+                  {groups.map(
+                    ([label, ids]) =>
+                      ids.length > 0 && (
+                        <div key={label.en}>
+                          <small>{label[lang]}</small>
+                          {ids.map((id) => (
+                            <AnswerLink key={id} id={id} all={all} ui={lang} jump={jump} scope={scope} />
+                          ))}
+                        </div>
+                      ),
+                  )}
+                  {!!item.gaps.length && (
+                    <div>
+                      <small>{t.missing[lang]}</small>
+                      {item.gaps.map(({ q, c: episode, id, view }) => (
+                        <button key={id} className="row" onClick={() => jump(q, episode)}>
+                          {q.label[lang]} ·{' '}
+                          {view.conflicts.has(q.key)
+                            ? t.conflict[lang]
+                            : display(q, view.read(q.key), lang)}
+                          <ChevronRight className="forward" />
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                  <details>
+                    <summary>
+                      {t.sources[lang]} ·{' '}
+                      <bdi>
+                        {citation.publisher} · {item.ref}
+                      </bdi>
+                    </summary>
+                    <div lang="en" dir="ltr">
+                      <p>
+                        {citation.title} ({citation.date}) · {citation.part}
+                      </p>
+                      <p>{citation.setting}</p>
+                      <small>Teaching source checked {item.checked}</small>
+                      <small>{citation.url}</small>
+                    </div>
+                  </details>
+                </article>
+              )
+            })}
+            <SectionEditor
+              {...editing}
+              id={id}
+              ui={ui}
+              lang={lang}
+              title={scope(c, ui)}
+              original={teachingOriginal(comparisons, fallback, all, lang)}
+            />
+          </section>
+        )
+      })}
     </div>
   )
 }
@@ -447,8 +457,29 @@ export function Report({
   scope,
   format,
   choose,
-}: { lines: Statement[]; lang: Lang; format: Format; choose: (format: Format) => void } & Props) {
+  clinical,
+  setClinical,
+  ...editing
+}: {
+  lines: Statement[]
+  lang: Lang
+  format: Format
+  choose: (format: Format) => void
+  clinical: boolean
+  setClinical: (value: boolean) => void
+} & Props &
+  Editing) {
   const [open, setOpen] = useState('')
+  const groups = format === 'reasoning' ? [] : groupStatements(lines)
+  const keyFor = (line: Statement) => sectionKey(format, lang, line.complaintId, line.section)
+  const active = new Set(
+    format === 'reasoning'
+      ? all.episodes.map(({ c }) => sectionKey(format, lang, c.id, 'teaching'))
+      : groups.map((group) => keyFor(group[0])),
+  )
+  const detached = Object.entries(editing.edits).filter(
+    ([id]) => id.startsWith(format + '/' + lang + '/') && !active.has(id),
+  )
   return (
     <section className="card pad">
       <label className="format">
@@ -467,6 +498,12 @@ export function Report({
           ))}
         </select>
       </label>
+      {format !== 'reasoning' && (
+        <label className="termChoice">
+          <input type="checkbox" checked={clinical} onChange={(ev) => setClinical(ev.target.checked)} />
+          {L('Use clinical terms where equivalent', 'استخدام المصطلحات الطبية عند تطابق المعنى')[ui]}
+        </label>
+      )}
       <div
         className={format === 'reasoning' ? 'education' : 'narrative'}
         dir={direction(lang)}
@@ -509,57 +546,72 @@ export function Report({
           </p>
         )}
         {format === 'reasoning' ? (
-          <Teaching all={all} lang={lang} jump={jump} scope={scope} />
+          <Teaching {...editing} ui={ui} all={all} lang={lang} jump={jump} scope={scope} />
         ) : (
           <>
-            {lines.map((line, i) => {
-              const c = all.episodes.find((x) => x.c.id === line.complaintId)?.c
-              const previous = lines[i - 1]
+            {groups.map((group, i) => {
+              const first = group[0]
+              const c = all.episodes.find((x) => x.c.id === first.complaintId)?.c
+              const title = first.section === 'chief' ? t.chief : sections[first.section]
+              const id = keyFor(first)
               return (
-                <div key={line.id}>
-                  {(!previous || previous.complaintId !== line.complaintId) && (
+                <div key={id}>
+                  {(!i || groups[i - 1][0].complaintId !== first.complaintId) && (
                     <h4 className="scope">{scope(c, lang)}</h4>
                   )}
-                  {format !== 'brief' &&
-                    line.section !== 'chief' &&
-                    (line.section !== previous?.section ||
-                      line.complaintId !== previous.complaintId) && (
-                      <h4>{sections[line.section][lang]}</h4>
-                    )}
-                  <button
-                    className="statement"
-                    aria-expanded={open === line.id}
-                    onClick={() => setOpen(open === line.id ? '' : line.id)}
-                  >
-                    {line.text}
-                  </button>
-                  {open === line.id && (
-                    <div className="evidence" lang={ui} dir={direction(ui)}>
-                      <b>{t.source[ui]}</b>
-                      {line.sources.map((id) => {
-                        if (c && id === c.id)
-                          return (
-                            <p key={id}>
-                              {scope(c, ui)} <bdi>{c.wording}</bdi>
-                              {c.merged.map((m) => (
-                                <small key={m.episode}>
-                                  + {entryLabel(m.episode, ui)} <bdi>{m.wording}</bdi>
-                                </small>
-                              ))}
-                            </p>
-                          )
-                        return (
-                          <AnswerLink key={id} id={id} all={all} ui={ui} jump={jump} scope={scope} />
-                        )
-                      })}
+                  {format !== 'brief' && first.section !== 'chief' && <h4>{title[lang]}</h4>}
+                  {group.map((line) => (
+                    <div key={line.id}>
+                      <button
+                        className="statement"
+                        aria-expanded={open === line.id}
+                        onClick={() => setOpen(open === line.id ? '' : line.id)}
+                      >
+                        {line.text}
+                      </button>
+                      {open === line.id && (
+                        <div className="evidence" lang={ui} dir={direction(ui)}>
+                          <b>{t.source[ui]}</b>
+                          {line.sources.map((id) => {
+                            if (c && id === c.id)
+                              return (
+                                <p key={id}>
+                                  {scope(c, ui)} <bdi>{c.wording}</bdi>
+                                  {c.merged.map((m) => (
+                                    <small key={m.episode}>
+                                      + {entryLabel(m.episode, ui)} <bdi>{m.wording}</bdi>
+                                    </small>
+                                  ))}
+                                </p>
+                              )
+                            return (
+                              <AnswerLink key={id} id={id} all={all} ui={ui} jump={jump} scope={scope} />
+                            )
+                          })}
+                        </div>
+                      )}
                     </div>
-                  )}
+                  ))}
+                  <SectionEditor
+                    {...editing}
+                    id={id}
+                    ui={ui}
+                    lang={lang}
+                    title={scope(c, ui) + ' · ' + title[ui]}
+                    original={factualOriginal(group)}
+                  />
                 </div>
               )
             })}
           </>
         )}
       </div>
+      {detached.map(([id, edit]) => (
+        <div key={id}>
+          <h4>{edit.title}</h4>
+          <SectionEditor {...editing} id={id} ui={ui} lang={lang} title={edit.title} />
+        </div>
+      ))}
     </section>
   )
 }

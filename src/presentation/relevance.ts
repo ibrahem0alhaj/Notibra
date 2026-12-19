@@ -1,3 +1,4 @@
+import { starts, durations } from '../content/timeline.ts'
 import type { FactualFormat } from '../content/formats.ts'
 import type { Item, Overview } from '../engine/overview.ts'
 import { dependencies } from '../engine/session.ts'
@@ -8,8 +9,8 @@ const core = new Set([
   'age',
   'informant',
   'reliability',
-  'duration',
-  'dizzyStart',
+  ...starts,
+  ...durations,
   'dizzyCourse',
   'spellLength',
   'spinLength',
@@ -17,11 +18,6 @@ const core = new Set([
   'headTrigger',
   'motionWorse',
   'standingTrigger',
-  'onset',
-  'painStart',
-  'respOnset',
-  'giOnset',
-  'episodeWhen',
   'site',
   'abdLocation',
   'upperSite',

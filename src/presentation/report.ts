@@ -12,7 +12,7 @@ import {
   type Label,
   version,
 } from '../domain/model.ts'
-import { templateVersion, type FactualFormat } from '../content/formats.ts'
+import { terminology, templateVersion, type FactualFormat } from '../content/formats.ts'
 import { selection } from './relevance.ts'
 import { byKey } from '../content/questions.ts'
 import { catalog } from '../content/catalog.ts'
@@ -33,7 +33,14 @@ export function display(q: Question, a: Answer | undefined, lang: Lang) {
   if (typeof a.value === 'boolean') return (a.value ? yes : no)[lang]
   if (q.field.type === 'choice') return q.field.options[String(a.value)][lang]
   if (a.regions?.length) return [regionText(a.regions, lang), a.value].filter(Boolean).join(' · ')
+  if (a.approximate) return (lang === 'ar' ? 'نحو ' : 'approximately ') + a.value
   return String(a.value)
+}
+function quote(a: Answer, text: string, lang: Lang) {
+  const prefix =
+    a.status === 'answered' && a.approximate ? (lang === 'ar' ? 'نحو ' : 'approximately ') : ''
+  const original = a.status === 'answered' && a.approximate ? String(a.value) : text
+  return prefix + '«\u2068' + original + '\u2069»'
 }
 function join(list: string[], lang: Lang) {
   if (list.length < 2) return list.join('')
@@ -96,10 +103,12 @@ export function present(
     scopedOnly,
     selected,
     additional,
+    clinical,
   }: {
     scopedOnly?: boolean
     selected?: Set<string>
     additional?: boolean
+    clinical?: boolean
   } = {},
 ) {
   const lines: Statement[] = []
@@ -117,6 +126,7 @@ export function present(
       kind: 'reported',
     })
   }
+  const phraseFor = (q: Question) => ((clinical && terminology.get(q.key)) || q.report)[lang]
   // Combine linked facts only when each part is explicit.
   const consumed = new Set<string>()
   const answer = (key: string) => {
@@ -142,10 +152,7 @@ export function present(
           ? text + '، والمدة المذكورة '
           : (additional ? 'The history also includes ' : 'The presenting concern is ') +
             name +
-            ', reported to have lasted ') +
-        '«\u2068' +
-        timing.value +
-        '\u2069»'
+            ', reported to have lasted ') + quote(timing, String(timing.value), lang)
       refs.push(timing.id)
       consumed.add('duration')
     }
@@ -297,7 +304,7 @@ export function present(
           : ar
             ? 'وثّق الطالب غياب '
             : 'The student records absence of '
-        add(section, verb + q.report[lang] + '.', [a.id])
+        add(section, verb + phraseFor(q) + '.', [a.id])
         continue
       }
       if (typeof a.value === 'boolean' && collateral) {
@@ -308,7 +315,7 @@ export function present(
           : ar
             ? 'ينفي المرافق وجود '
             : 'The informant denies '
-        add(section, verb + q.report[lang] + '.', [a.id])
+        add(section, verb + phraseFor(q) + '.', [a.id])
         continue
       }
       if (typeof a.value === 'boolean') {
@@ -316,7 +323,7 @@ export function present(
         continue
       }
       const val = display(q, a, lang)
-      const printed = q.field.type === 'text' ? '«\u2068' + val + '\u2069»' : val
+      const printed = q.field.type === 'text' ? quote(a, val, lang) : val
       add(
         section,
         (collateral
@@ -346,12 +353,7 @@ export function present(
         const chunk = list.slice(i, i + 3)
         add(
           section,
-          verb +
-            join(
-              chunk.map((q) => q.report[lang]),
-              lang,
-            ) +
-            '.',
+          verb + join(chunk.map(phraseFor), lang) + '.',
           chunk.map((q) => v.read(q.key)!.id),
         )
       }
@@ -360,13 +362,13 @@ export function present(
   return lines
 }
 
-export function presentAll(all: Overview, lang: Lang, format: FactualFormat = 'long') {
+export function presentAll(all: Overview, lang: Lang, format: FactualFormat = 'long', clinical = false) {
   const selected = selection(all, format)
-  const shared = present(all.shared, undefined, lang, { selected })
+  const shared = present(all.shared, undefined, lang, { selected, clinical })
   return [
     ...shared.filter((l) => l.section === 'profile'),
     ...all.episodes.flatMap(({ view, c }, index) =>
-      present(view, c, lang, { scopedOnly: true, selected, additional: index > 0 }),
+      present(view, c, lang, { scopedOnly: true, selected, clinical, additional: index > 0 }),
     ),
     ...shared.filter((l) => l.section !== 'profile'),
   ]

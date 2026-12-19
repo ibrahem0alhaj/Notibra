@@ -1,6 +1,6 @@
 import { L } from '../domain/model.ts'
 
-export const templateVersion = '16'
+export const templateVersion = '17'
 export const formats = {
   brief: L('Brief Case Presentation', 'عرض موجز للحالة'),
   standard: L('Standard Consultant Presentation', 'عرض الحالة المعتاد للاستشاري'),
@@ -24,3 +24,17 @@ export const guidance = {
     'لا تثبت المقارنة تشخيصًا ولا تستبعده. تصف المراجع أنماطًا مختارة ولا تقدّر الاحتمال الفردي. راجع علامات الخطر بشكل مستقل.',
   ),
 }
+
+// Whole phrases for confirmed structured features only. Keep the original
+// time, severity and association qualifiers, including under negation.
+export const terminology = new Map([
+  ['breath', L('associated dyspnoea', 'ضيق التنفس المصاحب للألم')],
+  ['breathRest', L('dyspnoea at rest', 'ضيق التنفس أثناء الراحة')],
+  ['dyspNow', L('current dyspnoea', 'ضيق التنفس حاليًا')],
+  ['dyspRest', L('current dyspnoea at rest', 'ضيق التنفس حاليًا أثناء الراحة')],
+  ['breathEffort', L('exertional dyspnoea', 'ضيق التنفس الجهدي')],
+  ['sweat', L('marked diaphoresis with pain', 'تعرّق غزير مع الألم')],
+  ['swallowTrouble', L('dysphagia during this episode', 'عسر البلع خلال النوبة')],
+  ['swallowPain', L('odynophagia during this episode', 'ألم البلع خلال النوبة')],
+  ['vomit', L('associated emesis', 'قيء مصاحب للألم')],
+])

@@ -1228,3 +1228,179 @@ main > small.subtitle {
     max-height: 14rem;
   }
 }
+
+.timeline :is(button, select, input, summary),
+:is(.narrative, .education, .sectionEditor) :is(button, textarea) {
+  scroll-margin-block: 8px;
+}
+.termChoice {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: var(--teal);
+  cursor: pointer;
+  margin-block: -8px 12px;
+}
+.termChoice input {
+  width: 18px;
+  flex: none;
+  accent-color: var(--teal);
+}
+.sectionEditor {
+  font-size: 0.87rem;
+  margin-bottom: 6px;
+}
+.sectionEditor .link svg {
+  width: 16px;
+}
+.sectionEditor textarea {
+  width: 100%;
+  min-height: 9rem;
+  background: var(--paper);
+  border: 1px solid var(--muted);
+  padding: 12px;
+  border-radius: 10px;
+  margin-block: 8px;
+  resize: vertical;
+  font-size: 1rem;
+}
+.manual {
+  padding: 12px;
+  background: var(--bg);
+  border-inline-start: 3px solid var(--ochre);
+  border-radius: 6px;
+}
+.manual > strong {
+  color: var(--ochre);
+}
+.draftText,
+.comparison > div {
+  white-space: pre-wrap;
+  font-size: 1rem;
+  margin-top: 6px;
+}
+.comparison {
+  border-top: 1px solid var(--line);
+  margin-top: 12px;
+  padding-top: 12px;
+}
+.comparison small {
+  display: block;
+  margin-top: 12px;
+}
+.comparison ins {
+  color: var(--teal);
+  background: var(--light);
+}
+.comparison del {
+  color: var(--red);
+  background: var(--blush);
+}
+.comparison button {
+  margin-top: 12px;
+  background: var(--paper);
+}
+
+.timeline {
+  padding: 8px clamp(14px, 1.8vw, 26px);
+}
+.timeline summary {
+  color: var(--teal);
+  font-weight: 650;
+  min-height: 44px;
+  padding-block: 11px;
+}
+.timeline > small,
+.timeline > [role='status'] {
+  margin-block: 10px;
+}
+.timeline > [role='status'] {
+  color: var(--red);
+}
+.timeline ol {
+  margin-block: 18px;
+  margin-inline-start: 7px;
+}
+.timeline li {
+  position: relative;
+  padding-inline-start: 20px;
+  padding-bottom: 14px;
+}
+.timeline li:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block: 21px -21px;
+  border-inline-start: 2px solid var(--line);
+}
+.timeline li::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: -6px;
+  top: 17px;
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--teal);
+  border-radius: 50%;
+  background: var(--paper);
+}
+.timeline li:has(.timeEditor)::after {
+  background: var(--teal);
+}
+.timeline li:has(.danger)::after {
+  border-color: var(--red);
+}
+.timeNode {
+  flex: 1;
+  justify-content: start;
+  padding: 10px;
+  color: var(--teal);
+  background: var(--pale);
+}
+.timeNode svg {
+  width: 15px;
+}
+.timeNode small {
+  font-weight: 450;
+  margin-top: 4px;
+}
+.timeline button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.timeline .between {
+  align-items: start;
+}
+.timeEditor {
+  background: var(--bg);
+  padding: 12px;
+  border-radius: 10px;
+  margin-block: 10px;
+}
+.timeEditor fieldset {
+  min-width: 0;
+}
+.timeEditor legend {
+  font-weight: 600;
+  margin-block: 8px;
+}
+.timeField {
+  margin-bottom: 16px;
+}
+.timeField input,
+.timeline label select {
+  display: block;
+  width: 100%;
+  margin-block: 8px;
+  font-size: 1rem;
+}
+.timeField select {
+  flex: 1;
+}
+.timeField .option {
+  padding-inline: 10px;
+  font-size: 0.84rem;
+}
+.timeline .termChoice {
+  margin-block: 0;
+}

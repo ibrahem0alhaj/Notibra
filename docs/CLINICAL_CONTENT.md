@@ -1,6 +1,10 @@
-# Content register · 0.4.1
+# Content register · 0.6.0
 
 **Fictional adult practice only. All content and translations remain unreviewed clinical drafts.** The checked-in bank has 1,029 distinct bilingual question IDs, 432 conditional prompts and 181 warning rules. Every question has an English and Arabic prompt, label and report mapping. The release has 34 dedicated pathways and one generic fallback. There are 33 limited educational comparisons. No validated score or completed specialty. The command `npm run validate:content` prints per-pathway question IDs and references, sections, gate IDs, warning predicates, sources and review state. Counts below overlap where a definition is reused by different complaints.
+
+M04-02 reuses existing timing prompts and previously checked sources. Add one general onset prompt to possible yellowing (`yellowHistory`, Evaluation and History, checked 2026-12-18), heartburn (`burnHistory`, Symptoms, 2026-12-14) and the three possible GI bleeding histories (`giBleeding`, Evaluation and History, 2026-12-13). Add overall duration to blackout (`syncope`, Evaluation and History, 2026-12-13), separately from the conditional time unconscious. See the original source entries below. These are documentation adaptations. The clinical references do not validate date parsing or sequence checks.
+
+Template v17 provides nine optional bilingual wording substitutions in [formats.ts](../src/content/formats.ts), covering breathlessness, marked sweating, swallowing difficulty, painful swallowing and vomiting. The structured question controls the meaning, including timing and associated symptoms. No new diagnosis, clinical predicate or citation. Terminology, Arabic phrasing and chronology need independent review.
 
 M06-02 adds optional location documentation to each episode. The table below retains the pathway counts before these additions. Add one origin prompt to chest and pleuritic pain, which reuse the existing radiation follow-up. Add two prompts to all other episodes. No new warning predicates. The existing MSD Manual Professional chest and acute abdominal pain history sections illustrate location and radiation. They do not establish indications for every symptom. The optional map and Arabic labels await independent review.
 

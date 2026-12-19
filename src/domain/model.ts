@@ -1,4 +1,4 @@
-export const version = '0.5.0'
+export const version = '0.6.0'
 export type Lang = 'en' | 'ar'
 export type Label = Record<Lang, string>
 export const L = (en: string, ar: string): Label => ({ en, ar })
@@ -45,7 +45,8 @@ export type Priority = 'critical' | 'important' | 'optional'
 export type Value = boolean | number | string
 export type Status = 'unasked' | 'answered' | 'unknown' | 'unsure' | 'declined' | 'na'
 export type Input =
-  { status: 'answered'; value: Value; regions?: string[] } | { status: Exclude<Status, 'answered'> }
+  | { status: 'answered'; value: Value; regions?: string[]; approximate?: true }
+  | { status: Exclude<Status, 'answered'> }
 export const informants = {
   patient: L('Patient', 'المريض'),
   collateral: L('Collateral', 'مرافق'),
@@ -118,6 +119,7 @@ export type Encounter = {
   revision: number
   complaints: Complaint[]
   facts: Record<string, Accounts>
+  related: [string, string][]
   nextEpisode: number
   seen: Acknowledgement[]
 }
