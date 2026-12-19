@@ -9,6 +9,8 @@ export const starts = new Set([
   'painStart',
   'activityStart',
   'oedemaStart',
+  'waterStart',
+  'weightStart',
   'urinaryStart',
   'dizzyStart',
   'giOnset',

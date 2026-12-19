@@ -1,6 +1,6 @@
 import { L, type Question } from '../domain/model.ts'
 import { choice, free, group, number } from './builder.ts'
-import { urinaryPaths } from './catalog.ts'
+import { urinaryPaths, waterPaths } from './catalog.ts'
 import { is, possible } from './sources.ts'
 
 const initial = group('urgent', 'urinaryAdvice', 'critical', 'dysuria')
@@ -10,7 +10,9 @@ const background = group('history', 'dysuriaHistory')
 const text = { field: free }
 const shared = { relevantTo: urinaryPaths }
 const eachEpisode = (q: Question): Question =>
-  q.scope === 'encounter' ? q : { ...q, also: urinaryPaths.filter((path) => path !== q.symptom) }
+  q.scope === 'encounter'
+    ? q
+    : { ...q, also: [...urinaryPaths.filter((path) => path !== q.symptom), ...(q.also ?? [])] }
 
 // Selecting a concern never answers any of these questions, including the index symptom.
 export const urinaryChecks = [
@@ -28,7 +30,7 @@ export const urinaryChecks = [
       'خلال هالفترة، صرت تتبوّل مرات أكثر من عادتك؟',
     ),
     L('more frequent urination than usual', 'زيادة عدد مرات التبوّل عن المعتاد'),
-    { ref: 'bladderHistory' },
+    { ref: 'bladderHistory', also: [...waterPaths, 'weightLoss'] },
   ),
   initial(
     'voidUrgency',
@@ -124,6 +126,7 @@ export const urinaryHistory = [
     ),
     {
       ref: 'bladderHistory',
+      also: waterPaths,
       field: choice({
         small: L('smaller', 'أقلّ'),
         same: L('about the same', 'مماثلة تقريبًا'),
@@ -341,7 +344,7 @@ export const urinaryHistory = [
       'هالفترة صرت تصحى من نومك عشان تتبوّل أكثر من عادتك؟',
     ),
     L('more frequent waking to urinate during this episode', 'زيادة الاستيقاظ للتبوّل خلال النوبة'),
-    { ref: 'urinaryAdvice' },
+    { ref: 'urinaryAdvice', also: waterPaths },
   ),
   history(
     'voidNightPattern',
@@ -354,7 +357,7 @@ export const urinaryHistory = [
       'The sequence of waking, voiding and returning to sleep was {}.',
       'تسلسل الاستيقاظ والتبوّل والعودة للنوم حسب الإفادة {}.',
     ),
-    { ...text, ref: 'urinaryAdvice', when: possible('voidNightChange') },
+    { ...text, ref: 'urinaryAdvice', when: possible('voidNightChange'), also: waterPaths },
   ),
   history(
     'voidDrinks',
@@ -364,7 +367,7 @@ export const urinaryHistory = [
       'وش كنت تشرب، ومتى وكم تقريبًا، بما فيها الشاي والقهوة؟ وش تغيّر عن عادتك؟',
     ),
     L('Fluid intake and timing were described as {}.', 'وُصفت كمية السوائل وتوقيت تناولها كما يلي {}.'),
-    { ...text, ref: 'bladderPatterns' },
+    { ...text, ref: 'bladderPatterns', also: waterPaths },
   ),
 ].map(eachEpisode)
 
@@ -566,7 +569,12 @@ export const frequencyHistory = [
     ),
     { ...text, when: is('voidVolume', 'small') },
   ),
-]
+].map((q) => ({
+  ...q,
+  also: ['voidDailyAmount', 'voidEstimate'].includes(q.key)
+    ? [...waterPaths, 'weightLoss' as const]
+    : waterPaths,
+}))
 
 const urgency = group('urinary', 'bladderPatterns', 'important', 'urinaryUrgency')
 const urge = { ...text, when: is('voidUrgency') }

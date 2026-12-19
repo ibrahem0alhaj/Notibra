@@ -1,3 +1,38 @@
+# M03-06 Endocrine histories
+
+Verified a clean Cloud checkout on `work` at `980a577`, public `ibrahem0alhaj/Notibra`, HTTPS origin and default branch main. [SUM-01 #29](https://github.com/ibrahem0alhaj/Notibra/pull/29) was initially open. Confirmed merge and inclusion of its head in main, the [passing PR workflow at 3055ee0](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50457644520) and the [passing push workflow at 9343dd0](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50458417619) before branching `codex/m03-06-endocrine` from matching remote HEAD and main at `9343dd012d212af74a93e97f7a94201b94d7ea30`.
+
+## Focused checks
+
+- M03-06a · `npx vitest run tests/{weight,engine,presentations,fluidHistory,diarrhoea,timeline}.test.ts` passed 39/39. The [weight cases](../tests/weight.test.ts) exercise intended and unintended change, measurements and other observations, repeated episodes, private answers, conflicting gain evidence, current symptoms, reversals and attribution. Type checking caught a missing icon for the new section. Added the mapping.
+- M03-06b · `npx vitest run tests/{weight,waterBalance,urinary,engine,presentations,fluidHistory,diarrhoea,timeline,encounter}.test.ts` passed 68/68, then 69/69 with an additional case for lower and variable output. Higher void counts, large voids and a free-text estimate did not override the student’s daily comparison or resolve an unanswered frequency question. Two initial failures identified a binary-only opening fixture and an equality check on freshly constructed views. The tests now exercise the actual volume choices and compare the linked section evidence. Covered shared kidney and diabetes histories, correction of head history across episodes, same-episode alert combinations, independent danger signs, conflicting sources, unknowns, stale answers and gaps.
+- Checked [publisher passages and adaptations](CLINICAL_CONTENT.md#m03-06-endocrine-histories). Initial Saudi and NHS swelling links returned 404. Located and read the current publisher pages. The NHS excessive thirst page is past its review date. Prior owner-supplied urinary excerpts remain separately identified.
+
+## Fictional case 6 across both languages
+
+The [case fixture](../tests/waterBalance.test.ts) records increased daily volume and thirst together. A separate frequency episode has smaller voids, similar total output and a denial of increased thirst. Another episode has thirst without dry mouth. A fourth records a collateral account of unchanged daily volume. The [eight snapshots](../tests/__snapshots__/waterBalance.test.ts.snap) preserve the original estimates and list the episode and source keys. Comparing the English and Arabic pairs showed identical ordered evidence and no duplicate factual answers.
+
+| Format | Observed evidence |
+|---|---|
+| Brief | 18 answers. Includes the 24-hour comparison, “3.6 L / 24 h”, about three night-time awakenings versus zero, increased drinking, vomiting and the contrasting episodes. |
+| Standard | 23 answers. Adds fluid intake and timing, return of thirst, explicit fatigue and dry mouth denials and one shared kidney history. |
+| Comprehensive | 24 answers including the fictional occupation. The unsure vision answer and declined pregnancy history supply no finding. |
+| Clinical Reasoning | Five comparisons with matching sources, support, differences, context and gaps. The first episode supports volume, thirst and high glucose teaching with a fatigue denial as a counterpoint. Episodes two and three support frequency and thirst separately. The fourth supplies no match. No diagnosis appears in a factual report. |
+
+Correcting the first 24-hour comparison invalidates its estimate. Increased frequency can independently support the urinary side of the warning. Denying it as well removes the combination and leaves the thirst comparison. The affected generated evidence changes for edit review. The other episodes retain their evidence.
+
+## Local verification and limits
+
+Node 24.22.3, npm 11.19.1 and installed locked packages verified with `npm ls --depth=0`. Only package version metadata changed. `npm audit --audit-level=high` reported zero vulnerabilities.
+
+The initial browser check caught a heading that could imply confirmed polyuria. Neutral headings now preserve the clinical search aliases. `npx playwright test --grep "offline endocrine"` passed 4/4 after correction. A screenshot then showed the Latin unit ahead of the value in the Arabic question selector. Added direction isolation and a browser assertion for the estimate. Inspected new screenshots in Chromium 156.0.8078.79. The picker and field both displayed “3.6 L / 24 h” in the entered order at 1280 and 360 px.
+
+`npm run check` passed type checking, lint, content validation, 190 tests in 28 files and the production build after the selector change. Validation counted 1,138 questions, 478 conditional prompts and 196 warnings. The source register has 127 records for 125 URLs. The 42 educational comparisons cover 75 topic and pathway combinations. After adding the last regression fixture, `npm run typecheck`, `npm run lint` and `npm test` passed with 191/191 tests across 28 files. Application code and build inputs were unchanged. Prettier checked the changed source and test files.
+
+Both runs of `npm run test:e2e` passed 102/102 against the production build, including the final run with the picker assertion. The [endocrine scenarios](../tests/workspace.spec.ts) used desktop and 360 px mobile in English and Arabic, including RTL. Checked keyboard selection, warning visibility, shared kidney history, evidence links back to the correct episode, all four formats, withdrawal of the corrected estimate and preservation of the separate gain. There were no external requests, requests after going offline, console messages or page errors in these scenarios. Cookies, local and session storage, IndexedDB, Cache Storage and service worker registrations were empty before and after clearing. Clearing removed the fictional marker and the URL stayed at the root.
+
+Independent medical, bilingual and local escalation review remain open. No hardware screen reader, physical handset, other browser engine, installed offline reload or export checks in this milestone. The full application audit and deferred features remain on the [roadmap](ROADMAP.md#deferred-scope).
+
 # SUM-01 Bilingual summary quality
 
 Verified the clean Cloud checkout on `work` at `aa2af9c`, public `ibrahem0alhaj/Notibra`, HTTPS origin, default branch and matching remote HEAD and main. [M03-05 #28](https://github.com/ibrahem0alhaj/Notibra/pull/28) merged. Its [PR run at 8768b4a](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50455340793) and [main run at 6ca928c](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50455773693) passed before branching `codex/sum-01-summary-quality` from `6ca928c61d15b754a3538160e0a15d600b4a07d6`.

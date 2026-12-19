@@ -1,8 +1,10 @@
-# Content register · 0.7.0
+# Content register · 0.8.0
 
-**Fictional adult practice only. All content and translations remain unreviewed clinical drafts.** The checked-in bank has 1,083 distinct bilingual question IDs, 459 conditional prompts and 187 warning rules. Every question has an English and Arabic prompt, label and report mapping. The release has 37 dedicated pathways and one generic fallback. There are 37 limited educational comparisons. No validated score or completed specialty. The command `npm run validate:content` prints per-pathway question IDs and references, sections, gate IDs, warning predicates, sources and review state. Counts below overlap where a definition is reused by different complaints.
+**Fictional adult practice only. All content and translations remain unreviewed clinical drafts.** The checked-in bank has 1,138 distinct bilingual question IDs, 478 conditional prompts and 196 warning rules. Every question has an English and Arabic prompt, label and report mapping. The release has 41 dedicated pathways and one generic fallback. There are 42 limited educational comparisons. No validated score or completed specialty. The command `npm run validate:content` prints per-pathway question IDs and references, sections, gate IDs, warning predicates, sources and review state. Counts below overlap where a definition is reused by different complaints.
 
-SUM-01 uses [template v19](../src/content/formats.ts) for English and Arabic presentation. It changes report wording, grouping and oral selection only. The 12 direct opening questions keep their existing scope and answer codes. Selection of a complaint alone cannot establish its presence. See the [fictional comparisons](TEST_REPORT.md#sum-01-bilingual-summary-quality). No new clinical predicates or sources. The limits of the [urinary references](#m03-05-urinary-histories) still apply.
+[Template v20](../src/content/formats.ts) adds four direct openings for [M03-06](#m03-06-endocrine-histories). The weight change and thirst openings use binary answers. Urine volume uses a reported comparison with baseline over 24 hours.
+
+SUM-01 introduced template v19 for English and Arabic presentation. It changed report wording, grouping and oral selection only. The original 12 direct opening questions keep their existing scope and answer codes. Selection of a complaint alone cannot establish its presence. See the [fictional comparisons](TEST_REPORT.md#sum-01-bilingual-summary-quality). No new clinical predicates or sources. The limits of the [urinary references](#m03-05-urinary-histories) still apply.
 
 M04-02 reuses existing timing prompts and previously checked sources. Add one general onset prompt to possible yellowing (`yellowHistory`, Evaluation and History, checked 2026-12-18), heartburn (`burnHistory`, Symptoms, 2026-12-14) and the three possible GI bleeding histories (`giBleeding`, Evaluation and History, 2026-12-13). Add overall duration to blackout (`syncope`, Evaluation and History, 2026-12-13), separately from the conditional time unconscious. See the original source entries below. These are documentation adaptations. The clinical references do not validate date parsing or sequence checks.
 
@@ -46,13 +48,53 @@ M06-02 adds optional location documentation to each episode. Earlier rows retain
 | Dizziness | 54 | 16 | 6 | Timing, triggers, standing, near-fainting, awareness, recovery, falls and medication changes |
 | Vertigo | 58 | 16 | 6 | Perceived movement, residual symptoms, position, ear symptoms and neurological changes |
 | Dysuria | 49 | 16 | 8 | Pain in relation to voiding, course, prior episodes and sensitive history |
-| Urinary frequency | 51 | 13 | 8 | Daytime and night counts, usual pattern, volume per void and total output |
+| Urinary frequency | 58 | 13 | 11 | Daytime and night counts, usual pattern, volume per void, total output and metabolic warning signs |
+| Weight loss | 36 | 6 | 7 | Intent, amount, measurements, intake, access to meals, swallowing and systemic changes |
+| Weight gain | 26 | 5 | 5 | Intent, amount, measurements, appetite, medicines, sudden gain, swelling and breathing |
+| Urine volume change | 51 | 14 | 10 | Daily comparison, amount per void, frequency, abrupt change, head events and accompanying thirst |
+| Thirst and drinking | 51 | 14 | 10 | Thirst, intake, dry mouth, access to fluids, overnight symptoms and accompanying urinary changes |
 | Urinary urgency | 51 | 17 | 8 | Timing, delay, leakage, access and independent associated symptoms |
 | Headache | 25 | 2 | 5 | Time to peak, changed pattern, neurologic, visual, systemic and sensory features |
 | Unclassified | 4 | 0 | 0 | Original wording, onset, duration, course and other symptoms |
-| Shared encounter | 98 | 22 | 0 standalone | Context, risk, medical, surgical, medicines, allergies, family, social and patient perspective |
+| Shared encounter | 100 | 22 | 0 standalone | Context, risk, medical, surgical, medicines, allergies, family, social and patient perspective |
 
 The alert column counts episode rules. The same definition can apply in several interviews. Eighteen rules can join explicit current observations across episodes. Breathlessness can pair with chest pain, chest burning, swelling or a blue or grey change. Chest pain can also pair with a blue or grey change. Coughing up possible blood now can pair with current breathlessness, chest pain or a blue or grey change. Whistling now can pair with current breathlessness or a blue or grey change. Possible blood in vomit now can pair with current abdominal pain. Black stool or possible rectal bleeding now can each pair with current abdominal pain or possible blood in vomit now. Reported inability to pass gas, inability to pass stool and visible increase in abdominal size now can each pair with current abdominal pain. Programme totals count each ID once across all languages, pathways and repeated uses.
+
+## M03-06 Endocrine histories
+
+Read the following ten original publisher pages on 2026-12-19. The [reference register](../src/content/endocrineSources.ts) includes URLs, dates, section names, intended settings and bilingual rationales. These adult adaptations remain drafts. The [tests](TEST_REPORT.md#m03-06-endocrine-histories) exercise history taking, source attribution, corrections and presentation.
+
+### M03-06a Weight loss and gain
+
+| Publisher, date and passages | Question and warning support |
+|---|---|
+| `lossHistory` · MSD Manual Professional, Involuntary Weight Loss, reviewed 2025-02, updated 2026-01. Etiology, Evaluation, History and Red flags | Ask how the change was noticed, amount and interval, eating, food access, swallowing, bowel symptoms, fever, night sweats and thirst with high output. Clothing changes may help when weights are unavailable. |
+| `lossReview` · NHS, Unintentional weight loss, reviewed 2025-07-28. Causes and Non-urgent advice | Ask about effort to lose weight, intake, activity, stress and medicines. Assess ongoing unexplained loss, especially with other symptoms. |
+| `gainHistory` · MedlinePlus Medical Encyclopedia, Weight gain – unintentional, reviewed 2025-07-03. Causes, When to Contact a Medical Professional and What to Expect at Your Office Visit | Ask about amount and speed, diet, activity, medicines, cold sensitivity, constipation, possible pregnancy, swelling and breathing. Rapid gain can reflect fluid accumulation. |
+
+[Weight histories](../src/content/weight.ts) allow planned, partly intentional or unintended change. Prompt for supervisor review of any reported unintended component, even before persistence or a measured change is established. Loss with fever, night sweats or swallowing difficulty prompts separate review regardless of intent. These are conservative adaptations. The reused sudden gain and current swelling with breathlessness rules remain independent. No percentage, BMI, cause or measured change is inferred.
+
+### M03-06b Urine volume and thirst
+
+| Publisher, date and passages | Question and warning support |
+|---|---|
+| `outputHistory` · MSD Manual Professional, Polyuria, reviewed 2024-09, updated 2026-10. Definition, Evaluation, History, Red flags and Interpretation | Distinguish total urine output from frequency. Clarify estimates, onset, intake, thirst, illness, procedures, head injury, medicines and family history. Review abrupt increases. |
+| `thirstHistory` · MedlinePlus Medical Encyclopedia, Thirst – excessive, reviewed 2025-01-01. Causes, When to Contact a Medical Professional and What to Expect at Your Office Visit | Ask about persistence, timing, activity, sweating, diet, appetite, medicines, weight, vision and the pattern and quantity of urine. |
+| `dryMouth` · NHS, Excessive thirst, reviewed 2023-11-09. Why am I always thirsty? and Dry mouth or excessive thirst? | Review due 2026-11-09 had passed. Used only for dry mouth, oral symptoms and relief after drinking. Recheck currency before clinical approval. |
+| `waterBalance` · NIDDK, Diabetes Insipidus, reviewed 2021-09. Definition, risk factors, complications, symptoms and causes | Ask about day and night urination, appearance, access to fluids, pregnancy, kidney and head history and medicines. Difficulty replacing losses and altered awareness need attention. No testing or fluid restriction advice. |
+| `diabetesSaudi` · Saudi Ministry of Health, السكري من النوع الأول, 12 صفر 1445 هـ as printed. الأعراض والمضاعفات، الحامض الكيتوني السكري | Thirst, frequent urination, appetite, fatigue, weight and vision. Vomiting, abdominal pain, deep rapid breathing and altered awareness can signal danger. Saudi public education supplies Arabic context. Local escalation guidance needs independent review. |
+| `diabetesUrgency` · NHS, Symptoms of type 1 diabetes and how it's diagnosed, reviewed 2024-10-31. Symptoms, Urgent advice and Immediate action required | Thirst and increased urination, rapid worsening, abdominal symptoms, sleepiness and breathing changes. Adapted to adult supervisory prompts. |
+| `metabolicDanger` · NHS, Diabetic ketoacidosis, reviewed 2026-12-04. Symptoms and When and where to get medical help | Deep breathing, fruity breath and altered alertness can accompany an emergency even without previously diagnosed diabetes. |
+
+[Volume and thirst histories](../src/content/waterBalance.ts) reuse renal questions. Reported marked thirst plus increased frequency or higher daily volume prompts urgent review. The same episode with rapid worsening, abdominal pain or vomiting prompts emergency help. Unusually deep breathing now, fruity breath or unusual sleepiness now can independently prompt immediate help. These three rules also apply in weight loss and urinary frequency. The standalone danger prompts and the substitution of a relative volume increase for frequency broaden the published examples. They have no validated sensitivity or specificity.
+
+Also review abrupt increases, difficulty obtaining fluids when very thirsty and recent unintended loss. The [teaching comparisons](../src/content/teaching.ts) separate increased output and thirst. Only explicit thirst with frequency supports the high glucose comparison. No diagnosis, glucose or urine threshold, verified 24-hour collection or simultaneous onset follows from these answers. A different episode cannot complete the combination.
+
+### Reused evidence and limits
+
+Rechecked NHS heart failure symptoms and help guidance (`heartNhs`, 2026-06-26), oedema immediate action (`oedemaNhs`, 2026-02-26), dehydration urgent and immediate advice (`fluidLoss`, 2026-05-01), diarrhoea and vomiting urgent advice (`vomitNhs`, 2023-12-21) and vomiting blood immediate action (`vomitingBlood`, 2025-08-18) on 2026-12-19. Reuse covers sudden gain, breathing with swelling, alertness, fluid losses and inability to retain drinks. The rapid breathing example extends beyond its bleeding context. Existing [urinary evidence](#m03-05-urinary-histories) retains its original access routes and limitations.
+
+Independent endocrine, renal, emergency, nutrition, bilingual and local review remains open. In particular, check warning sensitivity, timing and urgency, private questions, language and whether the distinction between reported volume and confirmed polyuria is clear. Other endocrine histories remain in the [inventory](ROADMAP.md#required-inventory-beyond-the-slice).
 
 ## M03-05 Urinary histories
 

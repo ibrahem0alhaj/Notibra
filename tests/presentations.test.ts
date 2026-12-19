@@ -126,6 +126,11 @@ test('only applicable, explicit facts open each sourced comparison, even on reus
     upperUrinary: { giFever: true, flankPain: true },
     frequencyPattern: { voidFrequency: true },
     storageSymptoms: { voidUrgency: true },
+    weightAndIntake: { weightDown: true },
+    gainAndFluid: { weightUp: true },
+    outputPattern: { voidDailyAmount: 'more' },
+    thirstPattern: { excessThirst: true },
+    diabetesPattern: { excessThirst: true, voidFrequency: true },
   }
   expect(teaching.map((t) => t.id)).toEqual(Object.keys(cases))
   for (const t of teaching)
@@ -277,11 +282,15 @@ test('all critical and cross-episode trigger answers survive the oral budgets', 
 test('episode openings use the direct answer once, preserve its source and revert to a concern on dispute', () => {
   for (const [path, key] of Object.entries(presentingFeatures)) {
     const h = history(path as Symptom, path as Symptom)
-    h.set(key, true)
-    h.set(key, false, 1, 'collateral')
+    const volume = key === 'voidDailyAmount'
+    h.set(key, volume ? 'more' : true)
+    h.set(key, volume ? 'same' : false, 1, 'collateral')
     const all = h.all()
     const [first, second] = all.episodes
-    const disputed = record(h.encounter(), second.c, key, { status: 'answered', value: true })
+    const disputed = record(h.encounter(), second.c, key, {
+      status: 'answered',
+      value: volume ? 'more' : true,
+    })
     const conflict = overview(disputed)
     expect(conflict.conflicts.map((i) => i.c)).toEqual([second.c])
     for (const lang of languages) {
@@ -291,8 +300,14 @@ test('episode openings use the direct answer once, preserve its source and rever
           [first.c.id, first.view.read(key)!.id],
           [second.c.id, second.view.read(key)!.id],
         ])
-        expect(lines[0].text).toContain(lang === 'ar' ? 'أُبلغ عن' : 'patient reports')
-        expect(lines[1].text).toContain(lang === 'ar' ? 'ينفي المرافق' : 'informant denies')
+        if (volume) {
+          expect(lines[0].text).toContain(lang === 'ar' ? 'أكثر من المعتاد' : 'more than usual')
+          expect(lines[1].text).toContain(lang === 'ar' ? 'أفاد المرافق' : 'informant reports')
+          expect(lines[1].text).toContain(lang === 'ar' ? 'مماثل للمعتاد' : 'similar to usual')
+        } else {
+          expect(lines[0].text).toContain(lang === 'ar' ? 'أُبلغ عن' : 'patient reports')
+          expect(lines[1].text).toContain(lang === 'ar' ? 'ينفي المرافق' : 'informant denies')
+        }
         expect(lines[1].text).toContain(lang === 'ar' ? 'نوبة منفصلة' : 'a separate episode')
         expect(lines[1].text).not.toMatch(
           /during (this|the) episode|during sleep during|خلال (هذه )?النوبة|أثناء النوبة/,

@@ -1,4 +1,4 @@
-import { urinaryPaths, stoolPaths, emesisPaths, sleepPaths } from './catalog.ts'
+import { waterPaths, urinaryPaths, stoolPaths, emesisPaths, sleepPaths } from './catalog.ts'
 import { L, type Predicate, type Symptom } from '../domain/model.ts'
 import { choice, free, group, number } from './builder.ts'
 import { is, oneLeg } from './sources.ts'
@@ -65,6 +65,7 @@ export const oedemaInitial = [
     L('Swelling now', 'التورّم الآن'),
     L('Is there any swelling right now?', 'فيه تورّم الحين؟'),
     L('swelling at present', 'تورّم حاليًا'),
+    { also: ['weightGain'] },
   ),
   initial(
     'oedemaSudden',
@@ -143,7 +144,7 @@ export const fluidHistory = [
       'لاحظت زيادة مفاجئة في وزنك مع هالمشكلة؟',
     ),
     L('sudden weight gain during this illness', 'زيادة مفاجئة في الوزن مع الشكوى'),
-    { also: [...also, 'oedema'] },
+    { also: [...also, 'oedema', 'weightGain'] },
   ),
   breathing(
     'gainDetails',
@@ -551,7 +552,16 @@ export const fluidHistory = [
     L('Has a clinician ever diagnosed you with kidney disease?', 'سبق شخّص لك طبيب مرض في الكلى؟'),
     L('a history of kidney disease', 'تاريخ مرضي لأمراض الكلى'),
     {
-      relevantTo: ['orthopnoea', 'oedema', 'claudication', 'exercise', ...emesisPaths, ...urinaryPaths],
+      relevantTo: [
+        'orthopnoea',
+        'oedema',
+        'weightGain',
+        'claudication',
+        'exercise',
+        ...emesisPaths,
+        ...urinaryPaths,
+        ...waterPaths,
+      ],
     },
   ),
   history(

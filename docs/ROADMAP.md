@@ -11,8 +11,8 @@ Initial adult GI coverage (#16), the four bilingual formats (#18) and initial di
 3. **M04-02 · Presentation editing and timeline** under §§11, 13, 28 and 32. Merged in [#25](https://github.com/ibrahem0alhaj/Notibra/pull/25). See the [verification record](TEST_REPORT.md). Exports have their own task.
 4. **[BUG-01 · Not Applicable coverage](TASKS.md#bug-01-not-applicable)** [merged in #27](https://github.com/ibrahem0alhaj/Notibra/pull/27). PR and main CI passed.
 5. **[M03-05 · Adult dysuria, frequency and urgency](TEST_REPORT.md#m03-05-urinary-histories)** merged in [#28](https://github.com/ibrahem0alhaj/Notibra/pull/28). PR and main CI passed.
-6. **[SUM-01 · Summary quality](TASKS.md#sum-01-summary-quality)** awaits owner review before M03-06. See the [format comparisons](TEST_REPORT.md#sum-01-bilingual-summary-quality).
-7. **M03-06 · Endocrine histories** including dedicated weight change histories and the fictional polyuria and polydipsia case. Reuse applicable renal evidence without merging unrelated episodes.
+6. **[SUM-01 · Summary quality](TASKS.md#sum-01-summary-quality)** merged in [#29](https://github.com/ibrahem0alhaj/Notibra/pull/29). PR and main CI passed. See the [format comparisons](TEST_REPORT.md#sum-01-bilingual-summary-quality).
+7. **[M03-06 · Endocrine histories](TEST_REPORT.md#m03-06-endocrine-histories)** awaits owner review. Weight loss, gain, urine volume and thirst include the fictional §23 case and checks for shared history and separate episodes.
 8. **[AR-01 · Arabic quality](TASKS.md#ar-01-arabic-quality)** after M03-06 and before M03-07, including the revised summaries.
 9. **M03-07 · First clinical group** from the [remaining inventory](#required-inventory-beyond-the-slice).
 10. **[UI-02 · Interview and body map](TASKS.md#ui-02-interview-and-body-map)** after the first M03-07 group and before the next clinical group. Keep this visual review separate from UI-01 and M06-02.
@@ -35,7 +35,7 @@ Keep these deliverables visible across milestones. They do not change the order 
 
 ## Required inventory beyond the slice
 
-The full clinical inventories in §§4–6 and 9 are minimum scope. See [clinical content](CLINICAL_CONTENT.md) for the 37 dedicated adult drafts and [earlier checkpoints](TASKS.md#earlier-checkpoints) for batch history. All nine cardiovascular, eight respiratory and 14 GI topics have initial adult coverage. Dyspnoea is shared. Right upper quadrant and epigastric histories are part of abdominal pain. The syncope witness branch leaves neurological loss of consciousness and seizures open. Dedicated weight loss, fatigue and psychiatric sleep histories remain pending. Associated prompts alone do not count as dedicated pathways. Depth, differential teaching and independent review remain open.
+The full clinical inventories in §§4–6 and 9 are minimum scope. See [clinical content](CLINICAL_CONTENT.md) for the 41 dedicated adult drafts and [earlier checkpoints](TASKS.md#earlier-checkpoints) for batch history. All nine cardiovascular, eight respiratory and 14 GI topics have initial adult coverage. Dyspnoea is shared. Right upper quadrant and epigastric histories are part of abdominal pain. The syncope witness branch leaves neurological loss of consciousness and seizures open. Dedicated fatigue and psychiatric sleep histories remain pending. Associated prompts alone do not count as dedicated pathways. Depth, differential teaching and independent review remain open.
 
 | §5 system | Dedicated adult drafts | Remaining dedicated histories or extensions |
 |---|---|---|
@@ -43,10 +43,10 @@ The full clinical inventories in §§4–6 and 9 are minimum scope. See [clinica
 | Respiratory | Cough, dyspnoea (same pathway as above), sputum, haemoptysis, wheeze, pleuritic pain, snoring, sleep-related breathing symptoms | Deeper airway, sleep and thoracic histories, risk and urgency review |
 | Gastrointestinal | Abdominal pain, nausea, vomiting, possible haematemesis, possible melaena, rectal bleeding, diarrhoea, constipation, change in bowel habit, abdominal distension, dysphagia, odynophagia, heartburn, jaundice (reported yellowing only) | Deepen every other abdominal location including left upper quadrant, periumbilical, lateral, lower quadrants, suprapubic, pelvic, diffuse and migrating pain. Retain broader pain descriptors, prior care, exposure and risk histories, timing, special populations and review of all overlaps |
 | Neurology | Headache, dizziness, vertigo | Deepen all three histories. Seizures, broader loss of consciousness, weakness, numbness, tremor, gait, memory, speech, visual symptoms, altered mental status |
-| Renal and GU | Dysuria, urinary frequency, urinary urgency | Haematuria, nocturia, retention, incontinence, flank pain, reduced output, polyuria, frothy urine |
-| Endocrine | — | Weight gain and loss, heat and cold intolerance, thirst, excessive urination, increased appetite, fatigue, neck swelling, sweating, menstrual changes |
+| Renal and GU | Dysuria, urinary frequency, urinary urgency, urine volume change (shared with endocrine) | Haematuria, nocturia, retention, incontinence, flank pain, reduced output, frothy urine and deeper renal assessment of high output |
+| Endocrine | Weight loss, weight gain, urine volume change, thirst and drinking | Heat and cold intolerance, increased appetite, fatigue, neck swelling, sweating, menstrual changes and deeper evaluation of the four drafts |
 | MSK and rheumatology | — | Joint pain and swelling, morning stiffness, back pain, muscle weakness and pain, restricted movement, skin findings, Raynaud phenomenon, oral ulcers |
-| Haematology and oncology | — | Bruising, bleeding, fatigue, pallor, lymphadenopathy, night sweats, unintentional weight loss, recurrent infections |
+| Haematology and oncology | — | Bruising, bleeding, fatigue, pallor, lymphadenopathy, night sweats, oncology-specific review of unintentional weight loss, recurrent infections |
 | Infection | Fever | Chills, rigors, travel, exposures, contacts, vaccination, animals, food and water |
 | Psychiatry | — | Depression, anxiety, panic, hallucinations, delusions, mania, sleep, substance use, behaviour, self-harm and suicide history, functional impact |
 

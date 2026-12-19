@@ -18,6 +18,7 @@ import {
   concerns,
   presentingFeatures,
   separateEpisode,
+  outputOpening,
   voidingCounts,
   terminology,
   templateVersion,
@@ -123,11 +124,14 @@ export function present(
     const key = presentingFeatures[c.symptom]
     const feature = key && answer(key)
     if (feature) {
-      const phrase = phraseFor(byKey.get(feature.key)!)
-      add('chief', finding(feature, repeated ? separateEpisode(phrase, lang) : phrase), [
-        c.id,
-        feature.id,
-      ])
+      const q = byKey.get(feature.key)!
+      const phrase = phraseFor(q)
+      // A direct comparison (such as 24-hour output) is neither a yes nor a denial.
+      const opening =
+        q.field.type === 'choice'
+          ? outputOpening(feature.source, display(q, feature, lang), !!repeated, lang)
+          : finding(feature, repeated ? separateEpisode(phrase, lang) : phrase)
+      add('chief', opening, [c.id, feature.id])
       consumed.add(feature.key)
     } else {
       const name =
@@ -155,6 +159,7 @@ export function present(
   const groups: Section[] = [
     'profile',
     'urgent',
+    'weight',
     'urinary',
     'balance',
     'triggers',

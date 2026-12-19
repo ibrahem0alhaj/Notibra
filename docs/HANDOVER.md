@@ -1,17 +1,17 @@
-# Notibra handover · 0.7.0
+# Notibra handover · 0.8.0
 
 ## Verified checkpoint
 
-SUM-01 on `codex/sum-01-summary-quality` started at `6ca928c` after [M03-05 #28](https://github.com/ibrahem0alhaj/Notibra/pull/28) merged and both workflows passed. See the [eight outputs per case and regression checks](TEST_REPORT.md#sum-01-bilingual-summary-quality). Template v19 uses the existing clinical rules and [sources](CLINICAL_CONTENT.md#m03-05-urinary-histories). Independent clinical, Arabic and local escalation review remain pending. Owner review, merge and post-merge CI remain open.
+M03-06 on `codex/m03-06-endocrine` started at `9343dd0` after [SUM-01 #29](https://github.com/ibrahem0alhaj/Notibra/pull/29) merged and both workflows passed. See [tests and bilingual outputs](TEST_REPORT.md#m03-06-endocrine-histories) and [source limitations](CLINICAL_CONTENT.md#m03-06-endocrine-histories). Independent clinical, bilingual and local escalation review remain pending. Owner review, merge and post-merge CI remain open.
 
 ## Next action
 
-Follow the [delivery order](ROADMAP.md#delivery-order) and [M03-06 task entry](TASKS.md#milestones-and-evidence).
+Follow the [delivery order](ROADMAP.md#delivery-order) and [AR-01 acceptance checks](TASKS.md#ar-01-arabic-quality).
 
 ```text
-M03-06 · Notibra endocrine histories only. Follow AGENTS.md and master §0A.
-Verify SUM-01 merged and PR and latest main CI passed. Branch from there.
-Read docs/TASKS.md#milestones-and-evidence and master §§4–8, 22–23, 27–30, 34.
-Verify sources, bilingual weight change histories and the fictional polyuria and polydipsia case. Check shared renal evidence, separate episodes, warnings, corrections and all four formats.
+AR-01 · Notibra Arabic quality only. Follow AGENTS.md and master §0A.
+Verify M03-06 merged and PR and latest main CI passed. Branch from there.
+Read docs/TASKS.md#ar-01-arabic-quality and master §§6, 8, 13, 16, 28, 32, 34.
+Check Saudi patient questions, clinical Arabic, warnings and all four formats. Verify negation, uncertainty, timing, units, laterality, independent languages and RTL on mobile and desktop. Preserve answer codes and warning behavior.
 Open one PR for owner review and stop. Do not merge or deploy.
 ```

@@ -19,7 +19,10 @@ export function QuestionIndex({
   function summary(q: Question) {
     if (view.conflicts.has(q.key)) return labels.conflict[ui]
     if (view.raw(q)?.stale) return labels.confirm[ui]
-    return display(q, view.read(q.key), ui)
+    const answer = view.read(q.key)
+    const text = display(q, answer, ui)
+    // Native options cannot use <bdi>. Keep mixed-direction estimates with their units.
+    return q.field.type === 'text' && answer?.status === 'answered' ? '\u2068' + text + '\u2069' : text
   }
   const position = group.indexOf(current) + 1
   const answered = group.filter((q) => !view.gaps.includes(q)).length

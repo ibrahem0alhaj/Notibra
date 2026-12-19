@@ -1,3 +1,5 @@
+import { waterChecks, waterHistory } from './waterBalance.ts'
+import { weightChecks, weightHistory } from './weight.ts'
 import { dizzyChecks, dizzyHistory, lightheadedHistory, vertigoHistory } from './dizziness.ts'
 import {
   urinaryChecks,
@@ -8,6 +10,8 @@ import {
 } from './urinary.ts'
 import {
   catalog,
+  weightPaths,
+  waterPaths,
   urinaryPaths,
   dizzyPaths,
   upperPaths,
@@ -155,7 +159,9 @@ export const questions: Question[] = [
     L('Reported nationality is {}.', 'الجنسية المذكورة {}.'),
     { field: free, priority: 'optional' },
   ),
+  ...weightChecks,
   ...urinaryChecks,
+  ...waterChecks,
   ...dizzyChecks,
   ...abdominalChecks,
   ...yellowChecks,
@@ -532,10 +538,12 @@ export const questions: Question[] = [
   ...vertigoHistory,
   ...yellowHistory,
   ...upperPain,
+  ...weightHistory,
   ...urinaryHistory,
   ...dysuriaHistory,
   ...frequencyHistory,
   ...urgencyHistory,
+  ...waterHistory,
   assoc(
     'reflux',
     L('Acid regurgitation', 'الارتجاع'),
@@ -841,6 +849,8 @@ export const questions: Question[] = [
         'cough',
         'fever',
         'headache',
+        ...weightPaths,
+        ...waterPaths,
         ...urinaryPaths,
         ...dizzyPaths,
         'abdomen',

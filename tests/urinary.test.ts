@@ -173,6 +173,16 @@ for (const path of urinaryPaths) {
         urinaryPregnancy: [['urinaryOngoing', 'pregnancy']],
         urinaryCatheter: ['voidPain', 'voidFrequency', 'voidUrgency'].map((k) => ['catheterDuring', k]),
       }
+      // The daily-volume alternative is exercised separately in waterBalance.test.ts.
+      if (path === 'urinaryFrequency') {
+        cases.thirstAndUrination = [['excessThirst', 'voidFrequency']]
+        cases.metabolicDanger = [['deepBreathing'], ['fruityBreath'], ['unusualSleepiness']]
+        cases.metabolicDeterioration = ['rapidDecline', 'giPain', 'giVomit'].map((key) => [
+          'excessThirst',
+          'voidFrequency',
+          key,
+        ])
+      }
       expect(pathwayAlerts[path].map((r) => r.id)).toEqual(Object.keys(cases))
       for (const [id, sets] of Object.entries(cases))
         for (const keys of sets) {

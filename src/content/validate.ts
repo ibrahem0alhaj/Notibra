@@ -145,7 +145,10 @@ export function validate(bank = questions, warnings = alerts) {
     if (!key) continue
     const q = seen.get(key)
     check(
-      q?.scope === 'complaint' && !q.gate && q.field.type === 'binary' && applies(q, id),
+      q?.scope === 'complaint' &&
+        !q.gate &&
+        (q.field.type === 'binary' || (key === 'voidDailyAmount' && q.field.type === 'choice')) &&
+        applies(q, id),
       id + ' opening',
     )
   }
