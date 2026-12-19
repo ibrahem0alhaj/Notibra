@@ -1,3 +1,4 @@
+import { byKey } from '../content/questions'
 import { useState } from 'react'
 import { Plus, ArrowUp, ArrowDown, GitFork, Combine } from 'lucide-react'
 import { L, type Complaint, type Lang, type Encounter } from '../domain/model'
@@ -81,7 +82,7 @@ export function Episodes({
                 {scope(x, ui, 'order')}
                 {duration?.status === 'answered' && (
                   <small>
-                    <bdi>{duration.value}</bdi>
+                    <bdi>{display(byKey.get('duration')!, duration, ui)}</bdi>
                   </small>
                 )}
                 {x.wording && (

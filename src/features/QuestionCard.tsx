@@ -1,3 +1,4 @@
+import { approximate, isTiming } from '../content/timeline'
 import { BodyMap } from './BodyMap'
 import { mapped } from '../content/anatomy'
 import { useState } from 'react'
@@ -232,10 +233,27 @@ export function QuestionCard({
               value={String(value ?? '')}
               onChange={(event) => {
                 const text = event.target.value
-                save(text.trim() ? { status: 'answered', value: text } : { status: 'unasked' })
+                save(
+                  text.trim()
+                    ? {
+                        status: 'answered',
+                        value: text,
+                        approximate: a?.status === 'answered' ? a.approximate : undefined,
+                      }
+                    : { status: 'unasked' },
+                )
               }}
             />
           )
+        )}
+        {isTiming(q.key) && a?.status === 'answered' && !a.stale && (
+          <button
+            className="option"
+            aria-pressed={!!a.approximate}
+            onClick={() => save({ ...a, approximate: a.approximate ? undefined : true })}
+          >
+            {approximate[ui]}
+          </button>
         )}
         {field.type === 'number' && (
           <label className="number">

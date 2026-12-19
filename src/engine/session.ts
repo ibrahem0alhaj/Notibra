@@ -1,3 +1,4 @@
+import { isTiming } from '../content/timeline.ts'
 import { regions, mapped } from '../content/anatomy.ts'
 import { catalog } from '../content/catalog.ts'
 import { byKey, questions } from '../content/questions.ts'
@@ -24,6 +25,7 @@ export function blank(): Encounter {
     facts: {},
     version,
     complaints: [],
+    related: [],
     nextEpisode: 1,
     seen: [],
   }
@@ -70,7 +72,10 @@ function same(a: Answer, b: Input) {
   return (
     a.status === b.status &&
     (a.status !== 'answered' ||
-      (b.status === 'answered' && a.value === b.value && a.regions?.join() === b.regions?.join()))
+      (b.status === 'answered' &&
+        a.value === b.value &&
+        a.approximate === b.approximate &&
+        a.regions?.join() === b.regions?.join()))
   )
 }
 function agreed(accounts?: Accounts) {
@@ -140,6 +145,7 @@ export function record(
 ): Encounter {
   const q = byKey.get(key)
   if (!q || !project(e, c).visible.includes(q)) throw Error('Inactive question')
+  if (input.status === 'answered' && input.approximate && !isTiming(key)) throw Error('Invalid timing')
   if (input.status === 'answered' && input.regions?.length) {
     const ids = input.regions
     if (
@@ -172,6 +178,7 @@ export function record(
       ? {
           status: input.status,
           value: input.value,
+          ...(input.approximate ? { approximate: true } : {}),
           ...(input.regions?.length ? { regions: [...input.regions] } : {}),
         }
       : { status: input.status }

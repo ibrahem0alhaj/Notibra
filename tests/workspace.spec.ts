@@ -1864,7 +1864,9 @@ for (const lang of ['en', 'ar'] as const) {
       await expect(education.locator('article')).toHaveCount(0)
       await picker.selectOption('brief')
       await expect(narrative).not.toContainText(/rest does not relieve|ولا يخف/)
-      await narrative.locator('.link').click()
+      await narrative
+        .getByRole('button', { name: ar ? /^بحاجة إلى توضيح/ : /^Needs clarification/ })
+        .click()
       await expect(page.locator('#clarify')).toBeFocused()
       expect(await stores(page)).toEqual([0, 0, 0, 0, 0, ''])
       await page.getByRole('button', { name: ar ? 'مسح الجلسة' : 'Clear session' }).click()
