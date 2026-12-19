@@ -31,7 +31,8 @@ import {
 } from 'lucide-react'
 import { type Section, type Question, type Symptom, type Complaint, L, sections } from '../domain/model'
 import { addComplaint, blank, record, resolve, address } from '../engine/session'
-import { complaintName, sectionFor, sectionOrder } from '../content/catalog'
+import { episodeLabels } from './episodeLabels'
+import { sectionFor, sectionOrder } from '../content/catalog'
 import { Switcher, Episodes } from './Episodes'
 import { overview, acknowledge } from '../engine/overview'
 import type { Format } from '../content/formats'
@@ -139,6 +140,7 @@ function Workspace({
   const { ui, report } = languages
   const [active, setActive] = useState<string>()
   const all = useMemo(() => overview(e), [e])
+  const scope = useMemo(() => episodeLabels(all.episodes), [all])
   const current = all.episodes.find((x) => x.c.id === active) ?? all.episodes[0]
   const c = current?.c,
     v = current?.view ?? all.shared
@@ -219,7 +221,7 @@ function Workspace({
     setQuery('')
     select(next.complaints.at(-1)!)
   }
-  const name = c ? complaintName(c, ui) : L('New encounter', 'حالة جديدة')[ui]
+  const name = c ? scope(c, ui) : L('New encounter', 'حالة جديدة')[ui]
   const actions = { ui: t.ui, patient: t.patient, report: t.report }
   const nav = (
     <>
@@ -227,12 +229,7 @@ function Workspace({
         <span className="avatar">
           <UserRound />
         </span>
-        <div>
-          <strong>
-            {L('Case', 'حالة')[ui]} <bdi>#{e.id.slice(0, 5).toUpperCase()}</bdi>
-          </strong>
-          <small>{name}</small>
-        </div>
+        <strong>{name}</strong>
       </div>
       <div className="progress">
         <div className="between">
@@ -309,8 +306,7 @@ function Workspace({
                 {q.label[ui]}
                 {c && (
                   <small>
-                    {ranks[view.rank(q)][ui]} ·{' '}
-                    {episode ? complaintName(episode, ui) : sections[q.section][ui]}
+                    {ranks[view.rank(q)][ui]} · {episode ? scope(episode, ui) : sections[q.section][ui]}
                   </small>
                 )}
               </span>
@@ -368,12 +364,10 @@ function Workspace({
           {t.presentation[ui]} <ArrowRight className="forward" />
         </button>
       </section>
-      <p className="disclaimer">
-        {t.unreviewed[ui]}. {t.incomplete[ui]}
-      </p>
+      <p className="disclaimer">{t.incomplete[ui]}</p>
     </>
   )
-  const viewProps = { all, ui, jump }
+  const viewProps = { all, ui, jump, scope }
   const question = (q: Question) => (
     <QuestionCard
       key={address(q, c)}
@@ -429,7 +423,7 @@ function Workspace({
             </button>
           </div>
         </div>
-        <WarningStrip ui={ui} all={all} review={() => go('review')} />
+        <WarningStrip ui={ui} all={all} scope={scope} review={() => go('review')} />
       </header>
       <div className={'layout ' + (!left ? 'hideLeft ' : '') + (!right ? 'hideRight' : '')}>
         <aside className="left">{nav}</aside>
@@ -443,12 +437,11 @@ function Workspace({
             >
               <PanelLeft />
             </button>
-            <span className="badge">
-              <Stethoscope />
-              {t.practice[ui]}
-            </span>
             <small className="case mobile">
-              <bdi>#{e.id.slice(0, 5).toUpperCase()}</bdi> · {done}/{total}
+              {t.coverage[ui]}{' '}
+              <bdi>
+                {done}/{total}
+              </bdi>
             </small>
             <button className="icon searchBtn" aria-label={t.search[ui]} onClick={() => open('search')}>
               <Search />
@@ -490,12 +483,18 @@ function Workspace({
             {tab === 'interview' ? title(page)[ui] : t[tab][ui]}
           </h1>
           {c && tab === 'interview' && (
-            <Switcher e={e} c={c} ui={ui} select={select} add={() => go('interview', 'chief')} />
+            <Switcher
+              scope={scope}
+              e={e}
+              c={c}
+              ui={ui}
+              select={select}
+              add={() => go('interview', 'chief')}
+            />
           )}
-          {c && (
+          {c && tab !== 'interview' && (
             <small className="subtitle">
-              {tab !== 'interview' && t.episodes[ui] + ' · ' + e.complaints.length + ' · '}
-              {t.unreviewed[ui]}
+              {t.episodes[ui]} · {e.complaints.length}
             </small>
           )}
           {c?.symptom === 'other' && <p className="hint">{t.unsupported[ui]}</p>}
@@ -528,6 +527,7 @@ function Workspace({
                     {c && (
                       <Episodes
                         key={c.id}
+                        scope={scope}
                         c={c}
                         e={e}
                         ui={ui}
@@ -617,7 +617,7 @@ function Workspace({
           </div>
           {import.meta.env.DEV && (
             <details className="mt-6">
-              <summary>Rule inspector · Fictional data only</summary>
+              <summary>Rule inspector</summary>
               <pre className="whitespace-pre-wrap text-xs">
                 {JSON.stringify(
                   {
@@ -684,7 +684,7 @@ function Workspace({
                   )
                   .map(({ q, c: episode, id }) => (
                     <button className="row" key={id} onClick={() => jump(q, episode)}>
-                      {q.label[ui]} · {episode ? complaintName(episode, ui) : t.shared[ui]}
+                      {q.label[ui]} · {scope(episode, ui)}
                       <ChevronRight className="forward" />
                     </button>
                   ))}

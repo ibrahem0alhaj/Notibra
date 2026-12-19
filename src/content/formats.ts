@@ -20,7 +20,7 @@ export const guidance = {
   ),
   long: L('All active, undisputed findings.', 'جميع المعطيات النشطة التي لا تعارض فيها.'),
   reasoning: L(
-    'For teaching only. These comparisons neither establish nor exclude a diagnosis. The sources describe selected patterns and cannot estimate individual likelihood. Review safety separately.',
-    'للتعليم فقط. لا تثبت المقارنة تشخيصًا ولا تستبعده. تصف المراجع أنماطًا مختارة ولا تقدّر الاحتمال الفردي. راجع علامات الخطر بشكل مستقل.',
+    'These comparisons neither establish nor exclude a diagnosis. The sources describe selected patterns and cannot estimate individual likelihood. Review safety separately.',
+    'لا تثبت المقارنة تشخيصًا ولا تستبعده. تصف المراجع أنماطًا مختارة ولا تقدّر الاحتمال الفردي. راجع علامات الخطر بشكل مستقل.',
   ),
 }

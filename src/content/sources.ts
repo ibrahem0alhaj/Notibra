@@ -1141,10 +1141,7 @@ export const sources: Record<Exclude<Source, 'practice'>, Citation> = {
 }
 export function rationale(ref: Source) {
   return ref === 'practice'
-    ? L(
-        'Document the reported history in the patient’s own context. Unreviewed practice prompt.',
-        'وثّق القصة حسب ظروف المريض. سؤال تدريبي غير مُراجَع.',
-      )
+    ? L('Document the reported history in the patient’s own context.', 'وثّق القصة حسب ظروف المريض.')
     : sources[ref].rationale
 }
 export const is = (key: string, value: boolean | string = true): Predicate => ({ op: 'eq', key, value })

@@ -262,9 +262,6 @@ header {
 .patient strong {
   font-size: 0.94rem;
 }
-.patient small {
-  margin-top: 2px;
-}
 .avatar,
 .sheet,
 .step {
@@ -378,23 +375,9 @@ main {
 .subbar .searchBtn {
   margin-inline-start: auto;
 }
-.badge,
 .step {
   font-size: 0.755rem;
   font-weight: 630;
-}
-.badge {
-  color: var(--teal);
-  display: inline-flex;
-  gap: 7px;
-  align-items: center;
-  background: var(--light);
-  padding: 5px 11px;
-  border-radius: 24px;
-}
-.badge svg {
-  width: 15px;
-  height: 15px;
 }
 .subtitle,
 .hint,
@@ -873,10 +856,6 @@ dialog .entry {
 
   .case {
     font-size: 0.69rem;
-  }
-  .badge {
-    padding: 5px 8px;
-    font-size: 0.71rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {

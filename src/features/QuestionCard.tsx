@@ -13,6 +13,7 @@ import {
 import { rationale, referenceFor } from '../content/sources'
 import { accepts, defaultSource } from '../engine/session'
 import { display, yes, no, states } from '../presentation/report'
+import { entryLabel } from './episodeLabels'
 import { labels, direction, type Languages } from './language'
 type Props = {
   q: Question
@@ -95,10 +96,11 @@ export function QuestionCard({
       {help && (
         <div className="hint">
           {rationale(ref)[ui]}{' '}
-          <small>
-            {' '}
-            · {ref} · {labels.unreviewed[ui]}
-          </small>
+          {ref !== 'practice' && (
+            <small>
+              · <bdi>{ref}</bdi>
+            </small>
+          )}
         </div>
       )}
       <p id={'prompt-' + q.key} className="prompt" lang={patient} dir={direction(patient)}>
@@ -134,7 +136,7 @@ export function QuestionCard({
                     setSlot(i)
                   }}
                 >
-                  {informants[x.source][ui]} {x.origin && '#' + x.origin} · r{x.revision} ·{' '}
+                  {informants[x.source][ui]} {x.origin && entryLabel(x.origin, ui)} · r{x.revision} ·{' '}
                   <bdi>{display(q, x, ui)}</bdi>
                   {x.stale && labels.inactive[ui]}
                   {accounts?.selected === x.id && <Check />}
@@ -212,7 +214,6 @@ export function QuestionCard({
             spellCheck={false}
             aria-label={q.label[ui]}
             maxLength={200}
-            placeholder={L('Fictional details only', 'تفاصيل افتراضية فقط')[ui]}
             value={String(value ?? '')}
             onChange={(event) => {
               const text = event.target.value
