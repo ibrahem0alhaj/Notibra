@@ -34,6 +34,7 @@ import { addComplaint, blank, record, resolve, address } from '../engine/session
 import { complaintName, sectionFor, sectionOrder } from '../content/catalog'
 import { Switcher, Episodes } from './Episodes'
 import { overview, acknowledge } from '../engine/overview'
+import type { Format } from '../content/formats'
 import { presentAll } from '../presentation/report'
 import { defaults, direction, labels as t, ranks } from './language'
 import pulse from '../pulse.svg?inline'
@@ -134,7 +135,12 @@ function Workspace({
   const current = all.episodes.find((x) => x.c.id === active) ?? all.episodes[0]
   const c = current?.c,
     v = current?.view ?? all.shared
-  const lines = useMemo(() => presentAll(all, report), [all, report])
+  const [format, setFormat] = useState<Format>('long')
+  // The sidebar is always a factual preview, including during teaching.
+  const lines = useMemo(
+    () => presentAll(all, report, format === 'reasoning' ? 'brief' : format),
+    [all, report, format],
+  )
   const pages: Page[] = [
     'chief',
     ...sectionOrder(c?.symptom).filter((s) => v.visible.some((q) => q.section === s)),
@@ -519,8 +525,14 @@ function Workspace({
             ) : (
               <>
                 {notChosen}
-                {tab === 'presentation' && lines.length > 0 && (
-                  <Report {...viewProps} lines={lines} lang={report} />
+                {tab === 'presentation' && (
+                  <Report
+                    {...viewProps}
+                    lines={lines}
+                    lang={report}
+                    format={format}
+                    choose={setFormat}
+                  />
                 )}
                 {all.episodes.some((x) => x.c.symptom !== 'other') && (
                   <Warnings {...viewProps} e={e} mark={(id) => update(acknowledge(e, id))} />

@@ -11,6 +11,9 @@ import {
   type Label,
   version,
 } from '../domain/model.ts'
+import { templateVersion, type FactualFormat } from '../content/formats.ts'
+import { selection } from './relevance.ts'
+import { byKey } from '../content/questions.ts'
 import { catalog } from '../content/catalog.ts'
 import type { Overview } from '../engine/overview.ts'
 import type { View } from '../engine/session.ts'
@@ -81,7 +84,20 @@ const concerns: Partial<Record<Symptom, Label>> = {
   orthopnoea: L('a concern about breathing when lying down', 'شكوى تتعلق بالتنفس عند الاستلقاء'),
   oedema: L('a concern about possible limb swelling', 'اشتباه بتورّم الأطراف'),
 }
-export function present(v: View, c: Complaint | undefined, lang: Lang, scopedOnly = false) {
+export function present(
+  v: View,
+  c: Complaint | undefined,
+  lang: Lang,
+  {
+    scopedOnly,
+    selected,
+    additional,
+  }: {
+    scopedOnly?: boolean
+    selected?: Set<string>
+    additional?: boolean
+  } = {},
+) {
   const lines: Statement[] = []
   const ar = lang === 'ar'
   function add(section: Section | 'chief', text: string, sources: string[]) {
@@ -92,26 +108,44 @@ export function present(v: View, c: Complaint | undefined, lang: Lang, scopedOnl
       text,
       sources,
       version,
-      templateVersion: '14',
+      templateVersion,
       complaintId: c?.id,
       kind: 'reported',
     })
-  }
-  if (c) {
-    const name =
-      c.symptom === 'other'
-        ? '«\u2068' + c.wording + '\u2069»'
-        : (concerns[c.symptom]?.[lang] ?? catalog[c.symptom].label[lang].toLowerCase())
-    add('chief', ar ? 'الشكوى الرئيسية هي ' + name + '.' : 'The patient presents with ' + name + '.', [
-      c.id,
-    ])
   }
   // Combine linked facts only when each part is explicit.
   const consumed = new Set<string>()
   const answer = (key: string) => {
     if (v.conflicts.has(key)) return
     const a = v.read(key)
-    return a?.status === 'answered' ? a : undefined
+    return a?.status === 'answered' && (!selected || selected.has(a.id)) ? a : undefined
+  }
+  if (c) {
+    const name =
+      c.symptom === 'other'
+        ? '«\u2068' + c.wording + '\u2069»'
+        : (concerns[c.symptom]?.[lang] ?? catalog[c.symptom].label[lang].toLowerCase())
+    const intro = additional
+      ? L('The history also includes ', 'ومن الشكاوى الأخرى ')
+      : L('The patient presents with ', 'الشكوى الرئيسية هي ')
+    const refs = [c.id]
+    let text = intro[lang] + name
+    // Keep approximate timing verbatim. Other informants retain separate attribution.
+    const timing = selected && answer('duration')
+    if (timing?.source === 'patient') {
+      text =
+        (ar
+          ? text + '، والمدة المذكورة '
+          : (additional ? 'The history also includes ' : 'The presenting concern is ') +
+            name +
+            ', reported to have lasted ') +
+        '«\u2068' +
+        timing.value +
+        '\u2069»'
+      refs.push(timing.id)
+      consumed.add('duration')
+    }
+    add('chief', text + '.', refs)
   }
   const groups: Section[] = [
     'profile',
@@ -149,6 +183,35 @@ export function present(v: View, c: Complaint | undefined, lang: Lang, scopedOnl
     'ice',
   ]
   for (const section of groups) {
+    if (selected && section === 'pain') {
+      const site = answer('site'),
+        quality = answer('quality'),
+        course = answer('course')
+      if (
+        site?.status === 'answered' &&
+        quality?.status === 'answered' &&
+        site.source === 'patient' &&
+        quality.source === 'patient' &&
+        site.value !== 'diffuse'
+      ) {
+        const value = (a: Answer) => display(byKey.get(a.key)!, a, lang)
+        const facts = [site, quality]
+        let description = value(quality)
+        if (course?.source === 'patient') {
+          description = ar ? description + ' و' + value(course) : value(course) + ', ' + description
+          facts.push(course)
+        }
+        const place = value(site)
+        add(
+          section,
+          ar
+            ? 'وُصف الألم في ' + place + ' بأنه ' + description + '.'
+            : 'The patient describes ' + description + ' pain in the ' + place + '.',
+          facts.map((a) => a.id),
+        )
+        facts.forEach((a) => consumed.add(a.key))
+      }
+    }
     // Keep the two observations linked only if they describe the same source account.
     if (section === 'urgent') {
       const now = answer('palNow')
@@ -191,7 +254,14 @@ export function present(v: View, c: Complaint | undefined, lang: Lang, scopedOnl
         else {
           relief = ar ? ' ويخف بالراحة' : ', relieved by rest'
           if (time) {
-            relief += ar ? ' بعد ' + time.value + ' دقيقة' : ' after ' + time.value + ' min'
+            const minutes = Number(time.value)
+            const interval =
+              minutes === 1
+                ? 'دقيقة واحدة'
+                : minutes === 2
+                  ? 'دقيقتين'
+                  : minutes + (minutes % 100 >= 3 && minutes % 100 <= 10 ? ' دقائق' : ' دقيقة')
+            relief += ar ? ' بعد ' + interval : ' after ' + minutes + ' min'
             consumed.add('restTime')
             refs.push(time.id)
           }
@@ -209,8 +279,8 @@ export function present(v: View, c: Complaint | undefined, lang: Lang, scopedOnl
     const positives: Question[] = [],
       negatives: Question[] = []
     for (const q of items) {
-      const a = v.read(q.key)
-      if (a?.status !== 'answered') continue
+      const a = answer(q.key)
+      if (!a || a.status !== 'answered') continue
       const collateral = a.source === 'collateral'
       if (typeof a.value === 'boolean' && a.source === 'student') {
         const verb = a.value
@@ -261,7 +331,9 @@ export function present(v: View, c: Complaint | undefined, lang: Lang, scopedOnl
             ? 'تفيد القصة بوجود '
             : 'The patient reports '
           : ar
-            ? 'بحسب الإفادة، لا يوجد '
+            ? selected
+              ? 'ورد في القصة نفي '
+              : 'بحسب الإفادة، لا يوجد '
             : 'The patient denies '
       for (let i = 0; i < list.length; i += 3) {
         const chunk = list.slice(i, i + 3)
@@ -281,11 +353,14 @@ export function present(v: View, c: Complaint | undefined, lang: Lang, scopedOnl
   return lines
 }
 
-export function presentAll(all: Overview, lang: Lang) {
-  const shared = present(all.shared, undefined, lang)
+export function presentAll(all: Overview, lang: Lang, format: FactualFormat = 'long') {
+  const selected = selection(all, format)
+  const shared = present(all.shared, undefined, lang, { selected })
   return [
     ...shared.filter((l) => l.section === 'profile'),
-    ...all.episodes.flatMap(({ view, c }) => present(view, c, lang, true)),
+    ...all.episodes.flatMap(({ view, c }, index) =>
+      present(view, c, lang, { scopedOnly: true, selected, additional: index > 0 }),
+    ),
     ...shared.filter((l) => l.section !== 'profile'),
   ]
 }

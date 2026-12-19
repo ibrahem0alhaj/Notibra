@@ -1,0 +1,74 @@
+import type { FactualFormat } from '../content/formats.ts'
+import type { Item, Overview } from '../engine/overview.ts'
+import { dependencies } from '../engine/session.ts'
+
+// Select before composing sentences. One observation must never pull unrelated
+// findings into a shorter report just because they share a sentence.
+const core = new Set([
+  'age',
+  'informant',
+  'reliability',
+  'duration',
+  'onset',
+  'painStart',
+  'respOnset',
+  'giOnset',
+  'episodeWhen',
+  'site',
+  'abdLocation',
+  'upperSite',
+  'headLocation',
+  'peak',
+  'current',
+  'exertion',
+  'rest',
+  'restTime',
+  'course',
+  'whereTo',
+  'allergy',
+  'reaction',
+])
+function relevance({ q, c, view }: Item) {
+  if (view.rank(q) === 'critical') return 0
+  if (core.has(q.key)) return 1
+  if (q.priority === 'optional') return 5
+  const a = view.read(q.key)
+  if (a?.status !== 'answered') return 5
+  if (a.value === true || ['meds', 'conditions', 'visit', 'sex'].includes(q.key)) return 2
+  if (c && a.value !== false) return 3
+  return 4
+}
+export function selection(all: Overview, format: FactualFormat) {
+  if (format === 'long') return
+  const active = all.items.filter(
+    ({ q, view }) => !view.conflicts.has(q.key) && view.read(q.key)?.status === 'answered',
+  )
+  const selected = new Set<string>()
+  function include({ view, q }: Item) {
+    function add(key: string) {
+      const a = view.read(key)
+      if (a?.status !== 'answered' || view.conflicts.has(key) || selected.has(a.id)) return
+      selected.add(a.id)
+      for (const parent of dependencies.get(key) ?? []) add(parent)
+    }
+    add(q.key)
+  }
+  const ordered = active.sort((a, b) => relevance(a) - relevance(b))
+  // Preserve warning inputs even for acknowledged and cross-episode warnings.
+  const triggers = new Set(all.warnings.flatMap((w) => w.triggers.map((t) => t.answer.id)))
+  const represented = new Set<string>()
+  for (const item of ordered) {
+    const { c, q, view } = item
+    if (relevance(item) <= 1 || triggers.has(view.read(q.key)!.id) || (c && !represented.has(c.id))) {
+      include(item)
+      if (c) represented.add(c.id)
+    }
+  }
+  // Approximate oral budgets, independent of output language. Do not pad sparse cases.
+  const brief = format === 'brief'
+  for (const item of ordered) {
+    if (selected.size >= (brief ? 14 : 36) || relevance(item) > (brief ? 3 : 4)) break
+    include(item)
+  }
+  return selected
+}

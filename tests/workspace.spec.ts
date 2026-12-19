@@ -1704,3 +1704,97 @@ for (const lang of ['en', 'ar'] as const) {
     },
   )
 }
+
+for (const lang of ['en', 'ar']) {
+  test(
+    'four offline formats, cited contrasts and correction across episodes in ' + lang,
+    async ({ page, context }) => {
+      const ar = lang === 'ar',
+        yes = ar ? 'نعم' : 'Yes',
+        no = ar ? 'لا' : 'No'
+      const marker = 'Fictional-M04'
+      const requests: string[] = [],
+        logs: string[] = []
+      page.on('console', (m) => logs.push(m.text()))
+      page.on('pageerror', (e) => logs.push(e.message))
+      await page.goto('/')
+      await page.getByRole('button', { name: 'Languages' }).click()
+      const settings = page.locator('dialog .langrow')
+      if (ar) {
+        await settings.nth(2).getByText('العربية').click()
+        await settings.nth(0).getByText('العربية').click()
+      } else await settings.nth(1).getByText('English').click()
+      await page.keyboard.press('Escape')
+      await page.evaluate(() => document.fonts.ready)
+      context.on('request', (r) => requests.push(r.url()))
+      await context.setOffline(true)
+      await page.locator('#q-occupation input').fill(marker)
+      await page.locator('.pathway').click()
+      await choice(page, 'now', no).click()
+      await page.locator('main .primary').click()
+      await choice(page, 'exertion', yes).click()
+      await choice(page, 'lessEffort', yes).click()
+      await choice(page, 'rest', no).click()
+      await page.getByRole('button', { name: ar ? 'إضافة شكوى' : 'Add complaint' }).click()
+      await page.locator('#complaint').fill('headache')
+      await page.locator('[data-path=headache]').click()
+      const present = tab(page, ar ? 'العرض' : 'Presentation')
+      await present.click()
+      const picker = page.locator('.format select')
+      await expect(picker.locator('option')).toHaveCount(4)
+      await expect(picker).toHaveValue('long')
+      const narrative = page.locator('.narrative'),
+        education = page.locator('.education')
+      for (const mode of ['long', 'standard', 'brief']) {
+        await picker.selectOption(mode)
+        await width(page)
+        await expect(narrative).toHaveAttribute('lang', lang)
+        await expect(narrative).toHaveAttribute('dir', ar ? 'rtl' : 'ltr')
+        await expect(narrative).toContainText('#2')
+        await expect(narrative).not.toContainText(/angina|ذبحة/i)
+        if (mode === 'long') await expect(narrative).toContainText(marker)
+        else await expect(narrative).not.toContainText(marker)
+        await narrative
+          .locator('.statement')
+          .filter({ hasText: ar ? 'ولا يخف' : 'rest does not relieve' })
+          .click()
+        await expect(narrative.locator('.evidence button')).toHaveCount(2)
+        await expect(narrative.locator('.evidence')).toContainText('#1')
+        await expect(page.locator('.strip')).toBeVisible()
+      }
+      await narrative.locator('.evidence button').last().click()
+      await expect(page.locator('#q-rest')).toBeFocused()
+      await present.click()
+      await expect(picker).toHaveValue('brief')
+      await picker.selectOption('reasoning')
+      await expect(narrative).toHaveCount(0)
+      await expect(education).toHaveAttribute('dir', ar ? 'rtl' : 'ltr')
+      await expect(education).toContainText(ar ? 'الذبحة الصدرية الجهدية' : 'Exertional angina')
+      await expect(education).toContainText(ar ? 'سمات منفية' : 'contrasting features')
+      await expect(education).toContainText(ar ? 'لم يُسأل' : 'Not asked')
+      await education.locator('summary').click()
+      await expect(education).toContainText('1.3.3.1–5')
+      await expect(education).toContainText('nice.org.uk')
+      await width(page)
+      await education.locator('button').filter({ hasText: 'rest · r' }).click()
+      await expect(page.locator('#q-rest')).toBeFocused()
+      await choice(page, 'exertion', no).click()
+      await expect(page.locator('.strip')).toHaveCount(0)
+      await present.click()
+      await expect(picker).toHaveValue('reasoning')
+      await expect(education.locator('article')).toHaveCount(0)
+      await picker.selectOption('brief')
+      await expect(narrative).not.toContainText(/rest does not relieve|ولا يخف/)
+      await narrative.locator('.link').click()
+      await expect(page.locator('#clarify')).toBeFocused()
+      expect(await stores(page)).toEqual([0, 0, 0, 0, 0, ''])
+      await page.getByRole('button', { name: ar ? 'مسح الجلسة' : 'Clear session' }).click()
+      await expect(page.locator('body')).not.toContainText(marker)
+      await expect(page.locator('.format,.narrative,.education,.episodebar,.strip')).toHaveCount(0)
+      expect(await stores(page)).toEqual([0, 0, 0, 0, 0, ''])
+      expect(await context.cookies()).toEqual([])
+      expect(logs).toEqual([])
+      expect(requests).toEqual([])
+    },
+  )
+}

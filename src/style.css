@@ -1053,3 +1053,23 @@ main > small.subtitle {
     display: inline;
   }
 }
+.format select {
+  display: block;
+  width: 100%;
+  margin: 6px 0 16px;
+}
+.education h4,
+.teaching h5 {
+  font-weight: 680;
+  color: var(--teal);
+  margin-top: 18px;
+}
+.teaching article {
+  border-block-start: 1px solid var(--line);
+  margin-block: 12px;
+}
+.teaching details,
+.education small {
+  display: block;
+  margin-top: 10px;
+}
