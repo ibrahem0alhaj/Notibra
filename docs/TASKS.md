@@ -1,8 +1,10 @@
 # Work register
 
-**Next · M03-04** · After M04-01 merges and CI passes, begin neurology with dizziness and vertigo. Follow §0A and ROADMAP for the alternating order. Clinical approval remains separate.
+**Next · M06-01** · After M03-04 merges and CI passes, focus the interview and improve mobile entry. Follow §0A and ROADMAP for the alternating order. Clinical approval remains separate.
 
 ## Earlier checkpoints
+
+M03-04a/b · From verified public main 115c7ca after #18 and both workflows. Source-checked adult dizziness, then vertigo. Focused runs passed 25 and 31 tests respectively. See [test report](TEST_REPORT.md) and [remaining inventory](ROADMAP.md).
 
 M04-01 · From verified public main `20ed4e9` after #17 and both CI runs. Preserve the factual narrative, add controlled shorter formats, separate cited comparisons and verify corrections, bilingual output, provenance and privacy. See [test report](TEST_REPORT.md).
 
@@ -68,10 +70,12 @@ M01 plan executed in §0A order. Verify private base, establish locked toolchain
 | M03-03m P1 | M03-03l | 4–8, 22–23, 27–34 | Deeper adult right upper quadrant pain history with timing, spread, associated symptoms, jaundice overlap and urgent features | Implemented in the abdominal interview. upperPain.test.ts covers location, migration, right shoulder spread, persistence, procedure timing and conflicting corrections | Pending |
 | M03-03n P1 | M03-03m | 4–8, 22–23, 27–34 | Deeper adult epigastric pain history including meals, exertion, spread, vomiting, bleeding and chest overlap | Implemented with M03-03m. upperPain.test.ts and workspace.spec.ts cover corrected and dual sites, meal and posture timing, activity, current chest and breathing evidence and reversals. See TEST_REPORT | Pending |
 | M04-01 P1 | M02, GI checkpoint | 11–13, 16, 22–23, 27–32, 34 | Four traceable bilingual formats per §13. Keep sourced reasoning separate from the three factual presentations. Test provenance, corrections, missing and conflicting data and exclusions with fictional snapshots | Implemented on codex/m04-01-presentations. Eight snapshots and 51 teaching routes in presentations.test.ts. Evidence and clearing in workspace.spec.ts | Draft, independent clinical and bilingual review pending |
-| M03-04 P1 | M04-01 checkpoint | 4–8, 22–23, 26–35 | Begin adult dizziness and vertigo. Check sources, onset, course, triggers, associated symptoms and warnings. Protect headache and blackout histories and verify corrections and all four outputs | Next. Keep remaining neurology and GI inventory in ROADMAP | Pending |
+| M03-04 P1 | M04-01 checkpoint | 4–8, 22–23, 26–35 | Begin adult dizziness and vertigo. Check sources, onset, course, triggers, associated symptoms and warnings. Protect headache and blackout histories and verify corrections and all four outputs | Implemented on codex/m03-04-neurology. See TEST_REPORT and the rows below | Draft, independent review pending |
+| M03-04a P1 | M04-01 | 4–8, 22–23, 26–35 | Adult dizziness, postural triggers, near-fainting, course and direct warnings. Protect headache and blackout evidence | Implemented. dizziness.test.ts, cardiac.test.ts, pathways.test.ts, presentations.test.ts | Source-checked draft, bilingual and clinical review pending |
+| M03-04b P1 | M03-04a | 4–8, 22–23, 26–35 | Adult vertigo, perceived motion, position, ear changes, competing comparisons, corrections and exclusions | Implemented. dizziness.test.ts, presentations.test.ts and offline workspace.spec.ts | Source-checked draft, bilingual and clinical review pending |
 | M04-02 P1 | M04-01 | 11, 13, 16, 28, 31–32 | Editing, stale diffs, timeline and confirmed local copy, print, PDF and DOCX with RTL | Planned after endocrine group | Pending |
 | M05-01 P1 | M02 | 9–10, 15, 30 | Full histories, specialties and referenced calculators with boundary cases | Partial history | Pending |
-| M06-01 P1 | M02, M03-04 checkpoint | 16–19, 31–32, 34 | Focused entry, responsive layout, focus, motion and warning access in both languages | Partial UI | Pending |
+| M06-01 P1 | M02, M03-04 checkpoint | 16–19, 31–32, 34 | One question or short group. Retain answers, progress, focus, sections and warnings. Test one-handed entry, keyboard, RTL and reduced motion | Next after M03-04 | Pending |
 | M06-02 P1 | M06-01, renal checkpoint | 4, 6, 18, 32 | Body map and accessible list with shared region and radiation evidence | Planned | Pending |
 | M06-03 P1 | M02, sourced cases | 7, 14, 17, 30, 34 | OSCE practice and consultant rehearsal with disclosure and isolation tests | Planned | Pending |
 | M06-04 P1 | M02–05 as applicable | 16–21, 28–32, 34 | Remaining modes, accessibility, offline PWA, privacy and productivity including case management | Partial UI | Pending |

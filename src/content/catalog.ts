@@ -27,6 +27,7 @@ const normalize = (s: string) =>
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim()
 
+export const dizzyPaths: Symptom[] = ['dizziness', 'vertigo']
 export const swallowPaths: Symptom[] = ['dysphagia', 'odynophagia']
 export const upperPaths: Symptom[] = [...swallowPaths, 'heartburn']
 export const stoolPaths: Symptom[] = ['melaena', 'rectalBleeding']
@@ -626,6 +627,45 @@ export const catalog = {
       'حرقان الصدر',
       'حرقة بعد الأكل',
       'حرقان بالمعدة',
+    ],
+  },
+  dizziness: {
+    id: 'dizziness',
+    label: L('Dizziness or light-headedness', 'دوخة أو خفّة في الرأس'),
+    aliases: [
+      'dizziness',
+      'dizzy',
+      'lightheaded',
+      'lightheadedness',
+      'light-headed',
+      'feeling faint',
+      'off balance',
+      'دوخة',
+      'دوخه',
+      'دوار',
+      'عدم اتزان',
+      'أحس بدوخة',
+      'راسي خفيف',
+      'أحس إني بطيح',
+    ],
+  },
+  vertigo: {
+    id: 'vertigo',
+    label: L('Vertigo or a sense of motion', 'دوار أو إحساس بالحركة'),
+    aliases: [
+      'vertigo',
+      'spinning',
+      'room spinning',
+      'room is spinning',
+      'the room spins',
+      'rocking sensation',
+      'دوار',
+      'دوران',
+      'إحساس بالدوران',
+      'الدنيا تدور',
+      'الغرفة تدور',
+      'المكان يدور',
+      'الدنيا تلف فيني',
     ],
   },
   headache: {

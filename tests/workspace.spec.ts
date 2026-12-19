@@ -1798,3 +1798,118 @@ for (const lang of ['en', 'ar']) {
     },
   )
 }
+
+for (const lang of ['en', 'ar'] as const) {
+  test(
+    'offline dizziness and vertigo, warning and corrected positional evidence in ' + lang,
+    async ({ page, context }) => {
+      const ar = lang === 'ar',
+        yes = ar ? 'نعم' : 'Yes',
+        no = ar ? 'لا' : 'No',
+        dir = ar ? 'rtl' : 'ltr'
+      const requests: string[] = [],
+        logs: string[] = []
+      context.on('request', (r) => requests.push(r.url()))
+      page.on('console', (m) => logs.push(m.text()))
+      page.on('pageerror', (e) => logs.push(e.message))
+      await page.goto('/')
+      await page.getByRole('button', { name: 'Languages' }).click()
+      const settings = page.locator('dialog .langrow')
+      if (ar) {
+        await settings.nth(2).getByText('العربية').click()
+        await settings.nth(0).getByText('العربية').click()
+      } else await settings.nth(1).getByText('English').click()
+      await page.keyboard.press('Escape')
+      await page.evaluate(() => document.fonts.ready)
+      expect(requests.every((u) => u.startsWith('http://127.0.0.1:4173/'))).toBe(true)
+      requests.length = 0
+      await context.setOffline(true)
+      const marker = ar ? 'تدريب خيالي ٠٤' : 'Fictional-M03-04'
+      const triggers = ar ? 'المحفّزات وما يزيد الأعراض' : 'Triggers and aggravation'
+      const timing = ar ? 'الإحساس والتوقيت' : 'Sensation and timing'
+      const present = tab(page, ar ? 'العرض' : 'Presentation')
+      const picker = page.locator('.format select'),
+        report = page.locator('.narrative')
+      await page.locator('#complaint').fill(ar ? 'دوخة' : 'dizziness')
+      await page.locator('[data-path=dizziness]').click()
+      await expect(page.locator('html')).toHaveAttribute('dir', dir)
+      await expect(page.locator('#q-newUnsteady .prompt')).toHaveAttribute('lang', lang)
+      await choice(page, 'newUnsteady', yes).click()
+      await choice(page, 'loss', no).click()
+      await section(page, triggers)
+      await choice(page, 'standingTrigger', yes).click()
+      await page.locator('#q-riseDelay input').fill(marker + ' A')
+      await expect(page.locator('.strip')).toBeVisible()
+      await width(page)
+      await page.getByRole('button', { name: ar ? 'إضافة شكوى' : 'Add complaint' }).click()
+      await page.locator('#complaint').fill(ar ? 'دوار' : 'room spinning')
+      await page.locator('[data-path=vertigo]').click()
+      await expect(choice(page, 'loss', no)).toHaveAttribute('aria-pressed', 'false')
+      await choice(page, 'spinning', yes).click()
+      await section(page, timing)
+      await expect(page.locator('#q-spinLength .prompt')).toHaveAttribute('lang', lang)
+      const length = ar ? 'نحو عشر ثوان' : 'about ten seconds'
+      await page.locator('#q-spinLength input').fill(length)
+      await section(page, triggers)
+      await choice(page, 'motionWorse', yes).click()
+      await choice(page, 'headTrigger', yes).click()
+      await choice(page, 'positionalSpin', yes).click()
+      await page.locator('#q-spinRepeat input').fill(marker + ' B')
+      await width(page)
+      await present.click()
+      for (const mode of ['long', 'standard', 'brief']) {
+        await picker.selectOption(mode)
+        await expect(report).toHaveAttribute('dir', dir)
+        await expect(report).toContainText(length)
+        await expect(report).toContainText(ar ? 'صعوبة في المشي' : 'difficulty walking')
+        await expect(report).not.toContainText(/stroke|benign|سكتة|حميد|هبوط ضغط|hypotension/i)
+        await report.locator('.statement').filter({ hasText: length }).click()
+        await expect(report.locator('.evidence')).toContainText('spinLength')
+        await expect(report.locator('.evidence')).toContainText('#2')
+        await width(page)
+      }
+      await picker.selectOption('reasoning')
+      const teaching = page.locator('.education')
+      await expect(teaching).toHaveAttribute('dir', dir)
+      await expect(teaching.locator('article')).toHaveCount(2)
+      const positional = teaching
+        .locator('article')
+        .filter({ hasText: ar ? 'الانتيابي الحميد' : 'Benign paroxysmal' })
+      await positional.locator('summary').click()
+      await expect(positional).toContainText('www.aafp.org')
+      await width(page)
+      await positional.locator('button').filter({ hasText: 'headTrigger · r' }).click()
+      await expect(page.locator('#q-headTrigger')).toBeFocused()
+      await choice(page, 'headTrigger', no).click()
+      await expect(page.locator('#q-positionalSpin')).toHaveCount(0)
+      await present.click()
+      await expect(positional).toHaveCount(0)
+      await picker.selectOption('long')
+      await expect(report).toContainText(marker + ' A')
+      await expect(report).not.toContainText(marker + ' B')
+      await expect(report).toContainText(length)
+      await page.locator('.safety .warning button.link').click()
+      await expect(page.locator('#q-newUnsteady')).toBeFocused()
+      await expect(choice(page, 'loss', no)).toHaveAttribute('aria-pressed', 'true')
+      await choice(page, 'newUnsteady', no).click()
+      await expect(page.locator('.strip')).toHaveCount(0)
+      await present.click()
+      await report
+        .locator('.statement')
+        .filter({ hasText: marker + ' A' })
+        .click()
+      await report.locator('.evidence button').click()
+      await expect(page.locator('#q-riseDelay')).toBeFocused()
+      expect(page.url()).not.toContain(marker)
+      expect(await page.title()).not.toContain(marker)
+      expect(await stores(page)).toEqual([0, 0, 0, 0, 0, ''])
+      await page.getByRole('button', { name: ar ? 'مسح الجلسة' : 'Clear session' }).click()
+      await expect(page.locator('body')).not.toContainText(marker)
+      await expect(page.locator('.format,.narrative,.education,.episodebar,.strip')).toHaveCount(0)
+      expect(await stores(page)).toEqual([0, 0, 0, 0, 0, ''])
+      expect(await context.cookies()).toEqual([])
+      expect(requests).toEqual([])
+      expect(logs).toEqual([])
+    },
+  )
+}

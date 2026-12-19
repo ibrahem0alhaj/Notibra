@@ -1,4 +1,4 @@
-import { sleepPaths } from './catalog.ts'
+import { dizzyPaths, sleepPaths } from './catalog.ts'
 import { L, type Predicate, type Symptom } from '../domain/model.ts'
 import { group, choice, free } from './builder.ts'
 import { is } from './sources.ts'
@@ -65,7 +65,7 @@ export const cardiac = [
     L('Loss of consciousness', 'فقدان الوعي'),
     L('Did you lose consciousness at any point in this episode?', 'فقدت الوعي ولو للحظات خلال هالنوبة؟'),
     L('loss of consciousness during the episode', 'فقدان الوعي أثناء النوبة'),
-    { also },
+    { also: [...also, ...dizzyPaths] },
   ),
   event(
     'recoveryState',

@@ -1,6 +1,6 @@
 import { L, type Symptom } from '../domain/model.ts'
 import { choice, free, group, number } from './builder.ts'
-import { swallowPaths } from './catalog.ts'
+import { dizzyPaths, swallowPaths } from './catalog.ts'
 import { is, possible } from './sources.ts'
 
 const check = group('urgent', 'swallowHistory', 'critical', 'dysphagia')
@@ -10,6 +10,7 @@ const oral = group('associated', 'painfulSwallow', 'important', 'odynophagia')
 const background = group('history', 'pillHistory')
 const intake = group('intake', 'swallowReview', 'important', 'dysphagia')
 const both = { also: ['odynophagia'] as Symptom[] }
+const neurological = { also: [...both.also, ...dizzyPaths] }
 const upper = { also: ['odynophagia', 'heartburn'] as Symptom[] }
 const overlap = { also: ['dysphagia'] as Symptom[] }
 const text = { field: free }
@@ -64,7 +65,7 @@ export const swallowChecks = [
       'sudden drooping on one side of the face during the episode',
       'ارتخاء مفاجئ في جانب من الوجه خلال النوبة',
     ),
-    { ...both, ref: 'suddenNeuro' },
+    { ...neurological, ref: 'suddenNeuro' },
   ),
   check(
     'suddenSide',
@@ -77,7 +78,7 @@ export const swallowChecks = [
       'sudden weakness or numbness on one side during the episode',
       'ضعف أو خدر مفاجئ في جهة واحدة خلال النوبة',
     ),
-    { ...both, ref: 'suddenNeuro' },
+    { ...neurological, ref: 'suddenNeuro' },
   ),
   check(
     'suddenSpeech',
@@ -90,7 +91,7 @@ export const swallowChecks = [
       'sudden slurring or difficulty finding words during the episode',
       'ثقل مفاجئ في الكلام أو صعوبة مفاجئة في إيجاد الكلمات خلال النوبة',
     ),
-    { ...both, ref: 'suddenNeuro' },
+    { ...neurological, ref: 'suddenNeuro' },
   ),
   check(
     'neuroTiming',
@@ -104,7 +105,8 @@ export const swallowChecks = [
       'وُصف توقيت التغيّرات المفاجئة واستمرارها على النحو الآتي {}.',
     ),
     {
-      ...detail,
+      ...neurological,
+      field: free,
       ref: 'suddenNeuro',
       when: { op: 'any', terms: [is('suddenFace'), is('suddenSide'), is('suddenSpeech')] },
     },

@@ -1,5 +1,12 @@
 import { L, version, type Label, type Predicate, type Source, type Symptom } from '../domain/model.ts'
-import { transitPaths, sleepPaths, swallowPaths, habitPaths, emesisPaths } from './catalog.ts'
+import {
+  dizzyPaths,
+  transitPaths,
+  sleepPaths,
+  swallowPaths,
+  habitPaths,
+  emesisPaths,
+} from './catalog.ts'
 import { is } from './sources.ts'
 
 // An entry opens a comparison for teaching. No weighting or diagnostic classification.
@@ -30,6 +37,10 @@ function topic(
     review: 'draft' as const,
   }
 }
+const neuroTopic = (...args: Parameters<typeof topic>) => ({
+  ...topic(...args),
+  checked: '2026-12-19',
+})
 const any = (...terms: Predicate[]): Predicate => ({ op: 'any', terms })
 const both = (...terms: Predicate[]): Predicate => ({ op: 'all', terms })
 const chest: Symptom[] = ['chest', 'pleuritic']
@@ -403,5 +414,58 @@ export const teaching = [
     ),
     both(is('noGasNow'), is('noStoolNow')),
     ['giVomit', 'giPain'],
+  ),
+  neuroTopic(
+    'postural',
+    ['dizziness'],
+    'dizzyStanding',
+    L('Orthostatic hypotension', 'هبوط ضغط الدم الانتصابي'),
+    L(
+      'Compare faintness soon after standing and rapid relief on lying down. History cannot confirm a fall in blood pressure or explain a blackout.',
+      'قارن الشعور بقرب الإغماء بعد الوقوف بقليل والتحسّن السريع بالاستلقاء. لا تثبت القصة هبوط الضغط ولا تفسّر فقدان الوعي.',
+    ),
+    is('standingTrigger'),
+    ['nearFaint', 'lyingRelief'],
+    ['riseDelay', 'dizzyCourse', 'loss', 'dizzyMeds'],
+  ),
+  neuroTopic(
+    'posteriorStroke',
+    dizzyPaths,
+    'dizzyNeuro',
+    L('Posterior circulation stroke', 'السكتة الدماغية في الدوران الخلفي'),
+    L(
+      'Sudden dizziness with new gait difficulty or hearing loss can accompany stroke. Compare the timing of spinning, nausea or vomiting and gait change. History cannot exclude stroke.',
+      'قد ترافق السكتة دوخة مفاجئة مع صعوبة جديدة في المشي أو نقص السمع. قارن توقيت الدوران والغثيان أو القيء وتغيّر المشي. لا تستبعد القصة السكتة.',
+    ),
+    both(is('dizzySudden'), any(is('newUnsteady'), is('hearingLoss'))),
+    [],
+    ['dizzyStart', 'dizzyCourse', 'spinning', 'giNausea', 'giVomit', 'dizzyChangeTime', 'suddenSpeech'],
+  ),
+  neuroTopic(
+    'positionalVertigo',
+    ['vertigo'],
+    'dizzyTiming',
+    L('Benign paroxysmal positional vertigo', 'دوار الوضعة الانتيابي الحميد'),
+    L(
+      'Compare brief spells triggered by head position from a symptom-free baseline. Continuous symptoms fit less well. Worsening with movement alone does not identify the cause or exclude stroke.',
+      'قارن بالنوبات القصيرة التي تبدأ بتغيّر وضعية الرأس بعد فترة بلا أعراض. الأعراض المستمرة أقل اتساقًا مع هذا النمط. زيادة الأعراض بالحركة وحدها لا تحدّد السبب ولا تستبعد السكتة.',
+    ),
+    both(is('spinning'), is('headTrigger'), is('positionalSpin')),
+    [],
+    ['spinLength', 'headTriggerDetail', 'motionWorse', 'dizzyCourse', 'spinRepeat'],
+    is('dizzyCourse', 'continuous'),
+  ),
+  neuroTopic(
+    'vestibularMigraine',
+    dizzyPaths,
+    'dizzyNeuro',
+    L('Vestibular migraine', 'الشقيقة الدهليزية'),
+    L(
+      'Compare episodes lasting five minutes to 72 hours in someone with recurrent headaches. Check individual durations. Headache history alone cannot establish migraine.',
+      'قارن بنوبات تدوم من خمس دقائق إلى ٧٢ ساعة لدى من لديه صداع متكرّر. تحقّق من مدة كل نوبة. لا يثبت تاريخ الصداع وحده الشقيقة.',
+    ),
+    both(is('dizzyCourse', 'spells'), is('recurrentHeadache')),
+    [],
+    ['spellLength', 'spellFrequency', 'headacheRelation', 'giHeadache'],
   ),
 ]

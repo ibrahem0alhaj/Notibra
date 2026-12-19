@@ -40,6 +40,8 @@ function join(list: string[], lang: Lang) {
 }
 // A selected history may still be denied or uncertain on questioning.
 const concerns: Partial<Record<Symptom, Label>> = {
+  vertigo: L('a concern about possible vertigo', 'شكوى تتعلق باحتمال وجود دوار'),
+  dizziness: L('a concern about dizziness', 'شكوى تتعلق بالدوخة'),
   jaundice: L(
     'a concern about possible yellowing of the eyes or skin',
     'شكوى تتعلق باحتمال اصفرار العينين أو الجلد',
@@ -150,6 +152,8 @@ export function present(
   const groups: Section[] = [
     'profile',
     'urgent',
+    'balance',
+    'triggers',
     'burning',
     'swallowing',
     'distension',

@@ -8,6 +8,8 @@ import {
   type Rule,
   type Predicate,
 } from '../domain/model.ts'
+import { dizzyPaths } from './catalog.ts'
+import { dizzinessSources } from './dizzinessSources.ts'
 import { abdominalSources } from './abdominalSources.ts'
 import { upperGiSources } from './upperGiSources.ts'
 const accessed = '2026-12-12'
@@ -19,6 +21,7 @@ const nice = {
   accessed,
 }
 export const sources: Record<Exclude<Source, 'practice'>, Citation> = {
+  ...dizzinessSources,
   ...abdominalSources,
   ...upperGiSources,
   gasSymptoms: {
@@ -2698,8 +2701,71 @@ const yellowAlerts = [
   ),
 ]
 const exertionalAlerts = [...activityAlerts, ...currentChecks]
+const dizzyAlerts = [
+  alert(
+    'dizzyFocal',
+    {
+      op: 'any',
+      terms: [
+        is('suddenFace'),
+        is('suddenSide'),
+        is('suddenSpeech'),
+        is('dizzyConfusion'),
+        is('dizzyLimb'),
+        is('doubleVision'),
+        is('visionLoss'),
+      ],
+    },
+    ['suddenNeuro', 'vertigoAdvice'],
+    'A new visual, limb or sudden neurological change may be an emergency even if it passed. Seek immediate help. Clarify onset without delaying escalation.',
+    'قد يكون تغيّر الرؤية أو أعراض الأطراف الجديدة أو التغيّر العصبي المفاجئ طارئًا حتى لو زال. اطلب المساعدة فورًا واستوضح وقت البداية دون تأخير التصعيد.',
+  ),
+  alert(
+    'dizzyBalance',
+    { op: 'any', terms: [is('newUnsteady'), is('hearingLoss')] },
+    ['dizzyNeuro', 'vertigoAdvice'],
+    'New walking difficulty or hearing loss can accompany a neurological emergency. Seek help immediately and clarify any sudden onset.',
+    'قد ترافق صعوبة المشي أو نقص السمع الجديد حالة عصبية طارئة. اطلب المساعدة فورًا واستوضح إن كانت البداية مفاجئة.',
+  ),
+  alert(
+    'dizzyDanger',
+    { op: 'any', terms: [is('giHeadache'), is('dizzyNeck'), is('loss'), is('severeHour')] },
+    'dizzyHistory',
+    'Head or neck pain, loss of consciousness or prolonged severe dizziness can signal serious illness. Review onset, severity and recovery immediately.',
+    'قد يشير ألم الرأس أو الرقبة أو فقدان الوعي أو استمرار الدوخة الشديدة إلى حالة خطيرة. راجع البداية والشدة والتعافي فورًا.',
+  ),
+  alert(
+    'dizzySickness',
+    {
+      op: 'all',
+      terms: [is('spinning'), { op: 'any', terms: [is('giVomit'), is('giFever'), is('veryNauseous')] }],
+    },
+    'vertigoAdvice',
+    'Spinning with vomiting, severe nausea or feverishness needs urgent assessment. Check walking and neurological changes now.',
+    'يستدعي الدوران مع القيء أو الغثيان الشديد أو الشعور بالحمّى تقييمًا عاجلًا. استوضح المشي والتغيّرات العصبية الآن.',
+  ),
+  alert(
+    'suddenVestibular',
+    {
+      op: 'all',
+      terms: [
+        is('dizzySudden'),
+        is('spinning'),
+        is('newUnsteady'),
+        { op: 'any', terms: [is('giNausea'), is('giVomit')] },
+      ],
+    },
+    'dizzyNeuro',
+    'Sudden spinning with new walking difficulty and nausea or vomiting can signal a stroke. Seek emergency help now and clarify whether symptoms began together.',
+    'قد يشير الدوران المفاجئ مع صعوبة جديدة في المشي وغثيان أو قيء إلى سكتة دماغية. اطلب المساعدة الطارئة الآن واستوضح ما إذا بدأت الأعراض معًا.',
+  ),
+]
+const dizzinessChecks = [...dizzyAlerts, ...chestAlerts.filter((r) => r.id === 'ongoing')]
+
 // Each alert is indexed only for the pathways with applicable trigger questions.
 export const pathwayAlerts = {
+  dizziness: dizzinessChecks,
+  vertigo: dizzinessChecks,
   jaundice: [
     ...yellowAlerts,
     temperatureAlert,
@@ -2772,6 +2838,7 @@ export const pathwayAlerts = {
   other: [],
 }
 export const alerts = [
+  ...dizzyAlerts,
   ...yellowAlerts,
   temperatureAlert,
   ...painChecks,
@@ -2818,6 +2885,12 @@ export const alerts = [
 // Keep the explanation aligned to the current episode when reusing a prompt.
 export function referenceFor(q: Question, symptom?: Symptom): Source {
   if (!symptom) return q.ref
+  if (dizzyPaths.includes(symptom)) {
+    if (['giHeadache', 'giHeadTiming', 'giNausea', 'giVomit', 'loss'].includes(q.key))
+      return 'dizzyHistory'
+    if (q.key === 'giFever') return 'vertigoAdvice'
+    if (q.key === 'duration') return 'dizzyTiming'
+  }
   if (symptom === 'abdomen') {
     if (['giFever', 'giChills', 'temperatureCourse'].includes(q.key)) return 'rightPain'
     if (
