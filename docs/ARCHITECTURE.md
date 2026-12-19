@@ -1,4 +1,4 @@
-# Architecture · M04-01
+# Architecture · M03-04
 
 React renders a single static workspace. Vite builds relative assets with Tailwind CSS and local fonts. Vite preloads two local assets for the question bank and the reference and domain definitions. Interview actions require no additional imports. No runtime backend. The only canonical clinical state is the immutable Encounter held by Workspace. Navigation, language settings, theme, search text and incomplete numeric input are transient UI state. Clearing unmounts the entire workspace and assigns new random IDs. Theme and language can survive clear, never case data.
 
@@ -86,7 +86,13 @@ The general abdominal pathway retains its broad regions. `upperAbd` now asks for
 
 `abdNow` and `abdIntensity` describe current abdominal pain. `now` is always current chest pain. A zero abdominal peak cannot suppress a separate chest warning. Direct danger signals survive structured contradictions while conflicting statements and current pairs using disputed evidence are withheld. Free text is never parsed for warnings or stale locations. See the fictional corrections in jaundice.test.ts, upperPain.test.ts and workspace.spec.ts.
 
-## Four presentation formats · template v15
+## Adult dizziness and vertigo
+
+Both paths reuse episode definitions for neurological changes, chest pain, headache, loss of consciousness and gastrointestinal symptoms. Recurrent headache history is shared once across these paths. Changing it invalidates the timing comparison separately in each episode. An existing headache or blackout complaint supplies no answers to the balance history.
+
+The time pattern gates spell length, frequency and intervals. The postural branch explores the delay on rising. A positional spinning question requires affirmative spinning and onset with head movement. Worsening alone cannot open it. A finished single spell with ongoing symptoms, continuous current symptoms with a denial, and severe nausea with nausea denied require clarification. Direct safety signals stay visible. No rule parses a quoted duration or infers that symptoms began together.
+
+## Four presentation formats · template v16
 
 The selector lives in Workspace, survives a jump to an answer and resets with the encounter. The report language remains independent of interface and interview language. The sidebar preview always uses factual sentences. The long case preserves the full narrative. The brief and standard formats select active answer IDs before composing sentences, so grouping cannot pull in unrelated answers. Both retain critical items, warning inputs, core history and representation of each answered episode. Selected children bring their active parents. Within the remaining space, positive findings and salient context precede details and lower-priority negatives. Optional material generally stays in the long case. The soft budgets of 14 and 36 observations approximate oral lengths. No case is padded or cut off mid-sentence.
 

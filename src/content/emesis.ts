@@ -1,5 +1,6 @@
 import { L, type Symptom } from '../domain/model.ts'
 import {
+  dizzyPaths,
   upperPaths,
   swallowPaths,
   transitPaths,
@@ -116,7 +117,7 @@ export const emesisSafety = [
     L('Headache this episode', 'صداع خلال النوبة'),
     L('Have you had a headache during this episode?', 'جاك صداع خلال هالنوبة؟'),
     L('headache during this episode', 'صداع خلال النوبة'),
-    { also, ref: 'emesis' },
+    { also: [...also, ...dizzyPaths], ref: 'emesis' },
   ),
   urgent(
     'giHeadTiming',
@@ -129,7 +130,7 @@ export const emesisSafety = [
       'Headache onset, severity and response to light were described as {}.',
       'وصف بداية الصداع وشدته وتأثير الضوء {}.',
     ),
-    { ...detail, when: is('giHeadache') },
+    { also: [...also, ...dizzyPaths], field: free, when: is('giHeadache') },
   ),
   urgent(
     'giStiffNeck',
@@ -173,7 +174,7 @@ export const emesisHistory = [
       'خلال هالنوبة، حسّيت بغثيان كأنك بتستفرغ؟',
     ),
     L('nausea during this episode', 'غثيان خلال النوبة'),
-    { also: [...vomitingPath, 'jaundice', 'abdomen'] },
+    { also: [...vomitingPath, 'jaundice', 'abdomen', ...dizzyPaths] },
   ),
   nausea(
     'nauseaPattern',
@@ -307,7 +308,7 @@ export const emesisHistory = [
       'خلال هالنوبة، هل استفرغت فعلًا وطلع محتوى المعدة بقوة؟',
     ),
     L('vomiting during this episode', 'قيء خلال النوبة'),
-    { also: [...withBowel, 'jaundice'] },
+    { also: [...withBowel, 'jaundice', ...dizzyPaths] },
   ),
   vomiting(
     'emesisDescription',
@@ -547,7 +548,10 @@ export const emesisHistory = [
     L('Fever this episode', 'حمّى خلال النوبة'),
     L('Have you felt feverish during this episode?', 'حسّيت بحرارة خلال هالنوبة؟'),
     L('feeling feverish during this episode', 'إحساس بالحمّى خلال النوبة'),
-    { also: [...also, ...bowelPaths, ...swallowPaths, 'jaundice', 'abdomen'], ref: 'emesisHistory' },
+    {
+      also: [...also, ...bowelPaths, ...swallowPaths, 'jaundice', 'abdomen', ...dizzyPaths],
+      ref: 'emesisHistory',
+    },
   ),
   exposure(
     'giMeal',

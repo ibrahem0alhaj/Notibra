@@ -1,10 +1,12 @@
-export const version = '0.4.0'
+export const version = '0.4.1'
 export type Lang = 'en' | 'ar'
 export type Label = Record<Lang, string>
 export const L = (en: string, ar: string): Label => ({ en, ar })
 export const sections = {
   profile: L('Patient context', 'بيانات الحالة'),
   urgent: L('Initial assessment', 'التقييم الأولي'),
+  balance: L('Sensation and timing', 'الإحساس والتوقيت'),
+  triggers: L('Triggers and aggravation', 'المحفّزات وما يزيد الأعراض'),
   burning: L('Burning symptoms', 'تاريخ الحرقة'),
   swallowing: L('Swallowing history', 'تاريخ البلع'),
   distension: L('Bloating and size', 'الإحساس بالانتفاخ والحجم'),
@@ -88,6 +90,8 @@ export type Symptom =
   | 'cough'
   | 'fever'
   | 'abdomen'
+  | 'dizziness'
+  | 'vertigo'
   | 'headache'
   | 'palpitations'
   | 'syncope'
@@ -122,6 +126,11 @@ export type Predicate =
   | { op: 'not'; term: Predicate }
   | { op: 'any' | 'all'; terms: Predicate[] }
 export type Source =
+  | 'dizzyHistory'
+  | 'dizzyTiming'
+  | 'dizzyNeuro'
+  | 'dizzyStanding'
+  | 'vertigoAdvice'
   | 'painReview'
   | 'rightPain'
   | 'ribPain'

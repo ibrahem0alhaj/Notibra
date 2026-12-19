@@ -72,7 +72,7 @@ test('fictional meal and nocturnal history keeps patient wording and independent
     const line = lines(lang).find((l) => l.sources.includes(a.id))!
     expect(line.text).toContain(lang === 'en' ? 'Collateral account' : 'بحسب المرافق')
     expect(line.complaintId).toBe(a.scope)
-    expect(line.templateVersion).toBe('15')
+    expect(line.templateVersion).toBe('16')
     expect(text(lang)).toContain('twice while lying down')
     expect(text(lang)).toContain('eased sitting up')
     expect(text(lang)).toContain('upper throat')

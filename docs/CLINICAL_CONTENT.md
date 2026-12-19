@@ -1,6 +1,6 @@
-# Content register · 0.4.0
+# Content register · 0.4.1
 
-**Fictional adult practice only. All content and translations remain unreviewed clinical drafts.** The checked-in bank has 974 distinct bilingual question IDs, 412 conditional prompts and 176 warning rules. Every question has an English and Arabic prompt, label and report mapping. The release has 32 dedicated pathways and one generic fallback. There are 29 limited educational comparisons. No validated score or completed specialty. The command `npm run validate:content` prints per-pathway question IDs and references, sections, gate IDs, warning predicates, sources and review state. Counts below overlap where a definition is reused by different complaints.
+**Fictional adult practice only. All content and translations remain unreviewed clinical drafts.** The checked-in bank has 1,027 distinct bilingual question IDs, 432 conditional prompts and 181 warning rules. Every question has an English and Arabic prompt, label and report mapping. The release has 34 dedicated pathways and one generic fallback. There are 33 limited educational comparisons. No validated score or completed specialty. The command `npm run validate:content` prints per-pathway question IDs and references, sections, gate IDs, warning predicates, sources and review state. Counts below overlap where a definition is reused by different complaints.
 
 | Pathway | Episode questions | Conditional | Draft warnings | Focus |
 |---|---:|---:|---:|---|
@@ -35,15 +35,41 @@
 | Heartburn or burning sensation | 60 | 19 | 19 | Location, timing, meals, posture, night symptoms, regurgitation, exertion and chest overlap |
 | Possible yellowing | 45 | 17 | 9 | Eyes and skin, observer and timing, urine, stool, itch, pain, exposure and urgent systemic changes |
 | Abdominal pain | 72 | 31 | 16 | General interview, right upper and epigastric branches, movement, spread, severity, intake, exertion, breathing, transit, bleeding, possible yellowing and private pregnancy question |
+| Dizziness | 54 | 16 | 6 | Timing, triggers, standing, near-fainting, awareness, recovery, falls and medication changes |
+| Vertigo | 58 | 16 | 6 | Perceived movement, residual symptoms, position, ear symptoms and neurological changes |
 | Headache | 25 | 2 | 5 | Time to peak, changed pattern, neurologic, visual, systemic and sensory features |
 | Unclassified | 4 | 0 | 0 | Original wording, onset, duration, course and other symptoms |
-| Shared encounter | 94 | 21 | 0 standalone | Context, risk, medical, surgical, medicines, allergies, family, social and patient perspective |
+| Shared encounter | 95 | 21 | 0 standalone | Context, risk, medical, surgical, medicines, allergies, family, social and patient perspective |
 
 The alert column counts episode rules. The same definition can apply in several interviews. Eighteen rules can join explicit current observations across episodes. Breathlessness can pair with chest pain, chest burning, swelling or a blue or grey change. Chest pain can also pair with a blue or grey change. Coughing up possible blood now can pair with current breathlessness, chest pain or a blue or grey change. Whistling now can pair with current breathlessness or a blue or grey change. Possible blood in vomit now can pair with current abdominal pain. Black stool or possible rectal bleeding now can each pair with current abdominal pain or possible blood in vomit now. Reported inability to pass gas, inability to pass stool and visible increase in abdominal size now can each pair with current abdominal pain. Programme totals count each ID once across all languages, pathways and repeated uses.
 
+## M03-04a/b · adult dizziness and vertigo
+
+Checked the following original passages on 2026-12-19 (HTTP 200). [Source metadata](../src/content/dizzinessSources.ts) records settings, version dates, sections and bilingual rationales. The bank now contains 109 references across 107 URLs. [Questions](../src/content/dizziness.ts), [warnings](../src/content/sources.ts) and [teaching](../src/content/teaching.ts) are draft adaptations. Existing CG95 and CG109 evidence carries forward for current chest pain and possible blackout history.
+
+| Source and passage | Adaptation and boundary |
+|---|---|
+| [NICE NG127](https://www.nice.org.uk/guidance/ng127/chapter/Recommendations-for-adults-aged-over-16), updated 2023-10-02, §§1.2.1–4, 1.2.6–7 and rationale | Record sudden onset, unsteadiness, hearing loss, spinning, nausea or vomiting and headaches. Compare posterior circulation stroke and vestibular migraine separately. A history of recurrent headaches and separate spells prompts comparison with the 5 minute to 72 hour range. No automatic interpretation of durations, glucose, alternative causes or trained examination criteria. |
+| [MSD Professional, Dizziness and Vertigo](https://www.msdmanuals.com/professional/ear-nose-and-throat-disorders/approach-to-the-patient-with-ear-problems/dizziness-and-vertigo), updated January 2026, Selected Causes table, Evaluation, History, Red flags and Interpretation | Ask for the sensation in the person's words, changes over time, near-fainting, falls, impact, medicines, trauma and auditory features. Record the side and course of ear changes. Reported walking difficulty does not establish ataxia. |
+| [MSD Professional, Orthostatic Hypotension](https://www.msdmanuals.com/professional/cardiovascular-disorders/symptoms-of-cardiovascular-disorders/orthostatic-hypotension), updated November 2026, introduction and Evaluation, History | M03-04a asks about delay after standing, rapid relief lying down, meals, activity, bed rest and fluid losses. Compare the postural pattern without asserting a blood pressure change. |
+| [American Family Physician 107(5), 514–523](https://www.aafp.org/pubs/afp/issues/2023/0500/dizziness.html), May 2023, History and Tables 2 and 5 | Separate spell duration, recurrence, persistent symptoms, spontaneous onset, movement triggers and worsening. M03-04b explores positional spinning and its consistency. Compare a brief positional pattern only after explicit spinning, a head trigger and their reported link. Duration is left for review. |
+| [NHS Vertigo](https://www.nhs.uk/conditions/vertigo/), reviewed 2023-05-02, symptoms, urgent advice, immediate action and causes | Review visual, auditory and limb symptoms, severe nausea, vomiting, feverishness and recent illness. Past the 2026-05-02 review date. Used alongside professional references. |
+| [NHS Symptoms of a stroke](https://www.nhs.uk/conditions/stroke/symptoms/), reviewed 2024-09-12, main and other symptoms and immediate action | Rechecked the existing sudden changes source. Include confusion and changes that resolved. Do not wait for a reliable onset estimate. |
+
+| Draft rule in both histories | Evidence and limits |
+|---|---|
+| dizzyFocal | Sudden facial droop, one-sided weakness or numbness, speech change or confusion, new limb symptoms, double vision or visual loss. NHS stroke and vertigo. Direct reporting suffices even if spinning is uncertain. |
+| dizzyBalance | New walking difficulty or hearing loss. Broader than NG127 §1.2.1. Supervisory escalation does not await confirmation of sudden onset or alternative causes. |
+| dizzyDanger | Head or neck pain, loss of consciousness or explicit severe uninterrupted dizziness for more than one hour. MSD red flags. A duration quote alone cannot activate this rule. |
+| dizzySickness | Spinning plus reported vomiting, severe nausea or feverishness. NHS urgent advice adapted to the common safety banner. |
+| suddenVestibular | Sudden dizziness, spinning, new gait difficulty and nausea or vomiting in one episode. NG127 §§1.2.2–4. Clarify whether symptoms coincided. No HINTS testing or interpretation. |
+| ongoing | Reuse current chest pain and existing CG95 rule. Only explicit current evidence can join an existing cross-episode warning. |
+
+Prompt wording, broad supervisor warnings and timing conflicts are local design decisions. For terminology only, cross-checked the Arabic Saudi Ministry of Health [السكتة الدماغية](https://www.moh.gov.sa/healthawareness/educationalcontent/diseases/nervous-system/pages/006.aspx), modified 15 محرم 1447 هـ, accessed 2026-12-19, ما قبل السكتة and الأعراض. The page describes dizziness, difficulty walking, visual changes, weakness, numbness, speech changes and transient symptoms. Two initial English links returned 404 and an optional Arabic Mayo Clinic page returned 503. No local clinical protocol was verified. The NHS public advice is UK-specific. There is no manoeuvre, diagnostic classification, treatment, or implied exclusion of stroke. Independent neurological, vestibular, bilingual and local safety review remains open. See [verification](TEST_REPORT.md) and [inventory](ROADMAP.md).
+
 ## M04-01 · educational comparisons
 
-Checked the original passages on 2026-12-18 for 24 existing references across 23 URLs. [Teaching rules](../src/content/teaching.ts) specify the bilingual adaptation, evidence fields, scope, version and check date for each comparison. The [reference register](../src/content/sources.ts) carries titles, populations, sections, dates and URLs. The full inventory remains 104 references across 102 URLs.
+Checked the original passages on 2026-12-18 for 24 existing references across 23 URLs. [Teaching rules](../src/content/teaching.ts) specify the bilingual adaptation, evidence fields, scope, version and check date for each comparison. The [reference register](../src/content/sources.ts) carries titles, populations, sections, dates and URLs. At M04-01 the inventory contained 104 references across 102 URLs.
 
 | Sources and passages | Use in the summary |
 |---|---|

@@ -1,6 +1,6 @@
 # Notibra
 
-A browser-local medical history workspace for **fictional adult practice only**. M04-01 offers four English and Arabic presentation formats from the same in-memory answers. The 32 English and Arabic histories cover possible yellowing, difficulty swallowing, pain on swallowing, heartburn, constipation, change in bowel habit, abdominal distension or bloating, possible melaena, rectal bleeding, diarrhoea, nausea, vomiting, possible blood in vomit, snoring, breathing during sleep, wheeze, breathing-related chest pain, sputum, haemoptysis, reported blue or grey colour change, claudication, reduced exercise tolerance, orthopnoea, peripheral oedema, chest pain, palpitations, possible blackouts, breathlessness, cough, fever, abdominal pain and headache. No clinical validation, triage, diagnosis, treatment advice or real-patient approval. Never wait for a form to finish before involving appropriate supervising or emergency staff.
+A browser-local medical history workspace for **fictional adult practice only**. M03-04 adds dizziness and vertigo to four bilingual presentation formats. The 34 English and Arabic histories cover dizziness, vertigo, possible yellowing, difficulty swallowing, pain on swallowing, heartburn, constipation, change in bowel habit, abdominal distension or bloating, possible melaena, rectal bleeding, diarrhoea, nausea, vomiting, possible blood in vomit, snoring, breathing during sleep, wheeze, breathing-related chest pain, sputum, haemoptysis, reported blue or grey colour change, claudication, reduced exercise tolerance, orthopnoea, peripheral oedema, chest pain, palpitations, possible blackouts, breathlessness, cough, fever, abdominal pain and headache. No clinical validation, triage, diagnosis, treatment advice or real-patient approval. Never wait for a form to finish before involving appropriate supervising or emergency staff.
 
 ## In Codex Cloud
 
@@ -46,6 +46,13 @@ In the fictional chest pain exercise above, open **Presentation** before correct
 | Clinical Reasoning Summary | Separate teaching. Compare the cited exertional pattern with the recorded answers. Change relief to No, inspect the contrast and then deny exertion. The comparison and dependent facts disappear. |
 
 Critical findings can extend either oral format. Sparse cases can read alike. Check **Needs clarification** separately and follow a link to the original episode. Hypotheses never populate the history. The teaching examples are limited and unvalidated. A missing match says nothing about safety.
+
+## Compare two fictional episodes
+
+1. Search for **دوخة** and choose dizziness. Mark new walking difficulty and symptoms on standing. Record an approximate delay. Follow the warning to the walking question.
+2. Add a separate **vertigo** complaint. Choose spinning and record its duration. Under **Triggers and aggravation**, record worsening with movement. This alone leaves the positional comparison closed.
+3. Record that moving the head started symptoms and confirm it brought on spinning. Compare the evidence in all four formats. Change the head trigger to **No**. The positional comparison and its dependent details disappear. The spinning duration, worsening and first episode warning remain.
+4. **Clear session** removes both histories. No physical manoeuvre is part of this exercise.
 
 ## Try a fictional blackout history
 

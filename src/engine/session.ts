@@ -239,8 +239,17 @@ export function assess(e: Encounter, c?: Complaint) {
       }
     }
   }
+  const pattern = value('dizzyCourse')
+  if (
+    (pattern === 'single' && value('dizzyNow') === true) ||
+    (pattern === 'continuous' && value('dizzyNow') === false)
+  ) {
+    conflicts.add('dizzyCourse')
+    conflicts.add('dizzyNow')
+  }
   // Withhold contradictory statements, but keep direct positive safety signals.
   for (const [positive, denied] of [
+    ['veryNauseous', 'giNausea'],
     ['salivaBlocked', 'swallowTrouble'],
     ['noDrinksNow', 'swallowTrouble'],
     ['noDrinksNow', 'liquidTrouble'],

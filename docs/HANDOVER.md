@@ -1,19 +1,19 @@
-# Notibra handover · M04-01 · 0.4.0
+# Notibra handover · M03-04 · 0.4.1
 
-Branch `codex/m04-01-presentations` from public main `20ed4e9015ee47e67b24aacecc952b0b0a46ccdc` after [#17](https://github.com/ibrahem0alhaj/Notibra/pull/17) merged and both workflows passed. Verify this branch's merge and PR and main CI before M03-04.
+Branch `codex/m03-04-neurology` from public main `115c7ca8f1a19b621be3cb820351221f16e846e3` after [#18](https://github.com/ibrahem0alhaj/Notibra/pull/18) merged and its PR and main workflows passed. Verify the neurology merge and both workflows before M06-01.
 
-Template v15 offers Brief Case Presentation, Standard Consultant Presentation and Comprehensive Long Case (default) in English and Arabic. Clinical Reasoning Summary separately compares active answers with selected cited patterns. See the [exercise](../README.md) and [clinical register](CLINICAL_CONTENT.md). Oral timing is approximate. The 29 comparisons are limited educational drafts. Independent clinical, bilingual, Saudi protocol and usability reviews remain open. Fictional in-memory practice only.
+M03-04a/b adds adult dizziness and vertigo, five warnings and four educational comparisons. Template v16 keeps spell timing and triggers traceable. Existing headache and blackout answers stay episode-specific. See the [exercise](../README.md), [sources and gaps](CLINICAL_CONTENT.md) and [inventory](ROADMAP.md). Fictional in-memory practice only. Timing quotes require manual review. Clinical, bilingual and local protocol review remain open.
 
-Clean install, typecheck, lint, validation, 140 Vitest tests, eight snapshots, build, 64 Chromium tests and audit passed. Corrected invalid field mappings during authoring. See [verification](TEST_REPORT.md) for access workarounds and untested areas. Preserve the [inventory](ROADMAP.md) and [task order](TASKS.md). Editing, timeline and exports remain in M04-02. No new histories or redesign here.
+Clean install, typecheck, lint, content validation, 150 Vitest tests, eight snapshots, build, 68 Chromium tests and audit passed. See [verification](TEST_REPORT.md) for browser results, corrected failures and limits. The long interview sections remain for M06-01.
 
 ## Copyable continuation for the next Cloud task
 
 ```text
 Use GPT-6.3 Astra, Extra High, Standard in Codex Cloud. Report unverifiable settings. Never switch models or change billing.
 
-Continue public ibrahem0alhaj/Notibra with M03-04 neurology only. Follow AGENTS.md and master §0A. Verify codex/m04-01-presentations merged and PR and main CI passed before branching from latest main. Preserve local work and reuse prior verification.
+Continue public ibrahem0alhaj/Notibra with M06-01 focused interview and mobile design only. Follow AGENTS.md and master §0A. Verify codex/m03-04-neurology merged and PR and main CI passed before branching from latest main. Preserve local work and reuse prior verification.
 
-Begin with source-checked adult dizziness and vertigo. Protect headache and blackout histories. Test bilingual timing, triggers, warnings, corrections, conflicts, gaps, evidence and exclusions across all four formats. Keep fictional cases in memory and preserve the remaining inventory.
+Show one question or a short related group. Keep sections, answers, progress, focus and warnings accessible. Test one-handed entry, keyboard, RTL, reduced motion and all four formats. Keep fictional cases in memory and preserve the inventory.
 
-Follow §0A checks and handoff. Open one PR for my merge. Next is M06-01 focused interview and mobile design.
+Follow §0A checks and handoff. Open one PR for my merge. Next is M03-05 renal and genitourinary histories.
 ```

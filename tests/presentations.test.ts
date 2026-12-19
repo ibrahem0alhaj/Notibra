@@ -117,6 +117,10 @@ test('only applicable, explicit facts open each sourced comparison, even on reus
     fissure: { rectalNow: true, rectalAppearance: 'bright', analPain: true },
     constipation: { bowelForm: 'hard' },
     obstruction: { noGasNow: true, noStoolNow: true },
+    postural: { standingTrigger: true },
+    posteriorStroke: { dizzySudden: true, newUnsteady: true },
+    positionalVertigo: { spinning: true, headTrigger: true, positionalSpin: true },
+    vestibularMigraine: { dizzyCourse: 'spells', recurrentHeadache: true },
   }
   expect(teaching.map((t) => t.id)).toEqual(Object.keys(cases))
   for (const t of teaching)

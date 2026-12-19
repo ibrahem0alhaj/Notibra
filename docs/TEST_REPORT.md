@@ -1,3 +1,23 @@
+# M03-04a/b verification · 2026-12-19
+
+Confirmed public ibrahem0alhaj/Notibra, both origin URLs and default main. Preserved clean Cloud branch `work` at 980a577. Remote HEAD and main were `115c7ca8f1a19b621be3cb820351221f16e846e3`. [#18](https://github.com/ibrahem0alhaj/Notibra/pull/18) merged codex/m04-01-presentations at 87fa8c4 with matching trees. Verified [PR CI](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50420419949) and [main CI](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50420592607) before branching codex/m03-04-neurology. Used the public Actions API for the main run missing from the connector. Reused earlier checkpoint evidence below.
+
+| Gate | Result |
+|---|---|
+| Cloud tools | Node 24.22.3 LTS, npm 11.19.1, Git 2.56.1, Chromium 156.0.8078.79, Playwright 1.62.1 |
+| Focused Vitest | M03-04a passed 25 tests, M03-04b passed 31 across dizziness, presentations, pathways and cardiac |
+| npm ci --prefer-offline | Installed 168 packages. Lockfile release version only |
+| npm run check | Typecheck, lint, validation, 150/150 Vitest tests in 22 files including eight unchanged bilingual snapshots, and production build passed |
+| Inventory | 34 adult drafts plus fallback, 1,027 question IDs, 432 conditional prompts, 181 warnings including 18 current pairs. 33 educational comparisons across 57 topic and pathway combinations |
+| npm run test:e2e | 68/68 passed in 5.0 minutes against the production build on VM port 4173. 34 at 1280 × 720 and 34 at emulated 360 × 800 |
+| npm audit --audit-level=high | Zero vulnerabilities reported at check time |
+
+Fixed missing navigation icons during typechecking. The first full check caught four assertions pinned to template v15 and a positional question still visible on uncertain spinning. Updated the assertions for v16 and required two explicit parent answers. A focused browser check used the same text as the permanent fictional practice label for its clearing marker. Replaced that marker with a unique string.
+
+Fictional scenarios cover isolated and combined warnings, corrections and reversal, disputed accounts, active and stale evidence, timing conflicts, uncertainty, approximate intervals, shared headache history and separate headache, blackout and repeated episodes. Confirmed in English and Arabic that worsening on movement alone cannot activate the positional comparison. Teaching stays separate from all three narratives.
+
+Inspected the production desktop timing section and 360 px RTL trigger section in Cloud Chromium. The new offline English and Arabic cases verified all four formats, evidence navigation to both episodes, warnings after navigation, correction and clearing. No horizontal page overflow, requests after going offline, console output, page errors, cookies or app storage entries were observed. Physical devices, installed offline reload, secure memory erasure, external preview access and independent review remain untested. See [clinical sources and limits](CLINICAL_CONTENT.md). Verify the PR workflow separately and recheck main after owner merge.
+
 # M04-01 verification · 2026-12-18 to 2026-12-19
 
 Verified public ibrahem0alhaj/Notibra and both origin URLs. Preserved clean Cloud branch `work` at 980a577. Git ref discovery initially returned HTTP 503. Protocol v0 confirmed remote HEAD and main at `20ed4e9015ee47e67b24aacecc952b0b0a46ccdc`. [#17](https://github.com/ibrahem0alhaj/Notibra/pull/17) merged codex/notibra-four-presentations at aeff421 with matching trees. Verified [PR CI](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50378017563) and [main CI](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50378242244) passed before creating codex/m04-01-presentations from that main. Reused [#16](https://github.com/ibrahem0alhaj/Notibra/pull/16) evidence at 8c884d0 ([PR](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50375489575), [main](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50377227708)) and earlier records.

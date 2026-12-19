@@ -45,6 +45,8 @@ const icons = {
   chief: Stethoscope,
   profile: UserRound,
   urgent: HeartPulse,
+  balance: Activity,
+  triggers: NotebookPen,
   burning: Activity,
   swallowing: NotebookPen,
   distension: Activity,
