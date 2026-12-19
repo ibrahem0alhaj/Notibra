@@ -1,3 +1,30 @@
+# UI-02 Interview and body map
+
+Verified clean Cloud branch `work` at `499d88f`, public `ibrahem0alhaj/Notibra`, HTTPS origin and default branch main. [M03-07 #32](https://github.com/ibrahem0alhaj/Notibra/pull/32) merged with head `bb3a8e5` included. Its [PR workflow](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50536152528) passed. Waited for the [main workflow](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50537940932) to pass and confirmed remote HEAD and main at `43c36caa83d5e01c72a89e066c5f0d7aaa424de1` before branching `codex/ui-02-interview-body-map`.
+
+## Interview and safety review
+
+Compared fictional chest pain interviews in English and Arabic at 1280 × 900 and 360 × 800. Before the change, the guide could repeat the current question, the safety list pushed other review controls far down the page and the sticky warning could obscure a heading on a narrow screen. Inspected the revised prompt, warning, review and map in both directions. Repeated layout checks in dark mode with 125% text, also at 768 × 900. No horizontal page overflow at the inspected steps.
+
+- In a separate keyboard check, moved from the last initial question to the first exertional question and back, including after visiting another question in that section. Both languages at both widths preserved the step position and zero documented answers when skipping questions.
+- [Browser cases](../tests/workspace.spec.ts) exercised the direct safety link, further unassessed questions, the clarification shortcut and priority filter, and section totals. The active warning stayed visible. Following its evidence reopened the triggering episode. Correcting pain radiation removed the warning and its dependent locations from the overlay and report.
+
+## Anatomy, accessibility and evidence
+
+- Compared the region metadata and rendered report text against `43c36ca` with a local Node script. All 48 IDs, labels, view order, side transforms and individual and combined descriptions matched in both languages. The [original drawings](../src/features/BodyFigure.tsx) distinguish the face and kneecaps from the shoulder blades, spine and heels. The patient's right is on the viewer's left at the front and on the viewer's right at the back, including RTL.
+- At 125% text with an active warning, traversed every region and matching checkbox on both views in both languages at 360, 768 and 1280 px. All 576 focus checks had unobscured centers and stayed between the sticky header and step controls. Checked rendered halves, names and order. Chromium's accessibility tree exposed the view, editing mode, keyboard instructions, region names, pressed buttons, checked boxes and other-location descriptions. Tested Tab, arrows, Home, End, Space and Enter.
+- Selected every origin and then every spread location with the keyboard at 360 and 1280 px in both languages. Every marker center was inside the intended SVG path, including both symbols on overlapping locations. Each checkbox row measured at least 46 CSS pixels high.
+- In two chest pain episodes, switched between touch or pointer and keyboard edits, including overlapping origin and spread. A circle identified the origin and stripes with a diamond identified spread. Both markers remained visible for a shared location. Three distinct fictional notes linked back to the expected answer, detail and episode. Clearing one origin left the other episode and the first episode's spread intact. No requests after going offline, page errors or console activity in these cases. Storage, cookies, caches and service worker registrations were empty after clearing.
+- Separately exercised headache on English desktop and Arabic mobile while offline. A disputed origin disappeared from the spread overlay and factual presentation. The independent spread evidence reopened the recorded front and back locations. No further requests, page errors or console activity.
+
+## UI-02 local gates
+
+Node 24.22.3, npm 11.19.1 and Chromium 156.0.8078.79. `npm ls --depth=0` passed. Reused the installed dependencies. `npx vitest run tests/{anatomy,engine,encounter,presentations}.test.ts` passed 27/27. Restored a missing icon import caught during type checking. The first focused browser launch encountered a Vite lock held by the local inspection server. Stopped that server and reran `npx playwright test -g 'body map|Not applicable|one-handed|keyboard entry|independent languages|switching episodes' --max-failures=2` successfully, 18/18.
+
+`npm run check` passed type checking, lint, content validation (1,204 questions, 519 branches and 201 warnings), 205 tests in 31 files and the production build. `npm audit --audit-level=high` found zero vulnerabilities. `npm run test:e2e` passed all 112 production browser tests in 6.5 minutes, 56 on desktop and 56 at 360 × 800. The desktop run measured 301 ms from navigation to load.
+
+The UI keeps the M06-02 answer model and clinical rules. Small regions may still be hard to tap. The checkbox list provides an equivalent target. Checks covered an already loaded app in Chromium. Spoken screen-reader output, physical devices, other browser engines, an installed offline reload and a formal accessibility audit remain unverified. Independent anatomical, clinical, Saudi and bilingual review is still needed.
+
 # M03-07 Joint histories
 
 The clean Cloud checkout was on `work` at `499d88f`. Verified public `ibrahem0alhaj/Notibra`, HTTPS origin and default branch main. [AR-01 #31](https://github.com/ibrahem0alhaj/Notibra/pull/31) merged. Confirmed inclusion of its head `da579ad`, the [passing PR workflow](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50532529277) and [passing main workflow](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50533249848) before branching `codex/m03-07-joint-history` from matching remote HEAD and main at `21866be0b8418f27e0591da63edfebe408122d51`.

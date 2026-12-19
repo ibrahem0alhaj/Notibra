@@ -79,8 +79,7 @@ button:hover {
   background: var(--bg);
   color: var(--teal);
 }
-:focus-visible,
-.question:focus {
+:focus-visible {
   outline: 3px solid var(--teal);
   outline-offset: 3px;
 }
@@ -371,9 +370,16 @@ main {
   min-height: 44px;
   gap: 5px;
   margin-inline: -10px;
+  margin-bottom: 10px;
 }
-.subbar .searchBtn {
-  margin-inline-start: auto;
+.subbar h1 {
+  margin-block: 6px;
+  margin-inline: 0 auto;
+  font-size: clamp(1.28rem, 2vw, 1.8rem);
+}
+.case {
+  flex: none;
+  font-variant-numeric: tabular-nums;
 }
 .step {
   font-size: 0.755rem;
@@ -464,6 +470,7 @@ main {
 }
 .question {
   padding: 12px 22px 20px;
+  border-inline-start: 4px solid var(--teal);
   scroll-margin-block: 8px;
 }
 .question .between {
@@ -471,11 +478,13 @@ main {
 }
 .prompt {
   display: flex;
-  color: var(--muted);
+  background: var(--pale);
+  border-radius: 9px;
+  padding: 12px;
   gap: 9px;
-  font-size: 1rem;
+  font-size: 1.05rem;
   align-items: baseline;
-  margin: 3px 0 16px;
+  margin: 5px 0;
 }
 .prompt svg {
   color: var(--teal);
@@ -561,7 +570,7 @@ main {
   font-size: 0.76rem;
 }
 .row .forward,
-.mini-safety .forward {
+.safetyQuestions .forward {
   color: var(--muted);
   margin-inline-start: auto;
   width: 16px;
@@ -575,9 +584,6 @@ main {
 }
 .spaced {
   margin-top: 10px;
-}
-.guide .spaced {
-  min-height: 38px;
 }
 .preview,
 .empty {
@@ -599,8 +605,7 @@ main {
   font-size: 0.78rem;
   padding: 5px 9px;
 }
-.strip,
-.mini-safety {
+.strip {
   display: flex;
   width: 100%;
   align-items: center;
@@ -608,20 +613,21 @@ main {
   gap: 12px;
 }
 .strip,
-.strip:hover,
-.alarm {
+.strip:hover {
   color: var(--red);
   background: var(--blush);
+}
+.alarm > h3,
+.alarm > strong {
+  color: var(--red);
+}
+#safety {
+  scroll-margin-block-start: 1rem;
 }
 .strip {
   padding: 9px var(--edge);
   border-radius: 0;
   border-top: 1px solid var(--line);
-}
-.mini-safety {
-  justify-content: flex-start;
-  padding: 17px;
-  color: var(--ochre);
 }
 .danger {
   color: var(--red);
@@ -643,8 +649,69 @@ main {
   display: block;
   margin-top: 10px;
 }
+.warning {
+  padding: 12px;
+  background: var(--blush);
+  border-inline-start: 3px solid var(--red);
+  border-radius: 10px;
+}
 .warning .link {
-  margin-inline-end: 8px;
+  display: flex;
+  justify-content: flex-start;
+  width: 100%;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.warning .option {
+  background: var(--paper);
+  margin-top: 10px;
+}
+.warning p {
+  color: var(--ink);
+  margin-top: 2px;
+}
+.warning p small {
+  display: inline;
+}
+.safety > p {
+  font-weight: 600;
+  margin-top: 18px;
+}
+.chips.safetyQuestions {
+  display: block;
+}
+.chips.safetyQuestions button {
+  display: flex;
+  width: 100%;
+  gap: 8px;
+  text-align: start;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  padding-block: 9px;
+  font-size: 0.86rem;
+}
+.chips.safetyQuestions button:hover {
+  background: var(--pale);
+}
+.coverageHeader,
+.reviewLinks,
+.gapFilter {
+  flex-wrap: wrap;
+}
+.coverage[hidden] {
+  display: none;
+}
+.gapFilter {
+  margin-block: 12px;
+}
+.gapFilter ~ .row > small {
+  margin-inline-start: auto;
+  text-align: end;
+  max-width: 40%;
+}
+.gapFilter ~ .row .forward {
+  margin-inline-start: 0;
 }
 .chips {
   display: flex;
@@ -865,34 +932,23 @@ dialog .entry {
 }
 .safetyLink {
   color: var(--ochre);
-  margin-block: -12px 9px;
+  margin-bottom: 5px;
   font-size: 0.82rem;
 }
 @media (min-width: 861px) {
   main:has(.steps) {
     padding-top: 8px;
   }
-  main:has(.steps) h1 {
-    margin-top: 3px;
-  }
-  main:has(.steps) .subtitle {
-    margin-bottom: 8px;
-  }
   .left,
   .right {
     position: sticky;
-    top: calc(var(--bar) + 1px);
+    top: var(--header-height, var(--bar));
     align-self: start;
-    max-height: calc(100dvh - var(--bar) - 1px);
+    max-height: calc(100dvh - var(--header-height, var(--bar)));
     overflow-y: auto;
   }
   .left {
-    min-height: calc(100dvh - var(--bar) - 1px);
-  }
-  header:has(.strip) + .layout aside {
-    top: calc(var(--bar) + 65px);
-    max-height: calc(100dvh - var(--bar) - 65px);
-    min-height: 0;
+    min-height: calc(100dvh - var(--header-height, var(--bar)));
   }
 }
 .episodebar {
@@ -944,6 +1000,11 @@ button:disabled {
   cursor: default;
 }
 .accounts {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 6px;
   margin-block: 4px 10px;
   font-size: 0.8rem;
 }
@@ -954,6 +1015,7 @@ button:disabled {
   display: block;
 }
 .accounts details[open] {
+  width: 100%;
   padding: 0 10px 12px;
   background: var(--bg);
   border-radius: 9px;
@@ -1054,8 +1116,10 @@ main > small.subtitle {
   margin-top: 10px;
 }
 
-.questionIndex label {
-  font-weight: 650;
+.questionIndex small {
+  flex: none;
+  font-size: 0.75rem;
+  margin-top: 6px;
 }
 .questionIndex select {
   margin-top: 5px;
@@ -1063,6 +1127,7 @@ main > small.subtitle {
   text-overflow: ellipsis;
 }
 .questionIndex progress {
+  min-width: 0;
   height: 4px;
   margin-top: 6px;
 }
@@ -1089,6 +1154,10 @@ main > small.subtitle {
   border-top: 1px solid var(--line);
   padding-top: 8px;
 }
+.controls .link {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
 .controls .nextSection {
   margin-inline-start: auto;
 }
@@ -1105,13 +1174,10 @@ main > small.subtitle {
   min-height: 44px;
 }
 :root {
-  scroll-padding-block-start: calc(var(--bar) + 12px);
+  scroll-padding-block-start: calc(var(--header-height, var(--bar)) + 12px);
 }
 :root:has(.steps) {
   scroll-padding-block-end: calc(var(--tabs, 0px) + 4.75rem);
-}
-:root:has(.strip) {
-  scroll-padding-block-start: calc(var(--bar) + 9rem);
 }
 @media (max-width: 860px) {
   :root {
@@ -1147,53 +1213,166 @@ main > small.subtitle {
   width: 100%;
   min-width: 0;
   container-type: inline-size;
+  --edgeShade: #bcced8;
+  --centerShade: #eaf1f4;
+  --contour: #536d81;
+  --spread: #6345a7;
+  --figure-height: 440px;
+}
+.dark .bodyMap {
+  --edgeShade: #30495e;
+  --centerShade: #526e84;
+  --contour: #b1c7d8;
+  --spread: #c9b4ff;
 }
 .mapViews,
+.mapModes,
 .mapSides,
 .mapLayout {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.6rem;
+}
+.mapTools,
+.mapNote {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.mapModes {
+  flex: 1 1 17rem;
+}
+.mapModes button {
+  color: var(--muted);
+  border-bottom: 3px solid var(--line);
+  border-radius: 0;
+  padding: 6px;
+  text-align: center;
+  line-height: 1.5;
+}
+.mapModes button[aria-pressed='true'] {
+  color: var(--ink);
+  border-color: var(--teal);
+  background: var(--pale);
+  cursor: default;
+  text-decoration: none;
+}
+.symbol {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  flex: none;
+}
+.symbol.origin {
+  background: var(--teal);
+  border-radius: 50%;
+}
+.symbol.spread {
+  background: var(--spread);
+  transform: rotate(45deg);
+  width: 11px;
+  height: 11px;
+}
+.mapViews {
+  flex: 1 0 10rem;
+  padding: 3px;
+  background: var(--bg);
+  border-radius: 11px;
+}
+.question .mapViews .option {
+  min-height: 44px;
+  padding: 5px;
+  border-color: transparent;
+}
+.mapLayout {
+  gap: 1rem;
+  margin-block: 12px;
+}
+.figure {
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 8px 0 12px;
+  align-self: start;
 }
 .mapSides {
+  position: sticky;
+  top: var(--header-height, var(--bar));
+  z-index: 1;
+  background: var(--bg);
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 4px;
+  padding-block: 4px;
   text-align: center;
-  color: var(--teal);
-  font-weight: 600;
-  font-size: 0.85rem;
+  color: var(--ink);
+  font-weight: 650;
+  font-size: 0.83rem;
 }
-.bodyMap p {
-  margin-block: 0.75rem;
+.mapKey {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border-radius: 8px;
+  background: var(--paper);
+  padding: 2px 8px;
 }
-.bodyMap svg {
+.drawing svg {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 460px;
+  max-height: var(--figure-height);
   margin: auto;
+  stroke-linejoin: round;
+  stroke-linecap: round;
 }
-.bodyMap [data-region] {
+.drawing [data-region] {
   cursor: pointer;
-  stroke: var(--muted);
-  stroke-width: 1.3;
+  stroke: var(--contour);
+  stroke-width: 1.35;
+  scroll-margin-block: 3rem 10px;
 }
-.bodyMap [data-region]:hover {
+.drawing [data-region]:focus:not(:focus-visible) {
+  outline: none;
+}
+.drawing [data-region]:hover,
+.drawing [data-region]:focus-visible {
   stroke: var(--ink);
   stroke-width: 3;
+}
+.drawing [data-region]:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+.landmarks {
+  fill: none;
+  stroke: var(--contour);
+  stroke-width: 1.55;
+}
+.marks {
+  stroke: var(--paper);
+  stroke-width: 4;
+}
+#figureKeys {
+  padding: 4px;
+  text-align: center;
+}
+.drawing:not(:has(:focus-visible)) #figureKeys {
+  display: none;
 }
 .bodyMap fieldset {
   min-width: 0;
 }
 .bodyMap legend {
   font-weight: 600;
-  padding-block: 0.5rem;
+  font-size: 0.85rem;
+  padding-block: 0.4rem;
 }
 .regionList {
-  max-height: 26rem;
+  max-height: var(--figure-height);
   overflow: auto;
   scroll-padding: 6px;
   border: 1px solid var(--line);
   border-radius: 12px;
-  margin-bottom: 0.75rem;
 }
 .regionList label {
   display: flex;
@@ -1202,27 +1381,47 @@ main > small.subtitle {
   cursor: pointer;
   min-height: 46px;
   border-bottom: 1px solid var(--line);
-  padding: 0.35rem 0.65rem;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.84rem;
 }
 .regionList input {
   width: 1.2rem;
   height: 1.2rem;
+  min-height: 0;
   flex: none;
   accent-color: var(--teal);
 }
 .regionList label:has(:checked) {
   background: var(--light);
+  font-weight: 650;
 }
 .regionList label:focus-within {
   outline: 2px solid var(--teal);
   outline-offset: -3px;
 }
+.regionList .symbol {
+  margin-inline-start: auto;
+}
+.mapSummary {
+  background: var(--bg);
+  border-radius: 9px;
+  font-size: 0.85rem;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+}
+.mapSummary .symbol {
+  margin-inline-end: 9px;
+}
+.mapSummary p + p {
+  margin-top: 5px;
+}
 @container (width < 28rem) {
   .mapLayout {
     grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
   }
-  .bodyMap svg {
-    max-height: 370px;
+  .drawing svg {
+    max-height: min(45dvh, 385px);
   }
   .regionList {
     max-height: 14rem;

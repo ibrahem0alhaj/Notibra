@@ -4,7 +4,9 @@ A browser-local medical history workspace for **fictional adult practice only**.
 
 ## Body map
 
-Choose a complaint, then open **Body map** in History sections. Mark one or more starting locations using the figure or the matching checkbox list. Switch between Front and Back without clearing selections. Left and right always refer to the patient. Use Tab to reach a checkbox and Space to toggle it. Add optional detail for locations between regions.
+Choose a complaint, then open **Body map** in History sections. Mark one or more starting locations using the figure or the matching checkbox list. Switch between **Front** and **Back** without clearing selections. Left and right always refer to the patient. On the front view the patient's right appears on the viewer's left. On the back view it appears on the viewer's right.
+
+Circles show origin. Striped areas with diamonds show spread. Both symbols can appear together. The label between the patient sides identifies which answer you are editing. The checkboxes apply to that answer. Tab to the figure, use the arrow keys to move and press Space or Enter to toggle a region. Home and End reach the first and last regions. Tab again to use the checkbox list with Space. Add optional detail for locations between regions.
 
 Use **Radiation or spread** for destinations. For chest or breathing-related chest pain, answer **Pain radiation** first. A positive answer opens **Site of radiation** in Initial assessment. Select a sentence in the factual presentation to trace its evidence and edit that account. Map entries describe reported locations only. Answer the separate clinical questions independently.
 
@@ -36,7 +38,9 @@ Skip installation when the environment has already restored matching dependencie
 
 Use **Browse all complaints** to expand the six shortcuts into the full catalog. Search in either language without opening the list. Choose a match explicitly or keep the original wording as an unclassified complaint. Use **Add complaint** for another episode.
 
-**Next** and **Back** move through the interview. Moving on without an answer leaves the question unasked. Use **Questions & answers** to jump within a section or **Find a question** to search the active history. **Return** takes you back after checking an earlier answer. The section menu, safety review and presentation remain available throughout.
+**Next** and **Back** move through the interview. Moving on without an answer leaves the question unasked. Use **Questions & answers** to jump within a section or **Find a question** to search the active history. **Return** takes you back after checking an earlier answer. The section menu, safety review and presentation remain available throughout. The section bar tracks documented answers. The counter between Back and Next shows your position.
+
+Select the warning strip or **Safety review** to go directly to the evidence and unassessed safety questions. Expand **More safety questions** for the rest. In **Review**, use **By section** to see coverage or **Needs clarification** to filter unanswered and unresolved questions by priority. Filtering leaves active warnings and recorded answers unchanged.
 
 1. Open **Patient context**, enter age 56 and return to **Chief complaint**. Search for CP or ألم الصدر and explicitly choose **Chest pain**. Enter **No** for current pain and **Unknown** for breathlessness. Leave cough unanswered.
 2. Open **Exertional pattern**. Record exertional pain, a lower threshold and relief with rest as **Yes**. Enter four minutes to relief and 350 m walking distance. The warning stays visible outside this section. Select it to inspect the trigger and outstanding checks.

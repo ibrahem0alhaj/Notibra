@@ -1,5 +1,5 @@
 import { approximate, isTiming } from '../content/timeline'
-import { BodyMap } from './BodyMap'
+import { BodyMap, type RelatedMap } from './BodyMap'
 import { mapped } from '../content/anatomy'
 import { useState } from 'react'
 import { CircleHelp, MessageCircle, Check, CornerDownRight } from 'lucide-react'
@@ -20,6 +20,7 @@ import { entryLabel } from './episodeLabels'
 import { labels, direction, type Languages } from './language'
 type Props = {
   q: Question
+  relatedMap?: RelatedMap
   drafts: Record<string, string>
   accounts?: Accounts
   current?: Answer
@@ -32,6 +33,7 @@ type Props = {
 }
 export function QuestionCard({
   q,
+  relatedMap,
   drafts,
   accounts,
   current,
@@ -119,7 +121,7 @@ export function QuestionCard({
         <small>
           {q.witness && L('Direct witness', 'شاهد مباشر')[ui] + ' · '}
           {q.scope === 'encounter' && labels.shared[ui] + ' · '}
-          {labels.sourceLabel[ui]} · {informants[source][ui]} {a && ' · r' + a.revision}
+          {labels.sourceLabel[ui]} · {informants[source][ui]}
         </small>
         <details
           hidden={q.witness && entries.length < 2}
@@ -216,6 +218,8 @@ export function QuestionCard({
         {field.type === 'choice' && Object.entries(field.options).map(([v, text]) => pick(v, text[ui]))}
         {mapped(q.key) ? (
           <BodyMap
+            question={q}
+            related={relatedMap}
             ui={ui}
             ids={a?.status === 'answered' && !a.stale ? (a.regions ?? []) : []}
             note={String(value ?? '')}

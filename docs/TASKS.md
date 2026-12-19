@@ -1,6 +1,6 @@
 # Work register
 
-**M03-07 · Adult joint histories** awaits owner review. UI-02 follows merge and CI verification. See [delivery order](ROADMAP.md#delivery-order) and the [current checkpoint](HANDOVER.md). Engineering completion does not confer clinical approval.
+**UI-02 · Interview and body map** awaits owner review. Resume M03-07 after merge and CI verification. See [delivery order](ROADMAP.md#delivery-order) and the [current checkpoint](HANDOVER.md). Engineering completion does not confer clinical approval.
 
 ## UI-01 acceptance
 
@@ -100,11 +100,11 @@ The table lists functional prerequisites. Follow the [roadmap](ROADMAP.md#delive
 | M03-06a P1 | M03-05 | 4–8, 22–23, 27–30, 34 | Weight loss and gain, intent, measurement basis, associated symptoms, independent warnings and corrections | [Weight tests](../tests/weight.test.ts) · 39 focused tests passed | Adult clinical, bilingual and local review pending |
 | M03-06b P1 | M03-06a | 4–8, 22–23, 27–30, 34 | Urine volume and thirst, renal overlap, episode boundaries, warning reversal and all four formats | [Water balance tests](../tests/waterBalance.test.ts) · 69 focused tests passed across both batches | Endocrine, renal, emergency, bilingual and local review pending |
 | AR-01 P1 | SUM-01, M03-06 | 6, 8, 13, 16, 28, 32, 34 | [Arabic quality](#ar-01-arabic-quality) | [Wording, evidence and RTL checks](TEST_REPORT.md#ar-01-arabic-quality) · [#31](https://github.com/ibrahem0alhaj/Notibra/pull/31) merged at `21866be`. PR and main CI passed | [Clinical and Saudi bilingual review pending](CLINICAL_CONTENT.md#ar-01-arabic-quality) |
-| M03-07 P1 | M03-06, AR-01 | 4–9, 22–23, 27–30, 34 | First adult joint histories and §23 case 7 with evidence, corrections and four formats | [Local checks](TEST_REPORT.md#m03-07-joint-histories) · owner review pending | [Source checks and review gaps](CLINICAL_CONTENT.md#m03-07-joint-histories) |
+| M03-07 P1 | M03-06, AR-01 | 4–9, 22–23, 27–30, 34 | First adult joint histories and §23 case 7 with evidence, corrections and four formats | [Local checks](TEST_REPORT.md#m03-07-joint-histories) · [#32](https://github.com/ibrahem0alhaj/Notibra/pull/32) merged at `43c36ca`. PR and main CI passed | [Source checks and review gaps](CLINICAL_CONTENT.md#m03-07-joint-histories) |
 | M03-07a P1 | AR-01 | 4–9, 22–23, 27–30, 34 | Joint pain and swelling, location and pattern, shared history, safety signals and corrections | [Joint cases](../tests/joints.test.ts) · 35 focused checks passed | Adult MSK, emergency, bilingual and local review pending |
 | M03-07b P1 | M03-07a | 4–9, 22–23, 27–30, 34 | Morning stiffness, duration, same-episode swelling, corrections and paired bilingual presentations | [Case 7 and eight snapshots](../tests/morningStiffness.test.ts) · 48 focused checks passed across both batches and [browser cases](../tests/workspace.spec.ts) passed | Rheumatology, bilingual and local review pending |
 | M03-07 onward P1 | M03-07, UI-02 | 4–9, 22–23, 27–30, 34 | Cover the [remaining inventory](ROADMAP.md#required-inventory-beyond-the-slice) with sourced bilingual histories and §0A batch checks | Planned | Pending |
-| UI-02 P1 | UI-01, M06-02 | 4, 6, 16, 18, 27, 32, 34 | [Interview and body map](#ui-02-interview-and-body-map) | Planned | Pending |
+| UI-02 P1 | UI-01, M06-02, M03-07 | 4, 6, 16, 18, 27, 32, 34 | [Interview and body map](#ui-02-interview-and-body-map) | [UI and accessibility checks](TEST_REPORT.md#ui-02-interview-and-body-map) · owner review pending | Illustrations and bilingual labels await independent review |
 | M04-03 P1 | M04-02 | 13, 28, 31–32, 34 | Verify local selection, privacy confirmation, copy, print, PDF and DOCX including RTL pagination and exclusions | Deferred separately | Pending |
 | M05-01 P1 | M02 | 9–10, 15, 30 | Full histories, specialties and referenced calculators with boundary cases | Partial history | Pending |
 | M06-03 P1 | M04-01 | 7, 14, 30 | Check referenced consultant preparation against recorded facts. Keep teaching answers separate from factual notes | Deferred | Pending |

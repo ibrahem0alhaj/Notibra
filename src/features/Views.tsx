@@ -8,6 +8,7 @@ import {
   BookOpen,
   ChevronRight,
   FileText,
+  Link2,
   Search,
   ShieldAlert,
 } from 'lucide-react'
@@ -179,9 +180,18 @@ export function Warnings({
   mark,
 }: Props & { e: Encounter; mark: (fingerprint: string) => void }) {
   const urgent = all.alertCount
+  function safetyQuestion({ q, c, id }: Item) {
+    return (
+      <button key={id} onClick={() => jump(q, c)}>
+        {c && scope(c, ui) + ' · '}
+        {q.label[ui]}
+        <ChevronRight className="forward" />
+      </button>
+    )
+  }
   return (
-    <div className={'card safety ' + (urgent ? 'alarm' : '')}>
-      <h3>
+    <section aria-labelledby="safety" className={'card safety ' + (urgent ? 'alarm' : '')}>
+      <h3 id="safety" tabIndex={-1}>
         <ShieldAlert className="inline" /> {t.safety[ui]}
       </h3>
       {!!urgent && <strong>{(all.immediate ? t.escalate : t.supervisor)[ui]}</strong>}
@@ -194,6 +204,7 @@ export function Warnings({
         <div className="warning" key={fingerprint}>
           {triggers.map(({ q, c, answer }) => (
             <button key={answer.id} className="link" onClick={() => jump(q, c)}>
+              <Link2 aria-hidden="true" />
               {scope(c, ui)} · {q.scope === 'encounter' && t.shared[ui] + ' · '}
               {q.label[ui]} · {display(q, answer, ui)} · {informants[answer.source][ui]}
             </button>
@@ -216,13 +227,16 @@ export function Warnings({
       <p>
         {L('Unassessed safety questions', 'أسئلة السلامة غير المحسومة')[ui]} · {all.safety.length}
       </p>
-      <div className="chips">
-        {all.safety.map(({ q, c, id }) => (
-          <button key={id} onClick={() => jump(q, c)}>
-            {c && scope(c, ui) + ' · '}
-            {q.label[ui]}
-          </button>
-        ))}
+      <div className="chips safetyQuestions">
+        {all.safety.slice(0, 3).map(safetyQuestion)}
+        {all.safety.length > 3 && (
+          <details>
+            <summary>
+              {L('More safety questions', 'المزيد من أسئلة السلامة')[ui]} · {all.safety.length - 3}
+            </summary>
+            {all.safety.slice(3).map(safetyQuestion)}
+          </details>
+        )}
       </div>
       <small>{t.incomplete[ui]}</small>
       {!!e.seen.length && (
@@ -245,10 +259,13 @@ export function Warnings({
           ))}
         </details>
       )}
-    </div>
+    </section>
   )
 }
 export function Gaps({ ui, all, jump, scope }: Props) {
+  const [expanded, setExpanded] = useState(false)
+  const [priority, setPriority] = useState('')
+  const gaps = all.gaps.filter(({ q, view }) => !priority || view.rank(q) === priority)
   const critical = all.items.filter(({ q, view }) => view.rank(q) === 'critical').length
   const associated = all.items.filter(({ q }) => q.section === 'associated')
   const otherNotApplicable = all.items.filter(
@@ -291,11 +308,21 @@ export function Gaps({ ui, all, jump, scope }: Props) {
         </section>
       )}
       <section className="card pad">
-        <h3>
-          {t.coverage[ui]} · {all.done}/{all.total}
-        </h3>
-        <p>{t.incomplete[ui]}</p>
-        <div className="chips coverage">
+        <div className="between coverageHeader">
+          <h3>
+            {t.coverage[ui]} · {all.done}/{all.total}
+          </h3>
+          <button
+            className="link"
+            aria-expanded={expanded}
+            aria-controls="coverage"
+            onClick={() => setExpanded(!expanded)}
+          >
+            {L('By section', 'حسب القسم')[ui]}
+            {expanded ? <ChevronUp /> : <ChevronDown />}
+          </button>
+        </div>
+        <div className="chips coverage" id="coverage" hidden={!expanded}>
           <span>
             {t.chief[ui]} · {all.episodes.length}/{Math.max(1, all.episodes.length)}
           </span>
@@ -338,7 +365,26 @@ export function Gaps({ ui, all, jump, scope }: Props) {
         <h3 id="clarify" tabIndex={-1}>
           {t.missing[ui]} · {all.gaps.length}
         </h3>
-        {all.gaps.map(({ q, c, id, view }) => (
+        {!!all.gaps.length && (
+          <div className="between gapFilter">
+            <select
+              aria-label={L('Filter by priority', 'تصفية حسب الأولوية')[ui]}
+              value={priority}
+              onChange={(e) => setPriority(e.target.value)}
+            >
+              <option value="">{L('All priorities', 'كل الأولويات')[ui]}</option>
+              {Object.entries(ranks).map(([rank, label]) => (
+                <option key={rank} value={rank}>
+                  {label[ui]}
+                </option>
+              ))}
+            </select>
+            <small role="status">
+              {L('Showing', 'المعروض')[ui]} {gaps.length} / {all.gaps.length}
+            </small>
+          </div>
+        )}
+        {gaps.map(({ q, c, id, view }) => (
           <button key={id} className="row" onClick={() => jump(q, c)}>
             <span>
               <small className={view.rank(q) === 'critical' ? 'amber' : ''}>
