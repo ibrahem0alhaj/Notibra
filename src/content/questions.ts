@@ -1,3 +1,4 @@
+import { jointChecks, jointHistory } from './joints.ts'
 import { waterChecks, waterHistory } from './waterBalance.ts'
 import { weightChecks, weightHistory } from './weight.ts'
 import { dizzyChecks, dizzyHistory, lightheadedHistory, vertigoHistory } from './dizziness.ts'
@@ -10,6 +11,7 @@ import {
 } from './urinary.ts'
 import {
   catalog,
+  jointPaths,
   weightPaths,
   waterPaths,
   urinaryPaths,
@@ -162,6 +164,7 @@ export const questions: Question[] = [
     L('Reported nationality is {}.', 'الجنسية المذكورة {}.'),
     { field: free, priority: 'optional' },
   ),
+  ...jointChecks,
   ...weightChecks,
   ...urinaryChecks,
   ...waterChecks,
@@ -544,6 +547,7 @@ export const questions: Question[] = [
   ...vertigoHistory,
   ...yellowHistory,
   ...upperPain,
+  ...jointHistory,
   ...weightHistory,
   ...urinaryHistory,
   ...dysuriaHistory,
@@ -855,6 +859,7 @@ export const questions: Question[] = [
         'cough',
         'fever',
         'headache',
+        ...jointPaths,
         ...weightPaths,
         ...waterPaths,
         ...urinaryPaths,

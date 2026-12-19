@@ -2716,3 +2716,174 @@ test('Arabic and English controls, prompts, warning evidence and four reports sw
   expect(await stores(page)).toEqual([0, 0, 0, 0, 0, ''])
   expect(requests).toEqual([])
 })
+
+for (const lang of ['en', 'ar'] as const) {
+  test(
+    'offline joint histories, episode evidence and warning corrections in ' + lang,
+    async ({ page, context, isMobile }) => {
+      const ar = lang === 'ar'
+      const yes = ar ? 'نعم' : 'Yes',
+        no = ar ? 'لا' : 'No',
+        dir = ar ? 'rtl' : 'ltr'
+      const initial = ar ? 'التقييم الأولي' : 'Initial assessment'
+      const joints = ar ? 'تاريخ أعراض المفاصل' : 'Joint history'
+      const past = ar ? 'التاريخ الطبي' : 'Medical history'
+      const activity: string[] = []
+      context.on('request', (r) => {
+        if (new URL(r.url()).origin !== 'http://127.0.0.1:4173') activity.push('external')
+      })
+      page.on('console', () => activity.push('console'))
+      page.on('pageerror', () => activity.push('error'))
+      await page.goto('/')
+      if (isMobile) expect(page.viewportSize()?.width).toBe(360)
+      await page.getByRole('button', { name: 'Languages' }).press('Enter')
+      const settings = page.locator('dialog .langrow')
+      if (ar) {
+        await settings.nth(2).getByText('العربية').click()
+        await settings.first().getByText('العربية').click()
+      } else await settings.nth(1).getByText('English').click()
+      await page.keyboard.press('Escape')
+      await expect(page.locator('html')).toHaveAttribute('dir', dir)
+      await page.evaluate(() => document.fonts.ready)
+      await context.setOffline(true)
+      context.on('request', () => activity.push('offline request'))
+      const picker = page.locator('.episodebar select')
+      const add = async (term: string, id: string) => {
+        if (await picker.isVisible()) await page.locator('.episodebar button').click()
+        await page.locator('#complaint').fill(term)
+        await page.locator('[data-path=' + id + ']').press('Enter')
+        await expect(page.locator('#q-jointHot')).toBeFocused()
+        await expect(page.locator('.question .prompt')).toHaveAttribute('lang', lang)
+        await width(page)
+        return picker.inputValue()
+      }
+      const pair = ar ? 'الرسغان ومفاصل الأصابع' : 'both wrists and finger joints'
+      const knee = ar ? 'الركبة اليسرى' : 'left knee'
+      const presentation = tab(page, ar ? 'العرض' : 'Presentation')
+      const report = page.locator('.narrative')
+      const warnings = page.locator('.safety .warning')
+      const mode = page.locator('.format select')
+      const pain = await add(ar ? 'مفاصلي تعورني' : 'arthralgia', 'jointPain')
+      await (await choice(page, 'jointAche', yes)).press('Space')
+      await expect(await choice(page, 'jointAche', yes)).toBeFocused()
+      await chooseAnswer(page, 'jointMorning', yes)
+      await chooseAnswer(page, 'jointSwell', yes)
+      await section(page, joints)
+      await (await question(page, 'jointSites')).locator('input').fill(pair)
+      await chooseAnswer(page, 'jointMultiple', yes)
+      await chooseAnswer(page, 'jointSymmetry', yes)
+      await chooseAnswer(
+        page,
+        'stiffLength',
+        ar ? 'يخفّ بعد دقيقة أو أكثر' : 'eases after a minute or more',
+      )
+      await (await question(page, 'stiffMinutes')).locator('input').fill('55')
+      await expect(page.locator('.strip')).toBeInViewport()
+      await width(page)
+      await section(page, ar ? 'خصائص الألم' : 'Pain profile')
+      await (await question(page, 'jointPeak')).locator('input').fill('7')
+      await (await question(page, 'jointCurrent')).locator('input').fill('0')
+      await section(page, past)
+      await chooseAnswer(page, 'replacedJoint', no)
+      const swelling = await add(ar ? 'ركبتي وارمة' : 'swollen knee', 'jointSwelling')
+      await expect(await choice(page, 'jointMorning', yes)).toHaveAttribute('aria-pressed', 'false')
+      await chooseAnswer(page, 'jointSwell', yes)
+      await chooseAnswer(page, 'jointHot', yes)
+      await section(page, joints)
+      await (await question(page, 'swellSites')).locator('input').fill(knee)
+      await chooseAnswer(page, 'swellLimited', yes)
+      await expect(await question(page, 'swellLimitedDetail')).toBeVisible()
+      await section(page, past)
+      await expect(await choice(page, 'replacedJoint', no)).toHaveAttribute('aria-pressed', 'true')
+      const stiffness = await add(ar ? 'تيبس صباحي' : 'morning stiffness', 'morningStiffness')
+      await chooseAnswer(page, 'jointMorning', yes)
+      await chooseAnswer(page, 'jointSwell', no)
+      await section(page, joints)
+      await chooseAnswer(
+        page,
+        'stiffLength',
+        ar ? 'يخفّ خلال أقلّ من دقيقة' : 'eases in less than a minute',
+      )
+      await expect(page.locator('#questionIndex option[value=stiffMinutes]')).toHaveCount(0)
+      await chooseAnswer(page, 'stiffAfterRest', yes)
+      await expect(await question(page, 'daytimePattern')).toBeVisible()
+      await presentation.click()
+      await expect(warnings).toHaveCount(2)
+      const review = warnings.filter({ hasText: 'jointInflammation' })
+      const immediate = warnings.filter({ hasText: 'jointInfection' })
+      await expect(review.locator('.link')).toHaveCount(2)
+      await expect(immediate.locator('.link')).toHaveCount(1)
+      await immediate.locator('.option').press('Enter')
+      await expect(page.locator('.strip')).toBeVisible()
+      for (const format of ['brief', 'standard', 'long']) {
+        await mode.selectOption(format)
+        await expect(report).toHaveAttribute('dir', dir)
+        for (const value of [
+          pair,
+          knee,
+          ar ? '55 دقيقة' : '55 min',
+          ar ? 'أقلّ من دقيقة' : 'less than a minute',
+          ar ? '0 من ١٠' : '0/10',
+        ])
+          await expect(report).toContainText(value)
+        await expect(report).not.toContainText(/arthritis|effusion|infection|التهاب|انصباب|عدوى/i)
+        await width(page)
+      }
+      await report.locator('.statement').filter({ hasText: '55' }).press('Enter')
+      await expect(report.locator('.evidence')).toContainText('stiffLength')
+      await report.locator('.evidence button').filter({ hasText: 'stiffMinutes · r' }).press('Enter')
+      await expect(picker).toHaveValue(pain)
+      await expect(page.locator('#q-stiffMinutes')).toBeFocused()
+      await presentation.click()
+      await mode.selectOption('reasoning')
+      const education = page.locator('.education')
+      await expect(education).toHaveAttribute('dir', dir)
+      await expect(report).toHaveCount(0)
+      await education.locator('summary').filter({ hasText: 'jointInflammation' }).first().press('Enter')
+      await expect(education).toContainText('rheumatology-rheumatoid-arthritis.md')
+      await width(page)
+      await education.locator('button').filter({ hasText: 'stiffLength · r' }).last().press('Enter')
+      await expect(picker).toHaveValue(stiffness)
+      await expect(page.locator('#q-stiffLength')).toBeFocused()
+      await presentation.click()
+      await review.locator('.link').first().press('Enter')
+      await expect(picker).toHaveValue(pain)
+      await expect(page.locator('#q-jointMorning')).toBeFocused()
+      await chooseAnswer(page, 'jointMorning', no)
+      await section(page, joints)
+      await expect(page.locator('#questionIndex option[value=stiffMinutes]')).toHaveCount(0)
+      await presentation.click()
+      await expect(education.locator('summary').filter({ hasText: 'jointInflammation' })).toHaveCount(1)
+      await expect(education).not.toContainText('55')
+      await expect(warnings).toHaveCount(1)
+      await immediate.locator('.link').press('Enter')
+      await expect(picker).toHaveValue(swelling)
+      await expect(page.locator('#q-jointHot')).toBeFocused()
+      await chooseAnswer(page, 'jointHot', no)
+      await expect(page.locator('.strip')).toHaveCount(0)
+      await picker.selectOption(pain)
+      await section(page, initial)
+      await chooseAnswer(page, 'jointMorning', yes)
+      await section(page, joints)
+      await expect(page.locator('#questionIndex option[value=stiffMinutes]')).toHaveCount(0)
+      await presentation.click()
+      await expect(warnings).toHaveCount(1)
+      await expect(page.locator('.log')).toBeVisible()
+      for (const format of ['brief', 'standard', 'long']) {
+        await mode.selectOption(format)
+        await expect(report).not.toContainText('55')
+        await expect(report).toContainText(knee)
+        await expect(report).toContainText(ar ? 'أقلّ من دقيقة' : 'less than a minute')
+        await width(page)
+      }
+      expect(await stores(page)).toEqual([0, 0, 0, 0, 0, ''])
+      await page.locator('.tools .clear').click()
+      await expect(page.locator('.episodebar,.education,.narrative,.strip,.log')).toHaveCount(0)
+      await expect(page.locator('body')).not.toContainText(pair)
+      expect(await stores(page)).toEqual([0, 0, 0, 0, 0, ''])
+      expect(await context.cookies()).toEqual([])
+      expect(page.url()).toBe('http://127.0.0.1:4173/')
+      expect(activity).toEqual([])
+    },
+  )
+}

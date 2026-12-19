@@ -12,7 +12,7 @@ export default defineConfig({
           groups: [
             {
               name: 'references',
-              test: /[/\\]src[/\\](domain[/\\]|content[/\\](sources|upperGiSources|abdominalSources)\.ts)/,
+              test: /[/\\]src[/\\](domain[/\\]|content[/\\](sources|upperGiSources|abdominalSources|teaching|formats)\.ts)/,
             },
             { name: 'history', test: /[/\\]src[/\\]content[/\\]/ },
           ],

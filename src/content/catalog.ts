@@ -27,6 +27,7 @@ const normalize = (s: string) =>
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim()
 
+export const jointPaths: Symptom[] = ['jointPain', 'jointSwelling', 'morningStiffness']
 export const waterPaths: Symptom[] = ['polyuria', 'polydipsia']
 export const metabolicPaths: Symptom[] = [...waterPaths, 'weightLoss', 'urinaryFrequency']
 export const weightPaths: Symptom[] = ['weightLoss', 'weightGain']
@@ -631,6 +632,53 @@ export const catalog = {
       'حرقان الصدر',
       'حرقة بعد الأكل',
       'حرقان بالمعدة',
+    ],
+  },
+  jointPain: {
+    id: 'jointPain',
+    label: L('Joint pain', 'ألم المفاصل'),
+    aliases: [
+      'arthralgia',
+      'polyarthralgia',
+      'painful joints',
+      'aching joints',
+      'knee pain',
+      'sore joints',
+      'joint aches',
+      'آلام المفاصل',
+      'ألم المفصل',
+      'وجع المفاصل',
+      'مفاصلي تعورني',
+      'ألم الركبة',
+    ],
+  },
+  jointSwelling: {
+    id: 'jointSwelling',
+    label: L('Joint swelling', 'تورّم المفاصل'),
+    aliases: [
+      'swollen joints',
+      'swollen joint',
+      'swollen knee',
+      'puffy joints',
+      'تورم المفصل',
+      'انتفاخ المفاصل',
+      'مفاصلي منتفخة',
+      'ركبتي وارمة',
+    ],
+  },
+  morningStiffness: {
+    id: 'morningStiffness',
+    label: L('Morning stiffness', 'تيبّس المفاصل صباحًا'),
+    aliases: [
+      'stiff joints in the morning',
+      'morning joint stiffness',
+      'stiff on waking',
+      'stiff when I wake up',
+      'تيبس الصباح',
+      'تيبس صباحي',
+      'تيبس المفاصل الصباحي',
+      'مفاصلي يابسة الصبح',
+      'مفاصلي متيبسة إذا صحيت',
     ],
   },
   weightLoss: {

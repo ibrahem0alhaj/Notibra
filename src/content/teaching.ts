@@ -1,5 +1,6 @@
 import { L, version, type Label, type Predicate, type Source, type Symptom } from '../domain/model.ts'
 import {
+  jointPaths,
   waterPaths,
   metabolicPaths,
   urinaryPaths,
@@ -641,5 +642,44 @@ export const teaching = [
     both(is('excessThirst'), is('voidFrequency')),
     ['waterFatigue'],
     ['voidDailyAmount', 'giPain', 'giVomit', 'deepBreathing'],
+  ),
+  recentTopic(
+    'jointPattern',
+    jointPaths,
+    'jointHistory',
+    L('Joint pain and activity', 'ألم المفاصل والنشاط'),
+    L(
+      'Compare pain during use and after rest. Warmth and swelling can occur with inflammation. Ask which joints are involved and whether the pattern is symmetric.',
+      'قارن الألم عند استعمال المفصل وبعد الراحة. قد يصاحب الالتهاب سخونة وتورّم. استوضح المفاصل المتأثرة وما إذا كانت الأعراض متناظرة.',
+    ),
+    is('jointAche'),
+    [],
+    ['jointActivity', 'jointRest', 'jointSites', 'jointSymmetry', 'jointSwell', 'jointHot'],
+  ),
+  recentTopic(
+    'swellingPattern',
+    jointPaths,
+    'jointInfection',
+    L('Swelling and possible joint infection', 'التورّم واحتمال عدوى المفصل'),
+    L(
+      'Joint infection can cause redness and painful restriction of movement. Reported swelling alone does not establish infection or confirm a joint effusion.',
+      'قد تسبّب عدوى المفصل احمرارًا وألمًا يحدّ من الحركة. لا يثبت التورّم المبلّغ عنه وحده وجود عدوى أو انصباب مفصلي.',
+    ),
+    is('jointSwell'),
+    ['jointRed', 'jointBlocked'],
+    ['swellSites', 'swellTiming', 'swellRelation', 'swellPersists', 'implantChange'],
+  ),
+  recentTopic(
+    'morningPattern',
+    jointPaths,
+    'jointInflammation',
+    L('Morning stiffness and inflammatory arthritis', 'التيبّس الصباحي والتهاب المفاصل'),
+    L(
+      'Prolonged morning stiffness can accompany inflammatory arthritis. Compare duration, swelling and distribution on both sides. No duration alone establishes the cause.',
+      'قد يرافق التيبّس الصباحي المطوّل التهاب المفاصل. قارن المدّة والتورّم وتوزّع الأعراض على الجانبين. لا تحدّد المدّة وحدها السبب.',
+    ),
+    is('jointMorning'),
+    ['jointSwell', 'jointSymmetry'],
+    ['stiffLength', 'stiffMinutes', 'stiffRange', 'stiffSites', 'stiffOverlap', 'jointFatigue'],
   ),
 ]

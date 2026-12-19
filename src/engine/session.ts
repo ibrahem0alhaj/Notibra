@@ -237,12 +237,23 @@ export function assess(e: Encounter, c?: Complaint) {
     ['swallowPeak', 'swallowLatest'],
     ['burnPeak', 'burnCurrent'],
     ['voidPeak', 'voidLatest'],
+    ['jointPeak', 'jointCurrent'],
   ]) {
     const worst = value(maximum),
       now = value(present)
     if (typeof now === 'number' && typeof worst === 'number' && now > worst) {
       conflicts.add(maximum)
       conflicts.add(present)
+    }
+  }
+  if (value('jointPeak') === 0 && value('jointAche') === true) {
+    conflicts.add('jointPeak')
+    conflicts.add('jointAche')
+  }
+  for (const key of ['jointSevere', 'jointBlocked']) {
+    if (value(key) === true && (value('jointCurrent') === 0 || value('jointPeak') === 0)) {
+      if (value('jointCurrent') === 0) conflicts.add('jointCurrent')
+      conflicts.add(key)
     }
   }
   if (value('voidPeak') === 0 && value('voidPain') === true) {
@@ -279,6 +290,9 @@ export function assess(e: Encounter, c?: Complaint) {
   }
   // Withhold contradictory statements, but keep direct positive safety signals.
   for (const [positive, denied] of [
+    ['jointSevere', 'jointAche'],
+    ['jointBlocked', 'jointAche'],
+    ['jointShape', 'jointInjured'],
     ['suddenGain', 'weightUp'],
     ['veryNauseous', 'giNausea'],
     ['salivaBlocked', 'swallowTrouble'],

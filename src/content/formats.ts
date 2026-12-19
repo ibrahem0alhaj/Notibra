@@ -1,6 +1,6 @@
 import { L, type Label, type Informant, type Lang, type Symptom } from '../domain/model.ts'
 
-export const templateVersion = '21'
+export const templateVersion = '22'
 export const formats = {
   brief: L('Brief Case Presentation', 'عرض موجز للحالة'),
   standard: L('Standard Consultant Presentation', 'عرض الحالة للاستشاري'),
@@ -43,6 +43,9 @@ export const terminology = new Map([
 export const concerns: Partial<Record<Symptom, Label>> = {
   polyuria: L('a possible increase in total urine output', 'احتمال زيادة إجمالي كمية البول'),
   polydipsia: L('possible excessive thirst', 'احتمال وجود عطش شديد'),
+  jointPain: L('possible joint pain', 'احتمال وجود ألم في المفاصل'),
+  jointSwelling: L('possible joint swelling', 'احتمال وجود تورّم في المفاصل'),
+  morningStiffness: L('possible morning joint stiffness', 'احتمال تيبّس المفاصل صباحًا'),
   weightLoss: L('possible weight loss', 'احتمال نقص الوزن'),
   weightGain: L('possible weight gain', 'احتمال زيادة الوزن'),
   dysuria: L('possible pain or burning on urination', 'احتمال وجود ألم أو حرقة عند التبوّل'),
@@ -85,6 +88,9 @@ export const concerns: Partial<Record<Symptom, Label>> = {
 export const presentingFeatures: Partial<Record<Symptom, string>> = {
   polyuria: 'voidDailyAmount',
   polydipsia: 'excessThirst',
+  jointPain: 'jointAche',
+  jointSwelling: 'jointSwell',
+  morningStiffness: 'jointMorning',
   weightLoss: 'weightDown',
   weightGain: 'weightUp',
   dysuria: 'voidPain',
@@ -184,4 +190,10 @@ export function voidingCounts(daytime: boolean, current: number, usual: number, 
   }
   const unit = current === 1 ? 'awakening' : 'awakenings'
   return `The patient reports about ${current} ${unit} per night to urinate, compared with ${usual} before this episode.`
+}
+
+export function jointPainScores(peak: number, current: number, lang: Lang) {
+  return lang === 'ar'
+    ? 'بلغت شدّة ألم المفاصل في ذروته ' + peak + ' من ١٠، وتبلغ حاليًا ' + current + ' من ١٠.'
+    : 'Joint pain peaked at ' + peak + '/10 and is now ' + current + '/10.'
 }

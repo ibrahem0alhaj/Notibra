@@ -1,8 +1,8 @@
-# Content register · 0.8.1
+# Content register · 0.9.0
 
-**Fictional adult practice only. All content and translations remain unreviewed clinical drafts.** The checked-in bank has 1,138 distinct bilingual question IDs, 478 conditional prompts and 196 warning rules. Every question has an English and Arabic prompt, label and report mapping. The release has 41 dedicated pathways and one generic fallback. There are 42 limited educational comparisons. No validated score or completed specialty. The command `npm run validate:content` prints per-pathway question IDs and references, sections, gate IDs, warning predicates, sources and review state. Counts below overlap where a definition is reused by different complaints.
+**Fictional adult practice only. All content and translations remain unreviewed clinical drafts.** The checked-in bank has 1,204 distinct bilingual question IDs, 519 conditional prompts and 201 warning rules. Every question has an English and Arabic prompt, label and report mapping. The release has 44 dedicated pathways and one generic fallback. There are 45 limited educational comparisons. No validated score or completed specialty. The command `npm run validate:content` prints per-pathway question IDs and references, sections, gate IDs, warning predicates, sources and review state. Counts below overlap where a definition is reused by different complaints.
 
-[AR-01](#ar-01-arabic-quality) uses [template v21](../src/content/formats.ts). Template v20 added four direct openings for [M03-06](#m03-06-endocrine-histories). The weight change and thirst openings use binary answers. Urine volume uses a reported comparison with baseline over 24 hours.
+[M03-07](#m03-07-joint-histories) uses [template v22](../src/content/formats.ts) with three new direct openings. [AR-01](#ar-01-arabic-quality) used template v21. Template v20 added four direct openings for [M03-06](#m03-06-endocrine-histories). The weight change and thirst openings use binary answers. Urine volume uses a reported comparison with baseline over 24 hours.
 
 SUM-01 introduced template v19 for English and Arabic presentation. It changed report wording, grouping and oral selection only. The original 12 direct opening questions keep their existing scope and answer codes. Selection of a complaint alone cannot establish its presence. See the [fictional comparisons](TEST_REPORT.md#sum-01-bilingual-summary-quality). No new clinical predicates or sources. The limits of the [urinary references](#m03-05-urinary-histories) still apply.
 
@@ -55,10 +55,40 @@ M06-02 adds optional location documentation to each episode. Earlier rows retain
 | Thirst and drinking | 51 | 14 | 10 | Thirst, intake, dry mouth, access to fluids, overnight symptoms and accompanying urinary changes |
 | Urinary urgency | 51 | 17 | 8 | Timing, delay, leakage, access and independent associated symptoms |
 | Headache | 25 | 2 | 5 | Time to peak, changed pattern, neurologic, visual, systemic and sensory features |
+| Joint pain | 54 | 30 | 5 | Distribution, sequence, trauma, rest, activity, peak and current pain, intervals and instability |
+| Joint swelling | 54 | 30 | 5 | Observation, timing, extent, recurrence, overlap with pain, function and movement |
+| Morning stiffness | 55 | 30 | 5 | Sites, duration on waking, recent frequency, swelling, activity, daily tasks and daytime rest |
 | Unclassified | 4 | 0 | 0 | Original wording, onset, duration, course and other symptoms |
-| Shared encounter | 100 | 22 | 0 standalone | Context, risk, medical, surgical, medicines, allergies, family, social and patient perspective |
+| Shared encounter | 106 | 25 | 0 standalone | Context, risk, medical, surgical, medicines, allergies, family, social and patient perspective |
 
 The alert column counts episode rules. The same definition can apply in several interviews. Eighteen rules can join explicit current observations across episodes. Breathlessness can pair with chest pain, chest burning, swelling or a blue or grey change. Chest pain can also pair with a blue or grey change. Coughing up possible blood now can pair with current breathlessness, chest pain or a blue or grey change. Whistling now can pair with current breathlessness or a blue or grey change. Possible blood in vomit now can pair with current abdominal pain. Black stool or possible rectal bleeding now can each pair with current abdominal pain or possible blood in vomit now. Reported inability to pass gas, inability to pass stool and visible increase in abdominal size now can each pair with current abdominal pain. Programme totals count each ID once across all languages, pathways and repeated uses.
+
+## M03-07 Joint histories
+
+Read eight original passages on 2026-12-19. The [register](../src/content/jointSources.ts) pins the source files and records dates, settings, sections and bilingual rationales. The five Vanderbilt University Medical Center Internal Medicine Housestaff Handbook entries use chapter revision dates from the archived repository. The repository directs readers to a seventh edition that was unavailable for comparison. OpenStax and ACRRM dates identify repository revisions. No new guideline or local escalation policy was verified.
+
+| Source and sections inspected | Adaptation for fictional adults |
+|---|---|
+| `jointHistory` · Vanderbilt, Approach to Joint Pain, 2024-05-15. History, Physical exam and Joint Pain Flowchart | Number and distribution of joints, sides, sequence, activity and rest, duration, warmth, redness, skin and nail changes. Infection is among the possible acute causes. Ask what was noticed without inferring examination findings. |
+| `jointInflammation` · Vanderbilt, Rheumatoid Arthritis, 2024-05-15. Background, Presentation and Evaluation | Ask about the hands and feet, symmetry, swelling, duration of morning stiffness and fatigue. The teaching comparison explains the limited significance of this pattern. No classification score. |
+| `jointInfection` · Vanderbilt, Joint Infections and Osteomyelitis, 2024-05-16. Background, Presentation and Additional information | Pain with restricted movement, redness, possible fluid and clinical mimics warrant attention. Self-reported swelling cannot confirm an effusion. |
+| `jointImplant` · Vanderbilt, Arthrocentesis Quick Look, 2024-05-15. Indications, Relative Contraindications and What to order | Concern about infection in a prosthetic joint warrants specialist attention. Other causes can coexist. Ask about replacement and current involvement separately. No procedural advice. |
+| `kneeHistory` · Vanderbilt, Knee Pain, 2022-06-24. Background, Presentation and Evaluation | Ask about injury mechanism, site, swelling, fever and weight bearing. Extending questions beyond the knee requires review. No imaging rule. |
+| `jointAssessment` · OpenStax, Nutrition for Nurses, 2026-05-05. Module m00085, Assessment of Nutrition and the Function of the Musculoskeletal and Integumentary Systems, Musculoskeletal System and Part A | Personal, surgical and family history, pain severity, stiffness, sleep, function and response to prior care. |
+| `jointPainHistory` · Australian College of Rural and Remote Medicine (ACRRM), Rural Generalist Curriculum, Musculoskeletal, 2026-08-20. CG.K.2, CG.S.1 and CG.S.2 | Onset, circumstances, character, spread, impact on work and daily activities. Pain quality uses the person's own words. Structured multiple descriptors remain open. |
+| `jointInjury` · ACRRM, Rural Generalist Curriculum, Emergency, 2026-08-20. Emergency presentations and conditions, Musculo-skeletal emergencies | Fractures and dislocations feature among emergencies. Ask about position after injury and use of the limb. A report cannot establish the injury. |
+
+M03-07a covers pain and swelling. M03-07b adds stiffness on waking. All three [interviews](../src/content/joints.ts) ask about each symptom independently. Ask whether pain or morning stiffness coincided with swelling in the same joint. Never infer overlap from the episode, site text or body map. Record duration of the whole complaint separately from usual time until stiffness eases. Less than a minute, estimated whole minutes (1–1,440), variable duration and all day are distinct. Zero mornings in the last week and zero current pain are possible. These entry ranges and the 0–10 pain ratings serve documentation only.
+
+| Draft review trigger | Required evidence and scope |
+|---|---|
+| `jointInflamed` · immediate | Unusual heat, new redness or feeling feverish with joint symptoms now. Any one suffices. |
+| `jointAcutePain` · immediate | Current severe pain of sudden onset or pain preventing movement now. |
+| `jointFunctionLoss` · immediate | Joint apparently out of position now after injury or current inability to bear weight on the affected leg. |
+| `jointProsthesis` · immediate | Shared replacement history plus new or worsening symptoms in a replaced joint in this episode. |
+| `jointMorningSwelling` · prompt supervisor discussion | Both morning stiffness and swelling in one episode. Sites and timing can differ. No duration threshold. |
+
+The [rules and source mappings](../src/content/sources.ts) are conservative teaching adaptations. The sources do not validate these exact combinations or priorities. Direct urgent reports remain available for review despite contradictory history. Three [comparisons](../src/content/teaching.ts) address pain pattern, possible infection and morning stiffness. They stay outside factual presentations. See [verification](TEST_REPORT.md#m03-07-joint-histories). Independent rheumatology, emergency, current guidance, Saudi protocol and bilingual review remain open.
 
 ## AR-01 Arabic quality
 
