@@ -24,90 +24,65 @@ You are the implementation agent for Notibra. Treat this entire document as the 
 
 **Definition of a functioning core:** in a clean checkout, a documented command starts the app; an anonymous fictional encounter can proceed from complaint selection to conditional questioning, cross-symptom history, missing-question review, and a traceable consultant presentation; editing an earlier answer updates the active branches and the generated report; the English/Arabic interface works at phone and desktop widths; the core can run locally without network calls to any external service. This is a minimum milestone, not completion of the entire scope.
 
-# 0A. GPT-6.3 ASTRA, CODEX CLOUD, GITHUB AND ALTERNATING DEVELOPMENT PLAN
+# 0A. LEAN WORKFLOW FOR CODEX CLOUD AND GITHUB
 
-This section is binding for development execution and takes precedence over conflicting execution, model-switching, local-development or publication wording elsewhere. It does not reduce any product requirement in Sections 1–35. I am using ChatGPT Plus and intend to select GPT-6.3 Astra with Extra High reasoning and Standard speed. The coding model builds Notibra; Notibra itself must have zero runtime AI dependencies.
+These standing rules govern every task and supersede older execution instructions. Follow the current roadmap wherever earlier guidance refers to alternating tasks. Keep one agreed milestone in scope. No runtime AI.
 
-## Resume Notibra
+## Where to look
 
-Use the latest merged `docs/HANDOVER.md` for the checkpoint and next task. Read the active row in `docs/TASKS.md`, the sequence in `docs/ROADMAP.md` and the relevant specification sections. Consult other files by section as needed. The complete product scope stays in this specification and the roadmap.
+- This master specification holds lasting product requirements and verification rules.
+- [ROADMAP](docs/ROADMAP.md#delivery-order) sets the sequence and tracks deferred scope, including the full clinical inventory.
+- [TASKS](docs/TASKS.md#milestones-and-evidence) holds task IDs, priority, dependencies, relevant sections, acceptance criteria, engineering status, evidence and separate clinical review status.
+- [HANDOVER](docs/HANDOVER.md) holds the latest verified checkpoint, pending issues and one next action. Link to the authoritative entry for any long list.
 
-Before branching, verify the repository and local state below, the latest required checkpoint on main and its PR and main CI. Reuse recorded evidence for older merges and completed tests. Reopen those checks only for missing evidence, changed dependencies, conflicting history or signs of regression.
+## Start once per task
 
-## Model allocation and usage
+1. Start with `AGENTS.md` and the current `docs/HANDOVER.md`. Read only the relevant master sections, task and roadmap entries, other docs, code and tests. Expand if the handover is stale, sources disagree or a dependency requires it. Do not replay old chats or PR history by default.
+2. Use the existing private Codex Cloud checkout. Verify the working tree and base once per task. Check the root, edits, local branch and HEAD, origin, public `ibrahem0alhaj/Notibra`, default branch, remote HEAD and latest main. Check the required checkpoint is included. Reuse owner-confirmed merges and recorded results for the commit they cover, including PR and main CI. Look up checks only if required evidence is missing, stale or conflicting. A VM snapshot alone cannot establish the current base.
+3. Preserve local changes and commits. Resume unfinished work in its original task when needed. For new work, branch once from verified latest main. If a prerequisite is missing, record it, finish safe independent work and leave a recoverable checkpoint. Do not recreate the project or repeat completed work.
+4. Follow the owner's selected Cloud settings (GPT-6.3 Astra, Extra High, Standard unless changed by the owner). Report unavailable or unverifiable settings without investigating them. Do not switch models, effort or speed, buy credits, use paid inference, change plans or billing, or assume available usage. If usage blocks progress, record completed work, saved state and exactly where to resume, including any unfinished checks. Resume there without restarting.
 
-- GPT-6.3 Astra, Extra High, Standard is my preferred primary model for architecture, implementation, clinical content authoring, integration, debugging and final audits. Use it throughout the roadmap unless I explicitly choose a different setting. The previous Astra-only architecture / Sol-only implementation split and mandatory 85/15 allocation no longer apply.
-- Usage limits and speed options may change. Use only verified account information when discussing them. Do not assume unlimited usage, a fixed token budget, or that purchased credits are cheaper. Do not claim access to my remaining allowance without actual evidence.
-- For very small, independent changes, Astra High or Medium may be suggested as an optional economy measure. Sol is an optional fallback, not a required handoff. Never switch models or effort yourself unless an explicitly supported control and my authorization permit it. If Extra High is unavailable, report the actual available setting and ask only when the substitution is material. Never purchase credits, use an API key for paid inference, upgrade my plan, enable premium speed, or change billing settings without approval.
-- Extra High is a capability setting, not a reason to repeat analyses, inflate test suites or generate unnecessary prose. Prefer direct implementation, focused tests and concise handoffs. Do not trade away clinical accuracy, safety, accessibility or privacy for usage savings.
+## Work and verification
 
-## Cloud-only development and GitHub persistence
+- Develop only in Codex Cloud. If unavailable, report the blocker. No personal installation is required. Keep the VM and any previews private. Use the managed GitHub connection with least privilege. Treat commits, PRs and CI logs as public. Use only fictional data in development, fixtures, screenshots, logs and chats. Keep credentials, patient material and private preview URLs out of public files. No external processing of encounter data.
+- Implement the agreed scope in working increments. Use one agent by default. Up to two subagents may help if available for independent work with clear ownership and a shared schema. Integrate and check their changes. Do not invent activity, sources, approvals or results.
+- Reuse valid installed dependencies on Node 24 LTS with the npm lockfile. Run `npm ci --prefer-offline` when dependencies are missing, invalid, changed or a clean install is required. See [Cloud operations](docs/CLOUD.md) for setup, private previews and recovery. Keep reproducible scripts and lightweight CI for PRs and main covering installation, type checks, lint, content validation, tests, build and browser checks. Avoid paid services, AI review, unnecessary secrets and deployment.
+- Run checks for new changes and all mandatory gates. Use focused tests while editing. At an implementation checkpoint cover `npm run check`, `npm run test:e2e` against the production build and `npm audit --audit-level=high`. Reuse passing evidence for identical code and applicable inputs. Rerun affected checks after changes. A new chat alone never requires an unchanged full suite. Retain the regression suite and all required clinical, safety, privacy and accessibility checks.
+- Inspect changed flows in English and Arabic on desktop and mobile, including RTL, keyboard access, evidence and privacy as applicable. Use the Cloud browser, private preview or Playwright. Report only verified previews and actual observations. Record failures, unrun checks and blocked tools or hosts. Software tests do not confer clinical approval.
+- For prose-only changes review consistency, references and the diff, run `git diff --check` and confirm the file scope. Skip installs and local app tests when behavior and test inputs are unchanged.
 
-1. Perform all development in an actual Codex Cloud task on an OpenAI-managed environment, not a regular ChatGPT conversation, a local desktop workspace, or a remotely controlled personal computer. A terminal or localhost server inside the cloud VM is allowed. Do not require me to install Node, Git, Docker, a CLI or any project dependencies on my computer. A prompt alone cannot change the execution mode; if this is not a cloud coding task, clearly report the blocker and do not substitute local development.
-2. The public GitHub repository `ibrahem0alhaj/Notibra` is the durable source of truth. Verify the owner, repository, visibility, origin, default branch, remote HEAD and main. Treat branch contents, PRs and CI logs as public. Keep the Cloud environment and previews private. Inspect its remote, current branch, base commit, repository root, existing files and working tree status. Do not assume a repository name or choose another repo without authorization. If the repository is new, initialize the application in its root. If it contains previous Notibra work, inspect and reuse sound code; do not erase, reset, force-push or recreate it. Do not create a nested project.
-3. Store this exact revised specification as `Notibra_Master_Prompt_FINAL.txt` in the repository root and reference it from `AGENTS.md`. If a different or newer specification exists, compare it and resolve genuine conflicts before overwriting. Read the entire specification on the initial session; later read the relevant sections and persistent handoff, expanding review for cross-cutting changes.
-4. Use a reusable, private Codex Cloud environment associated with the intended GitHub repository. Treat each new cloud task as potentially isolated and its VM filesystem as temporary. At the start of every new task, verify that the selected base branch includes the latest intended merged checkpoint; do not rely on saved VM state, chat memory or the environment snapshot being current. Resume the same task for uncommitted work rather than starting a new task and assuming it follows.
-5. The default workflow is a milestone branch (for example `codex/m03-gi-nausea-vomiting`) from the latest verified `main`. Respect the actual branch/diff workflow exposed by Codex. Review the diff, exclude secrets, caches, dependencies, logs and patient information, run required checks, and commit coherent work with descriptive messages. I authorize saving Notibra development changes to milestone branches of `ibrahem0alhaj/Notibra` and preparing/opening pull requests to the intended base branch where supported; respect tool approval prompts. Do not push directly to `main`, force-push, merge a pull request, change repository visibility, delete unrelated branches, or publish/deploy the website without my explicit approval. I will review and merge PRs. If pushing or opening a PR requires a UI action from me, give its exact available action and state that the checkpoint is not yet remote. Never claim that a branch, commit, push or PR exists unless verified. If checks fail, label the checkpoint partial, document failures and do not present it as merge-ready.
-6. At every checkpoint report the repo, base branch and commit, working branch, resulting commit (if created), remote push status, PR link (if actually created), and CI status (if observable). Verify remote persistence before telling me to start another task. If GitHub is unavailable, leave the diff and handoff intact in the current task and describe the exact recovery step. Never discard uncommitted work.
-7. Cloud execution is for software development only. The delivered app remains static, browser-local, offline-capable and free of remote patient processing. Use exclusively fictional data in the cloud VM, repository, PRs, screenshots, logs, CI, test fixtures and Codex chats. No patient data, clinical credentials, personal access tokens or secrets in prompts or source control. Use the authorized GitHub connection, least-privilege permissions and scoped network access for package installs and authoritative clinical sources.
+## Preserve the checkpoint
 
-## Engineering workflow and efficiency
+Review the staged diff and exclude secrets, caches, dependencies, logs and unrelated files. Commit coherent changes, push only the task branch and open one PR to main for owner review. Verify the pushed SHA, PR head and applicable CI separately. Distinguish pending, failed and passed checks from local results. If blocked, preserve the work and give the precise recovery action. Never claim unverified remote persistence or mark failed checks merge-ready. No direct main pushes, force pushes, unrelated branch deletion, merges, visibility changes or deployment. The owner reviews and merges.
 
-- Run focused checks while editing. For an implementation checkpoint run `npm ci --prefer-offline`, `npm run check`, `npm run test:e2e` and `npm audit --audit-level=high` once on the final code. Reuse passing results on identical code and inputs. After a change rerun affected checks. Inspect changed flows in English and Arabic, including mobile, RTL, evidence and privacy where relevant. Keep the existing automated regression suite and verify remote CI separately.
-- For prose-only changes check the diff, references and instruction consistency. Skip local application suites unless behavior or test inputs changed. Summarize results and failures concisely. Avoid dumping full logs, old reports or the entire question bank.
-- Prefer a compatible current Node LTS, React, strict TypeScript, Vite and Tailwind for an empty repo; retain a sound existing stack. Pin dependencies with a lockfile and record runtime requirements. Use one package manager. Provide deterministic install, dev, build, typecheck, lint, content validation, unit/integration and browser test commands. Use reproducible clean installs when a lockfile exists.
-- Establish lightweight GitHub Actions CI for pushes/PRs to run relevant install, typecheck, lint, content validation, tests and build; include browser smoke tests when feasible within included free limits. No AI review action, external paid service, deployment workflow or unnecessary secrets. Verify actual CI results rather than equating local-in-VM tests with remote CI. Keep expensive browser jobs focused and avoid redundant runs.
-- Use Codex Cloud browser/desktop or private HTTP preview if supported, or Playwright in the cloud VM. Report only actual preview links/ports and verified screenshots. Never expose the development server publicly. Do not claim a preview is permanent hosting. Record any unrun checks, blocked network hosts or unavailable browser tools. Internet access used to build the app must never become a runtime patient-data dependency.
-- Work from focused tickets with clear acceptance criteria, prerequisites and relevant specification sections. Make incremental vertical slices; do not repeatedly rebuild functioning architecture, reread the whole spec for minor tasks, or regenerate already checked content. Run focused tests during work and wider regression checks at milestones. Fix defects at their root and preserve evidence of actual results.
-- Use one agent by default. Up to two concurrent subagents may help for genuinely independent work such as UI implementation, clinical source checking, or an independent code review, if supported. Define file ownership and shared schemas; integrate and test the results. Do not claim agents ran if they did not, or assume their model/effort is selectable. Avoid redundant reviews and parallel tasks that modify the same files.
-- Continue implementing within the agreed milestone rather than stopping after a plan, routine decision or architecture sketch. At a passing checkpoint, preserve changes and hand off; continue another closely related milestone only if requested or within the explicitly agreed task scope. Do not force a model switch. If blocked, continue safe independent work and leave a truthful, recoverable checkpoint. Never fabricate clinical sources, test results, counts or clinician approval.
+Report the repository, base and branch, actual commit, push, PR link and known CI state in the final handoff. Summarize results and gaps briefly. Include a verified private preview only when available and appropriate.
 
 ## M03 batch workflow
 
-- Apply the resume checks above. Branch once from verified main. If a prerequisite is missing, report the specific gap and preserve existing work.
 - Aim for 2–3 related batches, roughly 3–6 pathways, per Cloud task within the agreed M03 scope. Continue between them without routine confirmation. Smaller groups are appropriate for high-risk presentations or complex dependencies. Never add filler, skip source checks or cross into another milestone to hit a count.
 - Give each batch a stable task ID. Check original passages and record reference metadata, adaptations and review gaps. Run focused tests for each batch. Verify bilingual questions, source attribution, shared versus episode-specific evidence, conflicts, stale answers, warning activation and reversal, completeness and report inclusions and exclusions. Update the task register and remaining inventory as you go.
 - Apply the checkpoint checks above on Node 24 LTS with the lockfile. For changed clinical flows inspect desktop and 360 px mobile, RTL, evidence navigation, network, storage and clearing while offline. Record failures and untested areas.
-- Update the documentation, review the staged diff and preserve the group in one milestone branch and one PR to main. Verify push, PR head and CI separately. Only the user merges. If the group must stop early, identify exactly which acceptance criteria remain and how to resume them.
+- Keep the group together in one PR. If the group stops early, identify the outstanding acceptance criteria and precise resume point.
 
-## Persistent handover and task tracking
+## One continuation for every task
 
-In addition to Section 26 documentation, maintain `docs/TASKS.md`, `docs/HANDOVER.md` and `docs/CLOUD.md`. TASKS records stable IDs, priority, dependencies, relevant specification sections, acceptance criteria, engineering status, separate clinical review status and test evidence. HANDOVER records actual changes, base/working branch, relevant commit or checkpoint identifier (do not attempt to record a self-referential commit hash), actual checks and failures, known limitations, next milestone, recommended model/effort and an exact copyable continuation prompt. CLOUD records repository workflow, environment setup requirements, runtime versions, install/start/test scripts, required network access, private preview procedure, CI, PR/merge process and recovery steps. Never store credentials, patient information or sensitive environment values in any documentation. Keep the files current, concise and committed with the code. The final session response records the actual final commit and PR status separately. A later session must be able to resume without the original chat transcript.
+Update the affected records in §26. Preserve historical evidence in its register. Identify the checkpoint by branch, known commit or milestone without trying to embed a commit's own hash. Replace the completed prompt in `docs/HANDOVER.md` and return the same single copyable continuation in the handoff. Use this short template and refer to §0A for standing rules.
 
-### Keep the continuation short
-
-Keep one short, copyable continuation in `docs/HANDOVER.md`. Include the latest prerequisite, next task, key acceptance criteria, boundaries and references to standing instructions. Return that prompt in the handoff. Replace completed instructions each time. Keep past SHAs, test results, case lists and source checks in their registers. Never put private preview URLs in public files.
-
-For M03 use `AGENTS.md`, §§0, 0A and the relevant parts of §§4–8, 22–23 and 26–35. Read the relevant entries in the clinical, safety, Cloud and test documentation. Preserve the full inventory.
+```text
+[Milestone and scope]. Follow §0A.
+[Verified checkpoint or unresolved prerequisite].
+Read [exact relevant sections or files].
+Verify [task-specific acceptance checks].
+Stop at [boundary]. [PR instruction].
+```
 
 ## M01 reference — original foundation and chest-pain acceptance criteria
 
-Use these criteria to protect the existing M01 foundation during later work. For a new repository, establish the architecture, dependency lockfile, typed encounter/fact/question/rule schemas and a deterministic engine with tri-state predicates, scoped facts, explicit answer states, dependency invalidation and report provenance. Build a responsive working workspace with independent interface, patient-question and presentation language settings, starter English/Arabic support, fictional encounter flow and visible practice-only labeling. Implement a substantive first chest-pain pathway with priority-based questioning, exertional follow-ups, warning behavior, missing-information review, and an evidence-linked generated presentation. Include the general-history and cross-complaint foundations required for the next milestone. If sound existing implementation is present, verify it against these criteria, fix gaps, and avoid recreating completed work.
+Use these criteria to protect the existing M01 foundation during later work. For a new repository, establish the architecture, dependency lockfile, typed encounter/fact/question/rule schemas and a deterministic engine with tri-state predicates, scoped facts, explicit answer states, dependency invalidation and report provenance. Build a responsive working workspace with independent interface, patient-question and presentation language settings, starter English/Arabic support, a fictional encounter flow and the display rules in §18. Implement a substantive first chest-pain pathway with priority-based questioning, exertional follow-ups, warning behavior, missing-information review, and an evidence-linked generated presentation. Include the general-history and cross-complaint foundations required for the next milestone. If sound existing implementation is present, verify it against these criteria, fix gaps, and avoid recreating completed work.
 
 Acceptance: demonstrate with fictional data that a complaint can be selected and answered; exertional branches appear; changing the parent answer preserves but deactivates stale descendants; explicitly denied and unasked facts stay distinct; active warnings and documentation update from the same facts; missing questions remain visible; the report contains no invented facts and supports traceability; English/Arabic UI works at phone and desktop widths. Run relevant unit, integration and browser tests, typecheck, lint, content validation and production build when available. Check network/storage behavior for the implemented slice. Document actual source checking and unreviewed clinical content separately from engineering tests. Provide a runnable build, documentation and a GitHub milestone checkpoint. Do not call this complete clinical software.
 
-M01 was the initial task boundary. Use the current handover for subsequent milestones. Do not stop early merely because architectural planning is complete, but do not try to implement all 35 sections in one uncontrolled task. Finish and preserve this coherent slice, then provide the exact next task for GPT-6.3 Astra Extra High, Standard. If prerequisites or usage prevent completion, leave the most useful runnable state possible, with specific unfinished acceptance criteria and a recoverable GitHub checkpoint. Further milestones are mandatory scope, not optional replacements for the full specification.
-
-## Alternating development order
-
-Alternate a clinical content task with a feature task. M01–M07 identify areas of work. The order below controls scheduling. Each entry is a priority for a separately requested task and can take more than one reviewed PR. There is no automatic work between sessions or fixed weekly deadline. Keep a runnable checkpoint after each task. Use GPT-6.3 Astra, Extra High reasoning, Standard speed unless I choose otherwise.
-
-The first 20–30 pathway target has been reached. M04-01 follows the merged GI checkpoint. Keep deeper histories in the inventory. The 100+ meaningful pathways and 2,000+ distinct clinically useful questions remain long-term goals. They do not block features. Never inflate counts or drop the full inventory to meet a target.
-
-1. M03-03l–n · Initial adult GI coverage merged in PR #16. Independent clinical review and further abdominal histories remain open.
-2. M04-01 · Implement only the four bilingual formats in §§13 and 28. Keep sourced educational reasoning separate from the three factual presentations. Verify provenance, corrections, missing and conflicting answers and exclusions. Editing, timeline and exports belong to M04-02.
-3. M03-04 · Neurology. Begin with dizziness and vertigo. Protect the headache and blackout histories. Keep the remaining neurological presentations in the inventory.
-4. M06-01 · Focused interview and mobile design. Show one question or a short related group. Keep section access, answers, progress, focus and warnings visible. Test one-handed entry, keyboard use, RTL and reduced motion.
-5. M03-05 · Renal and genitourinary histories. Start with dysuria, frequency and urgency. Check symptom timing, shared context, privacy and urgent changes.
-6. M06-02 · Interactive anatomical map. Use local front and back views, patient-side laterality, multiple regions and radiation. Keep a keyboard-accessible list equivalent and test edits in both views.
-7. M03-06 · Endocrine histories. Include dedicated weight change histories and the fictional polyuria and polydipsia case. Reuse applicable renal evidence without merging unrelated episodes.
-8. M04-02 · Editing, timeline and local exports. Support approximate dates, stale-edit comparison, selection, privacy preview, confirmed copy, print, PDF and Word. Verify Arabic pagination and exclusions. Split into reviewed tasks if needed.
-9. M03-07 onward · Further specialty histories. Select the next source-checked group from the remaining inventory, including musculoskeletal, haematology, infection and psychiatry. Carry forward unfinished topics from every earlier system.
-10. M06-03 · OSCE and consultant preparation. Use scripted fictional patients, controlled reveals, explicit checklists and referenced teaching. Isolate practice facts and educational suggestions from factual reports.
-
-After step 10, continue alternating. Give M05 its own tasks for shared and condition-specific histories, review of systems, the family tree and referenced calculators. Continue M03 coverage and M04 reporting work. Complete M06 language variants, modes, accessible interaction, customisation, case management, privacy controls and offline PWA updates. Retain every specialty and original acceptance criterion. Run M07 integrated audits across all ten §23 cases and §34 gates. Fix defects and track outstanding work through subsequent milestones. Real patient use still requires independent clinical, bilingual, institutional, legal and privacy review.
-
-For each task, identify one deliverable and its relevant sections, prerequisites, tests and remaining gaps. Keep clinical and feature changes in separate task scopes. At the end, record what was verified, what still needs work and the next task of the other kind. If blocked, name the dependency and preserve a recoverable checkpoint. Resume unfinished work explicitly. Do not repeat verified work solely because a new week began.
+M01 was the initial task boundary. Protect the verified foundation and use the current handover for subsequent work. Keep clinical and feature tasks separate. The long-term targets of 100+ meaningful pathways and 2,000+ distinct clinically useful questions do not gate feature work. Never inflate counts or drop the clinical inventory to meet a target.
 
 # 1. CORE CONCEPT
 
@@ -573,7 +548,7 @@ When clicked, explain:
 - What a positive answer might suggest
 - What a negative answer might suggest
 - Which conditions it helps differentiate
-- Common clinical examination or OSCE teaching points
+- Common clinical examination teaching points
 
 Make this an educational feature that can be turned on or off.
 
@@ -859,7 +834,7 @@ For example:
 - What findings would change your clinical reasoning?
 - How would you summarize this patient in one sentence?
 
-Allow me to reveal suggested educational answers individually.
+Let me review each referenced teaching answer separately from the recorded history.
 
 Provide explanations and reliable references for clinical teaching points.
 
@@ -938,21 +913,6 @@ For busy clinical rotations, with minimal typing, large selectable buttons, rapi
 
 For long cases, examinations, and detailed clerking.
 
-## OSCE Practice Mode
-
-Allow me to practice history taking using fictional simulated patients.
-
-The simulated patient should reveal information only when asked appropriately. Implement this with fictional scripted case facts, accepted question IDs and curated paraphrase matching. Do not use an LLM, reveal hidden case facts prematurely, or pretend to understand unrestricted conversation.
-
-Afterward, provide:
-
-- Missed questions
-- Communication feedback
-- Relevant positive and negative findings
-- Clinical reasoning feedback
-- Suggested improvements
-- A model presentation
-
 ## Free Documentation Mode
 
 Allow me to type an unstructured history and have the website help organize it into the appropriate sections, identify missing details, and suggest follow-up questions. Implement this using deterministic terminology matching, section recognition, explicit candidate extraction and user confirmation; see the no-AI implementation contract below. Preserve the original text and never silently infer uncertain facts.
@@ -964,6 +924,12 @@ I want an exceptionally polished, premium, modern medical application.
 The website should look like a professionally designed clinical productivity platform.
 
 Do not create a generic AI-generated dashboard, a marketing landing page, or an ordinary online form.
+
+### Header, reminders and labels
+
+- Remove the random `#` followed by letters and numbers from the mobile header. Keep the anonymous encounter ID internal (§27).
+- Remove every in-app practice-use reminder in English and Arabic, including at startup, with no replacement. Keep the fictional-data rule and independent clinical review limits in the documentation (§§0, 20, 29). Preserve actual clinical warnings, consent and safeguarding prompts, and privacy safeguards.
+- Remove visible `#number` suffixes beside complaint and warning labels everywhere, including all four presentations. Distinguish repeated complaints when needed with readable context such as reported location or timing. If unavailable, use a neutral description such as entry order without implying clinical chronology. Preserve internal IDs, separate episodes, evidence links and warning behavior.
 
 ### Visual style
 
@@ -1046,7 +1012,7 @@ Include:
 - Custom symptom pathways
 - Pin important findings
 - Flag questions to ask later
-- Duplicate fictional practice cases
+- Duplicate fictional cases
 - Multiple active encounters
 - Live presentation preview
 - Adjustable text size
@@ -1076,7 +1042,7 @@ Build it with a privacy-first architecture.
 - Provide an immediate clear-session button.
 - Include an optional automatic inactivity lock.
 - Require explicit action before saving or exporting sensitive information.
-- Use fictional information for demonstrations and all development, testing, screenshots, logs, and source-controlled examples. Start in fictional practice mode; real clinical use requires independent review and approval, as specified in the implementation contract.
+- Use fictional information for demonstrations and all development, testing, screenshots, logs, and source-controlled examples. Document the fictional-only scope and the independent review and approval required before any real clinical use (§29). Follow §18 for in-app text.
 - Make it clear when information is being processed locally or remotely.
 
 Do not claim regulatory compliance without proper verification.
@@ -1182,7 +1148,7 @@ Verify that:
 
 If the project is too large to implement in a single generation, work through it in phases while maintaining a functional application throughout.
 
-Use these priorities when choosing between competing requirements within a task. Follow §0A for delivery order.
+Use these priorities when choosing between competing requirements within a task. Follow the delivery order in `docs/ROADMAP.md`.
 
 1. The dynamic clinical questioning engine.
 2. Accurate structured patient documentation.
@@ -1193,7 +1159,7 @@ Use these priorities when choosing between competing requirements within a task.
 7. Bilingual Arabic and English support.
 8. Exceptional mobile usability.
 9. Clinical reasoning and educational features.
-10. Advanced customization and practice modes.
+10. Advanced customization and the working modes in §17.
 
 Do not sacrifice the core functionality for decorative design.
 
@@ -1205,7 +1171,7 @@ Do not implement only chest pain and leave every other symptom with a generic qu
 
 Do not present incomplete or unverified features as finished.
 
-If you encounter limitations, clearly explain what is implemented and continue developing everything that is technically possible.
+Document limitations and complete the remaining feasible work within the agreed scope.
 
 # 25. FINAL INSTRUCTIONS
 
@@ -1223,38 +1189,38 @@ Imagine that I have only 10–15 minutes with a patient, I am holding my phone i
 
 That is the experience I want you to optimize for.
 
-Start building the actual application now. Do not stop after creating a plan, homepage, prototype, or design concept. Implement, test, review, and improve the functional website.
+For implementation tasks, deliver and verify a working improvement within the agreed scope under §0A.
 
 # 26. EXECUTION WORKFLOW FOR CODEX AND LONG-TERM PROJECT CONTINUITY
 
-In the actual Codex Cloud environment, inspect the selected GitHub repository, branch, commit, package manager, instructions, and application structure before making changes. Follow Section 0A for remote checkpoints and pull requests. If empty, initialize a coherent project. If there is already an app, extend it without discarding unrelated work. Choose compatible stable dependencies, pin them through a lockfile, and avoid unnecessary services or libraries. Do not assume a particular tool is available; actually run the commands supported by the environment.
+Follow §0A for startup, scope, verification, GitHub checkpoints and the single continuation. Extend the existing application. Choose compatible stable dependencies, pin them through the lockfile and avoid unnecessary services or libraries.
 
 Maintain the following repository documentation (adapt names to existing conventions if necessary):
 
 - `AGENTS.md`: concise persistent instructions for future coding sessions, including no-runtime-AI, privacy, content authoring and testing rules.
 - `README.md`: prerequisites, exact installation/start/build/test commands, Codex Cloud setup, private preview and static hosting instructions (no deployment without approval), offline behavior, limitations and intended use.
-- `docs/ROADMAP.md`: milestones, feature-by-feature status (not started / partial / implemented / tested / blocked), remaining tasks and priorities.
+- `docs/ROADMAP.md`, `docs/TASKS.md` and `docs/HANDOVER.md` serve the distinct roles in §0A. Keep `docs/CLOUD.md` current when Cloud operations change.
 - `docs/ARCHITECTURE.md`: data model, rule evaluation, report generation, language strategy and trust boundaries.
 - `docs/CLINICAL_CONTENT.md`: authoring guide, content manifest, source policy, versioning, review workflow and pathway coverage.
 - `docs/SAFETY_PRIVACY.md`: intended use, known hazards, mitigations, data flows, residual risks and clinical release criteria.
 - `docs/TEST_REPORT.md`: actual commands executed, test results, observed failures, and manual verification still needed. Never record a passing result for a test that was not run.
 
-Keep the application runnable at each checkpoint. The following responsibilities overlap. Follow the alternating order in §0A and keep every unfinished item on the roadmap.
+Keep the application runnable at each checkpoint. These responsibilities overlap. Use the roadmap for scheduling and retain unfinished scope there.
 
 1. Foundation: responsive workspace, encounter model, answer-state system, language architecture and schema validation.
 2. First vertical slice: chest pain, dyspnea, cough/fever, abdominal pain and headache, linked to general histories, completeness, warnings and presentation. These are initial pathways, not the final scope.
 3. Expand the full symptom and specialty inventory, including conditional medical history, shared questions, references and educational explanations. Add modules in batches with tests for each batch.
 4. Complete bilingual content, clinical timeline, body map, advanced presentation formats, editing, print/export and mobile/offline workflows.
-5. Add educational reasoning, consultant preparation, scripted OSCE, calculators, custom templates, free documentation and remaining quality-of-life features. Implement the privacy constraints on all of them from day one.
+5. Add educational reasoning, consultant preparation, calculators, custom templates, free documentation and remaining quality-of-life features. Implement the privacy constraints on all of them from day one.
 6. Run integrated regression, accessibility, privacy, performance and content audits. Document any unmet requirements and prepare the handoff for clinical review; do not release for patient care automatically.
 
-Use parallel coding agents only if available; isolate their work by module, share one schema and integrate with tests. Never have several agents independently create incompatible engines. Do not invent agent activity. After each milestone, update the roadmap and test report. Continue implementing rather than stopping after a design document. If a later session is necessary, leave a clean, actionable checkpoint and a precise next task. Do not claim to have finished all modules merely because a first milestone runs.
+Update the relevant records as work changes. Link to test evidence and preserve outstanding requirements until they are verified.
 
 # 27. DETERMINISTIC DATA MODEL, RULE ENGINE AND QUESTION ORCHESTRATION
 
 Use strict TypeScript and runtime validation for imported and authored data. Keep clinical content as structured, versioned data files outside UI components; prefer JSON or typed data modules with schemas. Do not execute arbitrary expressions from imported content. Make the core engine a set of pure, independently testable functions rather than scattered React conditional statements.
 
-Define distinct entities for an encounter, complaint instance, symptom definition, question definition, answer, rule, red flag, differential consideration, timeline event, calculator, translation, citation, generated statement and fictional practice case. Each should have a stable ID and appropriate version. Suggested contract:
+Define distinct entities for an encounter, complaint instance, symptom definition, question definition, answer, rule, red flag, differential consideration, timeline event, calculator, translation, citation and generated statement. Each should have a stable ID and appropriate version. Suggested contract:
 
 - An encounter has a random non-identifying ID, encounter context, distinct complaint instances, answers, history records, timeline, settings, content version and optional user-entered notes. A complaint has a canonical symptom ID, a unique instance ID, patient wording, its own onset/duration and links to related complaints.
 - A question has a stable semantic fact key, scope (encounter, complaint instance, condition, medication, family member, or other repeated item), system, prompt variants, answer type/options, input constraints/units, applicability predicates, conditional visibility, explicit priority, follow-up links, report mapping, references and review status. A shared semantic key is not permission to merge unrelated instances.
@@ -1307,7 +1273,7 @@ For each substantive clinical rule, warning, educational claim and score, store 
 
 Provide a References/Clinical Content screen with version and review indicators and a developer-friendly way to add and validate new modules. Keep content releases versioned; test old encounter compatibility before loading historical data. Do not silently update historical reports to new medical assumptions. No automatic remote content downloads with patient data. Custom user pathways must be visibly identified as user-authored, unreviewed educational content; they must not suppress core safety prompts, override reviewed rules, or enter the clinical-use content set automatically.
 
-Before any real patient use, obtain appropriate clinical, institutional and privacy review. Review must include relevant specialty clinicians, bilingual terminology, risk rules, the intended setting, documentation accuracy and human factors. Keep the initial application prominently labeled as fictional practice only pending that review. Do not provide a simple toggle that falsely turns draft content into a clinically approved product.
+Before any real patient use, obtain appropriate clinical, institutional and privacy review. Review must include relevant specialty clinicians, bilingual terminology, risk rules, the intended setting, documentation accuracy and human factors. Keep the fictional-only restriction and outstanding reviews in the documentation. Apply §18 to the interface. Do not provide a simple toggle that falsely turns draft content into a clinically approved product.
 
 # 30. SAFETY BEHAVIOR, EDUCATIONAL REASONING AND SPECIAL POPULATIONS
 
@@ -1319,7 +1285,7 @@ For psychiatric, sexual, reproductive, pediatric and safeguarding questions, off
 
 For calculators, maintain a registry with formula, units, input validation, rounding, applicability, reference, interpretation limits, missing-input behavior and test vectors. Only implement a clinical score when its actual published criteria, population and licensing/usage conditions have been checked. Do not infer unavailable measurements, treat missing values as zero, or calculate partial scores as final scores. Store calculated values separately and show the supporting inputs. If a calculator needs examination or investigation results beyond history, require those explicitly recorded values and mark the tool unavailable when missing. History coverage metrics must never be displayed as a safety or diagnostic probability score.
 
-Consultant Preparation and OSCE Practice should use authored question banks, case triggers, explanation templates and explicit reveal controls, rather than generated medical assertions. Simulated patients may support selectable questions and typed queries matched against known paraphrases; if unsupported, invite the user to select or clarify a question. Use a transparent scoring rubric for checklist coverage, separate self-assessment prompts for empathy/communication, and clearly label communication aspects the system cannot actually observe. Keep real encounter answers separate from scripted model answers. Educational examination/investigation discussion should remain separate from factual notes and must not automatically place orders or recommend treatment.
+Consultant Preparation (§14) uses authored, referenced questions and explanations relevant to recorded facts. Keep teaching answers separate from encounter evidence. Educational examination/investigation discussion should remain separate from factual notes and must not automatically place orders or recommend treatment.
 
 # 31. PRIVACY ARCHITECTURE, OFFLINE OPERATION AND SECURITY
 
@@ -1337,15 +1303,15 @@ Implement an appropriate production content security policy for the chosen host,
 
 # 32. BEDSIDE UX, ACCESSIBILITY AND PERFORMANCE ACCEPTANCE CRITERIA
 
-The application should open to a useful encounter workspace rather than a landing page. New encounter must be obvious; switching between fictional practice cases must be explicit. Use a compact top bar with current anonymous encounter, mode, language settings, progress and privacy action. Show one focused question or a compact related question group, not an endless list. Keep full section navigation accessible. After an answer, reveal related follow-ups in a predictable way without moving focus unexpectedly, shifting controls, or disrupting the patient's conversation. Allow skip/ask later, back, edit and search at any point. Important alerts should be prominent but must not trap the user in a modal or interrupt urgent real-world action.
+The application should open to a useful encounter workspace rather than a landing page. New encounter must be obvious; switching between fictional cases must be explicit. Use a compact top bar with readable encounter context, mode, language settings, progress and privacy action. Apply §18 throughout. Show one focused question or a compact related question group, not an endless list. Keep full section navigation accessible. After an answer, reveal related follow-ups in a predictable way without moving focus unexpectedly, shifting controls, or disrupting the patient's conversation. Allow skip/ask later, back, edit and search at any point. Important alerts should be prominent but must not trap the user in a modal or interrupt urgent real-world action.
 
 Use rapid-entry segmented buttons for yes/no/unknown, multi-select chips, searchable options, numeric input with units, date/duration shortcuts, severity sliders that can also be typed, and an optional text detail field. Do not select a value merely because a slider or list renders with a visual default. Bulk negative entry requires a visible, specific set of questions and explicit confirmation; never set a whole system negative with an ambiguous click. Preserve scroll position, focus, partial edits and navigation context when suggestions change. Make actions reversible where practical, but ensure undo/redo cannot restore data after a requested clear.
 
-Build the anatomical map using a locally bundled, appropriately licensed SVG or original vector asset with front/back views, anatomical region IDs and accessible labels. Specify left/right from the patient's anatomical perspective; include laterality, multi-region selection, radiation and optional free text. Provide a fully usable nonvisual list alternative. Do not use image generation or a remote service as a runtime dependency. Make the timeline editable through a form as well as a graphical view; approximate or unknown dates are first-class values, not fabricated exact dates.
+Build the anatomical map using a locally bundled, appropriately licensed SVG or original vector asset with front/back views, anatomical region IDs and accessible labels. Label left and right from the patient's perspective on both views. Record symptom origin separately from spread or radiation across multiple regions, with optional free text. Provide an equivalent keyboard-accessible, screen-reader-friendly list. Keep selections, edits and linked evidence in sync across the map and list. Do not use image generation or a remote service as a runtime dependency. Make the timeline editable through a form as well as a graphical view; approximate or unknown dates are first-class values, not fabricated exact dates.
 
 Target WCAG 2.2 AA principles, without claiming conformance before audit: semantic controls, keyboard-only workflow, visible focus, appropriate labels, accessible errors, contrast in both themes, reduced-motion preference, screen-reader announcement of changed suggestions and critical warnings, no color-only meaning and sufficient touch targets (prefer about 44–48 CSS pixels). Correct bidirectional rendering of Arabic and embedded English medical terms/numbers, and direction-aware navigation. Test at common small phone, tablet and desktop viewports, including 360 px mobile width and enlarged text; avoid horizontal page scrolling and inaccessible fixed headers/footers. Support the latest usable browser versions actually available for testing; do not claim testing on devices you cannot access.
 
-Do not let mode switches remove answers or silently change clinical relevance. Guided, Fast Ward, Comprehensive and Free Documentation are alternative views of the same encounter facts; fictional OSCE cases remain isolated. In Fast Ward Mode, prioritize essential questions while making deferred questions and warnings visible. A student should be able to take a basic simulated history and generate a short presentation with minimal typing; measure the interaction count and identify actual friction in testing. Use progressive rendering and indexed lookups for large data sets, avoid expensive work on every keystroke, and keep input responsive. Establish and report practical performance measurements with a stated test environment rather than inventing speed metrics.
+Do not let mode switches remove answers or silently change clinical relevance. Guided, Fast Ward, Comprehensive and Free Documentation are alternative views of the same encounter facts. In Fast Ward Mode, prioritize essential questions while making deferred questions and warnings visible. A student should be able to take a basic fictional history and generate a short presentation with minimal typing; measure the interaction count and identify actual friction in testing. Use progressive rendering and indexed lookups for large data sets, avoid expensive work on every keystroke, and keep input responsive. Establish and report practical performance measurements with a stated test environment rather than inventing speed metrics.
 
 # 33. ENGINEERING STRUCTURE AND MAINTAINABILITY
 
@@ -1355,7 +1321,7 @@ Prefer React + TypeScript + Tailwind CSS with a compatible build tool such as Vi
 - `src/engine/` — rule evaluation, applicability, prioritization, deduplication, safety, reasoning, completeness, timeline, terminology and calculators.
 - `src/content/` — versioned system modules, symptom pathways, condition histories, bilingual dictionaries, sources, educational bank and fictional cases.
 - `src/presentation/` — template grammar, provenance, formatters, print/export and manual-edit handling.
-- `src/features/` — encounter workflow, history sections, body map, review, practice, settings and library screens.
+- `src/features/` — encounter workflow, history sections, body map, review, consultant preparation, settings and library screens.
 - `src/i18n/`, `src/privacy/`, `src/components/` — translations, session/storage boundaries and shared UI primitives.
 - `tests/` and `docs/` — automated fixtures and documentation described here.
 
@@ -1378,16 +1344,14 @@ Core regression cases:
 - Search handles Arabic and English synonyms, abbreviations, spelling variations, ambiguous terms and unsupported complaints. Free-text tests include negation, family history versus patient history, past versus current symptoms and uncertainty; unconfirmed extraction never becomes a clinical fact.
 - A report generated from incomplete history cannot invent vitals, examination, negative findings, medications, diagnosis or treatment. A changed fact invalidates the relevant generated sentence and marks associated manual edits stale. Check sentence-level provenance and all four §13 formats in English and Arabic.
 - Bilingual and RTL layout, Arabic presentation/exports, keyboard navigation, screen reader semantics, mobile controls, reduced motion, theme switching and user-selected text size are verified. Test PDF/DOCX/print output for readable text and no truncation.
-- OSCE simulated patients do not disclose hidden facts, unsupported questions are handled transparently, and practice feedback is not presented as observed real-world communication ability.
+- Check §18 on mobile and desktop in both languages, from startup through the four presentations. Repeated complaints and warnings must link to the right evidence after edits. Verify that clinical alerts and privacy controls still work.
 - Network inspection confirms no encounter information leaves the app. Inspect all app-owned browser stores, logs and service-worker caches after entering synthetic clinical data; test clear-session and clear-all, opt-in storage behavior if implemented, invalid imports, cross-encounter isolation, offline reload, installability and version updates.
 - Validate content schemas, unique IDs, translations, reference links/metadata completeness, dependencies, cyclic rules, rule reachability, required pathways, review statuses and report mappings. Include regression fixtures for each substantive warning and each symptom-specific branch. An unavailable reference check is recorded as unavailable, not passing.
 
-Run clean install (where feasible), type-check, lint, content validation, tests, production build and browser smoke tests. Verify actual outputs using the available environment; if browsers or dependencies cannot be installed, clearly state which checks were not run and why. Automated tests demonstrate software behavior, not medical correctness. Keep clinician review and actual institutional approval as a separate release gate. No feature counts as implemented simply because a screen, file, schema or button exists.
+Apply §0A for installation, evidence reuse and the required checks. Cover all applicable gates above, including the full set for the integrated audit. Verify actual outputs using the available environment; if browsers or dependencies cannot be installed, clearly state which checks were not run and why. Automated tests demonstrate software behavior, not medical correctness. Keep clinician review and actual institutional approval as a separate release gate. No feature counts as implemented simply because a screen, file, schema or button exists.
 
 # 35. HANDOFF AND FINAL DELIVERABLES
 
-Deliver the actual runnable source project with assets and medical content, dependency lockfile, setup instructions, tests, content inventory, reference register, roadmap, safety/privacy documentation and verification report. When the environment permits, run the project and inspect it using fictional cases; check that the primary workflow works from first launch to export. Provide exact start/build/test commands and any private Cloud preview address or VM port actually produced by the environment, not a guessed URL. Include a fictional guided demonstration case for initial exploration; never prepopulate a new clinical encounter with demo facts.
+For final product delivery, provide the runnable source project with assets and medical content, dependency lockfile, setup instructions, tests, content inventory, reference register, roadmap, safety/privacy documentation and verification report. Verify the workflow from first launch to export with fictional cases. Document exact start/build/test commands. Share verified preview details privately. Include a fictional guided demonstration case for initial exploration. Never prepopulate a new encounter with demo facts.
 
-At the end of each coding session give a concise handoff: what genuinely works, actual pathway/question/rule counts (excluding duplicates and translations), which tests ran and their results, missing clinical references/review, privacy or technical limitations, remaining roadmap items and the next concrete development task. Maintain this handoff in `ibrahem0alhaj/Notibra` with the milestone branch and PR workflow in Section 0A, so a future Codex Cloud session can resume from committed code rather than chat memory or temporary VM state. Do not conflate implemented, source-checked, tested and clinically reviewed. Do not mark the project complete until the actual scope is delivered and verified; if some scope cannot safely be built, explicitly document it and leave the core operational.
-
-Inspect the repository and verify the merged checkpoint under §0A. Record the plan and resume the next agreed work in the latest handover. Preserve previously delivered functionality and run the applicable tests. Do not simply output another prompt, a design proposal, a mockup or a list of features. Build Notibra itself, without connecting AI at runtime, while preserving the clinical depth and every original requested feature subject to the safety and feasibility constraints above.
+Use the single handoff in §0A for every task. Link to authoritative records for counts, evidence, missing references, pending reviews and deferred scope. Count distinct pathways, questions and rules without duplicates or translations. Distinguish implemented, source-checked, tested and clinically reviewed work. Keep the core operational and document every gap until the agreed product scope is delivered and verified.

@@ -1,21 +1,22 @@
-# Notibra handover · M06-01 · 0.5.0
+# Notibra handover · 0.5.0
 
-Branch `codex/m06-01-focused-interview` from public main `9c3ae4d5e258390dec73dd81ff53ca8496072f1c`. [#19](https://github.com/ibrahem0alhaj/Notibra/pull/19) merged M03-04 and both workflows passed. Verify the M06-01 merge and checks before M03-05.
+## Verified checkpoint
 
-The home screen offers six bilingual shortcuts, full search and an expandable catalog. Patient context has its own section. One card is active at a time. Next leaves unanswered items open. Use Questions & answers or Find a question to edit earlier answers and Return to resume. See the [fictional exercise](../README.md), [verification](TEST_REPORT.md) and [remaining inventory](ROADMAP.md).
+M06-01 is complete. The owner confirmed [#20](https://github.com/ibrahem0alhaj/Notibra/pull/20) merged. Verified main at `cf0f87cf06b1ab77b5974879397bb2a3e43e1480`. Recorded PR and main CI passed. See the [checkpoint history](TASKS.md#earlier-checkpoints), [test report](TEST_REPORT.md) and [fictional walkthrough](../README.md).
 
-Clean install, typecheck, lint, content validation, 150 Vitest tests, eight snapshots, build, 74 Chromium checks and audit passed. Fixed a lint issue and clipping of Next when a desktop RTL warning opened. Both browser sizes passed again after the final search polish.
+The docs-only branch `docs/lean-workflow-ui-roadmap` starts at that commit. It changes the workflow and [delivery order](ROADMAP.md#delivery-order) without changing the app. Its merge and green main CI are prerequisites for UI-01.
 
-Fictional in-memory practice only. The 34 dedicated adult drafts, fallback, 1,027 questions, 432 gates, 181 warnings and four formats are unchanged. Clinical, bilingual, privacy and local protocol reviews remain open. Physical devices, assistive technology and installed offline reload still need testing.
+## Pending issues
 
-## Copyable continuation for the next Cloud task
+Use fictional data only, in memory. The [clinical drafts](CLINICAL_CONTENT.md) still need independent clinical, bilingual and local protocol review. Privacy review, physical devices, assistive technology and installed offline reload remain open. See [deferred scope](ROADMAP.md#deferred-scope).
+
+## Copyable continuation
 
 ```text
-Use GPT-6.3 Astra, Extra High, Standard in Codex Cloud. Report unverifiable settings. Never switch models or change billing.
-
-Continue public ibrahem0alhaj/Notibra with M03-05 renal and genitourinary histories only. Follow AGENTS.md and master §0A. Read HANDOVER, TASKS and ROADMAP in docs. Verify codex/m06-01-focused-interview merged and PR and main CI passed before branching from latest main. Preserve local work and reuse prior verification.
-
-Start with adult dysuria, frequency and urgency. Check original sources, timing, shared context, privacy, urgent changes, corrections and evidence in all four bilingual formats. Keep fictional cases in memory and preserve the full inventory.
-
-Follow §0A checks and handoff. Open one PR for my review. Do not merge or deploy. Next is M06-02 accessible anatomical map.
+UI-01 · Notibra UI cleanup only. Follow AGENTS.md and master §0A.
+Branch from latest main only after the docs/lean-workflow-ui-roadmap PR merges and main CI is green.
+Read docs/HANDOVER.md, docs/TASKS.md “UI-01 acceptance” and master §§13, 18, 32.
+Fix only gaps you verify. Remove the random # code from the mobile header. Remove all English and Arabic practice-use reminders, including startup, with no replacement. Keep fictional-data and clinical review limits documented. Remove visible #number suffixes from complaint and warning labels, including presentations.
+Check mobile and desktop in English and Arabic, including RTL, readable repeated complaints, all four formats and evidence links to the right episode. Preserve internal IDs, clinical warnings and privacy safeguards.
+Open one PR for review and stop. Do not merge or deploy. M06-02 body map is separate.
 ```

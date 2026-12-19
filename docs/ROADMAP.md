@@ -1,38 +1,36 @@
 # Product roadmap
 
-Section 0A of the root specification governs sequencing. All §§1–35 remain in scope. The original inventories, including every item in §§4–6 and 9, are the minimum accepted scope. Targets of 20–30 substantive early pathways, then 100+ pathways and 2,000+ useful questions are aspirations. No deadline, quota or implied approval.
+Use [master §0A](../Notibra_Master_Prompt_FINAL.txt) for standing rules, [TASKS](TASKS.md#milestones-and-evidence) for status and acceptance, and [HANDOVER](HANDOVER.md) for the next action. This roadmap sets delivery order and retains unfinished scope. Each task has its own review boundary.
 
-| Milestone and sections | Engineering status | Required work |
-|---|---|---|
-| M01 · §§0–4, 6, 8, 12–13, 16, 18, 20–22, 26–34 | Tested vertical slice | One complaint in UI, adult chest-pain interview, live gaps, warnings, provenance, independent EN/AR settings, RTL, theme, memory clear, Cloud scripts. All medical content draft. |
-| M02 · §§1–4, 6, 8–12, 27–30 | Implemented initial scope, clinical review pending | Shared context, sources, manual order and reported timing, split/merge, disagreement review, joint queue, coverage, warning history and five additional adult pathways. Broader chronology and histories continue below. |
-| M03 · §§4–8, 21–22, 29–30 | In progress. Four adult cardiovascular batches, three respiratory expansions, ten GI batches and the first two neurology batches implemented | Complete expanded SOCRATES/OPQRST, multi-select and custom descriptors, prior tests/therapy and all symptom-specific histories. Build the complete inventory below with evidence and differential teaching. |
-| M04 · §§11, 13, 28, 32 | Partial | M04-01 implements four bilingual formats with evidence links and selected sourced teaching. Broader differential coverage and clinical review remain open. M04-02 adds editing, approximate timeline, validation, stale edit diffs, controlled terminology, paragraph/list, selection, privacy-confirmed copy, print, PDF and DOCX including RTL. |
-| M05 · §§2, 9–10, 15, 29–30 | Partial | Expand PMH, surgery, procedures, medicines including adherence, allergy vs intolerance, family tree, social and occupational risks, ICE, full deduplicated ROS and specific bulk negatives. Add chronic disease modules, conditional reproductive, development, immunization, psychiatric, cognitive and functional histories. Referenced BMI, pack-years, alcohol, obstetric notation, gestation, functional classes and only eligible validated scores. |
-| M06 · §§7, 14, 16–21, 28–32 | Partial. Compact complaint search and one-question entry implemented | Guided, fast, comprehensive, scripted OSCE and confirmation-only free documentation, explanations, differentials with competing evidence and consultant rehearsal. Bilingual medical/simple/Saudi and paired wording, body map with list alternative, full mobile and accessibility polish, PWA offline assets and safe updates. |
-| M06 continued · §§19–20, 31–32 | Mostly not started | Undo/redo, ask later, shortcuts, global search, pins, favourites, time, zoom, focus, units, abbreviations, ordering, user templates/pathways, multiple and duplicate cases, lock/privacy screen, encrypted opt-in saving/autosave, import/export and clear-all. No silent persistence. |
-| M07 · §§22–26, 29–35 | Not started | Integrated audit across all ten §23 cases and expanded §34 gates, including calculations, OSCE, accessibility, exports, privacy and speed. Remediate blockers, document coverage, prepare fictional-only candidate. Continue unfinished batches after M07. Clinical release blocked pending independent reviews. |
+## Delivery order
 
-## Alternating delivery order
+Initial adult GI coverage (#16), the four bilingual formats (#18) and initial dizziness and vertigo histories (#19) preceded **M06-01**, the focused interview and mobile design, now complete (#20). Independent clinical review remains open.
 
-Follow §0A in the master plan. PR #16 completed initial GI topic coverage. PR #18 added the four presentations. PR #19 added dizziness and vertigo. M06-01 implements focused interview and mobile navigation. After its merge and passing CI, continue with M03-05 renal and genitourinary histories. Track unfinished work even when the next task belongs to another milestone. The question targets do not gate feature work.
+1. **UI-01 · UI cleanup only** under §18. Start after the workflow and roadmap docs PR merges and main CI passes.
+2. **M06-02 · Accessible body map** under §§4 and 32. Front and back views, patient-side labels, symptom origin and spread, and an equivalent keyboard-accessible list. This is a separate task.
+3. **M04-02 · Presentation editing and timeline** under §§11, 13, 28 and 32. Preserve all four bilingual formats and keep the Clinical Reasoning Summary separate from factual presentations. Cover stale edits and approximate dates. Exports have their own task.
+4. **M03-05 · Adult renal and genitourinary histories** beginning with dysuria, frequency and urgency.
+5. **M03-06 · Endocrine histories** including dedicated weight change histories and the fictional polyuria and polydipsia case. Reuse applicable renal evidence without merging unrelated episodes.
+6. **M03-07 onward · Remaining systems and specialties** from the [clinical inventory](#required-inventory-beyond-the-slice). Include unfinished histories and extensions from earlier systems.
 
-1. M03-03l–n · Initial adult GI coverage implemented, independent review pending
-2. M04-01 · Brief Case Presentation, Standard Consultant Presentation, Comprehensive Long Case and a separate educational Clinical Reasoning Summary
-3. M03-04 · Neurology, beginning with dizziness and vertigo while protecting headache and blackout histories
-4. M06-01 · Focused interview and mobile design
-5. M03-05 · Renal and genitourinary histories
-6. M06-02 · Interactive anatomical map
-7. M03-06 · Endocrine histories
-8. M04-02 · Editing, timeline and local exports
-9. M03-07 onward · Further specialty histories
-10. M06-03 · OSCE and consultant preparation
+## Deferred scope
 
-Continue alternating the remaining histories with M04, M05 and M06 work. Complete the integrated M07 audits and retain all outstanding scope after them.
+Keep these deliverables visible across milestones. They do not change the order above. Clinical safeguards, privacy, accessibility and no runtime AI apply throughout.
+
+| Area | Work to retain |
+|---|---|
+| M01–02 · Foundation and concurrent histories | Protect the [verified slices](TASKS.md#earlier-checkpoints), shared context, sources, manual order, separate episodes, split and merge, disagreement review, gaps, provenance and warning history. |
+| M03 · §§4–8, 21–22, 29–30 | Complete expanded SOCRATES/OPQRST, multi-select and custom descriptors, prior tests and therapy, symptom-specific histories, evidence and differential teaching. The initial 20–30 pathway target was reached. Long-term targets in §0A do not block features. |
+| M04-03 · Local exports, §§13, 28, 31–32 | Selection, paragraph/list options, privacy preview, confirmed copy, print, PDF and DOCX. Check Arabic pagination, provenance, exclusions and confidential handling. |
+| M05 · §§2, 9–10, 15, 29–30 | Expand PMH, surgery, procedures, medicines including adherence, allergy vs intolerance, family tree, social and occupational risks, ICE, full deduplicated ROS and specific bulk negatives. Add chronic disease modules, conditional reproductive, development, immunization, psychiatric, cognitive and functional histories. Referenced BMI, pack-years, alcohol, obstetric notation, gestation, functional classes and only eligible validated clinical scores. |
+| M06-03 · Consultant preparation, §§7, 14, 30 | Referenced teaching questions, explanations and differentials with competing evidence. Keep educational answers out of factual records. |
+| M06-04 · Modes, language and productivity, §§16–19, 28–32 | Guided, Fast Ward, Comprehensive and confirmation-only Free Documentation. Medical, simple, Saudi and paired bilingual wording, mobile and accessibility polish, undo/redo, ask later, shortcuts, global search, pins, favourites, timer, zoom, focus, units, abbreviations, ordering and custom templates/pathways. |
+| M06-04 · Case storage, offline operation and privacy, §§19–21, 31–32 | Multiple and duplicate fictional cases, session isolation, lock/privacy screen, encrypted opt-in saving and autosave, import/export and clear-all. No silent persistence. Local PWA assets, installed offline reload and safe updates. |
+| M07 · Integrated audits, §§22–26, 29–35 | All ten fictional §23 cases and §34 gates, including clinical content, calculations, safety, accessibility, bilingual output, exports, privacy, offline behavior and performance. Fix blockers, document gaps, retain unfinished batches and prepare the review dossier. Real use remains blocked pending independent clinical, bilingual, institutional, legal and privacy review. |
 
 ## Required inventory beyond the slice
 
-Thirty-four dedicated adult drafts are listed in CLINICAL_CONTENT.md. M03-04a/b adds dizziness and vertigo with shared warning questions and separate postural and positional histories. M03-01a covers palpitations and a possible blackout in the syncope pathway. A witness branch does not complete the neurological loss-of-consciousness or seizure pathways. M03-01b adds orthopnoea and peripheral oedema. M03-01c adds claudication and reduced exercise tolerance. M03-01d adds reported cyanosis. M03-02a adds sputum and haemoptysis. M03-02b adds wheeze and pleuritic pain. M03-02c adds snoring and breathing during sleep. M03-03a adds nausea and vomiting. M03-03b adds possible blood in vomit. M03-03c/d adds possible melaena and rectal bleeding. M03-03e adds diarrhoea, including a fictional §23 chronic course with weight loss. M03-03f/g adds constipation and change in bowel habit. M03-03h adds abdominal distension with separate sensation and visible change histories. M03-03i/j separates difficulty and pain with swallowing. M03-03k adds heartburn with independent chest and breathing questions. The dedicated weight-loss pathway remains outstanding. M03-03l adds a reported yellowing history. M03-03m/n deepens right upper quadrant and epigastric pain within abdominal pain. All 14 GI topics have initial adult drafts. The two location branches are counted within the existing abdominal pathway. All nine §5 cardiovascular topics and all eight respiratory topics have adult drafts. They share one dyspnoea pathway. Depth, independent review and differential teaching remain open. Dedicated fatigue and psychiatric sleep histories are still pending. Associated prompts alone do not count as dedicated pathways.
+The full clinical inventories in §§4–6 and 9 are minimum scope. See [clinical content](CLINICAL_CONTENT.md) for the 34 dedicated adult drafts and [earlier checkpoints](TASKS.md#earlier-checkpoints) for batch history. All nine cardiovascular, eight respiratory and 14 GI topics have initial adult coverage. Dyspnoea is shared. Right upper quadrant and epigastric histories are part of abdominal pain. The syncope witness branch leaves neurological loss of consciousness and seizures open. Dedicated weight loss, fatigue and psychiatric sleep histories remain pending. Associated prompts alone do not count as dedicated pathways. Depth, differential teaching and independent review remain open.
 
 | §5 system | Dedicated adult drafts | Remaining dedicated histories or extensions |
 |---|---|---|
