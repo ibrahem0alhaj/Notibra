@@ -66,14 +66,18 @@ Report the repository, base and branch, actual commit, push, PR link and known C
 
 ## One continuation for every task
 
-Update the affected records in §26. Preserve historical evidence in its register. Identify the checkpoint by branch, known commit or milestone without trying to embed a commit's own hash. Replace the completed prompt in `docs/HANDOVER.md` and return the same single copyable continuation in the handoff. Use this short template and refer to §0A for standing rules.
+After each milestone, update the affected records in §26. Preserve historical evidence and never mark an item done without evidence. Identify the checkpoint by branch, known commit or milestone without trying to embed a commit's own hash.
+
+Consult the [delivery order](docs/ROADMAP.md#delivery-order) and [task register](docs/TASKS.md#milestones-and-evidence). Check prerequisites, recorded evidence and work in progress. Pick the next eligible item without interrupting active work. Flag dependency conflicts explicitly before changing clinical order. If blocked, name the prerequisite to verify or resolve first. Keep later items in the register and out of the active prompt.
+
+Replace the previous prompt in [HANDOVER](docs/HANDOVER.md) with one short copy-ready continuation. Return that same continuation in the final response. Link to the task entry for detail. Include the task ID, prerequisite, relevant sections, acceptance checks and PR stop point.
 
 ```text
-[Milestone and scope]. Follow §0A.
-[Verified checkpoint or unresolved prerequisite].
+[Task ID and scope]. Follow AGENTS.md and §0A.
+[Prerequisite and verification needed].
 Read [exact relevant sections or files].
 Verify [task-specific acceptance checks].
-Stop at [boundary]. [PR instruction].
+Open one PR for owner review and stop. Do not merge or deploy.
 ```
 
 ## M01 reference — original foundation and chest-pain acceptance criteria
@@ -759,6 +763,8 @@ Allow me to click any missing item and answer it immediately without losing my p
 
 The completion indicator should represent documentation coverage only, never diagnostic certainty or patient safety.
 
+[BUG-01](docs/TASKS.md#bug-01-not-applicable) follows M04-02. Reproduce the reported coverage bug using two fictional episodes of the same complaint. An explicit Not Applicable answer must never count as missing, incomplete or denied. Unanswered applicable questions remain missing. Verify changes and clearing in English and Arabic review while preserving warnings and evidence links.
+
 # 13. AUTOMATIC CONSULTANT PRESENTATION GENERATOR
 
 This is another essential feature.
@@ -770,6 +776,8 @@ The output should sound like a well-prepared senior medical student presenting t
 It should not sound robotic, repetitive, or like a copied questionnaire.
 
 Provide exactly four formats in both English and Arabic. All use the same active encounter evidence. A–C present documented facts only. D is a separate educational summary.
+
+[SUM-01](docs/TASKS.md#sum-01-summary-quality) builds on M04-02 and BUG-01. Compare all four formats in both languages on the same fictional cases. Fix wording, repetition, omissions and unsupported claims. Link to the correct answers and episodes, distinguish denials from unanswered questions and keep the Clinical Reasoning Summary separate from factual reports.
 
 ## A. Brief Case Presentation
 
@@ -861,6 +869,8 @@ Show the calculation breakdown, limitations, and required inputs.
 # 16. ARABIC AND ENGLISH SUPPORT
 
 I want the website to support both Arabic and English completely.
+
+[AR-01](docs/TASKS.md#ar-01-arabic-quality) follows SUM-01. Review the interface, patient questions, warnings and reports end to end. Correct mistranslations that change clinical meaning first. Use natural Saudi Arabic where appropriate for patients and professional clinical Arabic for reports. Verify RTL on mobile and desktop.
 
 Include three independent language settings:
 
@@ -999,6 +1009,8 @@ Include:
 - No horizontal scrolling
 
 The application should work beautifully on phones, tablets, laptops, and desktops.
+
+[UI-02](docs/TASKS.md#ui-02-interview-and-body-map) builds on UI-01 and M06-02 as a separate visual checkpoint. Simplify interview and review on phones and desktops while keeping the next action, warnings and navigation obvious. Replace the silhouette with clean, anatomically recognizable front and back illustrations. Distinguish selections, origin and spread on mobile. Preserve the data model, patient-side labels, accessible list, keyboard and screen-reader access, synchronized edits and evidence links.
 
 # 19. ADVANCED QUALITY-OF-LIFE FEATURES
 

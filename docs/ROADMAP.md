@@ -8,10 +8,15 @@ Initial adult GI coverage (#16), the four bilingual formats (#18) and initial di
 
 1. **UI-01 · UI cleanup only** under §18. The [workflow update](https://github.com/ibrahem0alhaj/Notibra/pull/21) merged and main CI passed on rerun. UI-01 merged in #22. Its [navigation focus fix](TEST_REPORT.md) merged in #23 and main CI passed.
 2. **M06-02 · Accessible body map** under §§4 and 32. Front and back views, patient-side labels, symptom origin and spread, and an equivalent keyboard-accessible list. Merged in [#24](https://github.com/ibrahem0alhaj/Notibra/pull/24) and main CI passed.
-3. **M04-02 · Presentation editing and timeline** under §§11, 13, 28 and 32. Preserve all four bilingual formats and keep the Clinical Reasoning Summary separate from factual presentations. Section edits, stale comparisons, terminology and the graphical and form timeline are implemented on `codex/m04-02-presentation-timeline` for owner review. Exports have their own task.
-4. **M03-05 · Adult renal and genitourinary histories** beginning with dysuria, frequency and urgency.
-5. **M03-06 · Endocrine histories** including dedicated weight change histories and the fictional polyuria and polydipsia case. Reuse applicable renal evidence without merging unrelated episodes.
-6. **M03-07 onward · Remaining systems and specialties** from the [clinical inventory](#required-inventory-beyond-the-slice). Include unfinished histories and extensions from earlier systems.
+3. **M04-02 · Presentation editing and timeline** under §§11, 13, 28 and 32. Merged in [#25](https://github.com/ibrahem0alhaj/Notibra/pull/25). See the [verification record](TEST_REPORT.md). Exports have their own task.
+4. **[BUG-01 · Not Applicable coverage](TASKS.md#bug-01-not-applicable)** is the first small follow-up. M04-02 already merged in #25, so BUG-01 cannot precede it. This one exception to alternation leaves M03-05 next in the clinical sequence.
+5. **M03-05 · Adult renal and genitourinary histories** beginning with dysuria, frequency and urgency.
+6. **[SUM-01 · Summary quality](TASKS.md#sum-01-summary-quality)** after M03-05 and before M03-06, using the M04-02 presentation behavior and BUG-01 coverage rules.
+7. **M03-06 · Endocrine histories** including dedicated weight change histories and the fictional polyuria and polydipsia case. Reuse applicable renal evidence without merging unrelated episodes.
+8. **[AR-01 · Arabic quality](TASKS.md#ar-01-arabic-quality)** after M03-06 and before M03-07, including the revised summaries.
+9. **M03-07 · First clinical group** from the [remaining inventory](#required-inventory-beyond-the-slice).
+10. **[UI-02 · Interview and body map](TASKS.md#ui-02-interview-and-body-map)** after the first M03-07 group and before the next clinical group. Keep this visual review separate from UI-01 and M06-02.
+11. **M03-07 onward · Remaining systems and specialties**. Resume the [clinical inventory](#required-inventory-beyond-the-slice) after UI-02. Include unfinished histories and extensions from earlier systems.
 
 ## Deferred scope
 

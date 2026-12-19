@@ -1,6 +1,6 @@
 # Work register
 
-**M04-02 · Presentation editing and timeline awaiting owner review.** M06-02 merged in #24 and main CI passed. See [delivery order](ROADMAP.md#delivery-order) and the [current checkpoint](HANDOVER.md). Engineering completion does not confer clinical approval.
+**[BUG-01 · Not Applicable coverage](#bug-01-not-applicable) is next.** M04-02 merged in [#25](https://github.com/ibrahem0alhaj/Notibra/pull/25) and [main CI](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50451666244) passed. See [delivery order](ROADMAP.md#delivery-order) and the [current checkpoint](HANDOVER.md). Engineering completion does not confer clinical approval.
 
 ## UI-01 acceptance
 
@@ -50,6 +50,8 @@ M01 plan executed in §0A order. Verify private base, establish locked toolchain
 
 ## Milestones and evidence
 
+The table lists functional prerequisites. Follow the [roadmap](ROADMAP.md#delivery-order) for the order of review checkpoints.
+
 | ID · priority | Depends on | Specification | Acceptance | Engineering / evidence | Clinical review |
 |---|---|---|---|---|---|
 | M01-01 P0 | Private main | 0A, 26, 33 | Reproducible Cloud setup, checks, build and CI definition | Tested in VM, remote CI tracked separately | N/A |
@@ -88,12 +90,40 @@ M01 plan executed in §0A order. Verify private base, establish locked toolchain
 | M06-01 P1 | M02, M03-04 checkpoint | 16–19, 31–32, 34 | Six shortcuts, full bilingual search and browse, one question, retained answers, progress, focus, sections and warnings. Test touch, keyboard, RTL, reduced motion and four formats | Complete in #20. focused.spec.ts and workspace.spec.ts | Unchanged drafts. Independent review pending |
 | UI-01 P1 | M06-01, merged workflow docs and green main CI | 13, 18, 27–32, 34 | [UI cleanup checks](#ui-01-acceptance) | Merged in [#22](https://github.com/ibrahem0alhaj/Notibra/pull/22). [Navigation focus fix](TEST_REPORT.md) merged in #23 | Unchanged drafts |
 | M06-02 P1 | UI-01 | 4, 6, 18, 32, 34 | Local front/back map with patient-side labels. Distinguish symptom origin and spread. Verify synchronized edits and evidence across multiple regions and the equivalent keyboard and screen-reader list in EN/AR | [Merged in #24](https://github.com/ibrahem0alhaj/Notibra/pull/24). See [test report](TEST_REPORT.md) | Draft labels |
-| M04-02 P1 | M04-01, M06-02 | 11, 13, 16, 28, 32, 34 | Edit four bilingual formats, validate terminology, compare stale edits without overwriting them, preserve provenance and separate reasoning. Edit timeline by form and graphic, retaining approximate, unknown and conflicting dates | [Implemented on codex/m04-02-presentation-timeline](TEST_REPORT.md), awaiting owner review. editing.test.ts, timeline.test.ts and editing.spec.ts | Draft terminology and translations. Independent review pending |
+| M04-02 P1 | M04-01, M06-02 | 11, 13, 16, 28, 32, 34 | Edit four bilingual formats, validate terminology, compare stale edits without overwriting them, preserve provenance and separate reasoning. Edit timeline by form and graphic, retaining approximate, unknown and conflicting dates | [Merged in #25](https://github.com/ibrahem0alhaj/Notibra/pull/25). See [verification](TEST_REPORT.md) for editing.test.ts, timeline.test.ts and editing.spec.ts | Draft terminology and translations. Independent review pending |
+| BUG-01 P1 | M04-02 | 6, 8, 10, 12, 27, 34 | [Not Applicable coverage](#bug-01-not-applicable) | Reported, reproduction pending | Pending |
 | M03-05 P1 | M04-02 | 4–8, 22–23, 26–35 | Begin adult dysuria, frequency and urgency. Verify sources, timing, shared context, privacy, urgent changes, reversals and four formats in both languages | Planned | Pending |
+| SUM-01 P1 | M04-02, BUG-01 | 12–13, 16, 27–28, 30, 34 | [Summary quality](#sum-01-summary-quality) | Planned | Pending |
 | M03-06 P1 | M03-05 | 4–8, 22–23, 27–30, 34 | Verify endocrine histories, weight changes and the fictional polyuria and polydipsia case. Preserve separate episodes and evidence | Planned | Pending |
+| AR-01 P1 | SUM-01 | 6, 8, 13, 16, 28, 32, 34 | [Arabic quality](#ar-01-arabic-quality) | Planned | Pending |
 | M03-07 onward P1 | M03-06 | 4–9, 22–23, 27–30, 34 | Cover the [remaining inventory](ROADMAP.md#required-inventory-beyond-the-slice) with sourced bilingual histories and §0A batch checks | Planned | Pending |
+| UI-02 P1 | UI-01, M06-02 | 4, 6, 16, 18, 27, 32, 34 | [Interview and body map](#ui-02-interview-and-body-map) | Planned | Pending |
 | M04-03 P1 | M04-02 | 13, 28, 31–32, 34 | Verify local selection, privacy confirmation, copy, print, PDF and DOCX including RTL pagination and exclusions | Deferred separately | Pending |
 | M05-01 P1 | M02 | 9–10, 15, 30 | Full histories, specialties and referenced calculators with boundary cases | Partial history | Pending |
 | M06-03 P1 | M04-01 | 7, 14, 30 | Check referenced consultant preparation against recorded facts. Keep teaching answers separate from factual notes | Deferred | Pending |
 | M06-04 P1 | M02–05 as applicable | 16–21, 28–32, 34 | Verify remaining modes, bilingual accessibility, productivity, opt-in encrypted case storage, clearing, isolation, offline PWA and update privacy per [deferred scope](ROADMAP.md#deferred-scope) | Partial UI | Pending |
 | M07-01 P0 | Prior scope | 22–26, 34–35 | Integrated audits, outstanding work and independent review dossier | Unstarted | Blocked for real use |
+
+## Follow-up acceptance
+
+### BUG-01 Not Applicable
+
+- Reproduce the reported bug before fixing it. In a fictional case, add two chest pain episodes. Leave the same applicable yes/no question unanswered in both, then set **Not Applicable** in just one. Record the observed and expected counts and review entries in English and Arabic. If reproduction fails, record the steps and uncertainty.
+- Check progress, section totals, missing lists and review. The explicitly marked item must stay visible as **Not Applicable** without counting as missing, incomplete or denied. The other episode still has a gap. Change the answer to **No** and verify the denial. Switch back to **Not Applicable** and verify the denial disappears. Clear the answer and check that the applicable question is missing again. Repeat the checks in both languages.
+- Verify that an unrelated active warning remains visible and other warnings still respond to their own evidence. Follow its evidence and the report links to the correct answers and episodes. Never infer a negative finding, reassurance or safety clearance from this status.
+
+### SUM-01 Summary quality
+
+- Use the same fictional encounters for all four §13 formats in English and Arabic. Compare all eight outputs with the recorded facts, including repeated complaints, missing answers, explicit denials and corrections. Fix awkward wording, repetition, omissions relative to each format and unsupported claims.
+- Verify that unanswered questions never become denials, generated statements link to the right answer and episode, and corrections flag stale manual edits without overwriting them. Keep the Clinical Reasoning Summary and its cited hypotheses separate from the three factual reports and the encounter record. Exports stay separate.
+
+### AR-01 Arabic quality
+
+- Walk through the interface, patient questions, clinical warnings and reports end to end. Compare the Arabic with the intended clinical meaning. Correct meaning-changing errors first, especially negation, uncertainty, urgency, laterality, timing and units. Preserve answer codes, clinical meaning and warning behavior.
+- Use natural Saudi Arabic where appropriate for patient questions and professional clinical Arabic for reports. Verify independent language choices, RTL reading order, mixed text and numbers, and readable controls and warnings on mobile and desktop. Record any wording still needing independent bilingual or clinical review.
+
+### UI-02 Interview and body map
+
+- Remove clutter from the interview and review screens. Make the next action obvious and keep warnings, evidence and navigation easy to find. Check English and Arabic at 360 px and desktop width.
+- Replace the silhouette with clean, anatomically recognizable front and back illustrations. On mobile, verify that selected regions, symptom origin and spread are easy to distinguish without relying on colour alone. Keep patient-side labels correct in both directions.
+- Preserve the M06-02 data model. Verify keyboard operation, screen-reader names and states, the equivalent list, edits synchronized in both directions and links to the correct recorded answers and episodes. This visual pass is separate from the completed UI-01 cleanup and M06-02 functionality.

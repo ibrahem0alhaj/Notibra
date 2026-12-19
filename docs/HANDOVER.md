@@ -2,18 +2,16 @@
 
 ## Verified checkpoint
 
-M06-02 merged in [#24](https://github.com/ibrahem0alhaj/Notibra/pull/24) at `4f16244`. [Main CI](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50449615077) passed. M04-02 on `codex/m04-02-presentation-timeline` adds section edits, revision comparisons and terminology in the presentation workspace, plus a linked graphical and form timeline. Awaiting owner review. See the [test report](TEST_REPORT.md) and [delivery order](ROADMAP.md#delivery-order).
+M04-02 merged in [#25](https://github.com/ibrahem0alhaj/Notibra/pull/25) at `a1ec619`. [PR CI](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50451620404) and [main CI](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50451666244) passed. See the [test report](TEST_REPORT.md) for evidence and review gaps.
 
-## Pending issues
+## Next action
 
-Use fictional data only, in memory. Review manual text and relative or approximate timing yourself. Exports stay with M04-03. The [clinical drafts](CLINICAL_CONTENT.md) need independent clinical, bilingual and local protocol review. Privacy review, physical devices, assistive technology and installed offline reload remain open. See [deferred scope](ROADMAP.md#deferred-scope).
-
-## Copyable continuation
+[BUG-01 · Not Applicable coverage](TASKS.md#bug-01-not-applicable) is reported and awaits reproduction.
 
 ```text
-M03-05 · Notibra adult dysuria, frequency and urgency only. Follow AGENTS.md and master §0A.
-Verify M04-02 merged and main CI passed before branching from latest main.
-Read docs/HANDOVER.md, the M03-05 row in docs/TASKS.md and master §§4–8, 22–23, 26–35.
-Verify original sources, timing, shared context, privacy, urgent changes, reversals and all four formats in English and Arabic.
+BUG-01 · Notibra “Not Applicable” coverage only. Follow AGENTS.md and master §0A.
+Verify M04-02 and this backlog update have merged and CI passed on latest main. Branch from there.
+Read docs/TASKS.md#bug-01-not-applicable and master §§6, 8, 10, 12, 27, 34.
+Reproduce with two fictional episodes of the same complaint. Fix confirmed gaps. Check changes and clearing in English and Arabic review. Not Applicable must never count as missing, incomplete or denied. Unanswered applicable questions stay missing. Preserve warnings and evidence links for each episode.
 Open one PR for owner review and stop. Do not merge or deploy.
 ```
