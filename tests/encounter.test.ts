@@ -31,11 +31,11 @@ test('the queue and coverage count each eligible address once, regardless of ord
   expect(all.gaps.some((i) => i.c === b && i.q.key === 'duration')).toBe(true)
   expect(all.queue.some((i) => i.c === b && i.q.key === 'duration')).toBe(false)
   expect(text(e).match(/history of smoking/g)).toHaveLength(1)
-  expect(text(e)).toMatch(/0\/10.*7\/10.*about two weeks/)
+  expect(text(e)).toMatch(/0\/10.*about two weeks.*7\/10/)
   for (const lang of ['ar', 'en'] as const) {
     for (const l of presentAll(all, lang))
       for (const id of l.sources) {
-        if (l.section === 'chief') expect(l.complaintId).toBe(id)
+        if (id === l.complaintId) expect(l.section).toBe('chief')
         else
           expect(
             all.items.some((i) => i.c?.id === l.complaintId && i.view.read(i.q.key)?.id === id),
@@ -73,9 +73,7 @@ test('Not applicable covers just its episode without providing clinical evidence
         }
         const denial = lines.find((line) => line.sources.includes(answer.id))
         expect(denial?.complaintId).toBe(b.id)
-        expect(denial?.text).toMatch(
-          lang === 'en' ? /denies associated nausea/ : /(?:لا يوجد|نفي) غثيان/,
-        )
+        expect(denial?.text).toMatch(lang === 'en' ? /denies associated nausea/ : /نُفي وجود غثيان/)
       }
     }
   }
@@ -119,7 +117,7 @@ test('independent accounts block facts and descendants until explicit reconcilia
   expect(text(e)).toContain('informant denies diabetes')
   expect(assess(e, b).accounts(q)?.entries).toHaveLength(2)
   e = resolve(e, b, q, view.accounts(q)!.entries[0].id)
-  expect(text(e)).toContain('reports diabetes')
+  expect(text(e)).toContain('reported medical history includes diabetes')
   expect(text(e)).not.toContain('regimen')
   expect(overview(e).stale).toHaveLength(1)
 })
@@ -183,7 +181,7 @@ test('choosing a collateral history changes defaults without relabelling earlier
   e = record(e, a, 'cough', input(true))
   e = record(e, a, 'fever', input(false), 'student')
   expect(text(e)).toContain('informant reports cough')
-  expect(text(e)).toContain('student records absence of fever')
+  expect(text(e)).toContain('student records the absence of fever')
   expect(text(e)).toContain('patient denies a history of smoking')
 })
 

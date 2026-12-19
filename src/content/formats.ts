@@ -1,6 +1,6 @@
-import { L } from '../domain/model.ts'
+import { L, type Label, type Lang, type Symptom } from '../domain/model.ts'
 
-export const templateVersion = '18'
+export const templateVersion = '19'
 export const formats = {
   brief: L('Brief Case Presentation', 'عرض موجز للحالة'),
   standard: L('Standard Consultant Presentation', 'عرض الحالة المعتاد للاستشاري'),
@@ -38,3 +38,118 @@ export const terminology = new Map([
   ['swallowPain', L('odynophagia during this episode', 'ألم البلع خلال النوبة')],
   ['vomit', L('associated emesis', 'قيء مصاحب للألم')],
 ])
+
+// A selected history may still be denied or uncertain on questioning.
+export const concerns: Partial<Record<Symptom, Label>> = {
+  dysuria: L('possible pain or burning on urination', 'احتمال وجود ألم أو حرقة عند التبوّل'),
+  urinaryFrequency: L('a possible increase in urinary frequency', 'احتمال زيادة عدد مرّات التبوّل'),
+  urinaryUrgency: L('possible urinary urgency', 'احتمال وجود إلحاح بولي'),
+  vertigo: L('possible vertigo', 'احتمال وجود دوار'),
+  dizziness: L('dizziness', 'الدوخة'),
+  jaundice: L('possible yellowing of the eyes or skin', 'احتمال اصفرار العينين أو الجلد'),
+  heartburn: L('a burning sensation', 'إحساس بالحرقة'),
+  dysphagia: L('difficulty swallowing', 'صعوبة البلع'),
+  odynophagia: L('pain on swallowing', 'ألم عند البلع'),
+  distension: L('bloating or a possible change in abdominal size', 'الانتفاخ أو احتمال تغيّر حجم البطن'),
+  constipation: L('possible constipation', 'احتمال وجود إمساك'),
+  bowelHabit: L('a possible change in bowel habit', 'احتمال تغيّر عادات التبرّز'),
+  diarrhoea: L('possible diarrhoea', 'احتمال وجود إسهال'),
+  melaena: L('stool colour or texture', 'لون البراز أو قوامه'),
+  rectalBleeding: L('possible rectal bleeding', 'احتمال نزف من الشرج'),
+  nausea: L('possible nausea', 'احتمال وجود غثيان'),
+  vomiting: L('possible vomiting', 'احتمال حدوث قيء'),
+  haematemesis: L('possible blood in vomit', 'احتمال وجود دم في القيء'),
+  snoring: L('possible snoring', 'احتمال وجود شخير'),
+  sleepBreathing: L('breathing during sleep', 'التنفس أثناء النوم'),
+  wheeze: L('possible noisy breathing', 'احتمال وجود صوت مع التنفس'),
+  pleuritic: L(
+    'chest pain and its possible relation to breathing',
+    'ألم الصدر وعلاقته المحتملة بالتنفس',
+  ),
+  sputum: L('phlegm', 'البلغم'),
+  haemoptysis: L('possible blood brought up by mouth', 'احتمال خروج دم عن طريق الفم'),
+  cyanosis: L('a possible colour change', 'احتمال تغيّر اللون'),
+  claudication: L('leg symptoms on activity', 'أعراض في الطرف السفلي عند المجهود'),
+  exercise: L('a change in activity tolerance', 'تغيّر تحمّل المجهود'),
+  syncope: L('possible loss of consciousness', 'احتمال فقدان الوعي'),
+  orthopnoea: L('breathing when lying down', 'التنفس عند الاستلقاء'),
+  oedema: L('possible limb swelling', 'احتمال تورّم الأطراف'),
+}
+
+// Only an episode-wide, direct answer can replace a tentative concern.
+// A current symptom, related finding or gated detail cannot stand in for it.
+export const presentingFeatures: Partial<Record<Symptom, string>> = {
+  dysuria: 'voidPain',
+  urinaryFrequency: 'voidFrequency',
+  urinaryUrgency: 'voidUrgency',
+  syncope: 'loss',
+  heartburn: 'burnEpisode',
+  dysphagia: 'swallowTrouble',
+  odynophagia: 'swallowPain',
+  nausea: 'giNausea',
+  vomiting: 'giVomit',
+  diarrhoea: 'looseEpisode',
+  sputum: 'phlegmRaised',
+  snoring: 'snoreReport',
+}
+
+export const attribution = {
+  patient: {
+    positive: L('The patient reports ', 'أُبلغ عن '),
+    negative: L('The patient denies ', 'نُفي وجود '),
+  },
+  collateral: {
+    positive: L('The informant reports ', 'يذكر المرافق وجود '),
+    negative: L('The informant denies ', 'ينفي المرافق وجود '),
+  },
+  student: {
+    positive: L('The student records ', 'وثّق الطالب وجود '),
+    negative: L('The student records the absence of ', 'وثّق الطالب غياب '),
+  },
+}
+
+export const introduction = {
+  history: L('The reported medical history includes ', 'يشمل التاريخ المرضي حسب الإفادة '),
+  contrast: L(' but denies ', ' ونُفي وجود '),
+  initial: L('The presenting concern is ', 'تتعلّق الاستشارة ب'),
+  additional: L('The history also includes ', 'ومن الشكاوى الأخرى '),
+  repeated: L('A separate episode concerns ', 'وتتعلّق نوبة منفصلة ب'),
+}
+
+// Only for authored binary phrases. Keep the time qualifier exactly once.
+// Never apply these substitutions to the original complaint or a free-text answer.
+export function separateEpisode(phrase: string, lang: Lang) {
+  return lang === 'ar'
+    ? phrase.replace(/ (خلال|أثناء) (هذه )?النوبة$/, '') + ' خلال نوبة منفصلة'
+    : phrase.replace(/ during (this|the) episode$/, '') + ' during a separate episode'
+}
+
+export function chestLocation(site: string, diffuse: boolean, lang: Lang) {
+  if (lang === 'ar') return 'في ' + site
+  return diffuse ? 'across the chest' : 'in the ' + site
+}
+
+export function voidingCounts(daytime: boolean, current: number, usual: number, lang: Lang) {
+  if (lang === 'ar') {
+    const action = daytime ? 'التبوّل أثناء اليقظة' : 'الاستيقاظ للتبوّل ليلًا'
+    const interval = daytime ? ' يوميًا' : ''
+    const baseline = daytime ? 'نحو ' : ''
+    return (
+      'بلغ عدد مرّات ' +
+      action +
+      ' نحو ' +
+      current +
+      interval +
+      ' خلال النوبة، مقابل ' +
+      baseline +
+      usual +
+      ' في المعتاد.'
+    )
+  }
+  if (daytime) {
+    const unit = current === 1 ? 'void' : 'voids'
+    return `Daytime frequency was about ${current} ${unit} per day, compared with about ${usual} before this episode.`
+  }
+  const unit = current === 1 ? 'awakening' : 'awakenings'
+  return `The patient reports about ${current} ${unit} per night to urinate, compared with ${usual} before this episode.`
+}

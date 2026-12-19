@@ -1,5 +1,5 @@
 import { starts, durations } from '../content/timeline.ts'
-import type { FactualFormat } from '../content/formats.ts'
+import { presentingFeatures, type FactualFormat } from '../content/formats.ts'
 import type { Item, Overview } from '../engine/overview.ts'
 import { dependencies } from '../engine/session.ts'
 
@@ -18,6 +18,12 @@ const core = new Set([
   'voidVolume',
   'dayVoids',
   'usualDayVoids',
+  'usualNightVoids',
+  'nightVoids',
+  'voidDailyAmount',
+  'voidPeak',
+  'voidLatest',
+  'voidLeak',
   'urgeDelay',
   'urgeLeak',
   'dizzyCourse',
@@ -31,6 +37,14 @@ const core = new Set([
   'abdLocation',
   'upperSite',
   'headLocation',
+  'headQuality',
+  'legPeak',
+  'legCurrent',
+  'burnPeak',
+  'burnCurrent',
+  'swallowPeak',
+  'swallowLatest',
+  'abdIntensity',
   'peak',
   'current',
   'exertion',
@@ -45,12 +59,13 @@ const core = new Set([
 ])
 function relevance({ q, c, view }: Item) {
   if (view.rank(q) === 'critical') return 0
-  if (core.has(q.key)) return 1
+  if (core.has(q.key) || (c && presentingFeatures[c.symptom] === q.key)) return 1
   if (q.priority === 'optional') return 5
   const a = view.read(q.key)
   if (a?.status !== 'answered') return 5
   if (a.value === true || ['meds', 'conditions', 'visit', 'sex'].includes(q.key)) return 2
-  if (c && a.value !== false) return 3
+  // Keep episode-level denials in a sparse oral history when there is room.
+  if (c) return 3
   return 4
 }
 export function selection(all: Overview, format: FactualFormat) {

@@ -28,7 +28,7 @@ test('blood search does not assign a source and missing answers provide no posit
     expect(all().total > baseline).toBe(['unknown', 'unsure'].includes(status))
     expect(all().items.some((i) => i.q.key === 'haemOrder')).toBe(false)
     expect(all().warnings).toHaveLength(0)
-    expect(text()).toBe('The patient presents with a concern about possible blood in vomit.')
+    expect(text()).toBe('The presenting concern is possible blood in vomit.')
     expect(text('ar')).toContain('باحتمال وجود دم')
   }
 })
@@ -53,7 +53,7 @@ test('uncertain appearance, amount and recurrence are attributed without assigni
     expect(line.text).toContain('«\u2068two streaks\u2069»')
     expect(line.text).toContain(lang === 'ar' ? 'بحسب المرافق' : 'Collateral account')
     expect(line.complaintId).toBe(amount.scope)
-    expect(line.templateVersion).toBe('18')
+    expect(line.templateVersion).toBe('19')
     expect(text(lang)).toContain(
       lang === 'ar' ? 'حبيبات تشبه تفل القهوة' : 'granular like coffee grounds',
     )

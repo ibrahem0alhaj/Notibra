@@ -2091,7 +2091,7 @@ for (const lang of ['en', 'ar'] as const) {
           narrative.getByRole('button', { name: /Needs clarification|بحاجة إلى توضيح/ }),
         ).toContainText(String(count))
         if (status === no) {
-          await narrative.getByText(ar ? /لا يوجد غثيان/ : /denies associated nausea/).click()
+          await narrative.getByText(ar ? /نُفي وجود غثيان/ : /denies associated nausea/).click()
           const evidence = narrative.locator('.evidence button')
           await expect(evidence).toContainText(second)
           await evidence.press('Enter')
@@ -2099,7 +2099,7 @@ for (const lang of ['en', 'ar'] as const) {
           await expect(page.locator('#q-nausea')).toBeFocused()
           await expect(await choice(page, 'nausea', no)).toHaveAttribute('aria-pressed', 'true')
         } else {
-          await expect(narrative).not.toContainText(/nausea|غثيان|denies|لا يوجد/)
+          await expect(narrative).not.toContainText(/nausea|غثيان|denies|نُفي وجود/)
           await tab(page, ar ? 'المقابلة' : 'Interview').click()
         }
       }
@@ -2352,6 +2352,7 @@ for (const lang of ['en', 'ar'] as const) {
       await chooseAnswer(page, 'voidVolume', ar ? 'أقلّ' : 'smaller')
       await (await question(page, 'dayVoids')).locator('input').fill('8')
       await (await question(page, 'usualNightVoids')).locator('input').fill('0')
+      await (await question(page, 'nightVoids')).locator('input').fill('1')
       await expect(await question(page, 'procedureRelation')).toBeVisible()
       const urgency = await add(ar ? 'إلحاح بولي' : 'urinary urgency', 'urinaryUrgency')
       await chooseAnswer(page, 'voidUrgency', yes)
@@ -2367,6 +2368,10 @@ for (const lang of ['en', 'ar'] as const) {
       await width(page)
       await present.click()
       await expect(warnings).toHaveCount(2)
+      const pain = report
+        .locator('.statement')
+        .filter({ hasText: ar ? 'ألم أو حرقة عند التبوّل' : 'pain or burning on urination' })
+      const denial = ar ? 'نُفي وجود' : 'denies'
       for (const format of ['long', 'standard', 'brief']) {
         await mode.selectOption(format)
         await expect(report).toHaveAttribute('dir', dir)
@@ -2374,6 +2379,28 @@ for (const lang of ['en', 'ar'] as const) {
         await expect(report).toContainText(ar ? 'مع نهاية التبوّل' : 'at the end of urination')
         await expect(report).toContainText(ar ? 'تسرّب البول بعد إلحاح' : 'leakage after a sudden urge')
         await expect(report).not.toContainText(/infection|إفرازات|discharge|عدوى|overactive|فرط نشاط/i)
+        await expect(pain).toHaveCount(2)
+        await expect(pain.first()).not.toContainText(denial)
+        await expect(pain.last()).toContainText(denial)
+        await pain.last().press('Enter')
+        await report.locator('.evidence button').filter({ hasText: 'voidPain · r' }).press('Enter')
+        await expect(picker).toHaveValue(last)
+        await expect(page.locator('#q-voidPain')).toBeFocused()
+        await expect(await choice(page, 'voidPain', no)).toHaveAttribute('aria-pressed', 'true')
+        await present.click()
+        await report
+          .locator('.statement')
+          .filter({ hasText: ar ? 'مقابل 0' : 'compared with 0' })
+          .press('Enter')
+        const counts = report.locator('.evidence button')
+        await expect(counts).toHaveCount(2)
+        await expect(counts.first()).toContainText('nightVoids · r')
+        await expect(counts.last()).toContainText('usualNightVoids · r')
+        await counts.last().press('Enter')
+        await expect(picker).toHaveValue(frequency)
+        await expect(page.locator('#q-usualNightVoids')).toBeFocused()
+        await expect(page.locator('#q-usualNightVoids input')).toHaveValue('0')
+        await present.click()
         await report
           .locator('.statement')
           .filter({ hasText: ar ? 'كمية البول في كل مرّة' : 'amount per void' })
@@ -2390,6 +2417,18 @@ for (const lang of ['en', 'ar'] as const) {
       const education = page.locator('.education')
       await expect(education).toHaveAttribute('dir', dir)
       await expect(education.locator('article')).toHaveCount(3)
+      await expect(education.locator('article').last()).toContainText(
+        ar ? 'أعراض تخزين البول' : 'Bladder storage symptoms',
+      )
+      await expect(report).toHaveCount(0)
+      await expect(
+        page.locator('.preview').filter({ hasText: /overactive|infection|فرط نشاط|عدوى/i }),
+      ).toHaveCount(0)
+      const frequencySource = education.locator('summary').filter({ hasText: 'bladderHistory' })
+      await expect(frequencySource).toContainText(ar ? 'المراجع السريرية' : 'Clinical references')
+      await expect(frequencySource.locator('bdi[lang="en"][dir="ltr"]')).toContainText(
+        'National Institute of Diabetes and Digestive and Kidney Diseases',
+      )
       await education.locator('summary').first().press('Enter')
       await expect(education).toContainText(ar ? 'مقتطف من صاحب المشروع' : 'Owner-supplied excerpt')
       await expect(education).toContainText('www.aafp.org')
@@ -2417,6 +2456,7 @@ for (const lang of ['en', 'ar'] as const) {
       await chooseAnswer(page, 'voidPain', no)
       await present.click()
       await expect(report).not.toContainText(ar ? 'مع نهاية التبوّل' : 'at the end of urination')
+      await expect(pain.filter({ hasText: denial })).toHaveCount(2)
       await expect(report).toContainText(marker)
       expect(page.url()).toBe('http://127.0.0.1:4173/')
       expect(await page.title()).not.toContain(marker)

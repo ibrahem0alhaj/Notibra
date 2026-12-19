@@ -96,3 +96,41 @@ test('curated terminology keeps polarity, attribution and evidence and never int
   expect(presentAll(h.all(), 'ar', 'long', true)[0].text).toContain('black stool, SOB, breathlessness')
   expect(reasoning(h.all(), 'en')[0].comparisons).toEqual([])
 })
+
+test('correcting one repeated complaint invalidates only its own opening and cited reasoning, in both languages', () => {
+  const h = history('dysuria', 'dysuria')
+  h.set('voidPain', true)
+  h.set('voidPain', true, 1)
+  h.set('voidPhase', 'end', 1)
+  const before = h.all()
+  const retired = before.episodes[1].view.read('voidPhase')!.id
+  h.set('voidPain', false, 1)
+  const after = h.all()
+  const encounter = structuredClone(h.encounter())
+  for (const lang of ['en', 'ar'] as const) {
+    for (const format of ['brief', 'standard', 'long', 'reasoning'] as const) {
+      const originals = (all: typeof before) => {
+        if (format === 'reasoning')
+          return reasoning(all, lang).map(({ comparisons }) =>
+            teachingOriginal(comparisons, '', all, lang),
+          )
+        const lines = presentAll(all, lang, format)
+        if (all === after) expect(lines.flatMap((l) => l.sources)).not.toContain(retired)
+        return groupStatements(lines)
+          .filter((g) => g[0].section === 'chief')
+          .map(factualOriginal)
+      }
+      const prior = originals(before)
+      const revised = originals(after)
+      expect(prior).toHaveLength(2)
+      expect(changed(prior[0], revised[0])).toBe(false)
+      expect(changed(prior[1], revised[1])).toBe(true)
+      expect(revised[1].sources).not.toContain(before.episodes[1].view.read('voidPain')!.id)
+    }
+    expect(reasoning(after, lang).map((r) => r.comparisons.map((t) => t.ref))).toEqual([
+      ['dysuriaAlternatives'],
+      [],
+    ])
+  }
+  expect(h.encounter()).toEqual(encounter)
+})

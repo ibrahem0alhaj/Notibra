@@ -24,8 +24,8 @@ test('confirmed search selects a concern only, with bilingual prompts and refere
       expect(q.prompt.ar, q.key).toContain('؟')
     }
     const { all, lines, text, write, set } = history(path)
-    expect(text()).toContain('a concern')
-    expect(text('ar')).toContain('شكوى')
+    expect(text()).toContain('The presenting concern is')
+    expect(text('ar')).toContain('تتعلّق الاستشارة')
     for (const status of ['unknown', 'unsure', 'declined', 'na', 'unasked'] as const) {
       write(key, { status })
       expect(all().safety.some((i) => i.q.key === key)).toBe(status !== 'na')
@@ -37,7 +37,7 @@ test('confirmed search selects a concern only, with bilingual prompts and refere
     set('duration', 'fictional note about previous chest pain, wheeze and blood')
     expect(all().warnings).toEqual([])
     expect(text() + text('ar')).not.toMatch(
-      /denies|diagnos|normal|emergency|لا يوجد|ينفي|تشخيص|طبيعي|طارئ/i,
+      /denies|diagnos|normal|emergency|لا يوجد|نُفي|أُبلغ|ينفي|تشخيص|طبيعي|طارئ/i,
     )
   }
 })

@@ -29,8 +29,8 @@ test('heartburn and chest candidates are tentative in English and Arabic', () =>
     expect(safety).toEqual(
       expect.arrayContaining(['now', 'dyspNow', 'swallowTrouble', 'haemNow', 'haemBlack']),
     )
-    expect(text()).toBe('The patient presents with a concern about a burning sensation.')
-    expect(text('ar')).toContain('شكوى تتعلق بإحساس بالحرقة')
+    expect(text()).toBe('The presenting concern is a burning sensation.')
+    expect(text('ar')).toContain('تتعلّق الاستشارة بإحساس بالحرقة')
   }
 })
 
@@ -67,7 +67,7 @@ test('fictional meal and nocturnal history keeps patient wording and independent
     const line = lines(lang).find((l) => l.sources.includes(a.id))!
     expect(line.text).toContain(lang === 'en' ? 'Collateral account' : 'بحسب المرافق')
     expect(line.complaintId).toBe(a.scope)
-    expect(line.templateVersion).toBe('18')
+    expect(line.templateVersion).toBe('19')
     expect(text(lang)).toContain('twice while lying down')
     expect(text(lang)).toContain('eased sitting up')
     expect(text(lang)).toContain('upper throat')

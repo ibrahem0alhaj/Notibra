@@ -22,8 +22,8 @@ test('bilingual aliases and prompts describe concerns, never confirmed findings'
     const { all, lines, text, write, set } = history(path)
     expect(all().queue[0].q.key).toBe('bloodNow')
     expect(lines()).toHaveLength(1)
-    expect(text()).toContain('a concern')
-    expect(text('ar')).toContain('شكوى')
+    expect(text()).toContain('The presenting concern is')
+    expect(text('ar')).toContain('تتعلّق الاستشارة')
     set('respOnset', 'possible blood and green mucus last year')
     for (const status of ['unknown', 'unsure', 'declined', 'na', 'unasked'] as const) {
       write('bloodNow', { status })
@@ -33,7 +33,7 @@ test('bilingual aliases and prompts describe concerns, never confirmed findings'
       )
       expect(all().warnings).toEqual([])
       expect(text()).not.toMatch(/denies|haemoptysis|diagnos|infection|mL|normal|safe|emergency/i)
-      expect(text('ar')).not.toMatch(/لا يوجد|نفث الدم|تشخيص|عدوى|ملليلتر|طبيعي/)
+      expect(text('ar')).not.toMatch(/لا يوجد|نُفي|أُبلغ|نفث الدم|تشخيص|عدوى|ملليلتر|طبيعي/)
     }
   }
 })

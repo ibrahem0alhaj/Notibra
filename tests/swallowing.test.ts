@@ -35,8 +35,8 @@ test('bilingual swallowing searches offer choices without confirming either symp
       for (const key of ['swallowTrouble', 'swallowPain'])
         expect(safety.includes(key)).toBe(status !== 'na')
       expect(all().alertCount).toBe(0)
-      expect(text()).toMatch(/^The patient presents with a concern about [^.]+\.$/)
-      expect(text('ar')).toContain('شكوى تتعلق')
+      expect(text()).toMatch(/^The presenting concern is [^.]+\.$/)
+      expect(text('ar')).toContain('تتعلّق الاستشارة')
     }
   }
 })

@@ -1,4 +1,4 @@
-# Architecture · M03-05
+# Architecture · SUM-01
 
 The original inline SVG and native checkbox list use the same 48 view-specific region IDs in `src/content/anatomy.ts`. The geometry stays fixed in RTL. Only the selected view is local to BodyMap. Regions and optional text share an account revision in the encounter. Clearing the last region and text returns the answer to unasked. Origin and spread have independent evidence IDs. Chest and pleuritic radiation use the existing gated `whereTo` answer, including its stale-answer review. Other episodes use `bodySpread`. The map never infers answers to warning or location predicates. Labels are rendered in the requested language when displayed.
 
@@ -108,9 +108,13 @@ Both paths reuse episode definitions for neurological changes, chest pain, heada
 
 The time pattern gates spell length, frequency and intervals. The postural branch explores the delay on rising. A positional spinning question requires affirmative spinning and onset with head movement. Worsening alone cannot open it. A finished single spell with ongoing symptoms, continuous current symptoms with a denial, and severe nausea with nausea denied require clarification. Direct safety signals stay visible. No rule parses a quoted duration or infers that symptoms began together.
 
-## Four presentation formats · template v17
+## Four presentation formats · template v19
 
 The selector lives in Workspace, survives a jump to an answer and resets with the encounter. The report language remains independent of interface and interview language. The sidebar preview always uses factual sentences. The long case preserves the full narrative. The brief and standard formats select active answer IDs before composing sentences, so grouping cannot pull in unrelated answers. Both retain critical items, warning inputs, core history and representation of each answered episode. Selected children bring their active parents. Within the remaining space, positive findings and salient context precede details and lower-priority negatives. Optional material generally stays in the long case. The soft budgets of 14 and 36 observations approximate oral lengths. No case is padded or cut off mid-sentence.
+
+An explicit episode-wide answer can open the report in place of a tentative concern. [The mapping](../src/content/formats.ts) is restricted to ungated binary questions on that pathway. The opening links to both the complaint and answer and consumes the answer once. A missing or disputed answer leaves the concern alone. Onset and duration follow as separate statements in the same editable section. A repeated complaint is identified without implying which episode happened first.
+
+The two oral formats retain the direct answer, pain severity and usual and current urinary counts when recorded. Specific episode denials compete for remaining space in the brief report. Only selected patient answers within one episode can form a combined chest pain description, paired urinary counts or a sentence contrasting associated symptoms. Each linked answer keeps its own revision ID. Other sources retain their attribution.
 
 The reasoning engine reads the same Overview, separately for each episode. A topic needs explicit predicate evidence. Matching leaves, curated binary comparisons, contrasting values and neutral context link to revision IDs. Gaps link to eligible questions, including disputed accounts. Conflict filtering precedes predicate evaluation. Inactive answers, acknowledgements, complaint labels and free text cannot trigger a comparison. Citations render locally with source scope and limitations. Teaching has no write path to the encounter or factual templates.
 

@@ -21,7 +21,7 @@ test('bilingual search is a proposal only and dedicated episode questions have r
     expect(lines()).toHaveLength(1)
     expect(text()).toMatch(/concern/)
     expect(text()).not.toMatch(/reports|denies|orthopnoea|oedema|heart failure/i)
-    expect(text('ar')).not.toMatch(/تفيد|لا يوجد|قصور القلب/)
+    expect(text('ar')).not.toMatch(/تفيد|لا يوجد|نُفي|أُبلغ|قصور القلب/)
     for (const q of questions.filter((q) => q.scope === 'complaint' && applies(q, path)))
       expect(Object.keys(sources)).toContain(referenceFor(q, path))
   }

@@ -30,7 +30,7 @@ test('bilingual aliases require confirmation and the complaint establishes no sy
   expect(all().alertCount).toBe(0)
   expect(text()).toContain('possible snoring')
   expect(text('ar')).toContain('باحتمال وجود شخير')
-  expect(text() + text('ar')).not.toMatch(/reports|denies|apn[o]?ea|pause|ينفي|توقف|انقطاع/)
+  expect(text() + text('ar')).not.toMatch(/reports|denies|apn[o]?ea|pause|ينفي|نُفي|أُبلغ|توقف|انقطاع/)
 })
 
 test('uncertainty allows a description without inferring snoring, pauses, position or waking symptoms', () => {
@@ -84,7 +84,7 @@ test('direct and relayed accounts stay separate and correction retracts only dep
   for (const lang of ['en', 'ar'] as const) {
     const line = lines(lang).find((l) => l.sources.includes(witness.id))!
     expect(line.text).toContain(lang === 'ar' ? 'يذكر المرافق' : 'The informant reports')
-    expect(line.templateVersion).toBe('18')
+    expect(line.templateVersion).toBe('19')
     expect(line.sources).toEqual([witness.id])
     expect(text(lang)).toContain('Fictional brief silence')
   }

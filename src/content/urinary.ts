@@ -120,7 +120,7 @@ export const urinaryHistory = [
     ),
     L(
       'Compared with usual, the amount per void was {}.',
-      'كمية البول في كل مرّة مقارنة بالمعتاد كانت {}.',
+      'كانت كمية البول في كل مرّة {} مقارنة بالمعتاد.',
     ),
     {
       ref: 'bladderHistory',
@@ -376,7 +376,7 @@ export const dysuriaHistory = [
     'voidPhase',
     L('Pain in relation to the stream', 'توقيت الألم مع جريان البول'),
     L('When does it hurt in relation to the flow of urine?', 'متى تحس بالألم بالنسبة لنزول البول؟'),
-    L('Pain was felt {}.', 'توقيت الألم {}.'),
+    L('Pain was felt {}.', 'حدث الألم {}.'),
     {
       ...painful,
       field: choice({
@@ -461,8 +461,8 @@ export const frequencyHistory = [
       'قبل هالفترة، في يوم عادي كم مرّة تقريبًا كنت تتبوّل وأنت صاحي؟',
     ),
     L(
-      'The usual daytime frequency was about {} voids per day.',
-      'العدد المعتاد لمرّات التبوّل أثناء اليقظة في اليوم {}.',
+      'The usual daytime voiding frequency was about {} per day.',
+      'بلغ عدد مرّات التبوّل المعتاد أثناء اليقظة نحو {} يوميًا.',
     ),
     { field: count },
   ),
@@ -474,8 +474,8 @@ export const frequencyHistory = [
       'خلال هالفترة، في يوم عادي كم مرّة تقريبًا تتبوّل وأنت صاحي؟',
     ),
     L(
-      'The reported daytime frequency during this episode was about {} voids per day.',
-      'عدد مرّات التبوّل أثناء اليقظة في اليوم خلال النوبة نحو {}.',
+      'The daytime voiding frequency was about {} per day during this episode.',
+      'بلغ عدد مرّات التبوّل أثناء اليقظة نحو {} يوميًا خلال النوبة.',
     ),
     { field: count },
   ),
@@ -500,7 +500,7 @@ export const frequencyHistory = [
       'هالفترة، كم مرّة تقريبًا بالليل تصحى عشان تتبوّل، إذا كنت تصحى؟',
     ),
     L(
-      'The reported number of awakenings to urinate was about {} per night this episode.',
+      'The number of awakenings to urinate was about {} per night during this episode.',
       'عدد مرّات الاستيقاظ ليلًا للتبوّل خلال النوبة نحو {}.',
     ),
     { field: count, ref: 'urinaryAdvice' },
@@ -591,7 +591,10 @@ export const urgencyHistory = [
       'Compared with usual, how long could you wait once you felt the urge?',
       'مقارنة بعادتك، كم تقدر تصبر من وقت ما تجيك الرغبة؟',
     ),
-    L('The ability to defer urination was described as {}.', 'وُصفت القدرة على تأجيل التبوّل كما يلي {}.'),
+    L(
+      'The reported time the patient could wait after the urge began was {}.',
+      'المدة الممكنة لتأجيل التبوّل حسب الإفادة {}.',
+    ),
     { ...urge, ref: 'urinaryAdvice' },
   ),
   urgency(

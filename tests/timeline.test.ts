@@ -80,9 +80,11 @@ test('invalid dates, reversed partial intervals and onset after visit are withhe
   const e = position(h.encounter(), h.encounter().complaints[1], 0)
   expect(overview(e).conflicts).toEqual([])
   const lines = presentAll(overview(e), 'en')
-  expect(lines.filter((l) => l.section === 'chief').map((l) => l.complaintId)).toEqual(
-    e.complaints.map((c) => c.id),
-  )
+  expect(
+    lines
+      .filter((l) => l.section === 'chief' && l.complaintId && l.sources.includes(l.complaintId))
+      .map((l) => l.complaintId),
+  ).toEqual(e.complaints.map((c) => c.id))
   expect(lines.find((l) => l.text.includes('٢٠٢٤'))!.sources).toEqual([h.view(1).read('painStart')!.id])
   for (const invalid of [
     '2023-02-29',

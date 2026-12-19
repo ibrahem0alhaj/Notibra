@@ -117,7 +117,7 @@ for (const ar of [false, true]) {
     await picker.selectOption('long')
     await narrative
       .locator('.statement')
-      .filter({ hasText: ar ? 'لا يوجد' : 'denies' })
+      .filter({ hasText: ar ? 'نُفي وجود' : 'denies' })
       .click()
     await expect(narrative.locator('.evidence')).toContainText('breath · r')
     await page.locator('.manual button').click()
@@ -148,7 +148,7 @@ for (const ar of [false, true]) {
     await picker.selectOption('standard')
     await narrative
       .locator('.statement')
-      .filter({ hasText: ar ? 'نفي' : 'denies' })
+      .filter({ hasText: ar ? 'نُفي وجود' : 'denies' })
       .click()
     await narrative.locator('.evidence button').click()
     await page.locator('#q-breath .state').selectOption('unknown')

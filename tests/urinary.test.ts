@@ -335,6 +335,10 @@ test('four bilingual formats trace a mixed history and remove only corrected epi
   set('voidFrequency', true, 1)
   set('voidVolume', 'small', 1)
   set('dayVoids', 8, 1)
+  set('usualDayVoids', 5, 1)
+  set('nightVoids', 1, 1)
+  set('usualNightVoids', 0, 1)
+  set('voidDailyAmount', 'same', 1)
   set('voidUrgency', true, 2)
   set('voidFrequency', true, 2)
   set('urgeDelay', 'one minute', 2)
@@ -379,6 +383,7 @@ test('four bilingual formats trace a mixed history and remove only corrected epi
     expect(
       cards.map((c) => [
         c.title,
+        c.pattern,
         c.ref,
         c.support.map(key),
         c.differences.map(key),

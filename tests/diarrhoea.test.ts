@@ -24,7 +24,7 @@ test('diarrhoea prompts and ambiguous blood searches in both languages remain te
     expect(all().total > baseline).toBe(['unknown', 'unsure'].includes(status))
     expect(all().safety.some((i) => i.q.key === 'bloodyLoose')).toBe(status !== 'na')
     expect(all().warnings).toHaveLength(0)
-    expect(text()).toBe('The patient presents with a concern about possible diarrhoea.')
+    expect(text()).toBe('The presenting concern is possible diarrhoea.')
   }
 })
 test('§23 fictional chronic diarrhoea and weight loss, revisions, current count and source links', () => {
@@ -61,7 +61,9 @@ test('§23 fictional chronic diarrhoea and weight loss, revisions, current count
     expect(line.text).toContain(lang === 'en' ? 'Collateral account' : 'بحسب المرافق')
     expect(line.text).toContain('4 kg')
     expect(text(lang)).toContain(lang === 'en' ? 'over four weeks' : 'أكثر من أربعة أسابيع')
-    expect(text(lang)).toContain(lang === 'en' ? 'denies blood with diarrhoea' : 'لا يوجد دم مع الإسهال')
+    expect(text(lang)).toContain(
+      lang === 'en' ? 'denies blood with diarrhoea' : 'نُفي وجود دم مع الإسهال',
+    )
     expect(text(lang)).not.toMatch(
       /infection|colitis|diagnos|dehydrat|examination|normal|malabsorp|عدوى|تشخيص|الفحص|جفاف|سوء امتصاص/i,
     )
