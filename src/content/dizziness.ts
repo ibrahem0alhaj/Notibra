@@ -1,3 +1,4 @@
+import { musclePaths } from './catalog.ts'
 import { L, type Predicate, type Question } from '../domain/model.ts'
 import { choice, free, group } from './builder.ts'
 import { is, possible } from './sources.ts'
@@ -15,7 +16,8 @@ const recurrent: Predicate = {
 }
 
 const past = group('history', 'dizzyNeuro')
-const bothPaths = (q: Question): Question => (q.scope === 'encounter' ? q : { ...q, also: ['vertigo'] })
+const bothPaths = (q: Question): Question =>
+  q.scope === 'encounter' ? q : { ...q, also: ['vertigo', ...(q.also ?? [])] }
 
 // Do not require the person to classify the sensation before asking about danger.
 export const dizzyChecks = [
@@ -43,7 +45,7 @@ export const dizzyChecks = [
       'new unsteadiness or difficulty walking during this episode',
       'اختلال توازن أو صعوبة في المشي ظهرت خلال النوبة',
     ),
-    { ref: 'dizzyNeuro' },
+    { ref: 'dizzyNeuro', also: musclePaths },
   ),
   urgent(
     'hearingLoss',
@@ -86,7 +88,7 @@ export const dizzyChecks = [
       'صرت تشوف الشيء اثنين في أي وقت خلال هالنوبة؟',
     ),
     L('new double vision during this episode', 'ازدواج الرؤية خلال النوبة'),
-    { ref: 'vertigoAdvice' },
+    { ref: 'vertigoAdvice', also: musclePaths },
   ),
   urgent(
     'visionLoss',

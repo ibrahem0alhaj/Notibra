@@ -8,10 +8,18 @@ import {
   type Rule,
   type Predicate,
 } from '../domain/model.ts'
+import { spineMuscleSources } from './spineMuscleSources.ts'
 import { jointSources } from './jointSources.ts'
 import { endocrineSources } from './endocrineSources.ts'
 import { urinarySources } from './urinarySources.ts'
-import { jointPaths, metabolicPaths, waterPaths, urinaryPaths, dizzyPaths } from './catalog.ts'
+import {
+  musclePaths,
+  jointPaths,
+  metabolicPaths,
+  waterPaths,
+  urinaryPaths,
+  dizzyPaths,
+} from './catalog.ts'
 import { dizzinessSources } from './dizzinessSources.ts'
 import { abdominalSources } from './abdominalSources.ts'
 import { upperGiSources } from './upperGiSources.ts'
@@ -24,6 +32,7 @@ const nice = {
   accessed,
 }
 export const sources: Record<Exclude<Source, 'practice'>, Citation> = {
+  ...spineMuscleSources,
   ...jointSources,
   ...endocrineSources,
   ...urinarySources,
@@ -2918,6 +2927,112 @@ const waterRules = [
   ...emesisAlerts.filter((r) => ['giIntake', 'giLoss'].includes(r.id)),
 ]
 
+const muscleAlerts = [
+  alert(
+    'muscleRespiration',
+    { op: 'any', terms: [is('dyspNow'), is('muscleSwallow')] },
+    ['muscleBreathing', 'muscleProgression'],
+    'Breathing or swallowing difficulty can deteriorate quickly with neuromuscular problems. Seek immediate help and clarify when this changed.',
+    'قد تتفاقم صعوبة التنفّس أو البلع سريعًا في الاضطرابات العصبية العضلية. اطلب المساعدة فورًا واستوضح وقت التغيّر.',
+  ),
+  alert(
+    'muscleAcute',
+    {
+      op: 'any',
+      terms: [
+        is('muscleSudden'),
+        is('suddenSide'),
+        is('suddenFace'),
+        is('suddenSpeech'),
+        is('newUnsteady'),
+        is('doubleVision'),
+      ],
+    },
+    'suddenDeficit',
+    'A neurological emergency is possible even if symptoms have eased. Seek immediate help. Clarify the last time at baseline and when each change was seen.',
+    'قد تكون هناك حالة عصبية طارئة حتى لو خفّت الأعراض. اطلب المساعدة فورًا. استوضح آخر وقت كان فيه الشخص على حاله المعتاد ومتى لوحظ كل تغيّر.',
+  ),
+  alert(
+    'muscleProgressive',
+    { op: 'any', terms: [is('muscleRapid'), is('muscleAscending')] },
+    'muscleProgression',
+    'Progressive weakness may affect breathing. Seek immediate review. Clarify spread, breathing and swallowing without waiting for more symptoms.',
+    'قد يؤثر الضعف المتفاقم في التنفّس. اطلب تقييمًا فوريًا واستوضح امتداد الضعف وحالة التنفّس والبلع دون انتظار أعراض أخرى.',
+  ),
+  alert(
+    'muscleInjury',
+    { op: 'any', terms: [is('muscleDark'), is('lessUrine'), is('muscleSevere')] },
+    ['muscleBreakdown', 'muscleKidney'],
+    'Muscle breakdown or kidney injury is possible. Seek immediate review of pain, strength, urine colour and output. Do not wait for all these changes.',
+    'قد تكون هناك إصابة عضلية مع انحلال العضلات أو أذيّة كلوية. اطلب تقييمًا فوريًا للألم والقوة ولون البول وكمّيته. لا تنتظر اجتماع هذه التغيّرات.',
+  ),
+  alert(
+    'muscleHeatIllness',
+    { op: 'all', terms: [is('muscleHeatExposure'), is('muscleFever')] },
+    'muscleHeat',
+    'Feeling feverish with muscle symptoms and reported heat exposure can reflect serious illness. Seek immediate review and clarify the sequence and activity.',
+    'قد يشير الشعور بالحمّى مع أعراض العضلات والتعرّض للحرارة إلى مرض خطير. اطلب تقييمًا فوريًا واستوضح ترتيب الأحداث والنشاط.',
+  ),
+  alert(
+    'muscleMedication',
+    {
+      op: 'all',
+      terms: [
+        is('statinUse'),
+        is('statinDuring'),
+        { op: 'any', terms: [is('muscleAche'), is('muscleLoss')] },
+      ],
+    },
+    ['muscleStatin', 'muscleBreakdown'],
+    'Discuss muscle symptoms around statin use promptly with the supervisor. Clarify timing, severity and urine changes. Timing alone does not establish the cause.',
+    'ناقش أعراض العضلات المتزامنة مع استعمال الستاتين مع الطبيب المشرف دون تأخير. استوضح التوقيت والشدّة وتغيّرات البول. لا يثبت التزامن سبب الأعراض.',
+    'important',
+  ),
+]
+const backAlerts = [
+  alert(
+    'backSphincter',
+    {
+      op: 'any',
+      terms: [is('backSaddle'), is('backEmpty'), is('backUrge'), is('backUrineLeak'), is('backBowel')],
+    },
+    ['spinalCompression', 'spinalBladder', 'backHistory'],
+    'Possible compression of lower spinal nerves needs immediate review. Clarify onset, sensation and bladder and bowel changes without delaying help.',
+    'يستدعي احتمال انضغاط الأعصاب أسفل العمود الفقري تقييمًا فوريًا. استوضح البداية والإحساس وتغيّرات التبوّل والتبرّز دون تأخير طلب المساعدة.',
+  ),
+  alert(
+    'backNeurology',
+    { op: 'any', terms: [is('backLegPower'), is('backLegFeeling'), is('backWalking')] },
+    ['spinalCompression', 'backHistory'],
+    'A new neurological change can reflect spinal cord or nerve compression. Seek immediate review of timing, progression and affected sides.',
+    'قد يشير التغيّر العصبي الجديد إلى انضغاط الحبل الشوكي أو الأعصاب. اطلب تقييمًا فوريًا للتوقيت والتطوّر والجهات المتأثرة.',
+  ),
+  alert(
+    'backInfection',
+    is('backFever'),
+    'backHistory',
+    'Fever with back pain can accompany serious infection. Seek immediate review and clarify timing and any recent infections.',
+    'قد ترافق الحمّى مع ألم الظهر عدوى خطيرة. اطلب تقييمًا فوريًا واستوضح التوقيت وأي عدوى حديثة.',
+  ),
+  alert(
+    'backInjury',
+    is('backTrauma'),
+    'backHistory',
+    'A spinal injury is possible. Seek immediate review of the injury and any new weakness or altered sensation.',
+    'قد تكون هناك إصابة في العمود الفقري. اطلب تقييمًا فوريًا للإصابة وأي ضعف جديد أو تغيّر في الإحساس.',
+  ),
+  alert(
+    'backMalignancy',
+    {
+      op: 'all',
+      terms: [is('backEpisode'), { op: 'any', terms: [is('activeCancer'), is('pastCancer')] }],
+    },
+    ['spinalCompression', 'backHistory'],
+    'Back pain with a cancer history needs prompt supervisory review for possible spinal involvement. Clarify progression, night pain and neurological symptoms.',
+    'يستدعي ألم الظهر مع تاريخ مرض سرطاني مراجعة عاجلة مع الطبيب المشرف لاحتمال تأثّر العمود الفقري. استوضح تطوّر الألم واشتداده ليلًا وأي أعراض عصبية.',
+    'important',
+  ),
+]
 // Both reports must belong to the same history. Their sites and timing may differ.
 const jointAlerts = [
   alert(
@@ -2960,6 +3075,9 @@ const jointAlerts = [
 
 // Each alert is indexed only for the pathways with applicable trigger questions.
 export const pathwayAlerts = {
+  muscleWeakness: muscleAlerts,
+  musclePain: muscleAlerts,
+  backPain: backAlerts,
   jointPain: jointAlerts,
   jointSwelling: jointAlerts,
   morningStiffness: jointAlerts,
@@ -3044,6 +3162,8 @@ export const pathwayAlerts = {
   other: [],
 }
 export const alerts = [
+  ...muscleAlerts,
+  ...backAlerts,
   ...jointAlerts,
   ...metabolicAlerts,
   ...outputAlerts,
@@ -3103,6 +3223,26 @@ export function referenceFor(q: Question, symptom?: Symptom): Source {
     if (symptom === 'jaundice') return 'yellowHistory'
     if (symptom === 'heartburn') return 'burnHistory'
     if (['haematemesis', 'melaena', 'rectalBleeding'].includes(symptom)) return 'giBleeding'
+  }
+  if (musclePaths.includes(symptom)) {
+    if (q.key === 'duration') return 'muscleHistory'
+    if (q.key === 'dyspNow') return 'muscleBreathing'
+    if (q.key === 'lessUrine') return 'muscleKidney'
+    if (
+      [
+        'suddenFace',
+        'suddenSide',
+        'suddenSpeech',
+        'neuroTiming',
+        'newUnsteady',
+        'doubleVision',
+      ].includes(q.key)
+    )
+      return 'suddenDeficit'
+  }
+  if (symptom === 'backPain') {
+    if (q.key === 'duration') return 'backHistory'
+    if (q.key === 'activeCancer') return 'spinalCompression'
   }
   if (jointPaths.includes(symptom) && q.key === 'duration') return 'jointHistory'
   if (symptom === 'syncope' && q.key === 'duration') return 'syncope'

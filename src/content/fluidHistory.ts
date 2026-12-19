@@ -579,6 +579,6 @@ export const fluidHistory = [
       'هل عندك حاليًا مرض سرطاني أو تتلقى علاج له؟',
     ),
     L('current cancer or cancer treatment', 'مرض سرطاني حالي أو علاج له'),
-    { relevantTo, ref: 'peripheral' },
+    { relevantTo: [...relevantTo, 'backPain'], ref: 'peripheral' },
   ),
 ]

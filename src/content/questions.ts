@@ -1,3 +1,6 @@
+import { muscleChecks, muscleHistory, weaknessHistory, musclePainHistory } from './muscle.ts'
+import { backChecks, backHistory } from './back.ts'
+import { activityHistory } from './musculoskeletal.ts'
 import { jointChecks, jointHistory } from './joints.ts'
 import { waterChecks, waterHistory } from './waterBalance.ts'
 import { weightChecks, weightHistory } from './weight.ts'
@@ -11,6 +14,7 @@ import {
 } from './urinary.ts'
 import {
   catalog,
+  musclePaths,
   jointPaths,
   weightPaths,
   waterPaths,
@@ -164,6 +168,8 @@ export const questions: Question[] = [
     L('Reported nationality is {}.', 'الجنسية المذكورة {}.'),
     { field: free, priority: 'optional' },
   ),
+  ...muscleChecks,
+  ...backChecks,
   ...jointChecks,
   ...weightChecks,
   ...urinaryChecks,
@@ -547,6 +553,11 @@ export const questions: Question[] = [
   ...vertigoHistory,
   ...yellowHistory,
   ...upperPain,
+  ...muscleHistory,
+  ...weaknessHistory,
+  ...musclePainHistory,
+  ...backHistory,
+  ...activityHistory,
   ...jointHistory,
   ...weightHistory,
   ...urinaryHistory,
@@ -859,6 +870,8 @@ export const questions: Question[] = [
         'cough',
         'fever',
         'headache',
+        ...musclePaths,
+        'backPain',
         ...jointPaths,
         ...weightPaths,
         ...waterPaths,

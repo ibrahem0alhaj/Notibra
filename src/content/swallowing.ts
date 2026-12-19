@@ -1,6 +1,6 @@
 import { L, type Symptom } from '../domain/model.ts'
 import { choice, free, group, number } from './builder.ts'
-import { dizzyPaths, swallowPaths } from './catalog.ts'
+import { musclePaths, dizzyPaths, swallowPaths } from './catalog.ts'
 import { is, possible } from './sources.ts'
 
 const check = group('urgent', 'swallowHistory', 'critical', 'dysphagia')
@@ -10,7 +10,7 @@ const oral = group('associated', 'painfulSwallow', 'important', 'odynophagia')
 const background = group('history', 'pillHistory')
 const intake = group('intake', 'swallowReview', 'important', 'dysphagia')
 const both = { also: ['odynophagia'] as Symptom[] }
-const neurological = { also: [...both.also, ...dizzyPaths] }
+const neurological = { also: [...both.also, ...dizzyPaths, ...musclePaths] }
 const upper = { also: ['odynophagia', 'heartburn'] as Symptom[] }
 const overlap = { also: ['dysphagia'] as Symptom[] }
 const text = { field: free }

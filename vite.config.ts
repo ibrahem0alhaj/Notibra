@@ -14,6 +14,10 @@ export default defineConfig({
               name: 'references',
               test: /[/\\]src[/\\](domain[/\\]|content[/\\](sources|upperGiSources|abdominalSources|teaching|formats)\.ts)/,
             },
+            {
+              name: 'musculoskeletal',
+              test: /[/\\]src[/\\]content[/\\](back|joints|muscle|musculoskeletal)\.ts/,
+            },
             { name: 'history', test: /[/\\]src[/\\]content[/\\]/ },
           ],
         },
