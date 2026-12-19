@@ -1,10 +1,11 @@
-export const version = '0.6.0'
+export const version = '0.7.0'
 export type Lang = 'en' | 'ar'
 export type Label = Record<Lang, string>
 export const L = (en: string, ar: string): Label => ({ en, ar })
 export const sections = {
   profile: L('Patient context', 'بيانات الحالة'),
   urgent: L('Initial assessment', 'التقييم الأولي'),
+  urinary: L('Urinary history', 'تاريخ الأعراض البولية'),
   balance: L('Sensation and timing', 'الإحساس والتوقيت'),
   triggers: L('Triggers and aggravation', 'المحفّزات وما يزيد الأعراض'),
   burning: L('Burning symptoms', 'تاريخ الحرقة'),
@@ -93,6 +94,9 @@ export type Symptom =
   | 'cough'
   | 'fever'
   | 'abdomen'
+  | 'dysuria'
+  | 'urinaryFrequency'
+  | 'urinaryUrgency'
   | 'dizziness'
   | 'vertigo'
   | 'headache'
@@ -130,6 +134,14 @@ export type Predicate =
   | { op: 'not'; term: Predicate }
   | { op: 'any' | 'all'; terms: Predicate[] }
 export type Source =
+  | 'urinaryAdvice'
+  | 'bladderHistory'
+  | 'dysuriaHistory'
+  | 'dysuriaAlternatives'
+  | 'renalAssessment'
+  | 'urinaryPregnancyHistory'
+  | 'bladderPatterns'
+  | 'retentionEmergency'
   | 'dizzyHistory'
   | 'dizzyTiming'
   | 'dizzyNeuro'
@@ -295,6 +307,5 @@ export type Citation = {
   part: string
   url: string
   setting: string
-  accessed: string
   rationale: Label
-}
+} & ({ accessed: string; excerptReceived?: never } | { excerptReceived: string; accessed?: never })

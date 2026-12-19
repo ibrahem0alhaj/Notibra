@@ -1,0 +1,229 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`four bilingual formats trace a mixed history and remove only corrected episode evidence > ar brief 1`] = `
+"chief.1+1.duration | الشكوى الرئيسية هي احتمال وجود ألم أو حرقة عند التبوّل، والمدة المذكورة «⁨two days⁩».
+1.voidPain | تفيد القصة بوجود ألم أو حرقة عند التبوّل خلال النوبة.
+1.voidPhase | توقيت الألم مع بداية التبوّل.
+1.vaginalDischarge | تفيد القصة بوجود إفرازات مهبلية غير معتادة خلال النوبة.
+chief.2 | ومن الشكاوى الأخرى احتمال زيادة عدد مرّات التبوّل.
+2.voidFrequency | تفيد القصة بوجود زيادة عدد مرات التبوّل عن المعتاد.
+2.voidVolume | كمية البول في كل مرّة مقارنة بالمعتاد كانت أقلّ.
+2.dayVoids | عدد مرّات التبوّل أثناء اليقظة في اليوم خلال النوبة نحو 8.
+chief.3 | ومن الشكاوى الأخرى احتمال وجود إلحاح بولي.
+3.voidFrequency+3.voidUrgency+3.flankPain | تفيد القصة بوجود زيادة عدد مرات التبوّل عن المعتاد، وإلحاح بولي مفاجئ يصعب تأجيله، وألم في الظهر أو الخاصرة أسفل الأضلاع خلال النوبة.
+3.urgeDelay | وُصفت القدرة على تأجيل التبوّل كما يلي «⁨one minute⁩».
+chief.4 | ومن الشكاوى الأخرى احتمال وجود ألم أو حرقة عند التبوّل.
+4.voidPain | ورد في القصة نفي ألم أو حرقة عند التبوّل خلال النوبة.
+4.giFever | تفيد القصة بوجود إحساس بالحمّى خلال النوبة."
+`;
+
+exports[`four bilingual formats trace a mixed history and remove only corrected episode evidence > ar long 1`] = `
+"chief.1 | الشكوى الرئيسية هي احتمال وجود ألم أو حرقة عند التبوّل.
+1.voidPain | تفيد القصة بوجود ألم أو حرقة عند التبوّل خلال النوبة.
+1.voidPhase | توقيت الألم مع بداية التبوّل.
+1.vaginalDischarge | تفيد القصة بوجود إفرازات مهبلية غير معتادة خلال النوبة.
+1.duration | مدة الشكوى المذكورة «⁨two days⁩».
+chief.2 | ومن الشكاوى الأخرى احتمال زيادة عدد مرّات التبوّل.
+2.voidFrequency | تفيد القصة بوجود زيادة عدد مرات التبوّل عن المعتاد.
+2.voidVolume | كمية البول في كل مرّة مقارنة بالمعتاد كانت أقلّ.
+2.dayVoids | عدد مرّات التبوّل أثناء اليقظة في اليوم خلال النوبة نحو 8.
+chief.3 | ومن الشكاوى الأخرى احتمال وجود إلحاح بولي.
+3.voidFrequency+3.voidUrgency+3.flankPain | تفيد القصة بوجود زيادة عدد مرات التبوّل عن المعتاد، وإلحاح بولي مفاجئ يصعب تأجيله، وألم في الظهر أو الخاصرة أسفل الأضلاع خلال النوبة.
+3.urgeDelay | وُصفت القدرة على تأجيل التبوّل كما يلي «⁨one minute⁩».
+chief.4 | ومن الشكاوى الأخرى احتمال وجود ألم أو حرقة عند التبوّل.
+4.voidPain | بحسب الإفادة، لا يوجد ألم أو حرقة عند التبوّل خلال النوبة.
+4.giFever | تفيد القصة بوجود إحساس بالحمّى خلال النوبة."
+`;
+
+exports[`four bilingual formats trace a mixed history and remove only corrected episode evidence > ar reasoning 1`] = `
+[
+  [
+    "ألم التبوّل وأسبابه المحتملة",
+    "dysuriaAlternatives",
+    [
+      "1.voidPain",
+    ],
+    [
+      "1.vaginalDischarge",
+    ],
+    [],
+    [
+      "urinaryStart",
+      "urinaryPrior",
+      "urethralDischarge",
+      "urinaryProcedure",
+    ],
+  ],
+  [
+    "تكرار التبوّل وكمية البول",
+    "bladderHistory",
+    [
+      "2.voidFrequency",
+    ],
+    [],
+    [
+      "2.dayVoids",
+      "2.voidVolume",
+    ],
+    [
+      "voidUrgency",
+      "urinaryStart",
+      "usualDayVoids",
+      "usualNightVoids",
+      "nightVoids",
+      "voidDailyAmount",
+    ],
+  ],
+  [
+    "أعراض تخزين البول",
+    "bladderPatterns",
+    [
+      "3.voidUrgency",
+    ],
+    [],
+    [
+      "3.voidFrequency",
+      "3.urgeDelay",
+    ],
+    [
+      "urinaryStart",
+      "voidVolume",
+      "suprapubicDiscomfort",
+      "voidNightChange",
+      "voidDrinks",
+      "voidLeak",
+    ],
+  ],
+]
+`;
+
+exports[`four bilingual formats trace a mixed history and remove only corrected episode evidence > ar standard 1`] = `
+"chief.1+1.duration | الشكوى الرئيسية هي احتمال وجود ألم أو حرقة عند التبوّل، والمدة المذكورة «⁨two days⁩».
+1.voidPain | تفيد القصة بوجود ألم أو حرقة عند التبوّل خلال النوبة.
+1.voidPhase | توقيت الألم مع بداية التبوّل.
+1.vaginalDischarge | تفيد القصة بوجود إفرازات مهبلية غير معتادة خلال النوبة.
+chief.2 | ومن الشكاوى الأخرى احتمال زيادة عدد مرّات التبوّل.
+2.voidFrequency | تفيد القصة بوجود زيادة عدد مرات التبوّل عن المعتاد.
+2.voidVolume | كمية البول في كل مرّة مقارنة بالمعتاد كانت أقلّ.
+2.dayVoids | عدد مرّات التبوّل أثناء اليقظة في اليوم خلال النوبة نحو 8.
+chief.3 | ومن الشكاوى الأخرى احتمال وجود إلحاح بولي.
+3.voidFrequency+3.voidUrgency+3.flankPain | تفيد القصة بوجود زيادة عدد مرات التبوّل عن المعتاد، وإلحاح بولي مفاجئ يصعب تأجيله، وألم في الظهر أو الخاصرة أسفل الأضلاع خلال النوبة.
+3.urgeDelay | وُصفت القدرة على تأجيل التبوّل كما يلي «⁨one minute⁩».
+chief.4 | ومن الشكاوى الأخرى احتمال وجود ألم أو حرقة عند التبوّل.
+4.voidPain | ورد في القصة نفي ألم أو حرقة عند التبوّل خلال النوبة.
+4.giFever | تفيد القصة بوجود إحساس بالحمّى خلال النوبة."
+`;
+
+exports[`four bilingual formats trace a mixed history and remove only corrected episode evidence > en brief 1`] = `
+"chief.1+1.duration | The presenting concern is possible pain or burning on urination, reported to have lasted «⁨two days⁩».
+1.voidPain | The patient reports pain or burning on urination during this episode.
+1.voidPhase | Pain was felt at the start of urination.
+1.vaginalDischarge | The patient reports unusual vaginal discharge during this episode.
+chief.2 | The history also includes a possible increase in urinary frequency.
+2.voidFrequency | The patient reports more frequent urination than usual.
+2.voidVolume | Compared with usual, the amount per void was smaller.
+2.dayVoids | The reported daytime frequency during this episode was about 8 voids per day.
+chief.3 | The history also includes possible urinary urgency.
+3.voidFrequency+3.voidUrgency+3.flankPain | The patient reports more frequent urination than usual, sudden urges to urinate that were difficult to defer and back or side pain below the ribs during this episode.
+3.urgeDelay | The ability to defer urination was described as «⁨one minute⁩».
+chief.4 | The history also includes possible pain or burning on urination.
+4.voidPain | The patient denies pain or burning on urination during this episode.
+4.giFever | The patient reports feeling feverish during this episode."
+`;
+
+exports[`four bilingual formats trace a mixed history and remove only corrected episode evidence > en long 1`] = `
+"chief.1 | The patient presents with possible pain or burning on urination.
+1.voidPain | The patient reports pain or burning on urination during this episode.
+1.voidPhase | Pain was felt at the start of urination.
+1.vaginalDischarge | The patient reports unusual vaginal discharge during this episode.
+1.duration | Reported overall duration is «⁨two days⁩».
+chief.2 | The history also includes a possible increase in urinary frequency.
+2.voidFrequency | The patient reports more frequent urination than usual.
+2.voidVolume | Compared with usual, the amount per void was smaller.
+2.dayVoids | The reported daytime frequency during this episode was about 8 voids per day.
+chief.3 | The history also includes possible urinary urgency.
+3.voidFrequency+3.voidUrgency+3.flankPain | The patient reports more frequent urination than usual, sudden urges to urinate that were difficult to defer and back or side pain below the ribs during this episode.
+3.urgeDelay | The ability to defer urination was described as «⁨one minute⁩».
+chief.4 | The history also includes possible pain or burning on urination.
+4.voidPain | The patient denies pain or burning on urination during this episode.
+4.giFever | The patient reports feeling feverish during this episode."
+`;
+
+exports[`four bilingual formats trace a mixed history and remove only corrected episode evidence > en reasoning 1`] = `
+[
+  [
+    "Painful urination and possible causes",
+    "dysuriaAlternatives",
+    [
+      "1.voidPain",
+    ],
+    [
+      "1.vaginalDischarge",
+    ],
+    [],
+    [
+      "urinaryStart",
+      "urinaryPrior",
+      "urethralDischarge",
+      "urinaryProcedure",
+    ],
+  ],
+  [
+    "Urinary frequency and volume",
+    "bladderHistory",
+    [
+      "2.voidFrequency",
+    ],
+    [],
+    [
+      "2.dayVoids",
+      "2.voidVolume",
+    ],
+    [
+      "voidUrgency",
+      "urinaryStart",
+      "usualDayVoids",
+      "usualNightVoids",
+      "nightVoids",
+      "voidDailyAmount",
+    ],
+  ],
+  [
+    "Bladder storage symptoms",
+    "bladderPatterns",
+    [
+      "3.voidUrgency",
+    ],
+    [],
+    [
+      "3.voidFrequency",
+      "3.urgeDelay",
+    ],
+    [
+      "urinaryStart",
+      "voidVolume",
+      "suprapubicDiscomfort",
+      "voidNightChange",
+      "voidDrinks",
+      "voidLeak",
+    ],
+  ],
+]
+`;
+
+exports[`four bilingual formats trace a mixed history and remove only corrected episode evidence > en standard 1`] = `
+"chief.1+1.duration | The presenting concern is possible pain or burning on urination, reported to have lasted «⁨two days⁩».
+1.voidPain | The patient reports pain or burning on urination during this episode.
+1.voidPhase | Pain was felt at the start of urination.
+1.vaginalDischarge | The patient reports unusual vaginal discharge during this episode.
+chief.2 | The history also includes a possible increase in urinary frequency.
+2.voidFrequency | The patient reports more frequent urination than usual.
+2.voidVolume | Compared with usual, the amount per void was smaller.
+2.dayVoids | The reported daytime frequency during this episode was about 8 voids per day.
+chief.3 | The history also includes possible urinary urgency.
+3.voidFrequency+3.voidUrgency+3.flankPain | The patient reports more frequent urination than usual, sudden urges to urinate that were difficult to defer and back or side pain below the ribs during this episode.
+3.urgeDelay | The ability to defer urination was described as «⁨one minute⁩».
+chief.4 | The history also includes possible pain or burning on urination.
+4.voidPain | The patient denies pain or burning on urination during this episode.
+4.giFever | The patient reports feeling feverish during this episode."
+`;

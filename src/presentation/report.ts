@@ -49,6 +49,9 @@ function join(list: string[], lang: Lang) {
 }
 // A selected history may still be denied or uncertain on questioning.
 const concerns: Partial<Record<Symptom, Label>> = {
+  dysuria: L('possible pain or burning on urination', 'احتمال وجود ألم أو حرقة عند التبوّل'),
+  urinaryFrequency: L('a possible increase in urinary frequency', 'احتمال زيادة عدد مرّات التبوّل'),
+  urinaryUrgency: L('possible urinary urgency', 'احتمال وجود إلحاح بولي'),
   vertigo: L('a concern about possible vertigo', 'شكوى تتعلق باحتمال وجود دوار'),
   dizziness: L('a concern about dizziness', 'شكوى تتعلق بالدوخة'),
   jaundice: L(
@@ -161,6 +164,7 @@ export function present(
   const groups: Section[] = [
     'profile',
     'urgent',
+    'urinary',
     'balance',
     'triggers',
     'burning',

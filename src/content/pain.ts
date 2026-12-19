@@ -1,4 +1,4 @@
-import { stoolPaths, bowelPaths, emesisPaths } from './catalog.ts'
+import { urinaryPaths, stoolPaths, bowelPaths, emesisPaths } from './catalog.ts'
 import { L } from '../domain/model.ts'
 import { group, free, choice } from './builder.ts'
 import { is } from './sources.ts'
@@ -15,7 +15,7 @@ export const painPathways = [
     L('Severe abdominal pain', 'ألم شديد بالبطن'),
     L('Do you have severe abdominal pain?', 'هل عندك ألم شديد في البطن؟'),
     L('severe abdominal pain', 'ألم شديد بالبطن'),
-    { also: [...emesisPaths, 'haematemesis', 'jaundice', ...bowelPaths] },
+    { also: [...emesisPaths, 'haematemesis', 'jaundice', ...bowelPaths, ...urinaryPaths] },
   ),
   abdomen(
     'abdominalSwelling',
@@ -62,7 +62,7 @@ export const painPathways = [
       'إذا السؤال ينطبق عليك ومناسب نناقشه على انفراد، هل فيه احتمال حمل؟',
     ),
     L('a possibility of pregnancy', 'احتمال حمل'),
-    { also: emesisPaths },
+    { also: [...emesisPaths, ...urinaryPaths] },
   ),
   gi(
     'painStart',

@@ -121,6 +121,10 @@ test('only applicable, explicit facts open each sourced comparison, even on reus
     posteriorStroke: { dizzySudden: true, newUnsteady: true },
     positionalVertigo: { spinning: true, headTrigger: true, positionalSpin: true },
     vestibularMigraine: { dizzyCourse: 'spells', recurrentHeadache: true },
+    urinaryAlternatives: { voidPain: true },
+    upperUrinary: { giFever: true, flankPain: true },
+    frequencyPattern: { voidFrequency: true },
+    storageSymptoms: { voidUrgency: true },
   }
   expect(teaching.map((t) => t.id)).toEqual(Object.keys(cases))
   for (const t of teaching)

@@ -1,5 +1,6 @@
 import { L, version, type Label, type Predicate, type Source, type Symptom } from '../domain/model.ts'
 import {
+  urinaryPaths,
   dizzyPaths,
   transitPaths,
   sleepPaths,
@@ -37,7 +38,7 @@ function topic(
     review: 'draft' as const,
   }
 }
-const neuroTopic = (...args: Parameters<typeof topic>) => ({
+const recentTopic = (...args: Parameters<typeof topic>) => ({
   ...topic(...args),
   checked: '2026-12-19',
 })
@@ -415,7 +416,7 @@ export const teaching = [
     both(is('noGasNow'), is('noStoolNow')),
     ['giVomit', 'giPain'],
   ),
-  neuroTopic(
+  recentTopic(
     'postural',
     ['dizziness'],
     'dizzyStanding',
@@ -428,7 +429,7 @@ export const teaching = [
     ['nearFaint', 'lyingRelief'],
     ['riseDelay', 'dizzyCourse', 'loss', 'dizzyMeds'],
   ),
-  neuroTopic(
+  recentTopic(
     'posteriorStroke',
     dizzyPaths,
     'dizzyNeuro',
@@ -441,7 +442,7 @@ export const teaching = [
     [],
     ['dizzyStart', 'dizzyCourse', 'spinning', 'giNausea', 'giVomit', 'dizzyChangeTime', 'suddenSpeech'],
   ),
-  neuroTopic(
+  recentTopic(
     'positionalVertigo',
     ['vertigo'],
     'dizzyTiming',
@@ -455,7 +456,7 @@ export const teaching = [
     ['spinLength', 'headTriggerDetail', 'motionWorse', 'dizzyCourse', 'spinRepeat'],
     is('dizzyCourse', 'continuous'),
   ),
-  neuroTopic(
+  recentTopic(
     'vestibularMigraine',
     dizzyPaths,
     'dizzyNeuro',
@@ -467,5 +468,77 @@ export const teaching = [
     both(is('dizzyCourse', 'spells'), is('recurrentHeadache')),
     [],
     ['spellLength', 'spellFrequency', 'headacheRelation', 'giHeadache'],
+  ),
+  recentTopic(
+    'urinaryAlternatives',
+    urinaryPaths,
+    'dysuriaAlternatives',
+    L('Painful urination and possible causes', 'ألم التبوّل وأسبابه المحتملة'),
+    L(
+      'Consider both infectious and noninfectious causes. Vaginal discharge makes a urinary tract infection less likely without excluding it. Clarify the source of any discharge privately.',
+      'ضع في الحسبان الأسباب المعدية وغير المعدية. وجود إفرازات مهبلية يقلّل احتمال عدوى المسالك البولية دون استبعادها. استوضح مصدر أي إفرازات على انفراد.',
+    ),
+    is('voidPain'),
+    [],
+    ['vaginalDischarge', 'urethralDischarge', 'urinaryStart', 'urinaryPrior', 'urinaryProcedure'],
+    is('vaginalDischarge'),
+  ),
+  recentTopic(
+    'upperUrinary',
+    urinaryPaths,
+    'renalAssessment',
+    L('Possible upper urinary tract infection', 'احتمال عدوى المسالك البولية العلوية'),
+    L(
+      'Fever and flank pain can accompany kidney infection. Clarify whether they coincided and check for vomiting or possible blood. The history cannot confirm the cause.',
+      'قد ترافق الحمّى وألم الخاصرة عدوى الكلى. استوضح هل تزامنا واسأل عن القيء واحتمال وجود دم. لا تؤكد القصة السبب.',
+    ),
+    both(is('giFever'), is('flankPain')),
+    ['giVomit', 'giNausea', 'possibleUrineBlood'],
+    ['urinarySystemicTiming', 'flankDetail', 'urinaryStart'],
+  ),
+  recentTopic(
+    'frequencyPattern',
+    ['urinaryFrequency'],
+    'bladderHistory',
+    L('Urinary frequency and volume', 'تكرار التبوّل وكمية البول'),
+    L(
+      'Frequent trips may involve small amounts. Compare daytime and night counts with baseline, the amount per void and total output. Frequency alone cannot establish increased urine production.',
+      'قد تتكرّر مرات التبوّل مع خروج كميات قليلة. قارن العدد نهارًا وليلًا بالمعتاد وراجع الكمية في كل مرّة والإجمالي. لا يثبت التكرار وحده زيادة إنتاج البول.',
+    ),
+    is('voidFrequency'),
+    [],
+    [
+      'usualDayVoids',
+      'dayVoids',
+      'usualNightVoids',
+      'nightVoids',
+      'voidVolume',
+      'voidDailyAmount',
+      'voidUrgency',
+      'urinaryStart',
+    ],
+  ),
+  recentTopic(
+    'storageSymptoms',
+    ['urinaryUrgency'],
+    'bladderPatterns',
+    L('Bladder storage symptoms', 'أعراض تخزين البول'),
+    L(
+      'Frequency and urgency can overlap in several conditions. Compare waking at night, leakage, discomfort and the amount passed without assuming an overactive bladder.',
+      'قد يجتمع تكرار التبوّل والإلحاح في حالات مختلفة. قارن الاستيقاظ ليلًا والتسرّب والانزعاج والكمية في كل مرّة دون افتراض وجود فرط نشاط المثانة.',
+    ),
+    is('voidUrgency'),
+    [],
+    [
+      'voidFrequency',
+      'voidVolume',
+      'voidNightChange',
+      'voidLeak',
+      'urgeLeak',
+      'urgeDelay',
+      'suprapubicDiscomfort',
+      'voidDrinks',
+      'urinaryStart',
+    ],
   ),
 ]

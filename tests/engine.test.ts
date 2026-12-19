@@ -178,7 +178,8 @@ describe('chest history and report', () => {
           return
         }
         if (p.op === 'state' && p.value === 'answered') {
-          set(p.key, 'fictional')
+          const field = byKey.get(p.key)!.field
+          set(p.key, field.type === 'choice' ? Object.keys(field.options)[0] : 'fictional')
           return
         }
         if (p.op !== 'eq') throw Error('Add a dedicated activation fixture')

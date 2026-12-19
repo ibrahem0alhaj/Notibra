@@ -1,5 +1,20 @@
 import { dizzyChecks, dizzyHistory, lightheadedHistory, vertigoHistory } from './dizziness.ts'
-import { catalog, dizzyPaths, upperPaths, bowelPaths, emesisPaths, sleepPaths } from './catalog.ts'
+import {
+  urinaryChecks,
+  urinaryHistory,
+  dysuriaHistory,
+  frequencyHistory,
+  urgencyHistory,
+} from './urinary.ts'
+import {
+  catalog,
+  urinaryPaths,
+  dizzyPaths,
+  upperPaths,
+  bowelPaths,
+  emesisPaths,
+  sleepPaths,
+} from './catalog.ts'
 import { L, type Question } from '../domain/model.ts'
 import { group, choice, free, number } from './builder.ts'
 import { is } from './sources.ts'
@@ -140,6 +155,7 @@ export const questions: Question[] = [
     L('Reported nationality is {}.', 'الجنسية المذكورة {}.'),
     { field: free, priority: 'optional' },
   ),
+  ...urinaryChecks,
   ...dizzyChecks,
   ...abdominalChecks,
   ...yellowChecks,
@@ -516,6 +532,10 @@ export const questions: Question[] = [
   ...vertigoHistory,
   ...yellowHistory,
   ...upperPain,
+  ...urinaryHistory,
+  ...dysuriaHistory,
+  ...frequencyHistory,
+  ...urgencyHistory,
   assoc(
     'reflux',
     L('Acid regurgitation', 'الارتجاع'),
@@ -821,6 +841,7 @@ export const questions: Question[] = [
         'cough',
         'fever',
         'headache',
+        ...urinaryPaths,
         ...dizzyPaths,
         'abdomen',
         'jaundice',
