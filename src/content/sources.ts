@@ -1043,7 +1043,7 @@ export const sources: Record<Exclude<Source, 'practice'>, Citation> = {
     publisher: 'MSD Manual Professional',
     title: 'Fever',
     date: '2024-07',
-    part: 'Evaluation of Fever – History, Red flags',
+    part: 'Etiology – Infectious causes, Evaluation of Fever – History, Red flags',
     url: 'https://www.msdmanuals.com/professional/infectious-diseases/biology-of-infectious-disease/fever',
     accessed,
     setting: 'Adult fever history',
@@ -1089,7 +1089,7 @@ export const sources: Record<Exclude<Source, 'practice'>, Citation> = {
   },
   stable: {
     ...nice,
-    part: '1.3.2, 1.3.3.1–4',
+    part: '1.3.2, 1.3.3.1–5',
     setting: 'Adults, stable chest pain',
     rationale: L(
       'Describe exertion, rest and cardiac risk factors. The pattern alone does not establish a diagnosis.',

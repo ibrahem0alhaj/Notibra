@@ -1,8 +1,10 @@
 # Work register
 
-**Next · M04-01** · PR #16 merged M03-03l–n at `8c884d0`. Implement the four English and Arabic formats in §13. Follow §0A and ROADMAP for the alternating order. Clinical approval remains separate.
+**Next · M03-04** · After M04-01 merges and CI passes, begin neurology with dizziness and vertigo. Follow §0A and ROADMAP for the alternating order. Clinical approval remains separate.
 
 ## Earlier checkpoints
+
+M04-01 · From verified public main `20ed4e9` after #17 and both CI runs. Preserve the factual narrative, add controlled shorter formats, separate cited comparisons and verify corrections, bilingual output, provenance and privacy. See [test report](TEST_REPORT.md).
 
 M03-03l–n · Adult jaundice and deeper right upper quadrant and epigastric histories. Verified location corrections, independent warnings and bilingual evidence in production.
 
@@ -65,7 +67,8 @@ M01 plan executed in §0A order. Verify private base, establish locked toolchain
 | M03-03l P1 | M03-03k | 4–8, 22–23, 27–34 | Adult jaundice. Ask what changed, who noticed, timing, skin and eyes, urine and stool, itch, systemic symptoms, exposures and urgent changes | Implemented. jaundice.test.ts checks uncertainty, shared procedures, episode timing, attribution, overlap and reversals. 68/68 focused tests | Pending |
 | M03-03m P1 | M03-03l | 4–8, 22–23, 27–34 | Deeper adult right upper quadrant pain history with timing, spread, associated symptoms, jaundice overlap and urgent features | Implemented in the abdominal interview. upperPain.test.ts covers location, migration, right shoulder spread, persistence, procedure timing and conflicting corrections | Pending |
 | M03-03n P1 | M03-03m | 4–8, 22–23, 27–34 | Deeper adult epigastric pain history including meals, exertion, spread, vomiting, bleeding and chest overlap | Implemented with M03-03m. upperPain.test.ts and workspace.spec.ts cover corrected and dual sites, meal and posture timing, activity, current chest and breathing evidence and reversals. See TEST_REPORT | Pending |
-| M04-01 P1 | M02, GI checkpoint | 11–13, 16, 22–23, 27–32, 34 | Four traceable bilingual formats per §13. Keep sourced reasoning separate from the three factual presentations. Test provenance, corrections, missing and conflicting data and exclusions with fictional snapshots | One factual narrative exists. Next task. Preserve all outstanding GI work in ROADMAP, including the remaining pain locations. Dedicated weight loss remains in M03-06 | Pending |
+| M04-01 P1 | M02, GI checkpoint | 11–13, 16, 22–23, 27–32, 34 | Four traceable bilingual formats per §13. Keep sourced reasoning separate from the three factual presentations. Test provenance, corrections, missing and conflicting data and exclusions with fictional snapshots | Implemented on codex/m04-01-presentations. Eight snapshots and 51 teaching routes in presentations.test.ts. Evidence and clearing in workspace.spec.ts | Draft, independent clinical and bilingual review pending |
+| M03-04 P1 | M04-01 checkpoint | 4–8, 22–23, 26–35 | Begin adult dizziness and vertigo. Check sources, onset, course, triggers, associated symptoms and warnings. Protect headache and blackout histories and verify corrections and all four outputs | Next. Keep remaining neurology and GI inventory in ROADMAP | Pending |
 | M04-02 P1 | M04-01 | 11, 13, 16, 28, 31–32 | Editing, stale diffs, timeline and confirmed local copy, print, PDF and DOCX with RTL | Planned after endocrine group | Pending |
 | M05-01 P1 | M02 | 9–10, 15, 30 | Full histories, specialties and referenced calculators with boundary cases | Partial history | Pending |
 | M06-01 P1 | M02, M03-04 checkpoint | 16–19, 31–32, 34 | Focused entry, responsive layout, focus, motion and warning access in both languages | Partial UI | Pending |

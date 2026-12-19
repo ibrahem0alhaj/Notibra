@@ -1,3 +1,21 @@
+# M04-01 verification · 2026-12-18 to 2026-12-19
+
+Verified public ibrahem0alhaj/Notibra and both origin URLs. Preserved clean Cloud branch `work` at 980a577. Git ref discovery initially returned HTTP 503. Protocol v0 confirmed remote HEAD and main at `20ed4e9015ee47e67b24aacecc952b0b0a46ccdc`. [#17](https://github.com/ibrahem0alhaj/Notibra/pull/17) merged codex/notibra-four-presentations at aeff421 with matching trees. Verified [PR CI](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50378017563) and [main CI](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50378242244) passed before creating codex/m04-01-presentations from that main. Reused [#16](https://github.com/ibrahem0alhaj/Notibra/pull/16) evidence at 8c884d0 ([PR](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50375489575), [main](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50377227708)) and earlier records.
+
+| Gate | Result |
+|---|---|
+| Cloud tools | Node 24.22.3 LTS, npm 11.19.1, Git 2.56.1, Chromium 156.0.8078.79, Playwright 1.62.1 |
+| Focused | 20 existing tests, five presentation tests and four browser cases passed. Corrected three incompatible field and pathway mappings during authoring. Added validation for every teaching route. |
+| npm ci --prefer-offline | 168 packages. Only release version changed in lockfile |
+| npm run check | Typecheck, lint, content validation, 140/140 Vitest tests in 21 files, eight bilingual snapshots and production build passed |
+| Inventory | 32 adult drafts plus fallback, 974 bilingual question IDs, 412 gates and 176 warnings including 18 current pairs. 29 teaching comparisons across 51 topic and pathway combinations |
+| npm run test:e2e | 64/64 passed in 3.7 minutes, 32 each at 1280 × 720 and emulated 360 × 800 |
+| npm audit --audit-level=high | Zero vulnerabilities reported at check time |
+
+Fictional cases cover source revisions and episodes, relevant positives and negatives, zero, missing states, disputes, stale descendants, corrections, acknowledged warnings, reversals and exclusions. Tested teaching activation and removal across the routes. Checked four formats in English and Arabic, RTL, episode navigation, offline interaction, network, browser storage and clearing. No horizontal page overflow observed at either width.
+
+Verified production rendering on Cloud port 3000 and direct listener access with the portal hostname. The launcher required write access for restart state. An unauthenticated external request returned 401. Signed-in external rendering, physical devices, installed offline reload, secure erasure and actual speaking times remain unverified. See [clinical limits](CLINICAL_CONTENT.md). Check this PR's GitHub workflow separately and recheck main after user merge.
+
 # M03-03l–n verification · 2026-12-18
 
 Confirmed public ibrahem0alhaj/Notibra with the GitHub connection. Both origin URLs were `https://github.com/ibrahem0alhaj/Notibra.git`. The clean Cloud checkout at /workspace/Notibra was on `work` at `980a5777d7deba09ff2d09e91c771ae0a315dfa0`. Fetched origin/main from a stale 11feca3. Before branching verified the merged PR metadata, parent SHAs, main ancestry, matching head and merge trees and successful pull_request and push workflows below. Rechecked symbolic remote HEAD and main at 980a577 and created `codex/m03-gi-jaundice-upper-pain` there. No earlier work was rewritten.

@@ -1,6 +1,6 @@
-# Content register · 0.3.11
+# Content register · 0.4.0
 
-**Fictional adult practice only. All content and translations remain unreviewed clinical drafts.** The checked-in bank has 974 distinct bilingual question IDs, 412 conditional prompts and 176 warning rules. Every question has an English and Arabic prompt, label and report mapping. The release has 32 dedicated pathways and one generic fallback. No differential bank, validated score or completed specialty. The command `npm run validate:content` prints per-pathway question IDs and references, sections, gate IDs, warning predicates, sources and review state. Counts below overlap where a definition is reused by different complaints.
+**Fictional adult practice only. All content and translations remain unreviewed clinical drafts.** The checked-in bank has 974 distinct bilingual question IDs, 412 conditional prompts and 176 warning rules. Every question has an English and Arabic prompt, label and report mapping. The release has 32 dedicated pathways and one generic fallback. There are 29 limited educational comparisons. No validated score or completed specialty. The command `npm run validate:content` prints per-pathway question IDs and references, sections, gate IDs, warning predicates, sources and review state. Counts below overlap where a definition is reused by different complaints.
 
 | Pathway | Episode questions | Conditional | Draft warnings | Focus |
 |---|---:|---:|---:|---|
@@ -40,6 +40,20 @@
 | Shared encounter | 94 | 21 | 0 standalone | Context, risk, medical, surgical, medicines, allergies, family, social and patient perspective |
 
 The alert column counts episode rules. The same definition can apply in several interviews. Eighteen rules can join explicit current observations across episodes. Breathlessness can pair with chest pain, chest burning, swelling or a blue or grey change. Chest pain can also pair with a blue or grey change. Coughing up possible blood now can pair with current breathlessness, chest pain or a blue or grey change. Whistling now can pair with current breathlessness or a blue or grey change. Possible blood in vomit now can pair with current abdominal pain. Black stool or possible rectal bleeding now can each pair with current abdominal pain or possible blood in vomit now. Reported inability to pass gas, inability to pass stool and visible increase in abdominal size now can each pair with current abdominal pain. Programme totals count each ID once across all languages, pathways and repeated uses.
+
+## M04-01 · educational comparisons
+
+Checked the original passages on 2026-12-18 for 24 existing references across 23 URLs. [Teaching rules](../src/content/teaching.ts) specify the bilingual adaptation, evidence fields, scope, version and check date for each comparison. The [reference register](../src/content/sources.ts) carries titles, populations, sections, dates and URLs. The full inventory remains 104 references across 102 URLs.
+
+| Sources and passages | Use in the summary |
+|---|---|
+| NICE CG95 1.2.1.3 and 1.3.3.1–5, CG109 1.2.2.1, MSD Professional Palpitations, Suggestive Historical Findings | Compare acute chest symptoms and exertional patterns, reported blackout circumstances and palpitation features. Continuous discomfort can differ from the typical stable pattern. |
+| NHS pulmonary embolism, heart failure and peripheral arterial disease symptoms, blue or grey skin causes, AAFP Peripheral Edema, History and Physical Examination and acute unilateral swelling | Compare breathing, positional, swelling, walking and cold exposure accounts. No assumption of vascular origin or measured oxygen level. |
+| BTS/NICE/SIGN NG245 1.1.1–2, NICE NG202 1.1.1 and CG150 table 1, NHS bronchiectasis symptoms, MSD Professional Fever, infectious causes and history | Compare variable respiratory symptoms, sleep observations, headache patterns, sputum and fever. These histories alone cannot establish the cause. |
+| NHS acute cholecystitis and acute pancreatitis symptoms, MSD Professional Jaundice, Interpretation of findings, NIDDK reflux symptoms, AAFP Dysphagia, Symptoms and History | Compare reported sites, associated symptoms, colour changes, reflux and swallowing patterns. No inferred obstruction site, examination or test result. |
+| NHS diarrhoea and vomiting causes and rectal bleeding common causes, MSD Professional GI Bleeding opening discussion, NIDDK constipation symptoms, AAFP Acute Abdominal Pain, History | Compare stool, vomiting, possible bleeding and obstructive symptoms. Iron can alter stool colour. A contrast cannot rule out bleeding. |
+
+The 51 topic and pathway combinations use selected reported features from the 32 adult drafts. No label alone triggers teaching. A conflicting account remains a question for clarification. A documented feature that differs from a cited pattern can appear as a contrast. Public symptom pages and clinical reviews do not provide validated individual probabilities. Some review dates have passed. Local Saudi applicability, clinical interpretation, translation and relevance selection require independent review. The generic fallback has no dedicated comparison.
 
 ## M03-03l–n · reported yellowing and upper abdominal pain
 

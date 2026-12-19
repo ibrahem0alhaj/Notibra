@@ -1,4 +1,4 @@
-# Architecture · M03-03l–n
+# Architecture · M04-01
 
 React renders a single static workspace. Vite builds relative assets with Tailwind CSS and local fonts. Vite preloads two local assets for the question bank and the reference and domain definitions. Interview actions require no additional imports. No runtime backend. The only canonical clinical state is the immutable Encounter held by Workspace. Navigation, language settings, theme, search text and incomplete numeric input are transient UI state. Clearing unmounts the entire workspace and assigns new random IDs. Theme and language can survive clear, never case data.
 
@@ -86,10 +86,16 @@ The general abdominal pathway retains its broad regions. `upperAbd` now asks for
 
 `abdNow` and `abdIntensity` describe current abdominal pain. `now` is always current chest pain. A zero abdominal peak cannot suppress a separate chest warning. Direct danger signals survive structured contradictions while conflicting statements and current pairs using disputed evidence are withheld. Free text is never parsed for warnings or stale locations. See the fictional corrections in jaundice.test.ts, upperPain.test.ts and workspace.spec.ts.
 
+## Four presentation formats · template v15
+
+The selector lives in Workspace, survives a jump to an answer and resets with the encounter. The report language remains independent of interface and interview language. The sidebar preview always uses factual sentences. The long case preserves the full narrative. The brief and standard formats select active answer IDs before composing sentences, so grouping cannot pull in unrelated answers. Both retain critical items, warning inputs, core history and representation of each answered episode. Selected children bring their active parents. Within the remaining space, positive findings and salient context precede details and lower-priority negatives. Optional material generally stays in the long case. The soft budgets of 14 and 36 observations approximate oral lengths. No case is padded or cut off mid-sentence.
+
+The reasoning engine reads the same Overview, separately for each episode. A topic needs explicit predicate evidence. Matching leaves, curated binary comparisons, contrasting values and neutral context link to revision IDs. Gaps link to eligible questions, including disputed accounts. Conflict filtering precedes predicate evaluation. Inactive answers, acknowledgements, complaint labels and free text cannot trigger a comparison. Citations render locally with source scope and limitations. Teaching has no write path to the encounter or factual templates.
+
 ## Extensions and limits
 
 Language choices are independent. Codes stay constant while prompts, choices and grammar change. Direction is set at document, question and narrative level with bidirectional isolation of free text. Question content lives outside React. A development-only inspector displays rule IDs, never logged values. Pure functions are exercised by tests/engine.test.ts. End-to-end tests target the production bundle.
 
-Repeated medication and condition records, multiple named collateral roles without personal identifiers, broader chronology checks and scale testing remain open. Do not equate repeated keys across events. Timeline, differential, calculator and scripted case entities belong to their respective future modules. Keep them separate from reported facts. See ROADMAP.md.
+Repeated medication and condition records, multiple named collateral roles without personal identifiers, broader chronology checks and scale testing remain open. Do not equate repeated keys across events. Timeline, calculator and scripted case entities belong to their respective future modules. Keep them separate from reported facts. See ROADMAP.md.
 
 Runtime dependencies and versions are in package-lock.json. React, React DOM, scheduler and Tailwind use MIT terms, Lucide includes ISC and inherited notices, Inter and Noto Sans Arabic use OFL 1.1. The pulse logo and chest line illustration were drawn for this project. See public/THIRD_PARTY_NOTICES.txt for bundled notices. Recheck notices on dependency changes.

@@ -7,7 +7,7 @@ Section 0A of the root specification governs sequencing. All §§1–35 remain i
 | M01 · §§0–4, 6, 8, 12–13, 16, 18, 20–22, 26–34 | Tested vertical slice | One complaint in UI, adult chest-pain interview, live gaps, warnings, provenance, independent EN/AR settings, RTL, theme, memory clear, Cloud scripts. All medical content draft. |
 | M02 · §§1–4, 6, 8–12, 27–30 | Implemented initial scope, clinical review pending | Shared context, sources, manual order and reported timing, split/merge, disagreement review, joint queue, coverage, warning history and five additional adult pathways. Broader chronology and histories continue below. |
 | M03 · §§4–8, 21–22, 29–30 | In progress. Four adult cardiovascular batches, three respiratory expansions and ten GI batches implemented | Complete expanded SOCRATES/OPQRST, multi-select and custom descriptors, prior tests/therapy and all symptom-specific histories. Build the complete inventory below with evidence and differential teaching. |
-| M04 · §§11, 13, 28, 32 | Partial | One factual report today. M04-01 adds the four bilingual formats in §13 with sentence-level evidence. M04-02 adds editing, approximate timeline, validation, stale edit diffs, controlled terminology, paragraph/list, selection, privacy-confirmed copy, print, PDF and DOCX including RTL. |
+| M04 · §§11, 13, 28, 32 | Partial | M04-01 implements four bilingual formats with evidence links and selected sourced teaching. Broader differential coverage and clinical review remain open. M04-02 adds editing, approximate timeline, validation, stale edit diffs, controlled terminology, paragraph/list, selection, privacy-confirmed copy, print, PDF and DOCX including RTL. |
 | M05 · §§2, 9–10, 15, 29–30 | Partial | Expand PMH, surgery, procedures, medicines including adherence, allergy vs intolerance, family tree, social and occupational risks, ICE, full deduplicated ROS and specific bulk negatives. Add chronic disease modules, conditional reproductive, development, immunization, psychiatric, cognitive and functional histories. Referenced BMI, pack-years, alcohol, obstetric notation, gestation, functional classes and only eligible validated scores. |
 | M06 · §§7, 14, 16–21, 28–32 | Partial | Guided, fast, comprehensive, scripted OSCE and confirmation-only free documentation, explanations, differentials with competing evidence and consultant rehearsal. Bilingual medical/simple/Saudi and paired wording, body map with list alternative, full mobile and accessibility polish, PWA offline assets and safe updates. |
 | M06 continued · §§19–20, 31–32 | Mostly not started | Undo/redo, ask later, shortcuts, global search, pins, favourites, time, zoom, focus, units, abbreviations, ordering, user templates/pathways, multiple and duplicate cases, lock/privacy screen, encrypted opt-in saving/autosave, import/export and clear-all. No silent persistence. |
@@ -15,11 +15,11 @@ Section 0A of the root specification governs sequencing. All §§1–35 remain i
 
 ## Alternating delivery order
 
-Follow §0A in the master plan. PR #16 completed initial GI topic coverage. Start M04-01 next and continue alternating clinical work with visible features. Track unfinished work even when the next task belongs to another milestone. The question targets do not gate feature work.
+Follow §0A in the master plan. PR #16 completed initial GI topic coverage. After the M04-01 presentation checkpoint, start M03-04 with dizziness and vertigo and continue alternating clinical work with visible features. Track unfinished work even when the next task belongs to another milestone. The question targets do not gate feature work.
 
 1. M03-03l–n · Initial adult GI coverage implemented, independent review pending
 2. M04-01 · Brief Case Presentation, Standard Consultant Presentation, Comprehensive Long Case and a separate educational Clinical Reasoning Summary
-3. M03-04 · Neurology
+3. M03-04 · Neurology, beginning with dizziness and vertigo while protecting headache and blackout histories
 4. M06-01 · Focused interview and mobile design
 5. M03-05 · Renal and genitourinary histories
 6. M06-02 · Interactive anatomical map

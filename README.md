@@ -1,6 +1,6 @@
 # Notibra
 
-A browser-local medical history workspace for **fictional adult practice only**. M03-03l–n adds a history of possible yellowing and deepens the right upper and epigastric branches of abdominal pain. The 32 English and Arabic histories also cover difficulty swallowing, pain on swallowing, heartburn, constipation, change in bowel habit, abdominal distension or bloating, possible melaena, rectal bleeding, diarrhoea, nausea, vomiting, possible blood in vomit, snoring, breathing during sleep, wheeze, breathing-related chest pain, sputum, haemoptysis, reported blue or grey colour change, claudication, reduced exercise tolerance, orthopnoea, peripheral oedema, chest pain, palpitations, possible blackouts, breathlessness, cough, fever, abdominal pain and headache. No clinical validation, triage, diagnosis, treatment advice or real-patient approval. Never wait for a form to finish before involving appropriate supervising or emergency staff.
+A browser-local medical history workspace for **fictional adult practice only**. M04-01 offers four English and Arabic presentation formats from the same in-memory answers. The 32 English and Arabic histories cover possible yellowing, difficulty swallowing, pain on swallowing, heartburn, constipation, change in bowel habit, abdominal distension or bloating, possible melaena, rectal bleeding, diarrhoea, nausea, vomiting, possible blood in vomit, snoring, breathing during sleep, wheeze, breathing-related chest pain, sputum, haemoptysis, reported blue or grey colour change, claudication, reduced exercise tolerance, orthopnoea, peripheral oedema, chest pain, palpitations, possible blackouts, breathlessness, cough, fever, abdominal pain and headache. No clinical validation, triage, diagnosis, treatment advice or real-patient approval. Never wait for a form to finish before involving appropriate supervising or emergency staff.
 
 ## In Codex Cloud
 
@@ -33,6 +33,19 @@ Skip installation when the environment has already restored matching dependencie
 3. In **Presentation**, click the sentence about walking to inspect its answer and jump to it. Expect an explicit denial of ongoing pain, no claim about cough or breathlessness, and missing questions below the narrative.
 4. Change exertional pain to **No**. The threshold warning and dependent statements leave the active view. Review retains the prior values. Choose **Yes** again. Confirm each still-relevant value before reuse, including nested relief time.
 5. Set the interface, patient questions and report independently under **Languages**. Use **Clear session** to start over. Closing or reloading also loses this case. Never enter real details.
+
+## Compare the four formats
+
+In the fictional chest pain exercise above, open **Presentation** before correcting the exertion answer. Use **Presentation format** and change the report language independently under **Languages**.
+
+| Format | What to inspect |
+|---|---|
+| Brief Case Presentation | A concise oral history targeting 30–60 seconds. Select the exertion sentence to inspect each supporting answer. |
+| Standard Consultant Presentation | A structured ward presentation targeting 2–3 minutes with more background, details and specific negatives when recorded. |
+| Comprehensive Long Case | The default full factual narrative. Enter an occupation and a patient concern to compare with the shorter reports. |
+| Clinical Reasoning Summary | Separate teaching. Compare the cited exertional pattern with the recorded answers. Change relief to No, inspect the contrast and then deny exertion. The comparison and dependent facts disappear. |
+
+Critical findings can extend either oral format. Sparse cases can read alike. Check **Needs clarification** separately and follow a link to the original episode. Hypotheses never populate the history. The teaching examples are limited and unvalidated. A missing match says nothing about safety.
 
 ## Try a fictional blackout history
 

@@ -1,3 +1,5 @@
+import { teaching } from './teaching.ts'
+import { formats, guidance } from './formats.ts'
 import { catalog } from './catalog.ts'
 import { questions } from './questions.ts'
 import { sources, alerts, pathwayAlerts, concurrentAlerts, referenceFor } from './sources.ts'
@@ -122,6 +124,42 @@ export function validate(bank = questions, warnings = alerts) {
     seen.set(key, q)
   }
   for (const r of warnings) rule(r)
+  for (const text of [...Object.values(formats), ...Object.values(guidance)]) label(text, 'format')
+  const topics = new Set<string>()
+  for (const t of teaching) {
+    check(
+      t.id &&
+        !topics.has(t.id) &&
+        t.version === version &&
+        t.review === 'draft' &&
+        sources[t.ref] &&
+        Number.isFinite(Date.parse(t.checked)) &&
+        t.paths.length,
+      t.id,
+    )
+    topics.add(t.id)
+    label(t.title, t.id)
+    label(t.pattern, t.id)
+    predicate(t.when)
+    if (t.contrast) {
+      predicate(t.contrast)
+      check(
+        keys(t.contrast).every((k) => t.context.includes(k)),
+        t.id,
+      )
+    }
+    for (const k of t.compare) check(seen.get(k)?.field.type === 'binary', t.id + '.' + k)
+    for (const path of t.paths) {
+      check(pathways.includes(path), t.id)
+      for (const k of [...keys(t.when), ...t.compare, ...t.context]) {
+        const q = seen.get(k)
+        check(
+          q && applies(q, path) && (!q.relevantTo || q.relevantTo.includes(path)),
+          t.id + '.' + path + '.' + k,
+        )
+      }
+    }
+  }
   const routed = new Set<string>()
   for (const path of Object.values(catalog)) {
     const rules = pathwayAlerts[path.id]
@@ -186,6 +224,8 @@ export function validate(bank = questions, warnings = alerts) {
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   console.log(validate())
+  for (const t of teaching)
+    console.log(t.id, t.paths, keys(t.when), t.compare, t.context, t.ref, t.review)
   for (const path of [...Object.values(catalog).map((p) => p.id), 'other', undefined] as const) {
     const scoped = questions.filter((q) =>
       path ? q.scope === 'complaint' && applies(q, path) : q.scope === 'encounter',
