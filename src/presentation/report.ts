@@ -21,6 +21,7 @@ import {
   separateEpisode,
   outputOpening,
   voidingCounts,
+  jointPainScores,
   terminology,
   templateVersion,
   type FactualFormat,
@@ -171,6 +172,7 @@ export function present(
   const groups: Section[] = [
     'profile',
     'urgent',
+    'joints',
     'weight',
     'urinary',
     'balance',
@@ -209,6 +211,16 @@ export function present(
     'ice',
   ]
   for (const section of groups) {
+    if (section === 'joints') {
+      // A more precise estimate replaces the broad interval only within the same account.
+      const length = answer('stiffLength')
+      const minutes = answer('stiffMinutes')
+      if (length?.value === 'timed' && minutes && length.source === minutes.source) {
+        add(section, observation(byKey.get(minutes.key)!, minutes), [length.id, minutes.id])
+        consumed.add(length.key)
+        consumed.add(minutes.key)
+      }
+    }
     if (section === 'urinary') {
       for (const [currentKey, usualKey] of [
         ['dayVoids', 'usualDayVoids'],
@@ -227,6 +239,16 @@ export function present(
       }
     }
     if (section === 'pain') {
+      const worst = answer('jointPeak')
+      const current = answer('jointCurrent')
+      if (worst?.source === 'patient' && current?.source === 'patient') {
+        add(section, jointPainScores(Number(worst.value), Number(current.value), lang), [
+          worst.id,
+          current.id,
+        ])
+        consumed.add(worst.key)
+        consumed.add(current.key)
+      }
       const site = answer('site'),
         quality = answer('quality'),
         course = answer('course')
@@ -340,11 +362,23 @@ export function present(
     for (const list of [positives, negatives]) {
       for (let i = 0; i < list.length; i += 3) {
         const chunk = list.slice(i, i + 3)
+        const phrases = chunk.map(phraseFor)
+        // These three authored phrases share the same episode qualifier.
+        if (
+          chunk.length > 1 &&
+          chunk.every((q) => ['jointAche', 'jointSwell', 'jointMorning'].includes(q.key))
+        ) {
+          const suffix = ar ? ' خلال هذه النوبة' : ' during this episode'
+          if (phrases.every((p) => p.endsWith(suffix))) {
+            for (let j = 0; j < phrases.length - 1; j++) phrases[j] = phrases[j].slice(0, -suffix.length)
+          }
+        }
+        const phrase = join(phrases, lang)
         add(
           section,
           section === 'history' && list === positives
-            ? introduction.history[lang] + join(chunk.map(phraseFor), lang) + '.'
-            : finding(answer(chunk[0].key)!, join(chunk.map(phraseFor), lang)),
+            ? introduction.history[lang] + phrase + '.'
+            : finding(answer(chunk[0].key)!, phrase),
           chunk.map((q) => v.read(q.key)!.id),
         )
       }

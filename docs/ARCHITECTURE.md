@@ -1,8 +1,8 @@
-# Architecture · AR-01
+# Architecture · M03-07
 
 The original inline SVG and native checkbox list use the same 48 view-specific region IDs in `src/content/anatomy.ts`. The geometry stays fixed in RTL. Only the selected view is local to BodyMap. Regions and optional text share an account revision in the encounter. Clearing the last region and text returns the answer to unasked. Origin and spread have independent evidence IDs. Chest and pleuritic radiation use the existing gated `whereTo` answer, including its stale-answer review. Other episodes use `bodySpread`. The map never infers answers to warning or location predicates. Labels are rendered in the requested language when displayed.
 
-React renders a single static workspace. Vite builds relative assets with Tailwind CSS and local fonts. Vite preloads two local assets for the question bank and the reference and domain definitions. Interview actions require no additional imports. No runtime backend. The only canonical clinical state is the immutable Encounter held by Workspace. Navigation, language settings, theme, search text and incomplete numeric input are transient UI state. Clearing unmounts the entire workspace and assigns new random IDs. Theme and language can survive clear, never case data.
+React renders a single static workspace. Vite builds relative assets with Tailwind CSS and local fonts. Vite preloads two local assets for the question bank and the reference, teaching, format and domain definitions. Interview actions require no additional imports. No runtime backend. The only canonical clinical state is the immutable Encounter held by Workspace. Navigation, language settings, theme, search text and incomplete numeric input are transient UI state. Clearing unmounts the entire workspace and assigns new random IDs. Theme and language can survive clear, never case data.
 
 ## Focused interview
 
@@ -11,6 +11,12 @@ Chief offers six shortcuts. Browse reads the catalog and search uses the full bi
 Workspace remembers each episode’s last section and the question key within each section. QuestionIndex lists eligible questions with their current answer or review status. Only the focused card mounts. A navigation jump records the prior episode, section, question, tab and scroll position. Return checks eligibility again after edits. A removed question falls back to the first eligible question in that section and a removed section falls back to the initial assessment. Partial numbers belong to the unasked account revision and cannot populate the presentation. Warnings, gaps and formats continue to use the encounter overview across all episodes.
 
 The encounter ID stays internal. For repeated complaints, [episodeLabels](../src/features/episodeLabels.ts) selects a short, distinct location or timing detail from active, undisputed answers. It quotes free text in its original language. If no detail distinguishes an episode, the label uses recording order. Reordering the history leaves that order unchanged. Edits can change a label while navigation, evidence and warning acknowledgement continue to use stable IDs.
+
+## Joint histories
+
+[Three interviews](../src/content/joints.ts) share definitions for danger signs, pain, swelling and stiffness. Each episode owns its observations, onset, symptom duration and timing of stiffness. Reported swelling has a different key from peripheral oedema. The encounter holds replacement surgery, prior joint disease and family history once. Changing the shared replacement answer invalidates each episode’s answer about new symptoms in a replaced joint.
+
+A reported hot joint can prompt review on its own. The combined morning stiffness and swelling rule needs both observations in the same episode. Only the separate overlap questions address whether symptoms occurred in the same joint at the same time. See [clinical limits](CLINICAL_CONTENT.md#m03-07-joint-histories).
 
 ## Endocrine histories
 
@@ -116,7 +122,9 @@ Both paths reuse episode definitions for neurological changes, chest pain, heada
 
 The time pattern gates spell length, frequency and intervals. The postural branch explores the delay on rising. A positional spinning question requires affirmative spinning and onset with head movement. Worsening alone cannot open it. A finished single spell with ongoing symptoms, continuous current symptoms with a denial, and severe nausea with nausea denied require clarification. Direct safety signals stay visible. No rule parses a quoted duration or infers that symptoms began together.
 
-## Four presentation formats · template v21
+## Four presentation formats · template v22
+
+Joint sites and sides, affected joints, timed stiffness and pain scores receive priority in oral reports. The broad duration and its minute estimate share a sentence only for the same informant. The patient's peak and current pain can share a sentence. Each pair retains both revision IDs. Separate sources keep their own sentences.
 
 AR-01 keeps the interface, spoken prompts and report independent. Answer controls and factual evidence follow the interface. The teaching comparisons and their answer links follow the report. Each navigation arrow follows its own control's direction. The front and back views retain the patient's anatomy in both directions.
 
@@ -124,7 +132,7 @@ AR-01 keeps the interface, spoken prompts and report independent. Answer control
 
 The selector lives in Workspace, survives a jump to an answer and resets with the encounter. The report language remains independent of interface and interview language. The sidebar preview always uses factual sentences. The long case preserves the full narrative. The brief and standard formats select active answer IDs before composing sentences, so grouping cannot pull in unrelated answers. Both retain critical items, warning inputs, core history and representation of each answered episode. Selected children bring their active parents. Within the remaining space, positive findings and salient context precede details and lower-priority negatives. Optional material generally stays in the long case. The soft budgets of 14 and 36 observations approximate oral lengths. No case is padded or cut off mid-sentence.
 
-An explicit episode-wide answer can open the report in place of a tentative concern. [The mapping](../src/content/formats.ts) permits 15 direct binary questions and one ungated comparison. For urine volume, the opening preserves the source and the reported direction over 24 hours, including similar, lower or variable output. The opening links to both the complaint and answer and consumes the answer once. A missing or disputed answer leaves the concern alone. Onset and duration follow as separate statements in the same editable section. A repeated complaint is identified without implying which episode happened first.
+An explicit episode-wide answer can open the report in place of a tentative concern. [The mapping](../src/content/formats.ts) permits 18 direct binary questions and one ungated comparison. For urine volume, the opening preserves the source and the reported direction over 24 hours, including similar, lower or variable output. The opening links to both the complaint and answer and consumes the answer once. A missing or disputed answer leaves the concern alone. Onset and duration follow as separate statements in the same editable section. A repeated complaint is identified without implying which episode happened first.
 
 The two oral formats retain the direct answer, pain severity and usual and current urinary counts when recorded. Specific episode denials compete for remaining space in the brief report. Only selected patient answers within one episode can form a combined chest pain description, paired urinary counts or a sentence contrasting associated symptoms. Each linked answer keeps its own revision ID. Other sources retain their attribution.
 

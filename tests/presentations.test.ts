@@ -131,6 +131,9 @@ test('only applicable, explicit facts open each sourced comparison, even on reus
     outputPattern: { voidDailyAmount: 'more' },
     thirstPattern: { excessThirst: true },
     diabetesPattern: { excessThirst: true, voidFrequency: true },
+    jointPattern: { jointAche: true },
+    swellingPattern: { jointSwell: true },
+    morningPattern: { jointMorning: true },
   }
   expect(teaching.map((t) => t.id)).toEqual(Object.keys(cases))
   for (const t of teaching)

@@ -1,0 +1,337 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`§23 case 7 · multiple painful joints on waking, separate swelling and an independent morning history > ar brief 1`] = `
+"shared.age | العمر 38 سنة.
+chief.1+1.jointAche | أُبلغ عن ألم في مفصل أو حوله خلال هذه النوبة.
+1.jointStart | بدأت أعراض المفاصل نحو «⁨2026-03⁩».
+1.duration | مدة الشكوى بحسب الإفادة «⁨six weeks⁩».
+1.jointSwell+1.jointMorning | أُبلغ عن تورّم حول مفصل وتيبّس المفاصل صباحًا خلال هذه النوبة.
+1.jointFever | نُفي وجود الشعور بالحمّى مع أعراض المفاصل حاليًا.
+1.stiffLength+1.stiffMinutes | يخفّ التيبّس الصباحي بعد نحو 55 دقيقة.
+1.jointSites | وُصفت المفاصل المتأثرة وجهاتها كما يلي «⁨both wrists and finger joints⁩».
+1.jointMultiple | أُبلغ عن تأثّر أكثر من مفصل خلال هذه النوبة.
+1.jointPeak+1.jointCurrent | بلغت شدّة ألم المفاصل في ذروته 7 من ١٠، وتبلغ حاليًا 2 من ١٠.
+chief.2+2.jointSwell | يذكر المرافق وجود تورّم حول مفصل خلال هذه النوبة.
+2.jointHot | أُبلغ عن سخونة غير معتادة في أحد المفاصل المتأثرة حاليًا.
+2.jointMorning | نُفي وجود تيبّس المفاصل صباحًا خلال هذه النوبة.
+2.swellSites | بحسب المرافق، وُصفت مواضع التورّم كما يلي «⁨left knee⁩».
+chief.3+3.jointMorning | أُبلغ عن تيبّس المفاصل صباحًا خلال هذه النوبة.
+3.jointSwell | نُفي وجود تورّم حول مفصل خلال هذه النوبة.
+3.stiffLength | التيبّس الصباحي يخفّ خلال أقلّ من دقيقة."
+`;
+
+exports[`§23 case 7 · multiple painful joints on waking, separate swelling and an independent morning history > ar long 1`] = `
+"shared.age | العمر 38 سنة.
+shared.occupation | المهنة حسب الإفادة «⁨fictional occupation⁩».
+chief.1+1.jointAche | أُبلغ عن ألم في مفصل أو حوله خلال هذه النوبة.
+1.jointStart | بدأت أعراض المفاصل نحو «⁨2026-03⁩».
+1.duration | مدة الشكوى بحسب الإفادة «⁨six weeks⁩».
+1.jointSwell+1.jointMorning | أُبلغ عن تورّم حول مفصل وتيبّس المفاصل صباحًا خلال هذه النوبة.
+1.jointFever | نُفي وجود الشعور بالحمّى مع أعراض المفاصل حاليًا.
+1.stiffLength+1.stiffMinutes | يخفّ التيبّس الصباحي بعد نحو 55 دقيقة.
+1.jointSites | وُصفت المفاصل المتأثرة وجهاتها كما يلي «⁨both wrists and finger joints⁩».
+1.jointMultiple+1.jointSymmetry+1.stiffOverlap | أُبلغ عن تأثّر أكثر من مفصل خلال هذه النوبة، وتأثّر مفاصل متناظرة على الجانبين، واجتماع التيبّس الصباحي والتورّم في المفصل نفسه.
+1.swellRelation | أُبلغ عن اجتماع الألم والتورّم في المفصل نفسه في الوقت ذاته.
+1.jointPeak+1.jointCurrent | بلغت شدّة ألم المفاصل في ذروته 7 من ١٠، وتبلغ حاليًا 2 من ١٠.
+1.jointActivity | عند استعمال المفصل، يخفّ الألم.
+chief.2+2.jointSwell | يذكر المرافق وجود تورّم حول مفصل خلال هذه النوبة.
+2.jointHot | أُبلغ عن سخونة غير معتادة في أحد المفاصل المتأثرة حاليًا.
+2.jointMorning | نُفي وجود تيبّس المفاصل صباحًا خلال هذه النوبة.
+2.swellSites | بحسب المرافق، وُصفت مواضع التورّم كما يلي «⁨left knee⁩».
+chief.3+3.jointMorning | أُبلغ عن تيبّس المفاصل صباحًا خلال هذه النوبة.
+3.jointSwell | نُفي وجود تورّم حول مفصل خلال هذه النوبة.
+3.stiffLength | التيبّس الصباحي يخفّ خلال أقلّ من دقيقة.
+3.stiffDays | بلغ عدد أيام التيبّس الصباحي خلال الأسبوع الماضي 3 من ٧.
+shared.jointDisease | نُفي وجود تشخيص سابق بمرض مفصلي."
+`;
+
+exports[`§23 case 7 · multiple painful joints on waking, separate swelling and an independent morning history > ar reasoning 1`] = `
+[
+  [
+    "ألم المفاصل والنشاط",
+    "قارن الألم عند استعمال المفصل وبعد الراحة. قد يصاحب الالتهاب سخونة وتورّم. استوضح المفاصل المتأثرة وما إذا كانت الأعراض متناظرة.",
+    "jointHistory",
+    [
+      "1.jointAche",
+    ],
+    [],
+    [
+      "1.jointActivity",
+      "1.jointSites",
+      "1.jointSymmetry",
+      "1.jointSwell",
+    ],
+    [
+      "jointHot",
+      "jointRest",
+    ],
+  ],
+  [
+    "التورّم واحتمال عدوى المفصل",
+    "قد تسبّب عدوى المفصل احمرارًا وألمًا يحدّ من الحركة. لا يثبت التورّم المبلّغ عنه وحده وجود عدوى أو انصباب مفصلي.",
+    "jointInfection",
+    [
+      "1.jointSwell",
+    ],
+    [],
+    [
+      "1.swellRelation",
+    ],
+    [
+      "jointRed",
+      "jointBlocked",
+      "swellSites",
+      "swellTiming",
+      "swellPersists",
+    ],
+  ],
+  [
+    "التيبّس الصباحي والتهاب المفاصل",
+    "قد يرافق التيبّس الصباحي المطوّل التهاب المفاصل. قارن المدّة والتورّم وتوزّع الأعراض على الجانبين. لا تحدّد المدّة وحدها السبب.",
+    "jointInflammation",
+    [
+      "1.jointMorning",
+      "1.jointSwell",
+      "1.jointSymmetry",
+    ],
+    [],
+    [
+      "1.stiffLength",
+      "1.stiffMinutes",
+      "1.stiffOverlap",
+    ],
+    [
+      "stiffSites",
+      "jointFatigue",
+    ],
+  ],
+  [
+    "التورّم واحتمال عدوى المفصل",
+    "قد تسبّب عدوى المفصل احمرارًا وألمًا يحدّ من الحركة. لا يثبت التورّم المبلّغ عنه وحده وجود عدوى أو انصباب مفصلي.",
+    "jointInfection",
+    [
+      "2.jointSwell",
+    ],
+    [],
+    [
+      "2.swellSites",
+    ],
+    [
+      "jointRed",
+      "jointBlocked",
+      "swellTiming",
+      "swellPersists",
+    ],
+  ],
+  [
+    "التيبّس الصباحي والتهاب المفاصل",
+    "قد يرافق التيبّس الصباحي المطوّل التهاب المفاصل. قارن المدّة والتورّم وتوزّع الأعراض على الجانبين. لا تحدّد المدّة وحدها السبب.",
+    "jointInflammation",
+    [
+      "3.jointMorning",
+    ],
+    [
+      "3.jointSwell",
+    ],
+    [
+      "3.stiffLength",
+    ],
+    [
+      "stiffSites",
+      "jointFatigue",
+    ],
+  ],
+]
+`;
+
+exports[`§23 case 7 · multiple painful joints on waking, separate swelling and an independent morning history > ar standard 1`] = `
+"shared.age | العمر 38 سنة.
+chief.1+1.jointAche | أُبلغ عن ألم في مفصل أو حوله خلال هذه النوبة.
+1.jointStart | بدأت أعراض المفاصل نحو «⁨2026-03⁩».
+1.duration | مدة الشكوى بحسب الإفادة «⁨six weeks⁩».
+1.jointSwell+1.jointMorning | أُبلغ عن تورّم حول مفصل وتيبّس المفاصل صباحًا خلال هذه النوبة.
+1.jointFever | نُفي وجود الشعور بالحمّى مع أعراض المفاصل حاليًا.
+1.stiffLength+1.stiffMinutes | يخفّ التيبّس الصباحي بعد نحو 55 دقيقة.
+1.jointSites | وُصفت المفاصل المتأثرة وجهاتها كما يلي «⁨both wrists and finger joints⁩».
+1.jointMultiple+1.jointSymmetry+1.stiffOverlap | أُبلغ عن تأثّر أكثر من مفصل خلال هذه النوبة، وتأثّر مفاصل متناظرة على الجانبين، واجتماع التيبّس الصباحي والتورّم في المفصل نفسه.
+1.swellRelation | أُبلغ عن اجتماع الألم والتورّم في المفصل نفسه في الوقت ذاته.
+1.jointPeak+1.jointCurrent | بلغت شدّة ألم المفاصل في ذروته 7 من ١٠، وتبلغ حاليًا 2 من ١٠.
+1.jointActivity | عند استعمال المفصل، يخفّ الألم.
+chief.2+2.jointSwell | يذكر المرافق وجود تورّم حول مفصل خلال هذه النوبة.
+2.jointHot | أُبلغ عن سخونة غير معتادة في أحد المفاصل المتأثرة حاليًا.
+2.jointMorning | نُفي وجود تيبّس المفاصل صباحًا خلال هذه النوبة.
+2.swellSites | بحسب المرافق، وُصفت مواضع التورّم كما يلي «⁨left knee⁩».
+chief.3+3.jointMorning | أُبلغ عن تيبّس المفاصل صباحًا خلال هذه النوبة.
+3.jointSwell | نُفي وجود تورّم حول مفصل خلال هذه النوبة.
+3.stiffLength | التيبّس الصباحي يخفّ خلال أقلّ من دقيقة.
+3.stiffDays | بلغ عدد أيام التيبّس الصباحي خلال الأسبوع الماضي 3 من ٧.
+shared.jointDisease | نُفي وجود تشخيص سابق بمرض مفصلي."
+`;
+
+exports[`§23 case 7 · multiple painful joints on waking, separate swelling and an independent morning history > en brief 1`] = `
+"shared.age | The patient is 38 years old.
+chief.1+1.jointAche | The patient reports pain in or around a joint during this episode.
+1.jointStart | The joint symptoms began approximately «⁨2026-03⁩».
+1.duration | The reported duration was «⁨six weeks⁩».
+1.jointSwell+1.jointMorning | The patient reports swelling around a joint and morning joint stiffness during this episode.
+1.jointFever | The patient denies feeling feverish with the joint symptoms now.
+1.stiffLength+1.stiffMinutes | Morning stiffness eases after about 55 min.
+1.jointSites | The joints and sides were described as «⁨both wrists and finger joints⁩».
+1.jointMultiple | The patient reports more than one joint affected during this episode.
+1.jointPeak+1.jointCurrent | Joint pain peaked at 7/10 and is now 2/10.
+chief.2+2.jointSwell | The informant reports swelling around a joint during this episode.
+2.jointHot | The patient reports unusual warmth of an affected joint now.
+2.jointMorning | The patient denies morning joint stiffness during this episode.
+2.swellSites | Collateral account — The distribution of swelling was described as «⁨left knee⁩».
+chief.3+3.jointMorning | The patient reports morning joint stiffness during this episode.
+3.jointSwell | The patient denies swelling around a joint during this episode.
+3.stiffLength | Morning stiffness eases in less than a minute."
+`;
+
+exports[`§23 case 7 · multiple painful joints on waking, separate swelling and an independent morning history > en long 1`] = `
+"shared.age | The patient is 38 years old.
+shared.occupation | The reported occupation is «⁨fictional occupation⁩».
+chief.1+1.jointAche | The patient reports pain in or around a joint during this episode.
+1.jointStart | The joint symptoms began approximately «⁨2026-03⁩».
+1.duration | The reported duration was «⁨six weeks⁩».
+1.jointSwell+1.jointMorning | The patient reports swelling around a joint and morning joint stiffness during this episode.
+1.jointFever | The patient denies feeling feverish with the joint symptoms now.
+1.stiffLength+1.stiffMinutes | Morning stiffness eases after about 55 min.
+1.jointSites | The joints and sides were described as «⁨both wrists and finger joints⁩».
+1.jointMultiple+1.jointSymmetry+1.stiffOverlap | The patient reports more than one joint affected during this episode, involvement of matching joints on both sides and morning stiffness and swelling together in the same joint.
+1.swellRelation | The patient reports pain and swelling together in the same joint.
+1.jointPeak+1.jointCurrent | Joint pain peaked at 7/10 and is now 2/10.
+1.jointActivity | With joint use, pain eases.
+chief.2+2.jointSwell | The informant reports swelling around a joint during this episode.
+2.jointHot | The patient reports unusual warmth of an affected joint now.
+2.jointMorning | The patient denies morning joint stiffness during this episode.
+2.swellSites | Collateral account — The distribution of swelling was described as «⁨left knee⁩».
+chief.3+3.jointMorning | The patient reports morning joint stiffness during this episode.
+3.jointSwell | The patient denies swelling around a joint during this episode.
+3.stiffLength | Morning stiffness eases in less than a minute.
+3.stiffDays | Morning stiffness occurred on 3 of the past 7 days.
+shared.jointDisease | The patient denies a previously diagnosed joint condition."
+`;
+
+exports[`§23 case 7 · multiple painful joints on waking, separate swelling and an independent morning history > en reasoning 1`] = `
+[
+  [
+    "Joint pain and activity",
+    "Compare pain during use and after rest. Warmth and swelling can occur with inflammation. Ask which joints are involved and whether the pattern is symmetric.",
+    "jointHistory",
+    [
+      "1.jointAche",
+    ],
+    [],
+    [
+      "1.jointActivity",
+      "1.jointSites",
+      "1.jointSymmetry",
+      "1.jointSwell",
+    ],
+    [
+      "jointHot",
+      "jointRest",
+    ],
+  ],
+  [
+    "Swelling and possible joint infection",
+    "Joint infection can cause redness and painful restriction of movement. Reported swelling alone does not establish infection or confirm a joint effusion.",
+    "jointInfection",
+    [
+      "1.jointSwell",
+    ],
+    [],
+    [
+      "1.swellRelation",
+    ],
+    [
+      "jointRed",
+      "jointBlocked",
+      "swellSites",
+      "swellTiming",
+      "swellPersists",
+    ],
+  ],
+  [
+    "Morning stiffness and inflammatory arthritis",
+    "Prolonged morning stiffness can accompany inflammatory arthritis. Compare duration, swelling and distribution on both sides. No duration alone establishes the cause.",
+    "jointInflammation",
+    [
+      "1.jointMorning",
+      "1.jointSwell",
+      "1.jointSymmetry",
+    ],
+    [],
+    [
+      "1.stiffLength",
+      "1.stiffMinutes",
+      "1.stiffOverlap",
+    ],
+    [
+      "stiffSites",
+      "jointFatigue",
+    ],
+  ],
+  [
+    "Swelling and possible joint infection",
+    "Joint infection can cause redness and painful restriction of movement. Reported swelling alone does not establish infection or confirm a joint effusion.",
+    "jointInfection",
+    [
+      "2.jointSwell",
+    ],
+    [],
+    [
+      "2.swellSites",
+    ],
+    [
+      "jointRed",
+      "jointBlocked",
+      "swellTiming",
+      "swellPersists",
+    ],
+  ],
+  [
+    "Morning stiffness and inflammatory arthritis",
+    "Prolonged morning stiffness can accompany inflammatory arthritis. Compare duration, swelling and distribution on both sides. No duration alone establishes the cause.",
+    "jointInflammation",
+    [
+      "3.jointMorning",
+    ],
+    [
+      "3.jointSwell",
+    ],
+    [
+      "3.stiffLength",
+    ],
+    [
+      "stiffSites",
+      "jointFatigue",
+    ],
+  ],
+]
+`;
+
+exports[`§23 case 7 · multiple painful joints on waking, separate swelling and an independent morning history > en standard 1`] = `
+"shared.age | The patient is 38 years old.
+chief.1+1.jointAche | The patient reports pain in or around a joint during this episode.
+1.jointStart | The joint symptoms began approximately «⁨2026-03⁩».
+1.duration | The reported duration was «⁨six weeks⁩».
+1.jointSwell+1.jointMorning | The patient reports swelling around a joint and morning joint stiffness during this episode.
+1.jointFever | The patient denies feeling feverish with the joint symptoms now.
+1.stiffLength+1.stiffMinutes | Morning stiffness eases after about 55 min.
+1.jointSites | The joints and sides were described as «⁨both wrists and finger joints⁩».
+1.jointMultiple+1.jointSymmetry+1.stiffOverlap | The patient reports more than one joint affected during this episode, involvement of matching joints on both sides and morning stiffness and swelling together in the same joint.
+1.swellRelation | The patient reports pain and swelling together in the same joint.
+1.jointPeak+1.jointCurrent | Joint pain peaked at 7/10 and is now 2/10.
+1.jointActivity | With joint use, pain eases.
+chief.2+2.jointSwell | The informant reports swelling around a joint during this episode.
+2.jointHot | The patient reports unusual warmth of an affected joint now.
+2.jointMorning | The patient denies morning joint stiffness during this episode.
+2.swellSites | Collateral account — The distribution of swelling was described as «⁨left knee⁩».
+chief.3+3.jointMorning | The patient reports morning joint stiffness during this episode.
+3.jointSwell | The patient denies swelling around a joint during this episode.
+3.stiffLength | Morning stiffness eases in less than a minute.
+3.stiffDays | Morning stiffness occurred on 3 of the past 7 days.
+shared.jointDisease | The patient denies a previously diagnosed joint condition."
+`;

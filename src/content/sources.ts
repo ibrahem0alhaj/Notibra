@@ -8,9 +8,10 @@ import {
   type Rule,
   type Predicate,
 } from '../domain/model.ts'
+import { jointSources } from './jointSources.ts'
 import { endocrineSources } from './endocrineSources.ts'
 import { urinarySources } from './urinarySources.ts'
-import { metabolicPaths, waterPaths, urinaryPaths, dizzyPaths } from './catalog.ts'
+import { jointPaths, metabolicPaths, waterPaths, urinaryPaths, dizzyPaths } from './catalog.ts'
 import { dizzinessSources } from './dizzinessSources.ts'
 import { abdominalSources } from './abdominalSources.ts'
 import { upperGiSources } from './upperGiSources.ts'
@@ -23,6 +24,7 @@ const nice = {
   accessed,
 }
 export const sources: Record<Exclude<Source, 'practice'>, Citation> = {
+  ...jointSources,
   ...endocrineSources,
   ...urinarySources,
   ...dizzinessSources,
@@ -2916,8 +2918,51 @@ const waterRules = [
   ...emesisAlerts.filter((r) => ['giIntake', 'giLoss'].includes(r.id)),
 ]
 
+// Both reports must belong to the same history. Their sites and timing may differ.
+const jointAlerts = [
+  alert(
+    'jointInflamed',
+    { op: 'any', terms: [is('jointHot'), is('jointRed'), is('jointFever')] },
+    ['jointHistory', 'jointInfection', 'kneeHistory'],
+    'These changes can accompany a joint infection. Seek immediate review and clarify the affected joint, timing, swelling and movement.',
+    'قد ترافق هذه التغيّرات عدوى في المفصل. اطلب تقييمًا فوريًا واستوضح المفصل المتأثر والتوقيت والتورّم والقدرة على الحركة.',
+  ),
+  alert(
+    'jointAcutePain',
+    { op: 'any', terms: [is('jointSevere'), is('jointBlocked')] },
+    ['jointHistory', 'jointInfection'],
+    'A serious joint problem, including infection, is possible. Seek immediate review of pain onset and ability to move. Do not wait for fever.',
+    'قد تكون هناك مشكلة خطيرة في المفصل، منها العدوى. اطلب تقييمًا فوريًا لبداية الألم والقدرة على الحركة دون انتظار ظهور الحمّى.',
+  ),
+  alert(
+    'jointFunctionLoss',
+    { op: 'any', terms: [is('jointShape'), is('jointLoad')] },
+    ['jointInjury', 'kneeHistory'],
+    'A serious limb problem is possible. Seek immediate review of joint position, ability to bear weight and any injury.',
+    'قد تكون هناك مشكلة خطيرة في الطرف. اطلب تقييمًا فوريًا لوضع المفصل والقدرة على تحميل الوزن وأيّ إصابة محتملة.',
+  ),
+  alert(
+    'jointProsthesis',
+    { op: 'all', terms: [is('replacedJoint'), is('implantChange')] },
+    ['jointImplant', 'jointInfection'],
+    'New or worsening symptoms in a replaced joint need immediate review for possible infection. Clarify the site and timing of surgery.',
+    'تستدعي الأعراض الجديدة أو المتفاقمة في مفصل اصطناعي تقييمًا فوريًا لاحتمال العدوى. استوضح موضع الجراحة وتوقيتها.',
+  ),
+  alert(
+    'jointMorningSwelling',
+    { op: 'all', terms: [is('jointMorning'), is('jointSwell')] },
+    ['jointInflammation', 'jointHistory'],
+    'Morning stiffness and swelling were reported in this episode. Discuss possible inflammation promptly with the supervisor. Clarify which joints were affected, when and for how long.',
+    'ورد تيبّس صباحي وتورّم خلال هذه النوبة. ناقش احتمال الالتهاب مع الطبيب المشرف دون تأخير. استوضح المفاصل المتأثرة وتوقيت الأعراض ومدّتها.',
+    'important',
+  ),
+]
+
 // Each alert is indexed only for the pathways with applicable trigger questions.
 export const pathwayAlerts = {
+  jointPain: jointAlerts,
+  jointSwelling: jointAlerts,
+  morningStiffness: jointAlerts,
   polydipsia: waterRules,
   polyuria: waterRules,
   weightLoss: [...giDangerAlerts, ...metabolicAlerts, unplannedLoss, lossAssociated],
@@ -2999,6 +3044,7 @@ export const pathwayAlerts = {
   other: [],
 }
 export const alerts = [
+  ...jointAlerts,
   ...metabolicAlerts,
   ...outputAlerts,
   unplannedLoss,
@@ -3058,6 +3104,7 @@ export function referenceFor(q: Question, symptom?: Symptom): Source {
     if (symptom === 'heartburn') return 'burnHistory'
     if (['haematemesis', 'melaena', 'rectalBleeding'].includes(symptom)) return 'giBleeding'
   }
+  if (jointPaths.includes(symptom) && q.key === 'duration') return 'jointHistory'
   if (symptom === 'syncope' && q.key === 'duration') return 'syncope'
   // The optional map cites a worked history example, independent of the pathway.
   if (q.section === 'anatomy') return symptom === 'chest' || symptom === 'pleuritic' ? 'msd' : q.ref

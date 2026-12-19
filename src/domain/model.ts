@@ -1,10 +1,11 @@
-export const version = '0.8.1'
+export const version = '0.9.0'
 export type Lang = 'en' | 'ar'
 export type Label = Record<Lang, string>
 export const L = (en: string, ar: string): Label => ({ en, ar })
 export const sections = {
   profile: L('Patient context', 'بيانات الحالة'),
   urgent: L('Initial assessment', 'التقييم الأولي'),
+  joints: L('Joint history', 'تاريخ أعراض المفاصل'),
   weight: L('Weight history', 'تاريخ تغيّر الوزن'),
   urinary: L('Urinary history', 'تاريخ الأعراض البولية'),
   balance: L('Sensation and timing', 'الإحساس والتوقيت'),
@@ -97,6 +98,9 @@ export type Symptom =
   | 'abdomen'
   | 'polyuria'
   | 'polydipsia'
+  | 'jointPain'
+  | 'jointSwelling'
+  | 'morningStiffness'
   | 'weightLoss'
   | 'weightGain'
   | 'dysuria'
@@ -139,6 +143,14 @@ export type Predicate =
   | { op: 'not'; term: Predicate }
   | { op: 'any' | 'all'; terms: Predicate[] }
 export type Source =
+  | 'jointHistory'
+  | 'jointInflammation'
+  | 'jointInfection'
+  | 'jointInjury'
+  | 'jointPainHistory'
+  | 'jointAssessment'
+  | 'jointImplant'
+  | 'kneeHistory'
   | 'outputHistory'
   | 'thirstHistory'
   | 'dryMouth'
