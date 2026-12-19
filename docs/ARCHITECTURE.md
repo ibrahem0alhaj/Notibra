@@ -1,6 +1,12 @@
-# Architecture · M03-04
+# Architecture · M06-01
 
 React renders a single static workspace. Vite builds relative assets with Tailwind CSS and local fonts. Vite preloads two local assets for the question bank and the reference and domain definitions. Interview actions require no additional imports. No runtime backend. The only canonical clinical state is the immutable Encounter held by Workspace. Navigation, language settings, theme, search text and incomplete numeric input are transient UI state. Clearing unmounts the entire workspace and assigns new random IDs. Theme and language can survive clear, never case data.
+
+## Focused interview
+
+Chief offers six shortcuts. Browse reads the catalog and search uses the full bilingual index. Only explicit selection creates an episode. Patient context remains a separate section.
+
+Workspace remembers each episode’s last section and the question key within each section. QuestionIndex lists eligible questions with their current answer or review status. Only the focused card mounts. A navigation jump records the prior episode, section, question, tab and scroll position. Return checks eligibility again after edits. A removed question falls back to the first eligible question in that section and a removed section falls back to the initial assessment. Partial numbers belong to the unasked account revision and cannot populate the presentation. Warnings, gaps and formats continue to use the encounter overview across all episodes.
 
 ## Fact lifecycle
 

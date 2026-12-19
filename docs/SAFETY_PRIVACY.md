@@ -2,8 +2,9 @@
 
 **Unreviewed educational draft for fictional adult cases only.** No institutional, clinical, bilingual or regulatory approval. Never use it for a patient record, triage, diagnosis, prescribing or exclusion of disease. Serious illness may have none of the triggers and urgency may precede any answer. Involve a supervising clinician or local emergency team immediately for serious concerns. Do not delay care to continue an interview.
 
-| Hazard | M03-04 controls | Residual risk |
+| Hazard | M06-01 controls | Residual risk |
 |---|---|---|
+| Overlooking a deferred prompt | The section picker shows answer status. Next can leave questions unasked. Review exposes gaps and active warnings across episodes. | Position in a section does not imply complete documentation. One-handed use and assistive technology still need human evaluation. |
 | False reassurance or excessive warnings | No clearance state, persistent prompt with documented evidence and unassessed items | 181 draft rules including eighteen current-symptom pairs. Seen records stay in memory and do not suppress alerts. Changing history can hide a warning without resolving clinical risk. No validated sensitivity or specificity. |
 | Fabrication or lost context | Affirmative and denied findings require explicit answers. Stale descendants excluded. Sentence-level links. | Unstructured text is unverified. English and Arabic wording and clinical meaning need human review. Source disagreements and selected structured contradictions are detected. Unrecognised contradictions and incorrect user merges remain possible. |
 | Mistaking an abbreviated account for a complete history | Preserve critical answers and warning triggers. Keep conflicts and gaps separate. Review the long case and source accounts. | Word count varies. Limited selection can omit relevant details, including important negatives. |

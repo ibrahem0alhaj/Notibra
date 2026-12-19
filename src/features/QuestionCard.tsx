@@ -16,17 +16,19 @@ import { display, yes, no, states } from '../presentation/report'
 import { labels, direction, type Languages } from './language'
 type Props = {
   q: Question
+  drafts: Record<string, string>
   accounts?: Accounts
   current?: Answer
   historySource?: Answer
   symptom?: Symptom
   resolve: (id: string) => void
   languages: Languages
-  save: (input: Input, source: Informant, id?: string) => void
+  save: (input: Input, source: Informant, id?: string, partial?: string) => void
   conflict: boolean
 }
 export function QuestionCard({
   q,
+  drafts,
   accounts,
   current,
   historySource,
@@ -36,7 +38,6 @@ export function QuestionCard({
   conflict,
   resolve,
 }: Props) {
-  const [draft, setDraft] = useState('')
   const [help, setHelp] = useState(false)
   const { ui, patient } = languages
   const entries = accounts?.entries ?? []
@@ -46,9 +47,12 @@ export function QuestionCard({
   const index = slot ?? (selected >= 0 ? selected : 0)
   const a = entries[index]
   const source = a?.source ?? informant ?? defaultSource(q, historySource)
+  // An out-of-range partial number is never an answer. Tie it to the exact
+  // unasked account so changing sources or revising the answer cannot leak it.
+  const draft = a && !a.stale && a.status === 'unasked' ? (drafts[a.id] ?? '') : ''
   const ref = referenceFor(q, symptom)
-  function save(input: Input) {
-    commit(input, source, a?.id)
+  function save(input: Input, partial?: string) {
+    commit(input, source, a?.id, partial)
   }
   const field = q.field
   const value = a && !a.stale && a.status === 'answered' ? a.value : undefined
@@ -63,7 +67,6 @@ export function QuestionCard({
         className="option"
         onClick={() => save({ status: 'answered', value: v })}
       >
-        {value === v && <Check />}
         {label}
       </button>
     )
@@ -73,6 +76,7 @@ export function QuestionCard({
       tabIndex={-1}
       id={'q-' + q.key}
       aria-labelledby={'title-' + q.key}
+      aria-describedby={'prompt-' + q.key}
       className={'question card ' + (conflict ? 'conflict' : '')}
     >
       <div className="between">
@@ -97,7 +101,7 @@ export function QuestionCard({
           </small>
         </div>
       )}
-      <p className="prompt" lang={patient} dir={direction(patient)}>
+      <p id={'prompt-' + q.key} className="prompt" lang={patient} dir={direction(patient)}>
         <MessageCircle />
         {q.prompt[patient]}
       </p>
@@ -128,7 +132,6 @@ export function QuestionCard({
                   className="option"
                   onClick={() => {
                     setSlot(i)
-                    setDraft('')
                   }}
                 >
                   {informants[x.source][ui]} {x.origin && '#' + x.origin} · r{x.revision} ·{' '}
@@ -141,7 +144,6 @@ export function QuestionCard({
                     className="link"
                     onClick={() => {
                       setSlot(i)
-                      setDraft('')
                       resolve(x.id)
                     }}
                   >
@@ -166,7 +168,6 @@ export function QuestionCard({
                   onClick={() => {
                     setSlot(entries.length)
                     setInformant(s)
-                    setDraft('')
                   }}
                 >
                   {informants[s][ui]}
@@ -226,18 +227,17 @@ export function QuestionCard({
               value={value === undefined ? draft : String(value)}
               type="number"
               inputMode="numeric"
+              aria-invalid={!!draft}
               min={field.min}
               max={field.max}
               placeholder={field.min + '–' + field.max}
               onChange={(event) => {
                 const target = event.currentTarget
-                setDraft('')
                 const next = target.valueAsNumber
                 if (target.value === '' || accepts(q, next))
                   save(target.value === '' ? { status: 'unasked' } : { status: 'answered', value: next })
                 else {
-                  setDraft(target.value)
-                  save({ status: 'unasked' })
+                  save({ status: 'unasked' }, target.value)
                 }
               }}
             />
@@ -254,7 +254,6 @@ export function QuestionCard({
           aria-label={stateLabel + ' · ' + q.label[ui]}
           value={status === 'answered' ? '' : status}
           onChange={(e) => {
-            setDraft('')
             save({ status: e.target.value as Exclude<Input['status'], 'answered'> })
           }}
         >

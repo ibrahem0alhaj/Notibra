@@ -38,6 +38,7 @@ import type { Format } from '../content/formats'
 import { presentAll } from '../presentation/report'
 import { defaults, direction, labels as t, ranks } from './language'
 import pulse from '../pulse.svg?inline'
+import { QuestionIndex } from './QuestionIndex'
 import { QuestionCard } from './QuestionCard'
 import { Chief, Warnings, WarningStrip, Gaps, Report, ReferenceList } from './Views'
 
@@ -129,7 +130,11 @@ function Workspace({
     [right, setRight] = useState(true)
   const [query, setQuery] = useState(''),
     [filter, setFilter] = useState('')
-  const [back, setBack] = useState<{ tab: Tab; page: Page; y: number; id?: string }>()
+  const [back, setBack] = useState<{ tab: Tab; page: Page; y: number; id?: string; key?: string }>()
+  // Remember question keys, since branching can insert or remove earlier prompts.
+  const [positions, setPositions] = useState<Record<string, string>>({})
+  const [lastSection, setLastSection] = useState<Record<string, Section>>({})
+  const [drafts, setDrafts] = useState<Record<string, string>>({})
   const dialog = useRef<HTMLDialogElement>(null)
   const { ui, report } = languages
   const [active, setActive] = useState<string>()
@@ -147,11 +152,13 @@ function Workspace({
     'chief',
     ...sectionOrder(c?.symptom).filter((s) => v.visible.some((q) => q.section === s)),
   ]
-  const selected = page === 'chief' ? 'profile' : page
-  const group = v.visible.filter((q) => q.section === selected)
+  const group = v.visible.filter((q) => q.section === page)
+  const position = (p: Page, episode = c) => (episode?.id ?? 'shared') + ':' + p
+  const focused = group.find((q) => q.key === positions[position(page)]) ?? group[0]
+  const index = group.indexOf(focused)
   const { total, done } = all
   const gaps = total - done
-  const forward = pages[pages.indexOf(page) + (page === 'chief' ? 2 : 1)]
+  const forward = pages[pages.indexOf(page) + 1]
   const previous = pages[pages.indexOf(page) - 1]
   function open(m: Overlay) {
     setModal(m)
@@ -162,30 +169,49 @@ function Workspace({
     dialog.current?.close()
     setModal(undefined)
   }
-  function go(next: Tab, target = page, focus?: string) {
+  function remember(p: Page, episode?: Complaint, key?: string) {
+    if (p === 'chief') return
+    if (episode) setLastSection((prev) => ({ ...prev, [episode.id]: p }))
+    if (key) setPositions((prev) => ({ ...prev, [position(p, episode)]: key }))
+  }
+  function go(next: Tab, target = page, key?: string, episode = c) {
     close()
     setTab(next)
     setPage(target)
-    if (!focus) setBack(undefined)
+    setActive(episode?.id)
+    if (next === 'interview') remember(target, episode, key)
+    if (!key) setBack(undefined)
+    focusDestination(0)
+  }
+  function focusDestination(y: number) {
     requestAnimationFrame(() => {
-      const el = focus ? document.getElementById('q-' + focus) : null
-      if (el) {
-        el.focus({ preventScroll: true })
-        el.scrollIntoView({ block: 'center' })
-      } else {
-        window.scrollTo(0, 0)
-        document.getElementById('heading')?.focus({ preventScroll: true })
-      }
+      window.scrollTo(0, y)
+      const card = document.querySelector<HTMLElement>('main .question')
+      const el = card ?? document.getElementById('heading')
+      el?.focus({ preventScroll: true })
+      card?.scrollIntoView({ block: 'nearest' })
     })
   }
-  function jump(q: Question, episode?: Complaint) {
-    setBack({ tab, page, y: window.scrollY, id: c?.id })
-    if (episode) setActive(episode.id)
-    go('interview', q.section, q.key)
+  function bookmark() {
+    setBack({ tab, page, y: window.scrollY, id: c?.id, key: focused?.key })
+  }
+  function jump(q: Question, episode = c) {
+    bookmark()
+    go('interview', q.section, q.key, episode)
   }
   function select(episode: Complaint) {
-    setActive(episode.id)
-    go('interview', sectionFor(episode.symptom))
+    const last = lastSection[episode.id]
+    const view = all.episodes.find((x) => x.c.id === episode.id)?.view
+    const target = view?.visible.some((q) => q.section === last) ? last : sectionFor(episode.symptom)
+    go('interview', target, undefined, episode)
+  }
+  function step(delta: number) {
+    const target = group[index + delta]
+    if (target) go('interview', page, target.key)
+    else if (delta > 0) {
+      if (forward) go('interview', forward)
+      else go('review')
+    } else if (previous) go('interview', previous)
   }
   function choose(id: Symptom) {
     const next = addComplaint(e, id, query)
@@ -352,13 +378,23 @@ function Workspace({
     <QuestionCard
       key={address(q, c)}
       q={q}
+      drafts={drafts}
       accounts={v.accounts(q)}
       current={v.raw(q)}
       historySource={all.shared.read('informant')}
       symptom={c?.symptom}
       resolve={(id) => update(resolve(e, c, q, id))}
       languages={languages}
-      save={(input, source, id) => update(record(e, c, q.key, input, source, id))}
+      save={(input, source, id, partial) => {
+        const next = record(e, c, q.key, input, source, id)
+        update(next)
+        if (q.field.type === 'number') {
+          const account = next.facts[address(q, c)].entries.find(
+            (a) => a.source === source && (a.id === id || a.revision === next.revision),
+          )
+          if (account) setDrafts((prev) => ({ ...prev, [account.id]: partial ?? '' }))
+        }
+      }}
       conflict={v.conflicts.has(q.key)}
     />
   )
@@ -428,7 +464,7 @@ function Workspace({
           </div>
           {back && (
             <button
-              className="link"
+              className="link return"
               onClick={() => {
                 setActive(back.id)
                 // Editing a parent can remove the entire witness or recovery section.
@@ -437,10 +473,12 @@ function Workspace({
                   prior &&
                   back.page !== 'chief' &&
                   !prior.view.visible.some((q) => q.section === back.page)
-                setPage(removed ? sectionFor(prior.c.symptom) : back.page)
+                const target = removed ? sectionFor(prior.c.symptom) : back.page
+                remember(target, prior?.c, removed ? undefined : back.key)
+                setPage(target)
                 setTab(back.tab)
                 setBack(undefined)
-                requestAnimationFrame(() => window.scrollTo(0, removed ? 0 : back.y))
+                focusDestination(removed ? 0 : back.y)
               }}
             >
               <ArrowLeft className="forward" />
@@ -502,10 +540,44 @@ function Workspace({
                         }}
                       />
                     )}
-                    <h2>{sections.profile[ui]}</h2>
                   </>
                 )}
-                {group.map(question)}
+                {focused && (
+                  <>
+                    <QuestionIndex
+                      ui={ui}
+                      group={group}
+                      current={focused}
+                      view={v}
+                      pick={(q) => {
+                        if (
+                          !back ||
+                          (back.tab === 'interview' && back.page === page && back.key === q.key)
+                        )
+                          bookmark()
+                        remember(page, c, q.key)
+                      }}
+                    />
+                    {question(focused)}
+                    <div className="between steps">
+                      <button className="option" onClick={() => step(-1)}>
+                        <ArrowLeft className="forward" />
+                        {L('Back', 'السابق')[ui]}
+                      </button>
+                      <span dir="ltr">
+                        {index + 1} / {group.length}
+                      </span>
+                      <button className="primary" onClick={() => step(1)}>
+                        {index + 1 < group.length
+                          ? L('Next', 'التالي')[ui]
+                          : forward
+                            ? t.next[ui]
+                            : t.review[ui]}
+                        <ArrowRight className="forward" />
+                      </button>
+                    </div>
+                  </>
+                )}
                 <div className="between controls">
                   {previous ? (
                     <button className="link" onClick={() => go('interview', previous)}>
@@ -516,7 +588,7 @@ function Workspace({
                     <span />
                   )}
                   <button
-                    className="primary"
+                    className="link nextSection"
                     onClick={() => (forward ? go('interview', forward) : go('review'))}
                   >
                     {forward ? title(forward)[ui] : t.review[ui]}
