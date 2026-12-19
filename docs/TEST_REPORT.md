@@ -1,3 +1,13 @@
+# UI-01 navigation focus · 2026-12-19
+
+[PR #22](https://github.com/ibrahem0alhaj/Notibra/pull/22) merged at `bf0e65f32faf73a6be62f97068c6dc834dedfcd9`. [PR CI](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50442308265) and [main CI](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50442446458) timed out waiting for the mobile warning acknowledgement button. The first PR run also missed the desktop Back action. Started `codex/ui-01-navigation-focus` from that verified main commit to fix the failures.
+
+Switching episodes scheduled question focus for the next animation frame. Moving focus to the warning before that frame sent Enter to the question and left review closed. Controlled frame timing reproduced this on desktop and 360 px mobile in English and Arabic and reproduced the missed Back action. The new regression test failed at both widths on the original build. Moving focus to the React layout effect preserved the next keyboard action. No changes to timeouts, retries, clinical logic or privacy controls.
+
+- All 30 focused browser runs passed across three repetitions. Offline checks in both languages at both widths verified keyboard acknowledgement, focus on the correct episode, return to review and session clearing, with no requests or console output during the checks.
+- `npm run check` passed on Node 24.22.3 with the existing locked dependencies, including 151 Vitest tests and the production build. `npm audit --audit-level=high` reported zero vulnerabilities.
+- `npm run test:e2e` passed all 80 production Chromium tests in 2.6 minutes, 40 at 1280 × 720 and 40 at emulated 360 × 800. Both languages covered all four formats and evidence after a correction. Physical devices and assistive technology remain untested.
+
 # UI-01 verification · 2026-12-19
 
 Branched `codex/ui-01-cleanup` from public `ibrahem0alhaj/Notibra` at `a94edee5b1faee5f95316da18d106a921c01ef52` after [#21](https://github.com/ibrahem0alhaj/Notibra/pull/21) merged. HTTPS origin, remote HEAD and main agreed. The clean docs branch at `069a83a` had the same tree. [PR CI](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50440796978) failed on mobile and the first [main run](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50440856363) failed at both widths when the fictional age was missing from the presentation. Four local repetitions passed. The unchanged main rerun passed before branching. The browser test now waits for question focus and checks the typed value before checking the presentation. The cause of the intermittent CI failure remains unconfirmed.
