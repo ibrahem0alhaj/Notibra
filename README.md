@@ -1,6 +1,6 @@
 # Notibra
 
-A browser-local medical history workspace for **fictional adult practice only**. M03-04 adds dizziness and vertigo to four bilingual presentation formats. The 34 English and Arabic histories cover dizziness, vertigo, possible yellowing, difficulty swallowing, pain on swallowing, heartburn, constipation, change in bowel habit, abdominal distension or bloating, possible melaena, rectal bleeding, diarrhoea, nausea, vomiting, possible blood in vomit, snoring, breathing during sleep, wheeze, breathing-related chest pain, sputum, haemoptysis, reported blue or grey colour change, claudication, reduced exercise tolerance, orthopnoea, peripheral oedema, chest pain, palpitations, possible blackouts, breathlessness, cough, fever, abdominal pain and headache. No clinical validation, triage, diagnosis, treatment advice or real-patient approval. Never wait for a form to finish before involving appropriate supervising or emergency staff.
+A browser-local medical history workspace for **fictional adult practice only**. M06-01 introduces a compact complaint picker and a one-question interview. The 34 English and Arabic histories cover dizziness, vertigo, possible yellowing, difficulty swallowing, pain on swallowing, heartburn, constipation, change in bowel habit, abdominal distension or bloating, possible melaena, rectal bleeding, diarrhoea, nausea, vomiting, possible blood in vomit, snoring, breathing during sleep, wheeze, breathing-related chest pain, sputum, haemoptysis, reported blue or grey colour change, claudication, reduced exercise tolerance, orthopnoea, peripheral oedema, chest pain, palpitations, possible blackouts, breathlessness, cough, fever, abdominal pain and headache. No clinical validation, triage, diagnosis, treatment advice or real-patient approval. Never wait for a form to finish before involving appropriate supervising or emergency staff.
 
 ## In Codex Cloud
 
@@ -28,7 +28,11 @@ Skip installation when the environment has already restored matching dependencie
 
 ## Try a fictional encounter
 
-1. Start with an empty session. Enter age 56. Search for CP or ألم الصدر and explicitly choose **Chest pain**. Enter **No** for current pain and **Unknown** for breathlessness. Leave cough unanswered.
+Use **Browse all complaints** to expand the six shortcuts into the full catalog. Search in either language without opening the list. Choose a match explicitly or keep the original wording as an unclassified complaint. Use **Add complaint** for another episode.
+
+**Next** and **Back** move through the interview. Moving on without an answer leaves the question unasked. Use **Questions & answers** to jump within a section or **Find a question** to search the active history. **Return** takes you back after checking an earlier answer. The section menu, safety review and presentation remain available throughout.
+
+1. Open **Patient context**, enter age 56 and return to **Chief complaint**. Search for CP or ألم الصدر and explicitly choose **Chest pain**. Enter **No** for current pain and **Unknown** for breathlessness. Leave cough unanswered.
 2. Open **Exertional pattern**. Record exertional pain, a lower threshold and relief with rest as **Yes**. Enter four minutes to relief and 350 m walking distance. The warning stays visible outside this section. Select it to inspect the trigger and outstanding checks.
 3. In **Presentation**, click the sentence about walking to inspect its answer and jump to it. Expect an explicit denial of ongoing pain, no claim about cough or breathlessness, and missing questions below the narrative.
 4. Change exertional pain to **No**. The threshold warning and dependent statements leave the active view. Review retains the prior values. Choose **Yes** again. Confirm each still-relevant value before reuse, including nested relief time.

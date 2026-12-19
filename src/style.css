@@ -233,7 +233,7 @@ header {
   border: 1px solid var(--line);
   padding: 0 12px;
   color: var(--ink);
-  min-height: 40px;
+  min-height: 44px;
 }
 .tools .clear:hover {
   color: var(--red);
@@ -434,24 +434,33 @@ main {
   font-size: 1rem;
 }
 .search {
-  border: 1px solid var(--line);
-  padding-inline: 15px;
+  border: 2px solid var(--teal);
+  padding-inline: 13px;
   gap: 11px;
   margin-top: 15px;
   border-radius: 10px;
   color: var(--muted);
 }
 .search:focus-within {
-  border-color: var(--teal);
+  box-shadow: 0 0 0 4px var(--light);
 }
 .search input {
+  font-size: 1rem;
+  min-height: 52px;
   border: 0;
   flex: 1;
   padding: 12px 0;
   outline: none;
   color: var(--ink);
 }
-.pathway,
+.choiceHeader {
+  margin: 14px 0 8px;
+  min-height: 44px;
+  flex-wrap: wrap;
+}
+.choiceHeader .eyebrow {
+  margin: 0;
+}
 .custom {
   width: 100%;
   border: 1px solid color-mix(in srgb, var(--teal) 28%, var(--paper));
@@ -461,29 +470,10 @@ main {
   border-radius: 13px;
   justify-content: flex-start;
 }
-.pathway svg:first-child {
-  width: 78px;
-  height: 76px;
-  color: var(--teal);
-}
-.pathway strong {
-  font-size: 1.12rem;
-}
-.pathway small {
-  margin-top: 5px;
-}
-.pathway:hover,
-.custom:hover {
+.custom:hover,
+.pathChoice:hover {
   background: var(--light);
-}
-.pathway .forward {
-  margin-inline-start: auto;
-  background: var(--teal);
-  color: var(--paper);
-  border-radius: 50%;
-  padding: 10px;
-  width: 39px;
-  height: 39px;
+  border-color: var(--teal);
 }
 .custom {
   margin-top: 12px;
@@ -491,7 +481,7 @@ main {
 }
 .question {
   padding: 12px 22px 20px;
-  scroll-margin-block: 170px 90px;
+  scroll-margin-block: 8px;
 }
 .question .between {
   margin-inline-end: -10px;
@@ -562,9 +552,7 @@ main {
 .statement:hover {
   text-decoration: underline;
 }
-.controls {
-  margin-top: 12px;
-}
+
 .right {
   padding: 30px var(--edge) 50px 0;
   padding-inline: 0 var(--edge);
@@ -781,8 +769,6 @@ dialog .entry {
   :root {
     --bar: 60px;
     --edge: 16px;
-    /* Leave room for the fixed tabs when the browser focuses a field. */
-    scroll-padding-block-end: calc(6rem + env(safe-area-inset-bottom));
   }
   .layout {
     display: block;
@@ -865,19 +851,6 @@ dialog .entry {
   .primary {
     padding: 8px 14px;
   }
-  .pathway {
-    gap: 10px;
-    padding: 12px;
-  }
-  .pathway svg:first-child {
-    width: 58px;
-    height: 60px;
-  }
-  .pathway .forward {
-    width: 32px;
-    height: 32px;
-    padding: 7px;
-  }
   .stack {
     gap: 12px;
   }
@@ -888,9 +861,6 @@ dialog .entry {
   select.state {
     font-size: 1rem;
   }
-  .controls {
-    flex-wrap: wrap;
-  }
 }
 @media (max-width: 480px) {
   .answers .option {
@@ -900,10 +870,7 @@ dialog .entry {
     flex: auto;
     max-width: 100%;
   }
-  .tools button,
-  .top .icon {
-    width: 40px;
-  }
+
   .case {
     font-size: 0.69rem;
   }
@@ -923,6 +890,15 @@ dialog .entry {
   font-size: 0.82rem;
 }
 @media (min-width: 861px) {
+  main:has(.steps) {
+    padding-top: 8px;
+  }
+  main:has(.steps) h1 {
+    margin-top: 3px;
+  }
+  main:has(.steps) .subtitle {
+    margin-bottom: 8px;
+  }
   .left,
   .right {
     position: sticky;
@@ -1025,9 +1001,8 @@ main > small.subtitle {
 }
 .pathChoices {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 182px), 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
-  margin-top: 10px;
 }
 .pathChoice {
   justify-content: space-between;
@@ -1035,12 +1010,38 @@ main > small.subtitle {
   border: 1px solid var(--line);
   padding: 11px 13px;
 }
+.pathChoice:only-child {
+  grid-column: 1 / -1;
+}
 .pathChoice svg {
   color: var(--teal);
   width: 16px;
 }
-.pathChoice small {
-  display: block;
+.pathChoice small:lang(ar) {
+  text-align: left;
+}
+.pathChoice small:lang(en) {
+  text-align: right;
+}
+@media (max-width: 480px) {
+  .choose {
+    padding: 14px;
+  }
+  .search {
+    padding-inline: 9px;
+    gap: 6px;
+  }
+  .choiceHeader .eyebrow:not(:only-child) {
+    max-width: 36%;
+  }
+  .pathChoice {
+    padding: 9px;
+    gap: 2px;
+    font-size: 0.84rem;
+  }
+  .pathChoice svg {
+    width: 14px;
+  }
 }
 .episodebar .shortLabel {
   display: none;
@@ -1072,4 +1073,93 @@ main > small.subtitle {
 .education small {
   display: block;
   margin-top: 10px;
+}
+
+.questionIndex label {
+  font-weight: 650;
+}
+.questionIndex select {
+  margin-top: 5px;
+  width: 100%;
+  text-overflow: ellipsis;
+}
+.questionIndex progress {
+  height: 4px;
+  margin-top: 6px;
+}
+.steps {
+  position: sticky;
+  bottom: var(--tabs, 0px);
+  z-index: 2;
+  background: var(--bg);
+  padding-block: 6px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.steps button {
+  min-height: 48px;
+  min-width: 30%;
+}
+.steps .option {
+  background: var(--paper);
+}
+.steps span {
+  white-space: nowrap;
+}
+.controls {
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+.controls .nextSection {
+  margin-inline-start: auto;
+}
+.question .answers .option {
+  flex: 1 1 auto;
+  min-height: 48px;
+  justify-content: center;
+}
+.answers .option[aria-pressed='true'] {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.question .accounts summary {
+  min-height: 44px;
+}
+:root {
+  scroll-padding-block-start: calc(var(--bar) + 12px);
+}
+:root:has(.steps) {
+  scroll-padding-block-end: calc(var(--tabs, 0px) + 4.75rem);
+}
+:root:has(.strip) {
+  scroll-padding-block-start: calc(var(--bar) + 9rem);
+}
+@media (max-width: 860px) {
+  :root {
+    --tabs: calc(4.7rem + env(safe-area-inset-bottom));
+    scroll-padding-block-end: calc(var(--tabs) + 12px);
+  }
+
+  .steps {
+    box-shadow: 0 14px var(--bg);
+  }
+  .steps button {
+    padding-inline: 10px;
+    gap: 5px;
+  }
+  .controls {
+    flex-wrap: wrap;
+  }
+  .questionIndex select {
+    font-size: 1rem;
+  }
+  .questionIndex small {
+    text-align: end;
+  }
+  .question .answers .option {
+    padding-inline: 9px;
+  }
+  .bottom button {
+    min-height: 64px;
+  }
 }

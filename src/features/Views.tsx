@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import {
   AlertTriangle,
-  ArrowRight,
+  ChevronDown,
+  ChevronUp,
   BookOpen,
   ChevronRight,
   FileText,
@@ -30,6 +31,15 @@ import { display } from '../presentation/report'
 import { labels as t, ranks, direction } from './language'
 type Jump = (q: Question, c?: Complaint) => void
 type Props = { all: Overview; ui: Lang; jump: Jump }
+const shortcuts = [
+  catalog.chest,
+  catalog.dyspnoea,
+  catalog.cough,
+  catalog.fever,
+  catalog.abdomen,
+  catalog.headache,
+]
+
 export function Chief({
   ui,
   choose,
@@ -41,7 +51,14 @@ export function Chief({
   query: string
   setQuery: (value: string) => void
 }) {
-  const candidates = suggest(query)
+  const [browse, setBrowse] = useState(false)
+  const searching = !!query.trim()
+  // Punctuation alone normalizes to an empty search in the catalog.
+  const hasTerm = /[\p{L}\p{N}]/u.test(query.replaceAll('ـ', ''))
+  const emptyChoices = browse ? Object.values(catalog) : shortcuts
+  const candidates = searching ? (hasTerm ? suggest(query) : []) : emptyChoices
+  const heading = browse ? L('All complaints', 'جميع الشكاوى') : L('Common complaints', 'شكاوى شائعة')
+  const second = ui === 'en' ? 'ar' : 'en'
   return (
     <section className="card choose">
       <label htmlFor="complaint">{L('What brings the patient in?', 'ما سبب الزيارة؟')[ui]}</label>
@@ -51,68 +68,56 @@ export function Chief({
           id="complaint"
           autoComplete="off"
           spellCheck={false}
-          dir="auto"
+          dir={query ? 'auto' : direction(ui)}
           maxLength={200}
           value={query}
-          onChange={(e) => setQuery(e.target.value)}
+          onChange={(e) => {
+            setQuery(e.target.value)
+            setBrowse(false)
+          }}
+          type="search"
           placeholder={L('Search in English or Arabic…', 'ابحث بالعربية أو الإنجليزية…')[ui]}
         />
       </div>
-      <div className="eyebrow">{L('Confirm a pathway', 'اختر المسار المناسب')[ui]}</div>
-      {candidates.some((x) => x.id === 'chest') && (
-        <button className="pathway" data-path="chest" onClick={() => choose('chest')}>
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 80 76"
-            fill="none"
-            stroke="currentColor"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth="1.65"
+      <div className="between choiceHeader">
+        <span className={candidates.length ? 'eyebrow' : undefined} role="status">
+          {!candidates.length
+            ? L(
+                'No matching pathway. Try “chest pain” or “ألم الصدر”.',
+                'لا يوجد مسار مطابق. جرّب «ألم الصدر».',
+              )[ui]
+            : searching
+              ? L('Confirm a pathway', 'اختر المسار المناسب')[ui] + ' · ' + candidates.length
+              : heading[ui]}
+        </span>
+        {!searching && (
+          <button
+            className="link"
+            aria-expanded={browse}
+            aria-controls="complaints"
+            onClick={() => setBrowse(!browse)}
           >
-            <path
-              d="M31 3c1 10-6 10-16 13S4 30 4 48m45-45c-1 10 6 10 16 13s11 14 11 32M14 32q6 15 4 37m48-37q-6 15-4 37M23 19l14 4m6 0 14-4"
-              opacity=".65"
-            />
-            <path d="M39 58C6 37 33 23 40 37c8-14 32 0-1 21" fill="currentColor" fillOpacity=".11" />
-            <path d="M13 45h20l4-6 5 13 4-7h21" strokeWidth="2.6" />
-          </svg>
-          <span>
-            <strong>{catalog.chest.label[ui]}</strong>
-            <small>
-              {L('Focused history', 'قصة مرضية مركزة')[ui]} ·{' '}
-              <bdi>{catalog.chest.label[ui === 'ar' ? 'en' : 'ar']}</bdi>
-            </small>
-          </span>
-          <ArrowRight className="forward" />
-        </button>
-      )}
-      <div className="pathChoices">
-        {candidates
-          .filter((x) => x.id !== 'chest')
-          .map((x) => (
-            <button className="pathChoice" data-path={x.id} key={x.id} onClick={() => choose(x.id)}>
-              <span>
-                {x.label[ui]}{' '}
-                <small>
-                  <bdi>{x.label[ui === 'en' ? 'ar' : 'en']}</bdi>
-                </small>
-              </span>
-              <ArrowRight className="forward" />
-            </button>
-          ))}
+            {browse
+              ? L('Show fewer', 'عرض أقل')[ui]
+              : L('Browse all complaints', 'تصفّح جميع الشكاوى')[ui]}
+            {browse ? <ChevronUp /> : <ChevronDown />}
+          </button>
+        )}
       </div>
-      {!candidates.length && (
-        <p>
-          {
-            L(
-              'No matching pathway. Try “chest pain” or “ألم الصدر”.',
-              'لا يوجد مسار مطابق. جرّب «ألم الصدر».',
-            )[ui]
-          }
-        </p>
-      )}
-      {query.trim() && (
+      <div className="pathChoices" id="complaints">
+        {candidates.map(({ id, label }) => (
+          <button className="pathChoice" data-path={id} key={id} onClick={() => choose(id)}>
+            <span>
+              {label[ui]}
+              <small lang={second} dir={direction(second)}>
+                {label[second]}
+              </small>
+            </span>
+            <ChevronRight className="forward" />
+          </button>
+        ))}
+      </div>
+      {searching && (
         <button className="custom" onClick={() => choose('other')}>
           {t.custom[ui]} · <bdi>{query}</bdi>
           <small>{t.unsupported[ui]}</small>

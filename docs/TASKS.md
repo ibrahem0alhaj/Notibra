@@ -1,8 +1,10 @@
 # Work register
 
-**Next · M06-01** · After M03-04 merges and CI passes, focus the interview and improve mobile entry. Follow §0A and ROADMAP for the alternating order. Clinical approval remains separate.
+**Next · M03-05** · After M06-01 merges and both workflows pass, start adult renal and genitourinary histories. Follow §0A and ROADMAP for the alternating order. Clinical approval remains separate.
 
 ## Earlier checkpoints
+
+M06-01 · From verified public main 9c3ae4d after #19 and both workflows. Compact bilingual complaint selection, one active question, per-episode navigation and return to earlier answers. See [test report](TEST_REPORT.md).
 
 M03-04a/b · From verified public main 115c7ca after #18 and both workflows. Source-checked adult dizziness, then vertigo. Focused runs passed 25 and 31 tests respectively. See [test report](TEST_REPORT.md) and [remaining inventory](ROADMAP.md).
 
@@ -75,7 +77,8 @@ M01 plan executed in §0A order. Verify private base, establish locked toolchain
 | M03-04b P1 | M03-04a | 4–8, 22–23, 26–35 | Adult vertigo, perceived motion, position, ear changes, competing comparisons, corrections and exclusions | Implemented. dizziness.test.ts, presentations.test.ts and offline workspace.spec.ts | Source-checked draft, bilingual and clinical review pending |
 | M04-02 P1 | M04-01 | 11, 13, 16, 28, 31–32 | Editing, stale diffs, timeline and confirmed local copy, print, PDF and DOCX with RTL | Planned after endocrine group | Pending |
 | M05-01 P1 | M02 | 9–10, 15, 30 | Full histories, specialties and referenced calculators with boundary cases | Partial history | Pending |
-| M06-01 P1 | M02, M03-04 checkpoint | 16–19, 31–32, 34 | One question or short group. Retain answers, progress, focus, sections and warnings. Test one-handed entry, keyboard, RTL and reduced motion | Next after M03-04 | Pending |
+| M06-01 P1 | M02, M03-04 checkpoint | 16–19, 31–32, 34 | Six shortcuts, full bilingual search and browse, one question, retained answers, progress, focus, sections and warnings. Test touch, keyboard, RTL, reduced motion and four formats | Implemented on codex/m06-01-focused-interview. focused.spec.ts and workspace.spec.ts | Unchanged drafts. Independent review pending |
+| M03-05 P1 | M06-01 checkpoint | 4–8, 22–23, 26–35 | Begin adult dysuria, frequency and urgency. Verify timing, shared context, privacy, urgent changes, reversals and four formats in both languages | Next after M06-01 | Pending |
 | M06-02 P1 | M06-01, renal checkpoint | 4, 6, 18, 32 | Body map and accessible list with shared region and radiation evidence | Planned | Pending |
 | M06-03 P1 | M02, sourced cases | 7, 14, 17, 30, 34 | OSCE practice and consultant rehearsal with disclosure and isolation tests | Planned | Pending |
 | M06-04 P1 | M02–05 as applicable | 16–21, 28–32, 34 | Remaining modes, accessibility, offline PWA, privacy and productivity including case management | Partial UI | Pending |

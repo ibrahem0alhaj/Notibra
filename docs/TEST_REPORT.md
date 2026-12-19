@@ -1,3 +1,24 @@
+# M06-01 verification · 2026-12-19
+
+Confirmed public ibrahem0alhaj/Notibra, HTTPS origin, default main and a clean Cloud checkout on `work` at 980a577. Fetched main and matched remote HEAD and main to `9c3ae4d5e258390dec73dd81ff53ca8496072f1c`. [PR #19](https://github.com/ibrahem0alhaj/Notibra/pull/19) merged M03-04 head `0a0c4705a1fb7e71e8cd790295228139f5167f13` as the second parent with an identical tree. Verified successful [PR CI](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50422909339) and [main CI](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50423069464) before branching `codex/m06-01-focused-interview`. Earlier evidence stands. Cloud confirmed. Exact model, effort and speed were unavailable for verification. No model or billing changes.
+
+| Gate | Result |
+|---|---|
+| Environment | Node 24.22.3, npm 11.19.1, Git 2.56.1, Chromium 156.0.8078.79 and Playwright 1.62.1 |
+| Focused checks | 17 pathway and dizziness Vitest tests passed. Both initial home browser checks passed |
+| npm ci --prefer-offline | 168 packages installed. Only release version changed in lockfile |
+| npm run check | Typecheck, lint, validation, 150 tests in 22 files with eight unchanged snapshots, and production build passed |
+| Inventory | 34 dedicated adult drafts and fallback. 1,027 distinct bilingual questions, 432 conditional prompts and 181 warnings including 18 current pairs. Unchanged teaching and report templates |
+| npm audit --audit-level=high | Zero vulnerabilities reported |
+
+The six shortcuts use the initial adult pathways. Search covers the full catalog. Checked English and Arabic empty states, browse and collapse, less-common synonyms, ambiguous دوار, no match, custom entry and multiple complaints. The interview tests use the section picker to reach specific cards. Exclusion checks look for absent eligible options so an off-screen question cannot pass as an inactive branch.
+
+Fixed a lint finding in step navigation. A focused RTL check found that the warning banner partly pushed Next below the desktop viewport. Kept the step controls sticky at both widths. The desktop test then passed. Checked keyboard focus, reduced motion, skip without recording an answer, return after a correction, episode switching, a partial number and enlarged text. One-handed entry uses emulated touch and target bounds. No physical-device or assistive-technology evaluation, installed offline reload, clinical approval or accessibility certification. See [review limits](SAFETY_PRIVACY.md).
+
+All 74 Chromium tests passed against the built app at VM port 4173 in 10.3 minutes, 37 at 1280 × 720 and 37 at emulated 360 × 800. The desktop navigation timing entry measured 787 ms in one Cloud run. Verified both languages, all four formats, evidence, stale branches, warnings, multiple complaints, offline in-session use and clearing. Existing privacy probes found no case traffic, storage entries, cookies or console output. Reviewed screenshots and checked that the answer and navigation controls remained reachable with the Arabic warning open. The Cloud runtime differs from Actions. Verify the PR job separately against its eight-minute limit.
+
+After reviewing the search screenshots, expanded a single result to the full row and announced the no-match message in place of a zero-count confirmation. Added a punctuation-only check. Repeated typecheck, lint, production build and both affected home browser tests successfully.
+
 # M03-04a/b verification · 2026-12-19
 
 Confirmed public ibrahem0alhaj/Notibra, both origin URLs and default main. Preserved clean Cloud branch `work` at 980a577. Remote HEAD and main were `115c7ca8f1a19b621be3cb820351221f16e846e3`. [#18](https://github.com/ibrahem0alhaj/Notibra/pull/18) merged codex/m04-01-presentations at 87fa8c4 with matching trees. Verified [PR CI](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50420419949) and [main CI](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50420592607) before branching codex/m03-04-neurology. Used the public Actions API for the main run missing from the connector. Reused earlier checkpoint evidence below.
