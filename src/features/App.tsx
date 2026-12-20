@@ -1,6 +1,9 @@
 import { Timeline } from './Timeline'
 import { useEffect, useLayoutEffect, useRef, useState, useMemo } from 'react'
 import {
+  Syringe,
+  PawPrint,
+  Utensils,
   MapPin,
   ChevronsLeft,
   ChevronsRight,
@@ -80,6 +83,9 @@ const icons = {
   distribution: UserRound,
   course: History,
   sputum: NotebookPen,
+  vaccines: Syringe,
+  animals: PawPrint,
+  foodWater: Utensils,
   contacts: MessagesSquare,
   journey: Globe2,
   spells: Activity,

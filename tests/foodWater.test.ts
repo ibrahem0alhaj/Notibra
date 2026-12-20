@@ -1,0 +1,121 @@
+import { expect, test } from 'vitest'
+import { suggest } from '../src/content/catalog'
+import { byKey } from '../src/content/questions'
+import { referenceFor } from '../src/content/sources'
+import { reasoning } from '../src/engine/reasoning'
+import { history } from './history'
+
+const q = (key: string) => byKey.get(key)!
+
+test('a notice, other people’s illness and the interviewee’s symptoms are distinct', () => {
+  for (const term of ['shared meal', 'water exposure', 'swimming', 'وجبة مشتركة', 'مياه الشرب'])
+    expect(suggest(term)[0].id).toBe('foodWaterExposure')
+  const { set, write, all, view, text } = history('foodWaterExposure', 'diarrhoea', 'contactHistory')
+  expect(referenceFor(q('eventStart'), 'foodWaterExposure')).toBe('sharedSources')
+  expect(referenceFor(q('giLoose'), 'foodWaterExposure')).toBe('foodRisk')
+  expect(referenceFor(q('bloodyLoose'), 'foodWaterExposure')).toBe('entericHistory')
+  set('intakeAlert', true)
+  set('intakeAlertDetail', 'public notice')
+  write('foodConcern', { status: 'unsure' })
+  expect(view().gaps).toContain(q('foodMeal'))
+  expect(view().visible).not.toContain(q('intakeShared'))
+  expect(reasoning(all(), 'en')[0].comparisons).toEqual([])
+  set('foodConcern', true)
+  set('intakeShared', true)
+  set('intakeOthersIll', true)
+  set('intakeOthersDetail', 'others had vomiting and bloody diarrhoea')
+  expect(all().warnings).toEqual([])
+  for (const key of ['giLoose', 'giVomit', 'profuseLoose', 'bloodyLoose'])
+    expect(view().read(key)).toBeUndefined()
+  expect(view(1).read('looseFood')).toBeUndefined()
+  expect(view(2).read('contactCluster')).toBeUndefined()
+  set('intakeShared', false)
+  expect(text('ar')).not.toContain('others had')
+  set('foodConcern', false)
+  expect(text()).toContain('public notice')
+  set('intakeAlert', false)
+  expect(text()).not.toContain('public notice')
+})
+
+test('correcting one source preserves the others and reopens the shared timing and group account', () => {
+  const { set, view, all, text } = history('foodWaterExposure')
+  set('foodConcern', true)
+  set('foodRaw', true)
+  set('foodRawDetail', 'eggs')
+  set('foodDairy', false)
+  set('waterConcern', true)
+  set('waterTreated', true)
+  set('waterMethod', 'filtered')
+  set('waterRecreation', true)
+  set('waterSetting', 'pool')
+  set('waterActivity', 'swam twice')
+  set('waterSwallowed', false)
+  set('intakeTiming', 'last month')
+  set('intakeShared', true)
+  set('foodConcern', false)
+  expect(view().gaps).toContain(q('intakeTiming'))
+  expect(view().stale).toContain(q('intakeShared'))
+  expect(text()).not.toMatch(/eggs|last month|unpasteurised/)
+  expect(text()).toContain('filtered')
+  set('waterConcern', false)
+  expect(text()).not.toContain('filtered')
+  expect(text()).toContain('swam twice')
+  expect(reasoning(all(), 'en')[0].comparisons[0].support).toEqual([view().read('waterRecreation')!.id])
+  set('waterRecreation', false)
+  expect(view().visible).not.toContain(q('intakeShared'))
+  expect(reasoning(all(), 'ar')[0].comparisons).toEqual([])
+  expect(text()).not.toContain('swam twice')
+  set('waterConcern', true)
+  expect(view().read('waterTreated')).toBeUndefined()
+  expect(view().read('waterMethod')).toBeUndefined()
+})
+
+test.each([
+  ['profuseLoose', 'rapidFluidLoss'],
+  ['bloodyLoose', 'bloodyLoose'],
+  ['severeAbd', 'abdSeverity'],
+  ['abdominalSwelling', 'abdSeverity'],
+  ['cannotRetain', 'giIntake'],
+])('%s warrants assessment without a source and reverses independently', (key, id) => {
+  const { set, view, write, all } = history('foodWaterExposure', 'foodWaterExposure')
+  set('foodConcern', false)
+  write('waterConcern', { status: 'declined' })
+  write(key, { status: 'unknown' })
+  expect(all().warnings).toEqual([])
+  expect(view().safety).toContain(q(key))
+  set(key, true)
+  set('giBreathing', true, 1)
+  const w = all().warnings.find((w) => w.rule.id === id)!
+  expect(w.triggers.map((t) => [t.q.key, t.c.episode])).toEqual([[key, 1]])
+  set(key, false)
+  expect(all().warnings.map((w) => w.rule.id)).toEqual(['giBreathing'])
+  expect(view(1).read(key)).toBeUndefined()
+})
+
+test('a direct report of fluid loss survives disagreement with a general denial of diarrhoea', () => {
+  const { set, view, all, lines } = history('foodWaterExposure')
+  set('giLoose', false)
+  set('profuseLoose', true)
+  set('intakeLosses', 'few sips')
+  expect(view().conflicts).toEqual(new Set(['giLoose', 'profuseLoose', 'intakeLosses']))
+  expect(all().warnings[0].rule.id).toBe('rapidFluidLoss')
+  expect(lines().flatMap((l) => l.sources)).toHaveLength(1)
+  set('giLoose', true)
+  expect(view().conflicts.size).toBe(0)
+  set('giLooseCourse', 'six episodes')
+  set('giVomit', true)
+  set('vomitFrequency', 'twice')
+  set('intakeCare', 'reviewed yesterday')
+  set('cannotRetain', true)
+  set('retentionTime', 'since yesterday')
+  set('cannotRetain', false)
+  expect(view().read('retentionTime')).toBeUndefined()
+  set('profuseLoose', false)
+  set('giVomit', false)
+  expect(all().warnings).toEqual([])
+  expect(view().read('intakeLosses')).toBeUndefined()
+  expect(view().stale).toContain(q('intakeCare'))
+  expect(view().gaps).toContain(q('intakeCare'))
+  expect(view().read('vomitFrequency')).toBeUndefined()
+  expect(view().read('giLooseCourse')?.status).toBe('answered')
+})

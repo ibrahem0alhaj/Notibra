@@ -112,14 +112,14 @@ export const emesisSafety = [
       'هل كل ما تشرب ترجع السوائل حتى لو كانت رشفات صغيرة؟',
     ),
     L('inability to keep even small sips down', 'تعذّر الاحتفاظ حتى برشفات صغيرة من السوائل'),
-    { also: [...withLoose, ...waterPaths] },
+    { also: ['foodWaterExposure', ...withLoose, ...waterPaths] },
   ),
   urgent(
     'bloodyLoose',
     L('Blood with diarrhoea', 'دم مع الإسهال'),
     L('Have you noticed blood with diarrhoea during this illness?', 'لاحظت دم مع الإسهال خلال هالفترة؟'),
     L('blood with diarrhoea', 'دم مع الإسهال'),
-    { also: [...also, ...bowelPaths] },
+    { also: ['foodWaterExposure', ...also, ...bowelPaths] },
   ),
   urgent(
     'lessUrine',
@@ -344,7 +344,17 @@ export const emesisHistory = [
       'خلال هالنوبة، هل استفرغت فعلًا وطلع محتوى المعدة بقوة؟',
     ),
     L('vomiting during this episode', 'قيء خلال النوبة'),
-    { also: [...withBowel, 'jaundice', ...dizzyPaths, ...urinaryPaths, ...waterPaths, 'weightLoss'] },
+    {
+      also: [
+        'foodWaterExposure',
+        ...withBowel,
+        'jaundice',
+        ...dizzyPaths,
+        ...urinaryPaths,
+        ...waterPaths,
+        'weightLoss',
+      ],
+    },
   ),
   vomiting(
     'emesisDescription',
@@ -367,7 +377,7 @@ export const emesisHistory = [
       'Reported vomiting frequency, interval and last occurrence were {}.',
       'الإفادة عن تكرار القيء والفترة وآخر مرة {}.',
     ),
-    { when: is('giVomit'), also: [...withLoose, 'jaundice'], field: free },
+    { when: is('giVomit'), also: ['foodWaterExposure', ...withLoose, 'jaundice'], field: free },
   ),
   vomiting(
     'prolongedVomit',
@@ -484,7 +494,7 @@ export const emesisHistory = [
       'من متى وأنت كذا؟ ومتى آخر مرة شربت وما استفرغت بعدها؟',
     ),
     L('The period without retaining fluids was described as {}.', 'وصف فترة تعذّر الاحتفاظ بالسوائل {}.'),
-    { field: free, also: withLoose, when: is('cannotRetain') },
+    { field: free, also: ['foodWaterExposure', ...withLoose], when: is('cannotRetain') },
   ),
   intake(
     'fluidIntake',
@@ -524,7 +534,7 @@ export const emesisHistory = [
     L('Diarrhoea', 'إسهال'),
     L('Have you had diarrhoea during this episode?', 'صار عندك إسهال خلال هالنوبة؟'),
     L('diarrhoea during this episode', 'إسهال خلال النوبة'),
-    { also: [...withStool, 'nightSweats'] },
+    { also: ['foodWaterExposure', ...withStool, 'nightSweats'] },
   ),
   intake(
     'giLooseCourse',
@@ -534,7 +544,7 @@ export const emesisHistory = [
       'The timing and extent of diarrhoea were described as {}.',
       'وصف توقيت الإسهال وكميته وتكراره {}.',
     ),
-    { field: free, also: [...withStool, 'nightSweats'], when: is('giLoose') },
+    { field: free, also: ['foodWaterExposure', ...withStool, 'nightSweats'], when: is('giLoose') },
   ),
   intake(
     'giBowel',

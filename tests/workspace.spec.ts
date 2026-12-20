@@ -4298,3 +4298,133 @@ for (const lang of ['en', 'ar'] as const) {
     await clear([route, returned, timing, injury, period, background])
   })
 }
+
+for (const lang of ['en', 'ar'] as const) {
+  test(
+    'offline vaccination, animal contact and food and water histories in ' + lang,
+    async ({ page, isMobile }) => {
+      const { ar, yes, no, dir, picker, add, fill, clear } = await offlineHistory(
+        page,
+        isMobile,
+        lang,
+        'vaccineSwellingNow',
+      )
+      const medical = ar ? 'التاريخ الطبي' : 'Medical history'
+      const prior = ar ? 'علاج سابق' : 'earlier therapy'
+      const dose = ar ? 'بداية الشتاء' : 'early winter'
+      const symptom = ar ? 'ألم الذراع' : 'sore arm'
+      const animal = ar ? 'قطة منزلية' : 'house cat'
+      const wound = ar ? 'الإبهام الأيمن' : 'right thumb'
+      const meal = ar ? 'غداء مشترك' : 'shared lunch'
+      const water = ar ? 'بئر خاصة' : 'private well'
+      const swim = ar ? 'سباحة صباحية' : 'morning swim'
+
+      const vaccination = await add(ar ? 'تطعيم' : 'vaccination', 'vaccinationHistory')
+      await (await choice(page, 'vaccineSwellingNow', yes)).press('Space')
+      await expect(page.locator('.strip')).toBeInViewport()
+      await chooseAnswer(page, 'vaccineReceived', yes)
+      await section(page, ar ? 'تفاصيل التطعيم' : 'Vaccination details')
+      await fill('vaccineDate', dose)
+      await fill('vaccinePrior', '0')
+      await expect(page.locator('#questionIndex option[value=vaccinePriorDates]')).toHaveCount(0)
+      await chooseAnswer(page, 'vaccineChanges', yes)
+      await fill('vaccineSymptoms', symptom)
+      await section(page, medical)
+      await chooseAnswer(page, 'immuneHistory', yes)
+      await fill('immuneDetails', prior)
+      await width(page)
+
+      const pet = await add(ar ? 'خدش قطة' : 'cat scratch', 'animalExposure', 'animalContact')
+      await chooseAnswer(page, 'animalContact', yes)
+      await chooseAnswer(page, 'animalScratch', yes)
+      await fill('animalWoundSite', wound)
+      await chooseAnswer(page, 'immuneDuring', no)
+      await section(page, ar ? 'تفاصيل مخالطة الحيوان' : 'Animal contact')
+      await fill('animalSpecies', animal)
+      await width(page)
+
+      const food = await add(ar ? 'وجبة مشتركة' : 'shared meal', 'foodWaterExposure', 'profuseLoose')
+      await chooseAnswer(page, 'profuseLoose', yes)
+      await expect(await choice(page, 'immuneDuring', no)).toHaveAttribute('aria-pressed', 'false')
+      await chooseAnswer(page, 'immuneDuring', yes)
+      await chooseAnswer(page, 'infectionUnwell', yes)
+      await section(page, medical)
+      await expect((await question(page, 'immuneDetails')).locator('input')).toHaveValue(prior)
+      await section(page, ar ? 'تفاصيل الطعام والماء' : 'Food and water details')
+      await chooseAnswer(page, 'foodConcern', yes)
+      await fill('foodMeal', meal)
+      await chooseAnswer(page, 'waterConcern', yes)
+      await fill('waterSource', water)
+      await chooseAnswer(page, 'waterRecreation', yes)
+      await fill('waterActivity', swim)
+      await chooseAnswer(page, 'intakeShared', yes)
+      await chooseAnswer(page, 'intakeOthersIll', no)
+      await expect(page.locator('#questionIndex option[value=intakeOthersDetail]')).toHaveCount(0)
+      await width(page)
+      await page.locator('.strip').press('Enter')
+      await expect(page.locator('#safety')).toBeFocused()
+      const warnings = page.locator('.safety .warning')
+      await expect(warnings).toHaveCount(4)
+      const scratch = warnings.filter({ hasText: 'animalRisk' })
+      await scratch.locator('.option').press('Enter')
+      await expect(scratch).toBeVisible()
+      await expect(page.locator('.safetyQuestions')).toContainText(ar ? 'تدهور سريع' : 'Rapid worsening')
+      await width(page)
+
+      const presentation = tab(page, ar ? 'العرض' : 'Presentation')
+      const mode = page.locator('.format select')
+      const report = page.locator('.narrative')
+      await presentation.click()
+      for (const format of ['brief', 'standard', 'long']) {
+        await mode.selectOption(format)
+        await expect(report).toHaveAttribute('dir', dir)
+        for (const value of [dose, symptom, animal, wound, meal, water, swim])
+          await expect(report).toContainText(value)
+        await expect(report).not.toContainText(/rabies|داء الكَلَب|outbreak|تفشّ/i)
+        await width(page)
+      }
+      await expect(report).toContainText(prior)
+      await report.locator('.statement').filter({ hasText: symptom }).press('Enter')
+      await report.locator('.evidence button').filter({ hasText: 'vaccineSymptoms · r' }).press('Enter')
+      await expect(picker).toHaveValue(vaccination)
+      await expect(page.locator('#q-vaccineSymptoms')).toBeFocused()
+      await chooseAnswer(page, 'vaccineChanges', no)
+      await expect(page.locator('#questionIndex option[value=vaccineSymptoms]')).toHaveCount(0)
+      await presentation.click()
+      await mode.selectOption('reasoning')
+      const teaching = page.locator('.education')
+      await expect(teaching).toHaveAttribute('dir', dir)
+      await expect(teaching.locator('article')).toHaveCount(3)
+      await expect(report).toHaveCount(0)
+      await teaching.locator('summary').filter({ hasText: 'vaccineRecord' }).press('Enter')
+      await expect(teaching).toContainText('WHO Immunization Implementation Guide')
+      await width(page)
+      await teaching.locator('button').filter({ hasText: 'waterSource · r' }).press('Enter')
+      await expect(picker).toHaveValue(food)
+      await expect(page.locator('#q-waterSource')).toBeFocused()
+      await chooseAnswer(page, 'waterConcern', no)
+      await expect(page.locator('#questionIndex option[value=waterSource]')).toHaveCount(0)
+      await presentation.click()
+      for (const [ref, key, id, left] of [
+        ['animalRisk', 'animalScratch', pet, 3],
+        ['infectionTreatment', 'immuneDuring', food, 2],
+        ['airwaySwelling', 'vaccineSwellingNow', vaccination, 1],
+        ['foodRisk', 'profuseLoose', food, 0],
+      ] as const) {
+        await warnings.filter({ hasText: ref }).locator('.link').last().press('Enter')
+        await expect(picker).toHaveValue(id)
+        await expect(page.locator('#q-' + key)).toBeFocused()
+        await chooseAnswer(page, key, no)
+        await presentation.click()
+        await expect(warnings).toHaveCount(left)
+      }
+      await expect(page.locator('.strip')).toHaveCount(0)
+      await expect(page.locator('.log')).toBeVisible()
+      await mode.selectOption('long')
+      for (const value of [symptom, water, wound]) await expect(report).not.toContainText(value)
+      for (const value of [prior, dose, animal, meal, swim]) await expect(report).toContainText(value)
+      await width(page)
+      await clear([prior, dose, symptom, animal, wound, meal, water, swim])
+    },
+  )
+}
