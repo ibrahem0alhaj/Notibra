@@ -1,3 +1,5 @@
+import { mentalPaths } from '../content/catalog'
+import { interviewReminder } from '../content/mentalHistory'
 import { approximate, isTiming } from '../content/timeline'
 import { BodyMap, type RelatedMap } from './BodyMap'
 import { mapped } from '../content/anatomy'
@@ -56,6 +58,10 @@ export function QuestionCard({
   // An out-of-range partial number is never an answer. Tie it to the exact
   // unasked account so changing sources or revising the answer cannot leak it.
   const draft = a && !a.stale && a.status === 'unasked' ? (drafts[a.id] ?? '') : ''
+  const privateInterview =
+    q.scope === 'encounter'
+      ? q.relevantTo?.some((path) => mentalPaths.includes(path))
+      : symptom && mentalPaths.includes(symptom)
   const ref = referenceFor(q, symptom)
   function save(input: Input, partial?: string) {
     commit(input, source, a?.id, partial)
@@ -82,7 +88,7 @@ export function QuestionCard({
       tabIndex={-1}
       id={'q-' + q.key}
       aria-labelledby={'title-' + q.key}
-      aria-describedby={'prompt-' + q.key}
+      aria-describedby={(privateInterview ? 'private-' + q.key + ' ' : '') + 'prompt-' + q.key}
       className={'question card ' + (conflict ? 'conflict' : '')}
     >
       <div className="between">
@@ -109,8 +115,19 @@ export function QuestionCard({
           {ref !== 'practice' && (
             <small>
               · <bdi>{ref}</bdi>
+              {privateInterview && (
+                <>
+                  {' '}
+                  · <bdi>privateInterview</bdi>
+                </>
+              )}
             </small>
           )}
+        </div>
+      )}
+      {privateInterview && (
+        <div className="hint" id={'private-' + q.key}>
+          <small>{interviewReminder[ui]}</small>
         </div>
       )}
       <p id={'prompt-' + q.key} className="prompt" lang={patient} dir={direction(patient)}>

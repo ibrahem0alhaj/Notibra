@@ -64,6 +64,14 @@ export function accepts(q: Question, value: Value) {
   }
 }
 export const priority: Record<Priority, number> = { critical: 0, important: 1, optional: 2 }
+// For equal priorities, keep follow-ups first. Current personal safety is
+// shared, but should not fall behind every episode's earlier history.
+function focused(q: Question) {
+  return q.scope === 'complaint' || (q.section === 'personalSafety' && q.priority === 'critical')
+}
+export function compareFollowUps(a: Question, b: Question) {
+  return Number(!!b.gate) - Number(!!a.gate) || Number(focused(b)) - Number(focused(a))
+}
 export const dependencies = new Map(questions.map((q) => [q.key, q.gate ? keys(q.gate.when) : []]))
 export function applies(q: Question, symptom?: Symptom) {
   return q.symptom === 'shared' || q.symptom === symptom || !!(symptom && q.also?.includes(symptom))
@@ -476,12 +484,7 @@ export function assess(e: Encounter, c?: Complaint) {
       const status = read(q.key)?.status
       return conflicts.has(q.key) || (status !== 'answered' && status !== 'na')
     })
-    .sort(
-      (a, b) =>
-        priority[rank(a)] - priority[rank(b)] ||
-        Number(!!b.gate) - Number(!!a.gate) ||
-        Number(b.scope === 'complaint') - Number(a.scope === 'complaint'),
-    )
+    .sort((a, b) => priority[rank(a)] - priority[rank(b)] || compareFollowUps(a, b))
   const queue = gaps.filter(
     (q) => !read(q.key) || read(q.key)?.status === 'unasked' || conflicts.has(q.key),
   )

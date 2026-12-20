@@ -203,9 +203,14 @@ export function Warnings({
       {all.warnings.map(({ rule, triggers, fingerprint, seen }) => (
         <div className="warning" key={fingerprint}>
           {triggers.map(({ q, c, answer }) => (
-            <button key={answer.id} className="link" onClick={() => jump(q, c)}>
+            <button
+              key={answer.id}
+              className="link"
+              onClick={() => jump(q, rule.scope === 'encounter' ? undefined : c)}
+            >
               <Link2 aria-hidden="true" />
-              {scope(c, ui)} · {q.scope === 'encounter' && t.shared[ui] + ' · '}
+              {rule.scope !== 'encounter' && scope(c, ui) + ' · '}
+              {q.scope === 'encounter' && t.shared[ui] + ' · '}
               {q.label[ui]} · {display(q, answer, ui)} · {informants[answer.source][ui]}
             </button>
           ))}
@@ -247,8 +252,11 @@ export function Warnings({
           <strong>{t.seen[ui]}</strong>
           {e.seen.map((log) => (
             <p key={log.fingerprint}>
-              r{log.revision} · {log.episodes.map((n) => entryLabel(n, ui)).join(' + ')} ·{' '}
-              {alerts.find((r) => r.id === log.ruleId)?.reason[ui]}
+              r{log.revision} ·{' '}
+              {log.episodes.length
+                ? log.episodes.map((n) => entryLabel(n, ui)).join(' + ')
+                : t.shared[ui]}{' '}
+              · {alerts.find((r) => r.id === log.ruleId)?.reason[ui]}
               {log.triggers.map(({ key, answer }) => (
                 <small key={answer.id}>
                   {byKey.get(key)!.label[ui]} · {display(byKey.get(key)!, answer, ui)} ·{' '}
@@ -712,8 +720,12 @@ export function WarningStrip({ ui, all, scope, review }: Omit<Props, 'jump'> & {
                 ? first.triggers
                     .map(
                       ({ c, q, answer }, i, triggers) =>
-                        (triggers[i - 1]?.c.id === c.id ? '' : scope(c, ui) + ' · ') +
-                        (q.scope === 'encounter' ? t.shared[ui] + ' · ' : '') +
+                        (first.rule.scope === 'encounter' || triggers[i - 1]?.c.id === c.id
+                          ? ''
+                          : scope(c, ui) + ' · ') +
+                        (q.scope === 'encounter' && (!i || first.rule.scope !== 'encounter')
+                          ? t.shared[ui] + ' · '
+                          : '') +
                         q.label[ui] +
                         (q.field.type === 'binary' &&
                         answer.status === 'answered' &&

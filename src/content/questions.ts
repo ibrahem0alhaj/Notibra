@@ -5,6 +5,9 @@ import { vaccineChecks, vaccineHistory } from './vaccination.ts'
 import { animalChecks, animalHistory } from './animals.ts'
 import { foodWaterChecks, foodWaterHistory } from './foodWater.ts'
 import { eventHistory } from './events.ts'
+import { personalSafety, mentalHistory } from './mentalHistory.ts'
+import { anxietyOpening, anxietyHistory } from './anxiety.ts'
+import { moodOpening, moodHistory } from './mood.ts'
 import { rigorChecks, rigorHistory } from './rigors.ts'
 import { chillChecks, chillHistory } from './chills.ts'
 import { infectionChecks, infectionHistory } from './recurrentInfections.ts'
@@ -34,6 +37,7 @@ import {
   urgencyHistory,
 } from './urinary.ts'
 import {
+  mentalPaths,
   spellPaths,
   catalog,
   nodeSweatPaths,
@@ -94,7 +98,7 @@ const critical = { priority: 'critical', ref: 'acute' } as const
 const severity = number(0, 10, '/ 10', 'من ١٠')
 const mappedSymptoms = Object.values(catalog)
   .map((p) => p.id)
-  .filter((id) => id !== 'chest' && id !== 'pleuritic')
+  .filter((id) => !mentalPaths.includes(id) && id !== 'chest' && id !== 'pleuritic')
 export const questions: Question[] = [
   context(
     'age',
@@ -194,6 +198,9 @@ export const questions: Question[] = [
     L('Reported nationality is {}.', 'الجنسية المذكورة {}.'),
     { field: free, priority: 'optional' },
   ),
+  ...moodOpening,
+  ...anxietyOpening,
+  ...personalSafety,
   ...weightChecks,
   ...exposureChecks,
   ...contactChecks,
@@ -246,6 +253,7 @@ export const questions: Question[] = [
     {
       also: [
         ...fatiguePallorPaths,
+        'anxiety',
         'claudication',
         'exercise',
         'cyanosis',
@@ -625,6 +633,9 @@ export const questions: Question[] = [
   ...rayHistory,
   ...ulcerHistory,
   ...movementHistory,
+  ...moodHistory,
+  ...anxietyHistory,
+  ...mentalHistory,
   ...weightHistory,
   ...oncologyHistory,
   ...lossReview,
@@ -948,6 +959,7 @@ export const questions: Question[] = [
         'cough',
         'fever',
         'headache',
+        ...mentalPaths,
         ...haemPaths,
         'recurrentInfections',
         ...spellPaths,
@@ -1006,6 +1018,7 @@ export const questions: Question[] = [
     {
       field: free,
       also: [
+        ...mentalPaths,
         ...haemPaths,
         'recurrentInfections',
         ...spellPaths,

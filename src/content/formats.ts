@@ -1,6 +1,6 @@
 import { L, type Label, type Informant, type Lang, type Symptom } from '../domain/model.ts'
 
-export const templateVersion = '31'
+export const templateVersion = '32'
 export const formats = {
   brief: L('Brief Case Presentation', 'عرض موجز للحالة'),
   standard: L('Standard Consultant Presentation', 'عرض الحالة للاستشاري'),
@@ -54,6 +54,8 @@ export const concerns: Partial<Record<Symptom, Label>> = {
   contactHistory: L('a possible infectious contact', 'احتمال مخالطة شخص لديه عدوى'),
   travelHistory: L('a possible journey outside the usual area', 'احتمال السفر خارج المنطقة المعتادة'),
   vaccinationHistory: L('vaccination history', 'تاريخ التطعيم'),
+  depressiveSymptoms: L('possible changes in mood or interest', 'احتمال تغيّر المزاج أو الاهتمام'),
+  anxiety: L('possible anxiety or worry', 'احتمال وجود قلق أو انشغال بالهموم'),
   animalExposure: L('possible contact with an animal', 'احتمال مخالطة حيوان'),
   foodWaterExposure: L(
     'possible exposure through food or water',
@@ -128,6 +130,8 @@ export const presentingFeatures: Partial<Record<Symptom, string>> = {
   contactHistory: 'contactEpisode',
   travelHistory: 'tripTaken',
   vaccinationHistory: 'vaccineReceived',
+  depressiveSymptoms: 'lowMood',
+  anxiety: 'anxious',
   animalExposure: 'animalContact',
   chills: 'chillEpisode',
   recurrentInfections: 'haemInfections',

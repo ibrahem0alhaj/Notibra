@@ -172,6 +172,9 @@ export function present(
   const groups: Section[] = [
     'profile',
     'urgent',
+    'personalSafety',
+    'mood',
+    'anxiety',
     'skin',
     'oral',
     'joints',
@@ -353,7 +356,8 @@ export function present(
       if (!a) continue
       if (typeof a.value !== 'boolean') {
         add(section, observation(q, a), [a.id])
-      } else if (a.source !== 'patient') {
+      } else if (a.source !== 'patient' || section === 'personalSafety') {
+        // Keep present safety, earlier concerns and available support independently traceable.
         add(section, finding(a, phraseFor(q)), [a.id])
       } else {
         const list = a.value ? positives : negatives

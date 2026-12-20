@@ -8,6 +8,7 @@ import {
   type Rule,
   type Predicate,
 } from '../domain/model.ts'
+import { mentalSources } from './mentalSources.ts'
 import { preventionSources } from './preventionSources.ts'
 import { eventSources } from './eventSources.ts'
 import { spellSources } from './spellSources.ts'
@@ -18,6 +19,7 @@ import { jointSources } from './jointSources.ts'
 import { endocrineSources } from './endocrineSources.ts'
 import { urinarySources } from './urinarySources.ts'
 import {
+  mentalPaths,
   eventPaths,
   acuteInfectionPaths,
   spellPaths,
@@ -45,6 +47,7 @@ const nice = {
   accessed,
 }
 export const sources: Record<Exclude<Source, 'practice'>, Citation> = {
+  ...mentalSources,
   ...preventionSources,
   ...eventSources,
   ...spellSources,
@@ -3570,8 +3573,86 @@ const movementAlert = alert(
   'قد تؤثّر الإصابة في تروية الطرف أو وظيفة الأعصاب. اطلب تقييمًا فوريًا للطرف المصاب واستوضح توقيت التغيّرات.',
 )
 
+// These prompts concern the person now or their lifetime history, regardless
+// of how many episodes led to the question. No diagnostic or predictive score.
+const mentalAlerts: Rule[] = [
+  ...[
+    alert(
+      'currentThoughts',
+      { op: 'any', terms: [is('suicideNow'), is('harmNow')] },
+      ['safetyInquiry', 'selfHarmHistory'],
+      'Current thoughts of suicide or self-harm require immediate help. Involve the supervisor or local emergency team now. Clarify intent, plans, access and recent actions without waiting for more answers.',
+      'تستدعي أفكار الانتحار أو إيذاء النفس الحالية مساعدة فورية. أشرك المشرف أو فريق الطوارئ المحلي الآن. استوضح النيّة والخطّة وتوفّر الوسيلة وأي فعل حديث دون تأخير المساعدة.',
+    ),
+    alert(
+      'planOrIntent',
+      { op: 'any', terms: [is('suicidePlan'), is('suicideIntent')] },
+      ['mentalHistory', 'safetyInquiry'],
+      'A current suicide plan or intent may indicate immediate danger even if thoughts were denied. Involve the supervisor or local emergency team immediately. Check access and recent actions.',
+      'قد تشير خطّة الانتحار أو النيّة الحالية إلى خطر فوري حتى مع نفي الأفكار. أشرك المشرف أو فريق الطوارئ المحلي فورًا واستوضح توفّر الوسيلة وأي فعل حديث.',
+    ),
+    alert(
+      'meansAccess',
+      is('harmAccess'),
+      'selfHarmHistory',
+      'Access to a means considered for self-harm may allow immediate harm. Involve the supervisor or local emergency team now. Clarify current thoughts, intent and safety.',
+      'قد يتيح توفّر وسيلة سبق التفكير فيها إيذاء النفس فورًا. أشرك المشرف أو فريق الطوارئ المحلي الآن واستوضح الأفكار والنيّة والسلامة الحالية.',
+    ),
+    alert(
+      'safetyConcern',
+      is('unsafeNow'),
+      'safetyInquiry',
+      'The person may be unable to stay safe. Involve the supervisor or local emergency team immediately. Clarify immediate danger and available support under local policy.',
+      'قد يتعذّر على الشخص الحفاظ على سلامته. أشرك المشرف أو فريق الطوارئ المحلي فورًا واستوضح الخطر الحالي والدعم المتاح وفق الإجراءات المحلية.',
+    ),
+    alert(
+      'othersConcern',
+      is('harmOthersNow'),
+      'othersSafety',
+      'Someone else may be in immediate danger. Involve the supervisor or local emergency team now and clarify the concern under local safeguarding procedures.',
+      'قد يكون شخص آخر في خطر فوري. أشرك المشرف أو فريق الطوارئ المحلي الآن واستوضح سبب القلق وفق إجراءات الحماية المحلية.',
+    ),
+    alert(
+      'recentInjury',
+      is('recentHarm'),
+      'selfHarmHistory',
+      'Recent self-harm may require urgent medical attention regardless of intent. Involve the supervisor or local emergency team immediately. Check timing, injury and care received.',
+      'قد يستدعي إيذاء النفس مؤخرًا رعاية طبية عاجلة بصرف النظر عن النيّة. أشرك المشرف أو فريق الطوارئ المحلي فورًا واستوضح التوقيت والإصابة والرعاية السابقة.',
+    ),
+    alert(
+      'attemptReview',
+      is('pastAttempt'),
+      'selfHarmHistory',
+      'A previous attempt matters for present safety. Review its timing and current concerns with the supervisor now. Escalate any immediate danger without delay.',
+      'المحاولة السابقة مهمّة لتقييم السلامة الآن. راجع توقيتها وأي مخاوف حالية مع المشرف الآن واطلب المساعدة فورًا عند وجود خطر مباشر.',
+      'important',
+    ),
+  ].map((rule) => ({ ...rule, scope: 'encounter' as const })),
+  alert(
+    'deathWishReview',
+    is('deathWish'),
+    ['mentalHistory', 'safetyInquiry'],
+    'A wish to die needs direct assessment. Involve the supervisor now. Clarify timing, current thoughts and intent, and seek emergency help for any immediate danger.',
+    'يستدعي تمنّي الموت تقييمًا مباشرًا. أشرك المشرف الآن واستوضح التوقيت والأفكار والنيّة الحالية واطلب المساعدة الطارئة عند أي خطر فوري.',
+  ),
+  alert(
+    'earlierThoughts',
+    { op: 'any', terms: [is('suicideEarlier'), is('harmEarlier')] },
+    ['selfHarmHistory', 'safetyInquiry'],
+    'Earlier thoughts may persist or recur. Involve the supervisor immediately. Clarify timing, current safety, any actions and intent without assuming self-harm means suicidal intent.',
+    'قد تستمرّ الأفكار السابقة أو تتكرّر. أشرك المشرف فورًا واستوضح التوقيت والسلامة الحالية وأي فعل والنيّة دون افتراض أن إيذاء النفس يعني نيّة الانتحار.',
+  ),
+]
+
 // Each alert is indexed only for the pathways with applicable trigger questions.
 export const pathwayAlerts = {
+  depressiveSymptoms: mentalAlerts,
+  anxiety: [
+    ...mentalAlerts,
+    ...chestAlerts.filter((r) => r.id === 'ongoing'),
+    ...respiratoryAlerts.filter((r) => ['speech', 'dyspRest'].includes(r.id)),
+    concurrent,
+  ],
   exposureHistory: [...acuteInfectionRules, recentFluidExposure],
   contactHistory: [...acuteInfectionRules, tbContactReview],
   travelHistory: [...acuteInfectionRules, travelFever],
@@ -3693,6 +3774,7 @@ export const pathwayAlerts = {
   other: [],
 }
 export const alerts = [
+  ...mentalAlerts,
   vaccineAirway,
   priorReactionReview,
   animalReview,
@@ -3769,6 +3851,9 @@ export const alerts = [
 export function referenceFor(q: Question, symptom?: Symptom): Source {
   if (!symptom) return q.ref
   // Use the same history references as the episode's specific timing prompts.
+  if (mentalPaths.includes(symptom) && ['duration', 'otherStart'].includes(q.key))
+    return symptom === 'depressiveSymptoms' ? 'moodHistory' : 'anxietyHistory'
+  if (symptom === 'depressiveSymptoms' && q.ref === 'mentalFunction') return 'moodHistory'
   if (q.key === 'otherStart') {
     if (symptom === 'jaundice') return 'yellowHistory'
     if (symptom === 'heartburn') return 'burnHistory'

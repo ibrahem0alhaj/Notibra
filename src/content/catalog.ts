@@ -27,6 +27,7 @@ const normalize = (s: string) =>
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim()
 
+export const mentalPaths: Symptom[] = ['depressiveSymptoms', 'anxiety']
 export const spellPaths: Symptom[] = ['chills', 'rigors']
 export const eventPaths: Symptom[] = [
   'travelHistory',
@@ -404,6 +405,49 @@ export const catalog = {
       'خالطت مريض',
       'خالطت شخص تعبان',
       'مخالطة سل',
+    ],
+  },
+  depressiveSymptoms: {
+    id: 'depressiveSymptoms',
+    label: L('Depressive symptoms', 'أعراض اكتئابية'),
+    aliases: [
+      'low mood',
+      'depression',
+      'feeling down',
+      'feeling depressed',
+      'sadness',
+      'loss of interest',
+      'anhedonia',
+      'اكتئاب',
+      'حزن',
+      'انخفاض المزاج',
+      'فقدان المتعة',
+      'فقدان الاهتمام',
+      'نفسيتي تعبانة',
+      'مالي نفس',
+      'ما عاد أستمتع',
+    ],
+  },
+  anxiety: {
+    id: 'anxiety',
+    label: L('Anxiety', 'القلق'),
+    aliases: [
+      'anxious',
+      'feeling anxious',
+      'worry',
+      'worrying',
+      'on edge',
+      'nervousness',
+      'fear',
+      'excessive worry',
+      'قلق',
+      'توتر',
+      'متوتر',
+      'خوف',
+      'أفكر كثير',
+      'شايل هم',
+      'قلقان',
+      'أشيل هم',
     ],
   },
   vaccinationHistory: {

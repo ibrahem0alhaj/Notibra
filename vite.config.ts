@@ -26,6 +26,10 @@ export default defineConfig({
               name: 'exposures',
               test: /[/\\]src[/\\]content[/\\](travel|exposure|contacts|events|vaccination|preventionSources|animals|foodWater|eventSources)\.ts/,
             },
+            {
+              name: 'mental-health',
+              test: /[/\\]src[/\\]content[/\\](mentalHistory|mentalSources|mood|anxiety)\.ts/,
+            },
             { name: 'history', test: /[/\\]src[/\\]content[/\\]/ },
           ],
         },

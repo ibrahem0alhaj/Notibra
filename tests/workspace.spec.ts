@@ -4428,3 +4428,132 @@ for (const lang of ['en', 'ar'] as const) {
     },
   )
 }
+
+for (const lang of ['en', 'ar'] as const) {
+  test('offline mental health · case 8 and anxiety in ' + lang, async ({ page, isMobile }) => {
+    const { ar, yes, no, dir, picker, add, fill, clear } = await offlineHistory(
+      page,
+      isMobile,
+      lang,
+      'lowMood',
+    )
+    const safety = ar ? 'السلامة الشخصية' : 'Personal safety'
+    const functionSection = ar ? 'القدرة على النشاط اليومي' : 'Daily function'
+    const baseline = ar ? 'غياب عن الدراسة' : 'missed classes'
+    const timing = ar ? 'الأسبوع الماضي' : 'last week'
+    const avoided = ar ? 'رحلات الحافلة' : 'bus journeys'
+    const support = ar ? 'زيارة قريب' : 'a relative visiting'
+    const mood = await add(ar ? 'نفسيتي تعبانة' : 'low mood', 'depressiveSymptoms')
+    await expect(page.locator('#private-lowMood')).toContainText(ar ? 'على انفراد' : 'in private')
+    await chooseAnswer(page, 'lowMood', yes)
+    await chooseAnswer(page, 'lostInterest', yes)
+    await section(page, safety)
+    const now = await question(page, 'suicideNow')
+    await expect(now.locator('.prompt')).toContainText(ar ? 'الانتحار' : 'ending your life')
+    await expect(now.locator('.prompt')).toHaveAttribute('dir', dir)
+    await now.locator('button.icon').press('Enter')
+    await expect(now).toContainText('safetyInquiry')
+    await expect(now).toContainText('privateInterview')
+    await now.locator('button.icon').press('Enter')
+    await (await choice(page, 'suicideNow', yes)).press('Space')
+    await expect(page.locator('.strip')).toBeInViewport()
+    await expect(page.locator('.strip')).toContainText(ar ? 'فورًا' : 'immediately')
+    await chooseAnswer(page, 'suicidePlan', no)
+    await (await question(page, 'suicideIntent')).locator('.state').selectOption('declined')
+    await chooseAnswer(page, 'supportNow', yes)
+    await fill('supportKind', support)
+    await chooseAnswer(page, 'deathWish', yes)
+    await fill('thoughtTiming', timing)
+    await section(page, functionSection)
+    await chooseAnswer(page, 'dailyLimit', yes)
+    await fill('dailyTasks', baseline)
+    await width(page)
+
+    const anxiety = await add(ar ? 'قلق' : 'anxiety', 'anxiety', 'anxious')
+    await chooseAnswer(page, 'anxious', yes)
+    await chooseAnswer(page, 'worry', yes)
+    await section(page, safety)
+    await expect(await choice(page, 'suicideNow', yes)).toHaveAttribute('aria-pressed', 'true')
+    await expect((await question(page, 'suicideIntent')).locator('.state')).toHaveValue('declined')
+    await expect(await choice(page, 'deathWish', yes)).toHaveAttribute('aria-pressed', 'false')
+    await expect(page.locator('#questionIndex option[value=thoughtTiming]')).toHaveCount(0)
+    await chooseAnswer(page, 'harmEarlier', yes)
+    await section(page, ar ? 'القلق والخوف' : 'Worry and fear')
+    await chooseAnswer(page, 'worryControl', yes)
+    await chooseAnswer(page, 'avoidance', yes)
+    await fill('avoidedActivities', avoided)
+    await section(page, functionSection)
+    await expect(await choice(page, 'dailyLimit', yes)).toHaveAttribute('aria-pressed', 'false')
+    await chooseAnswer(page, 'dailyLimit', no)
+    await width(page)
+    await page.locator('.strip').press('Enter')
+    await expect(page.locator('#safety')).toBeFocused()
+    const warnings = page.locator('.safety .warning')
+    await expect(warnings).toHaveCount(3)
+    const current = warnings.filter({ hasText: ar ? 'أفكار انتحارية الآن' : 'Suicidal thoughts now' })
+    await current.locator('.option').press('Enter')
+    await expect(current).toBeVisible()
+    await expect(page.locator('.safetyQuestions')).toContainText(
+      ar ? 'نيّة الانتحار حاليًا' : 'Current suicidal intent',
+    )
+    await width(page)
+
+    const presentation = tab(page, ar ? 'العرض' : 'Presentation')
+    const mode = page.locator('.format select')
+    const report = page.locator('.narrative')
+    await presentation.click()
+    for (const format of ['brief', 'standard', 'long']) {
+      await mode.selectOption(format)
+      await expect(report).toHaveAttribute('dir', dir)
+      for (const value of [timing, baseline, avoided]) await expect(report).toContainText(value)
+      await expect(
+        report
+          .locator('.statement')
+          .filter({ hasText: ar ? 'أفكار انتحارية حاليًا' : 'current thoughts of suicide' }),
+      ).toHaveCount(1)
+      await expect(report).not.toContainText(/risk|triage|diagnos|خطر|تشخيص|نيّة الانتحار|intent to die/i)
+      await width(page)
+    }
+    await expect(report).toContainText(support)
+    await report.locator('.statement').filter({ hasText: baseline }).press('Enter')
+    await report.locator('.evidence button').filter({ hasText: 'dailyTasks · r' }).press('Enter')
+    await expect(picker).toHaveValue(mood)
+    await expect(page.locator('#q-dailyTasks')).toBeFocused()
+    await chooseAnswer(page, 'dailyLimit', no)
+    await chooseAnswer(page, 'dailyLimit', yes)
+    await expect((await question(page, 'dailyTasks')).locator('input')).toHaveValue('')
+    await presentation.click()
+    await mode.selectOption('reasoning')
+    const teaching = page.locator('.education')
+    await expect(teaching).toHaveAttribute('dir', dir)
+    await expect(teaching.locator('article')).toHaveCount(2)
+    await expect(report).toHaveCount(0)
+    await teaching.locator('summary').filter({ hasText: 'anxietyHistory' }).press('Enter')
+    await expect(teaching).toContainText('Psychology 2e')
+    await width(page)
+    await teaching.locator('button').filter({ hasText: 'avoidedActivities · r' }).press('Enter')
+    await expect(picker).toHaveValue(anxiety)
+    await expect(page.locator('#q-avoidedActivities')).toBeFocused()
+    await chooseAnswer(page, 'avoidance', no)
+    await presentation.click()
+    for (const [key, label, id, left] of [
+      ['suicideNow', ar ? 'أفكار انتحارية الآن' : 'Suicidal thoughts now', anxiety, 2],
+      ['deathWish', ar ? 'تمنّي الموت خلال هذه الفترة' : 'Wish to die during this period', mood, 1],
+      ['harmEarlier', ar ? 'أفكار سابقة بإيذاء النفس' : 'Earlier self-harm thoughts', anxiety, 0],
+    ] as const) {
+      await warnings.locator('.link').filter({ hasText: label }).press('Enter')
+      await expect(picker).toHaveValue(id)
+      await expect(page.locator('#q-' + key)).toBeFocused()
+      await chooseAnswer(page, key, no)
+      await presentation.click()
+      await expect(warnings).toHaveCount(left)
+    }
+    await expect(page.locator('.strip')).toHaveCount(0)
+    await expect(page.locator('.log')).toBeVisible()
+    await mode.selectOption('long')
+    for (const value of [baseline, timing, avoided]) await expect(report).not.toContainText(value)
+    await expect(report).toContainText(support)
+    await width(page)
+    await clear([baseline, timing, avoided, support])
+  })
+}

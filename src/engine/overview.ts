@@ -2,7 +2,7 @@ import { timeline } from './timeline.ts'
 import type { Encounter, Complaint, Question, Rule, Answer } from '../domain/model.ts'
 import { concurrentAlerts, pathwayAlerts } from '../content/sources.ts'
 import { evaluate, keys } from './rules.ts'
-import { assess, address, priority, type View } from './session.ts'
+import { assess, address, compareFollowUps, priority, type View } from './session.ts'
 
 export type Item = { q: Question; c?: Complaint; view: View; id: string }
 export type Trigger = { q: Question; c: Complaint; answer: Answer }
@@ -35,7 +35,14 @@ export function overview(e: Encounter) {
     }
   }
   function warn(rule: Rule, triggers: Trigger[]) {
-    const fingerprint = [rule.id, ...triggers.map((t) => t.c.id + '@' + t.answer.id)].join('/')
+    // For a shared alert the episode is just a navigation route. Keep the
+    // same acknowledgement across reordering, but never across an answer revision.
+    const sharedOnly = rule.scope === 'encounter'
+    if (sharedOnly && warnings.some((w) => w.rule.id === rule.id)) return
+    const fingerprint = [
+      rule.id,
+      ...triggers.map((t) => (sharedOnly ? e.id : t.c.id) + '@' + t.answer.id),
+    ].join('/')
     warnings.push({
       rule,
       triggers,
@@ -83,8 +90,7 @@ export function overview(e: Encounter) {
       (a, b) =>
         priority[a.view.rank(a.q)] - priority[b.view.rank(b.q)] ||
         Number(conflicts.includes(b)) - Number(conflicts.includes(a)) ||
-        Number(!!b.q.gate) - Number(!!a.q.gate) ||
-        Number(!!b.c) - Number(!!a.c),
+        compareFollowUps(a.q, b.q),
     )
   const queue = gaps.filter(({ q, view }) => view.queue.includes(q))
   const safety = gaps.filter(({ q, view }) => view.rank(q) === 'critical')
@@ -127,7 +133,7 @@ export function acknowledge(e: Encounter, fingerprint: string): Encounter {
     fingerprint,
     revision,
     ruleId: w.rule.id,
-    episodes: [...new Set(w.triggers.map((t) => t.c.episode))],
+    episodes: w.rule.scope === 'encounter' ? [] : [...new Set(w.triggers.map((t) => t.c.episode))],
     triggers: w.triggers.map(({ q, answer }) => ({ key: q.key, answer })),
   }
   return { ...e, revision, seen: [...e.seen, entry] }
