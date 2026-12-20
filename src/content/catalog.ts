@@ -27,6 +27,7 @@ const normalize = (s: string) =>
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim()
 
+export const haemPaths: Symptom[] = ['easyBruising', 'bleeding']
 export const surfacePaths: Symptom[] = ['skinChanges', 'oralUlcers']
 export const rheumPaths: Symptom[] = [...surfacePaths, 'raynaud']
 export const musclePaths: Symptom[] = ['muscleWeakness', 'musclePain']
@@ -722,6 +723,49 @@ export const catalog = {
       'انتفاخ المفاصل',
       'مفاصلي منتفخة',
       'ركبتي وارمة',
+    ],
+  },
+  easyBruising: {
+    id: 'easyBruising',
+    label: L('Easy bruising', 'سهولة ظهور الكدمات'),
+    aliases: [
+      'bruise',
+      'bruises',
+      'bruising',
+      'bruise easily',
+      'I bruise easily',
+      'unexplained bruises',
+      'easy bruising',
+      'ecchymoses',
+      'كدمات',
+      'كدمة',
+      'سهولة التكدّم',
+      'كدمات بدون سبب',
+      'تطلع لي كدمات بسهولة',
+      'جسمي يكدم بسرعة',
+    ],
+  },
+  bleeding: {
+    id: 'bleeding',
+    label: L('Bleeding', 'نزف'),
+    aliases: [
+      'bleeding',
+      'bleed',
+      'unusual bleeding',
+      'bleeding easily',
+      'prolonged bleeding',
+      'bleeding gums',
+      'gums bleed',
+      'nosebleed',
+      'epistaxis',
+      'نزيف',
+      'النزيف',
+      'نزف غير معتاد',
+      'نزيف ما يوقف',
+      'نزف اللثة',
+      'لثتي تنزف',
+      'رعاف',
+      'نزيف الأنف',
     ],
   },
   skinChanges: {

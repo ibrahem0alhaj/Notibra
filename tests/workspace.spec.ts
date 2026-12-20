@@ -3441,3 +3441,168 @@ for (const lang of ['en', 'ar'] as const) {
     },
   )
 }
+
+for (const lang of ['en', 'ar'] as const) {
+  test('offline bruising and bleeding evidence in ' + lang, async ({ page, context, isMobile }) => {
+    const ar = lang === 'ar'
+    const yes = ar ? 'نعم' : 'Yes',
+      no = ar ? 'لا' : 'No',
+      dir = ar ? 'rtl' : 'ltr'
+    const activity: string[] = []
+    page.on('console', () => activity.push('console'))
+    page.on('pageerror', () => activity.push('error'))
+    context.on('request', (r) => {
+      if (new URL(r.url()).origin !== 'http://127.0.0.1:4173') activity.push('external')
+    })
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('/')
+    if (isMobile) expect(page.viewportSize()?.width).toBe(360)
+    await page.getByRole('button', { name: 'Languages' }).press('Enter')
+    const settings = page.locator('dialog .langrow')
+    if (ar) {
+      await settings.nth(2).getByText('العربية').click()
+      await settings.first().getByText('العربية').click()
+    } else await settings.nth(1).getByText('English').click()
+    await page.keyboard.press('Escape')
+    await expect(page.locator('html')).toHaveAttribute('dir', dir)
+    await page.evaluate(() => document.fonts.ready)
+    await context.setOffline(true)
+    context.on('request', () => activity.push('request while offline'))
+    const picker = page.locator('.episodebar select')
+    const add = async (term: string, id: string) => {
+      if (await picker.isVisible()) await page.locator('.episodebar button').click()
+      await page.locator('#complaint').fill(term)
+      await page.locator('[data-path=' + id + ']').press('Enter')
+      await expect(page.locator('#q-bleedUncontrolled')).toBeFocused()
+      await expect(page.locator('.question .prompt')).toHaveAttribute('lang', lang)
+      await width(page)
+      return picker.inputValue()
+    }
+    const fill = async (key: string, value: string) =>
+      (await question(page, key)).locator('input').fill(value)
+    const skinSite = ar ? 'الساعد الأيمن' : 'right forearm'
+    const noseSite = ar ? 'فتحة الأنف اليسرى' : 'left nostril'
+    const amount = ar ? 'بضع قطرات' : 'a few drops'
+    const injury = ar ? 'طرف الطاولة' : 'table edge'
+    const intervals = ar ? 'بعد نصف ساعة' : 'after half an hour'
+    const firstDose = ar ? 'قبل ظهور الكدمة' : 'before the mark'
+    const secondDose = ar ? 'صباح اليوم' : 'this morning'
+    const medicines = ar ? 'الأدوية' : 'Medicines'
+    const exposures = ar ? 'التعرّضات' : 'Exposures'
+    const bruising = await add(ar ? 'تطلع لي كدمات بسهولة' : 'bruise easily', 'easyBruising')
+    await (await choice(page, 'bruiseEasy', yes)).press('Space')
+    await chooseAnswer(page, 'newBruises', yes)
+    await section(page, ar ? 'تاريخ الأعراض الجلدية' : 'Skin history')
+    await fill('bruiseSites', skinSite)
+    await chooseAnswer(page, 'bruiseKnock', yes)
+    await fill('bruiseInjury', injury)
+    await width(page)
+    await section(page, medicines)
+    await chooseAnswer(page, 'antithrombotic', yes)
+    await section(page, exposures)
+    await fill('bloodMedicineTiming', firstDose)
+
+    const bleeding = await add(ar ? 'رعاف' : 'nosebleed', 'bleeding')
+    await expect(await choice(page, 'bruiseEasy', yes)).toHaveAttribute('aria-pressed', 'false')
+    await chooseAnswer(page, 'bleedEpisode', yes)
+    await chooseAnswer(page, 'bleedNow', yes)
+    await expect(page.locator('.strip')).toBeInViewport()
+    await chooseAnswer(page, 'bleedProcedure', yes)
+    await expect(await question(page, 'bleedDelay')).toBeVisible()
+    await section(page, ar ? 'احتمال وجود دم' : 'Possible blood')
+    await fill('bleedSites', noseSite)
+    await fill('bleedAmount', amount)
+    await chooseAnswer(page, 'bleedRestart', yes)
+    await fill('bleedIntervals', intervals)
+    await width(page)
+    await section(page, medicines)
+    await expect(await choice(page, 'antithrombotic', yes)).toHaveAttribute('aria-pressed', 'true')
+    await section(page, exposures)
+    await expect((await question(page, 'bloodMedicineTiming')).locator('input')).toHaveValue('')
+    await fill('bloodMedicineTiming', secondDose)
+
+    await page.locator('.strip').press('Enter')
+    await expect(page.locator('#safety')).toBeFocused()
+    const warnings = page.locator('.safety .warning')
+    const risk = warnings.filter({ hasText: 'bloodLoss' })
+    const procedure = warnings.filter({ hasText: 'procedureBleeding' })
+    const bruise = warnings.filter({ hasText: 'bruiseHistory' })
+    await expect(warnings).toHaveCount(3)
+    await expect(risk.locator('.link')).toHaveCount(2)
+    await risk.locator('.option').press('Enter')
+    await expect(page.locator('.strip')).toBeVisible()
+    await expect(page.locator('.safetyQuestions')).toContainText(
+      ar ? 'تغيّر التنفس الآن' : 'Breathing changes now',
+    )
+    await width(page)
+    const presentation = tab(page, ar ? 'العرض' : 'Presentation')
+    const mode = page.locator('.format select')
+    const report = page.locator('.narrative')
+    await presentation.click()
+    const compare = async () => {
+      for (const format of ['brief', 'standard', 'long']) {
+        await mode.selectOption(format)
+        await expect(report).toHaveAttribute('dir', dir)
+        for (const value of [skinSite, noseSite, amount]) await expect(report).toContainText(value)
+        await expect(report).not.toContainText(
+          /platelet problems|clotting factor|اضطرابات الصفائح|عوامل التخثّر/i,
+        )
+        await width(page)
+      }
+    }
+    await compare()
+    for (const value of [firstDose, secondDose, injury, intervals])
+      await expect(report).toContainText(value)
+    await report.locator('.statement').filter({ hasText: injury }).press('Enter')
+    await report.locator('.evidence button').filter({ hasText: 'bruiseInjury · r' }).press('Enter')
+    await expect(picker).toHaveValue(bruising)
+    await expect(page.locator('#q-bruiseInjury')).toBeFocused()
+    await chooseAnswer(page, 'bruiseKnock', no)
+    await expect(page.locator('#questionIndex option[value=bruiseInjury]')).toHaveCount(0)
+    await presentation.click()
+    await mode.selectOption('reasoning')
+    const teaching = page.locator('.education')
+    await expect(teaching).toHaveAttribute('dir', dir)
+    await expect(teaching.locator('article')).toHaveCount(2)
+    await expect(report).toHaveCount(0)
+    await teaching.locator('summary').filter({ hasText: 'bleedingPatterns' }).press('Enter')
+    await expect(teaching).toContainText('Bleeding Coagulopathies')
+    await width(page)
+    await teaching.locator('button').filter({ hasText: 'bleedSites · r' }).press('Enter')
+    await expect(picker).toHaveValue(bleeding)
+    await expect(page.locator('#q-bleedSites')).toBeFocused()
+    await chooseAnswer(page, 'bleedRestart', no)
+    await expect(page.locator('#questionIndex option[value=bleedIntervals]')).toHaveCount(0)
+    for (const [warning, id, key, left] of [
+      [risk, bleeding, 'antithrombotic', 2],
+      [procedure, bleeding, 'bleedProcedure', 1],
+      [bruise, bruising, 'newBruises', 0],
+    ] as const) {
+      await presentation.click()
+      await warning.locator('.link').last().press('Enter')
+      await expect(picker).toHaveValue(id)
+      await expect(page.locator('#q-' + key)).toBeFocused()
+      await chooseAnswer(page, key, no)
+      await presentation.click()
+      await expect(warnings).toHaveCount(left)
+    }
+    await expect(page.locator('.log')).toBeVisible()
+    await expect(page.locator('.strip')).toHaveCount(0)
+    await mode.selectOption('long')
+    for (const value of [skinSite, injury, intervals, firstDose, secondDose])
+      await expect(report).not.toContainText(value)
+    await expect(report).toContainText(noseSite)
+    const emptyStores = async () => {
+      expect(await stores(page)).toEqual([0, 0, 0, 0, 0, ''])
+      expect(await context.cookies()).toEqual([])
+      expect(page.url()).toBe('http://127.0.0.1:4173/')
+    }
+    await emptyStores()
+    await page.locator('.tools .clear').click()
+    await expect(page.locator('.episodebar,.narrative,.education,.strip,.log')).toHaveCount(0)
+    for (const value of [skinSite, noseSite, amount, injury, intervals, firstDose, secondDose])
+      await expect(page.locator('body')).not.toContainText(value)
+    await emptyStores()
+    expect(activity).toEqual([])
+  })
+}

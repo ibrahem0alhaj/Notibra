@@ -1,4 +1,4 @@
-import { upperPaths, bowelPaths, stoolPaths } from './catalog.ts'
+import { haemPaths, upperPaths, bowelPaths, stoolPaths } from './catalog.ts'
 import { L, type Symptom } from '../domain/model.ts'
 import { group, choice, free } from './builder.ts'
 import { is, possible } from './sources.ts'
@@ -60,14 +60,14 @@ export const haematemesisChecks = [
     L('Faintness or dizziness', 'شعور بالإغماء أو الدوخة'),
     L('Have you felt faint or dizzy during this episode?', 'حسّيت بدوخة أو إنك بتغمى عليك خلال هالنوبة؟'),
     L('faintness or dizziness during this episode', 'شعور بقرب الإغماء أو دوخة خلال النوبة'),
-    { also: stoolPaths },
+    { also: [...stoolPaths, ...haemPaths] },
   ),
   urgent(
     'haemLoss',
     L('Loss of consciousness', 'فقدان الوعي'),
     L('Did you pass out, even briefly, during this episode?', 'فقدت الوعي ولو للحظات خلال هالنوبة؟'),
     L('loss of consciousness during this episode', 'فقدان الوعي خلال النوبة'),
-    { ref: 'giBleeding', also: bowelPaths },
+    { ref: 'giBleeding', also: [...bowelPaths, ...haemPaths] },
   ),
   urgent(
     'haemSkin',
@@ -80,7 +80,7 @@ export const haematemesisChecks = [
       'unusual skin coldness, clamminess or pallor during this episode',
       'برودة أو تعرّق لزج أو شحوب غير معتاد في الجلد خلال النوبة',
     ),
-    { also: stoolPaths },
+    { also: [...stoolPaths, ...haemPaths] },
   ),
   urgent(
     'haemUnwell',
@@ -93,7 +93,7 @@ export const haematemesisChecks = [
     L('Black stool', 'براز أسود'),
     L('Have you noticed black stool during this episode?', 'لاحظت براز أسود في هالنوبة؟'),
     L('black stool during this episode', 'براز أسود خلال النوبة'),
-    { also: upperPaths, ref: 'giBleeding' },
+    { also: [...upperPaths, 'bleeding'], ref: 'giBleeding' },
   ),
   urgent(
     'haemRectal',
@@ -103,7 +103,7 @@ export const haematemesisChecks = [
       'لاحظت نزول دم أحمر من الشرج خلال هالنوبة؟',
     ),
     L('red blood passed from the rectum during this episode', 'خروج دم أحمر من الشرج خلال النوبة'),
-    { ref: 'giBleeding', also: upperPaths },
+    { ref: 'giBleeding', also: [...upperPaths, 'bleeding'] },
   ),
   urgent(
     'haemCough',
@@ -116,7 +116,7 @@ export const haematemesisChecks = [
       'coughing up possible blood earlier this episode',
       'خروج ما يشبه الدم مع السعال في وقت سابق من النوبة',
     ),
-    { ref: 'bloodNhs' },
+    { ref: 'bloodNhs', also: ['bleeding'] },
   ),
   urgent(
     'haemIncreasing',
@@ -370,7 +370,7 @@ export const haematemesisHistory = [
       'recent aspirin or anti-inflammatory painkiller use',
       'استخدام الأسبرين أو مسكّنات مضادة للالتهاب مؤخرًا',
     ),
-    { relevantTo },
+    { relevantTo: [...relevantTo, ...haemPaths] },
   ),
   medicines(
     'giSsri',
@@ -393,7 +393,7 @@ export const haematemesisHistory = [
       'Reported aspirin or painkiller use around this episode was {}.',
       'الإفادة عن تناول الأسبرين أو المسكّن حول وقت النوبة {}.',
     ),
-    { ...text, also: stoolPaths, when: is('giNsaid') },
+    { ...text, also: [...stoolPaths, ...haemPaths], when: is('giNsaid') },
   ),
   exposure(
     'giSsriTiming',

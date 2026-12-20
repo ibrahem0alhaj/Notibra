@@ -35,7 +35,7 @@ export const painPathways = [
       'خلال هالنوبة استفرغت شيء يشبه الدم أو تفل القهوة؟',
     ),
     L('vomit resembling blood or coffee grounds', 'مادة تشبه الدم أو تفل القهوة في القيء خلال النوبة'),
-    { ref: 'stomach', also: ['sputum', 'haemoptysis', 'jaundice', ...emesisPaths] },
+    { ref: 'stomach', also: ['sputum', 'haemoptysis', 'jaundice', 'bleeding', ...emesisPaths] },
   ),
   abdomen(
     'blackStool',

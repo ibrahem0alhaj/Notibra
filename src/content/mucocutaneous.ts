@@ -1,7 +1,7 @@
 import { L, type Symptom } from '../domain/model.ts'
 import { choice, free, group } from './builder.ts'
 import { is, possible } from './sources.ts'
-import { rheumPaths } from './catalog.ts'
+import { haemPaths, rheumPaths } from './catalog.ts'
 
 const check = group('urgent', 'skinReaction', 'critical', 'skinChanges')
 const both = { also: ['oralUlcers'] as Symptom[] }
@@ -51,7 +51,7 @@ export const surfaceChecks = [
       'new red or purple spots that did not fade with pressure during this episode',
       'بقع جديدة حمراء أو بنفسجية لم تبهت بالضغط خلال هذه النوبة',
     ),
-    { ...both, ref: 'skinSpots' },
+    { also: [...both.also, ...haemPaths], ref: 'skinSpots' },
   ),
   check(
     'surfaceEye',

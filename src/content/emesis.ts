@@ -1,5 +1,6 @@
 import { L, type Symptom } from '../domain/model.ts'
 import {
+  haemPaths,
   musclePaths,
   weightPaths,
   metabolicPaths,
@@ -46,7 +47,17 @@ export const emesisChecks = [
       'new confusion or difficulty waking during this episode',
       'تشوّش جديد أو صعوبة في الإيقاظ خلال النوبة',
     ),
-    { also: [...withBowel, 'jaundice', 'abdomen', ...urinaryPaths, ...weightPaths, ...waterPaths] },
+    {
+      also: [
+        ...withBowel,
+        'jaundice',
+        'abdomen',
+        ...urinaryPaths,
+        ...weightPaths,
+        ...waterPaths,
+        ...haemPaths,
+      ],
+    },
   ),
   urgent(
     'giBreathing',
@@ -59,7 +70,17 @@ export const emesisChecks = [
       'severe breathing difficulty or rapid or shallow breathing now',
       'صعوبة شديدة في التنفس أو تنفس سريع أو سطحي الآن',
     ),
-    { also: [...withBowel, 'jaundice', 'abdomen', ...urinaryPaths, ...weightPaths, ...waterPaths] },
+    {
+      also: [
+        ...withBowel,
+        'jaundice',
+        'abdomen',
+        ...urinaryPaths,
+        ...weightPaths,
+        ...waterPaths,
+        ...haemPaths,
+      ],
+    },
   ),
 ]
 export const emesisSafety = [
@@ -562,6 +583,7 @@ export const emesisHistory = [
         'abdomen',
         ...dizzyPaths,
         ...urinaryPaths,
+        ...haemPaths,
         'weightLoss',
       ],
       ref: 'emesisHistory',
