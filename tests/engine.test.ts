@@ -182,6 +182,12 @@ describe('chest history and report', () => {
           set(p.key, field.type === 'choice' ? Object.keys(field.options)[0] : 'fictional')
           return
         }
+        if (p.op === 'gt') {
+          const parent = byKey.get(p.key)!
+          if (parent.gate) activate(parent.gate.when)
+          set(p.key, p.value + 1)
+          return
+        }
         if (p.op !== 'eq') throw Error('Add a dedicated activation fixture')
         const parent = byKey.get(p.key)!
         if (parent.gate) activate(parent.gate.when)

@@ -1,5 +1,6 @@
 import { L, type Symptom } from '../domain/model.ts'
 import {
+  acuteInfectionPaths,
   spellPaths,
   nodeSweatPaths,
   fatiguePallorPaths,
@@ -61,7 +62,7 @@ export const emesisChecks = [
         ...haemPaths,
         ...fatiguePallorPaths,
         'recurrentInfections',
-        ...spellPaths,
+        ...acuteInfectionPaths,
       ],
     },
   ),
@@ -87,7 +88,7 @@ export const emesisChecks = [
         ...haemPaths,
         ...fatiguePallorPaths,
         'recurrentInfections',
-        ...spellPaths,
+        ...acuteInfectionPaths,
       ],
     },
   ),

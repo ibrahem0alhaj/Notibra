@@ -1,8 +1,8 @@
-# Architecture · M03-09a/b
+# Architecture · M03-09c–e
 
 [BodyFigure](../src/features/BodyFigure.tsx) draws original local SVG contours, landmarks and markers. It shares 48 view-specific IDs and bilingual labels from [anatomy](../src/content/anatomy.ts) with the native checkbox list. The geometry stays fixed in RTL. The region buttons use one Tab stop and arrow navigation. The view and keyboard position are transient. The active account drives pressed and checked states. The overlay for the other question uses only the active answer from the same episode. Stale or disputed alternatives stay out of the overlay. Regions and optional text share an account revision in the encounter. Clearing the last region and text returns the answer to unasked. Origin and spread have independent evidence IDs. Chest and pleuritic radiation use the existing gated `whereTo` answer, including its stale-answer review. Other episodes use `bodySpread`. The map never infers answers to warning or location predicates. Labels are rendered in the requested language when displayed.
 
-React renders a single static workspace. Vite builds relative assets with Tailwind CSS and local fonts. Vite preloads four local modules covering haematology interviews, musculoskeletal interviews, the rest of the question bank and the reference, teaching, format and domain definitions. Interview actions require no additional imports. No runtime backend. The only canonical clinical state is the immutable Encounter held by Workspace. Navigation, language settings, theme, search text and incomplete numeric input are transient UI state. Clearing unmounts the entire workspace and assigns new random IDs. Theme and language can survive clear, never case data.
+React renders a single static workspace. Vite builds relative assets with Tailwind CSS and local fonts. Vite preloads five local modules covering haematology, musculoskeletal histories, travel and exposure including contacts, the rest of the question bank and the reference, teaching, format and domain definitions. Interview actions require no additional imports. No runtime backend. The only canonical clinical state is the immutable Encounter held by Workspace. Navigation, language settings, theme, search text and incomplete numeric input are transient UI state. Clearing unmounts the entire workspace and assigns new random IDs. Theme and language can survive clear, never case data.
 
 ## Focused interview
 
@@ -11,6 +11,14 @@ Chief offers six shortcuts. Browse reads the catalog and search uses the full bi
 Workspace remembers each episode’s last section and the question key within each section. QuestionIndex lists eligible questions with their current answer or review status. Only the focused card mounts. The section progress bar uses documented counts. Step navigation uses the current position and crosses a section boundary at its first or last eligible question. The sidebar omits the focused question from suggestions. Review links focus the safety or clarification heading. Priority filtering only narrows the clarification list. A navigation jump records the prior episode, section, question, tab and scroll position. Return checks eligibility again after edits. A removed question falls back to the first eligible question in that section and a removed section falls back to the initial assessment. Partial numbers belong to the unasked account revision and cannot populate the presentation. Warnings, gaps and formats continue to use the encounter overview across all episodes.
 
 The encounter ID stays internal. For repeated complaints, [episodeLabels](../src/features/episodeLabels.ts) selects a short, distinct location or timing detail from active, undisputed answers. It quotes free text in its original language. If no detail distinguishes an episode, the label uses recording order. Reordering the history leaves that order unchanged. Edits can change a label while navigation, evidence and warning acknowledgement continue to use stable IDs.
+
+## Travel, exposure and contact histories
+
+The [catalog](../src/content/catalog.ts) gives each history an independent episode. The [timeline](../src/content/events.ts) records when the concern arose and its duration, even if the suspected event is later denied. Travel dates, contact intervals, exposure times and symptom onset remain separate reports. No text parsing joins them. The existing fever interview keeps its own `travel`, `travelInfo`, `contact` and `rigors` answers.
+
+The three interviews reuse acute illness questions and four existing [warning rules](../src/content/sources.ts). Each has a fifth rule for its own evidence. Shared immune history opens a separate timing question in each episode. Editing the shared history makes dependent timing answers stale across the encounter. A change in a possible fluid route requires confirmation of the combined timing and assessment details. Other direct route answers stay active.
+
+A report of current feverishness can conflict with a denial of fever since departure. A report of contact with active lung TB can conflict with a broader denial of contact. [Conflict review](../src/engine/session.ts) withholds the inconsistent statements and dependent details. Independently recorded positive safety evidence remains available. Competing accounts of the same answer require explicit resolution.
 
 ## Chills and rigors
 
@@ -172,9 +180,11 @@ Both paths reuse episode definitions for neurological changes, chest pain, heada
 
 The time pattern gates spell length, frequency and intervals. The postural branch explores the delay on rising. A positional spinning question requires affirmative spinning and onset with head movement. Worsening alone cannot open it. A finished single spell with ongoing symptoms, continuous current symptoms with a denial, and severe nausea with nausea denied require clarification. Direct safety signals stay visible. No rule parses a quoted duration or infers that symptoms began together.
 
-## Four presentation formats · template v29
+## Four presentation formats · template v30
 
-The new openings use `chillEpisode` and `shakeEpisode`. The `spells` section groups the event details. Factual formats link to the individual answers and preserve the source of direct witness observations. The separate teaching comparisons use active episode evidence and show missing information. Neither a search match nor a complaint selection supplies a positive answer.
+The travel, exposure and contact openings use `tripTaken`, `exposureConcern` and `contactEpisode`. Without a direct answer the opening describes a possibility. Short reports prioritise the itinerary, exposure details, contact setting, timing and warning evidence. Teaching comparisons retain separate source and gap links. [Bilingual examples](../tests/__snapshots__/contacts.test.ts.snap) include repeated evidence across the three histories.
+
+The v29 openings use `chillEpisode` and `shakeEpisode`. The `spells` section groups the event details. Factual formats link to the individual answers and preserve the source of direct witness observations. The separate teaching comparisons use active episode evidence and show missing information. Neither a search match nor a complaint selection supplies a positive answer.
 
 The direct opening for recurrent infections uses `haemInfections`. The `infections` section participates in interview navigation and factual rendering. Brief selection includes frequency, sites, clearing between bouts, extra weight loss, assessment outcome and explicit answers on overlap. Both teaching comparisons use the same active evidence and show missing information separately.
 

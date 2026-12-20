@@ -8,6 +8,7 @@ import {
   type Rule,
   type Predicate,
 } from '../domain/model.ts'
+import { eventSources } from './eventSources.ts'
 import { spellSources } from './spellSources.ts'
 import { haematologySources } from './haematologySources.ts'
 import { rheumatologySources } from './rheumatologySources.ts'
@@ -16,6 +17,8 @@ import { jointSources } from './jointSources.ts'
 import { endocrineSources } from './endocrineSources.ts'
 import { urinarySources } from './urinarySources.ts'
 import {
+  eventPaths,
+  acuteInfectionPaths,
   spellPaths,
   oncologyPaths,
   nodeSweatPaths,
@@ -41,6 +44,7 @@ const nice = {
   accessed,
 }
 export const sources: Record<Exclude<Source, 'practice'>, Citation> = {
+  ...eventSources,
   ...spellSources,
   ...haematologySources,
   ...rheumatologySources,
@@ -3386,11 +3390,34 @@ const spellAlerts = [
     'قد تشير الأعراض قرب وقت نقل الدم إلى تفاعل خطير. أشرك الطبيب المشرف أو فريق الطوارئ فورًا واستوضح التوقيت والتنفّس دون تأخير المساعدة.',
   ),
 ]
-const spellRules = [
+const acuteInfectionRules = [
   ...giDangerAlerts,
   ...infectionAlerts.filter((r) => r.id === 'infectionDecline' || r.id === 'infectionImmunity'),
-  ...spellAlerts,
 ]
+const spellRules = [...acuteInfectionRules, ...spellAlerts]
+export const fluidRouteKeys = ['usedSharp', 'fluidSplash', 'brokenSkin', 'intimateExposure']
+const recentFluidExposure = alert(
+  'recentFluidExposure',
+  { op: 'any', terms: fluidRouteKeys.map((key) => is(key)) },
+  ['fluidRoutes', 'transmissionRoutes'],
+  'Some recent exposures require time-sensitive care. Involve the supervisor immediately. Clarify timing, route, fluid, site and prior assessment privately. Do not wait for symptoms or assume infection.',
+  'قد تتطلّب بعض التعرّضات الحديثة رعاية عاجلة. أشرك الطبيب المشرف فورًا واستوضح التوقيت وطريقة التعرّض والسائل والموضع والتقييم السابق على انفراد. لا تنتظر الأعراض ولا تفترض حدوث عدوى.',
+)
+const tbContactReview = alert(
+  'tbContactReview',
+  is('contactTB'),
+  ['pulmonaryContact', 'contactPattern'],
+  'Reported contact with active pulmonary TB merits prompt supervisory review because infection can spread through shared air. Clarify dates, symptoms and prior assessment. Discuss precautions immediately if symptomatic.',
+  'تستدعي مخالطة شخص ذُكر أن لديه سلًّا رئويًا نشطًا مراجعة الطبيب المشرف سريعًا لإمكان انتقال العدوى عبر الهواء. استوضح التواريخ والأعراض والتقييم السابق وناقش الاحتياطات فورًا عند وجود أعراض.',
+  'important',
+)
+const travelFever = alert(
+  'travelFever',
+  { op: 'all', terms: [is('tripTaken'), { op: 'any', terms: [is('surfaceFever'), is('tripFever')] }] },
+  'returnTraveller',
+  'Fever with a travel history can have serious causes, including malaria in some regions. Seek immediate supervisory assessment. Clarify destinations, dates and fever timing without waiting for a reading.',
+  'قد تكون للحمّى مع السفر أسباب خطيرة منها الملاريا في بعض المناطق. اطلب تقييم الطبيب المشرف فورًا واستوضح الوجهات والتواريخ وتوقيت الحمّى دون انتظار قياس الحرارة.',
+)
 
 const nodeRules = [
   ...nodeAlerts,
@@ -3510,6 +3537,9 @@ const movementAlert = alert(
 
 // Each alert is indexed only for the pathways with applicable trigger questions.
 export const pathwayAlerts = {
+  exposureHistory: [...acuteInfectionRules, recentFluidExposure],
+  contactHistory: [...acuteInfectionRules, tbContactReview],
+  travelHistory: [...acuteInfectionRules, travelFever],
   chills: spellRules,
   rigors: spellRules,
   recurrentInfections: [
@@ -3620,6 +3650,9 @@ export const pathwayAlerts = {
   other: [],
 }
 export const alerts = [
+  tbContactReview,
+  recentFluidExposure,
+  travelFever,
   ...spellAlerts,
   ...infectionAlerts,
   ...sweatAlerts,
@@ -3706,7 +3739,11 @@ export function referenceFor(q: Question, symptom?: Symptom): Source {
     if (['otherStart', 'duration', 'giFever'].includes(q.key))
       return symptom === 'rigors' ? 'rigorPattern' : 'chillPattern'
   }
-  if (symptom === 'recurrentInfections' || spellPaths.includes(symptom)) {
+  if (eventPaths.includes(symptom) && ['eventStart', 'eventDuration'].includes(q.key)) {
+    if (symptom === 'contactHistory') return 'contactPattern'
+    return symptom === 'exposureHistory' ? 'transmissionRoutes' : 'returnTraveller'
+  }
+  if (symptom === 'recurrentInfections' || acuteInfectionPaths.includes(symptom)) {
     if (['otherStart', 'duration'].includes(q.key)) return 'infectionPattern'
     if (['immuneHistory', 'immuneDetails', 'immuneDuring', 'feverImmune'].includes(q.key))
       return 'infectionTreatment'

@@ -1,6 +1,6 @@
 import { L, type Question } from '../domain/model.ts'
 import { choice, free, group } from './builder.ts'
-import { spellPaths, waterPaths } from './catalog.ts'
+import { acuteInfectionPaths, waterPaths } from './catalog.ts'
 import { is, possible } from './sources.ts'
 
 const check = group('urgent', 'metabolicDanger', 'critical', 'polydipsia')
@@ -51,7 +51,7 @@ export const waterChecks = [
     L('Rapid worsening', 'تدهور سريع'),
     L('Are your symptoms getting worse quickly now?', 'الأعراض قاعدة تزيد بسرعة الحين؟'),
     L('rapid worsening of symptoms now', 'تفاقم الأعراض بسرعة حاليًا'),
-    { also: [...overlap.also, 'recurrentInfections', ...spellPaths], ref: 'diabetesUrgency' },
+    { also: [...overlap.also, 'recurrentInfections', ...acuteInfectionPaths], ref: 'diabetesUrgency' },
   ),
   check(
     'unusualSleepiness',

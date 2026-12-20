@@ -30,6 +30,8 @@ const contextKeys = [
   'legSite',
   'swallowPainSite',
   'burnLocation',
+  'eventStart',
+  'eventDuration',
   'duration',
   'onset',
   'painStart',

@@ -28,6 +28,8 @@ const normalize = (s: string) =>
     .trim()
 
 export const spellPaths: Symptom[] = ['chills', 'rigors']
+export const eventPaths: Symptom[] = ['travelHistory', 'exposureHistory', 'contactHistory']
+export const acuteInfectionPaths = [...spellPaths, ...eventPaths]
 export const oncologyPaths: Symptom[] = ['weightLoss', 'recurrentInfections']
 export const nodeSweatPaths: Symptom[] = ['lymphadenopathy', 'nightSweats']
 export const fatiguePallorPaths: Symptom[] = ['fatigue', 'pallor']
@@ -339,6 +341,63 @@ export const catalog = {
     id: 'fever',
     label: L('Fever', 'الحمى'),
     aliases: ['high temperature', 'feverish', 'حمى', 'حرارة', 'سخونة', 'حرارتي مرتفعة'],
+  },
+  travelHistory: {
+    id: 'travelHistory',
+    label: L('Travel history', 'تاريخ السفر'),
+    aliases: [
+      'travel',
+      'travel abroad',
+      'recent travel',
+      'trip',
+      'returned traveller',
+      'returned traveler',
+      'سفر',
+      'السفر',
+      'سافرت',
+      'رجعت من السفر',
+      'رحلة',
+      'مسافر',
+    ],
+  },
+  exposureHistory: {
+    id: 'exposureHistory',
+    label: L('Exposure history', 'تاريخ التعرّض للعدوى'),
+    aliases: [
+      'exposure',
+      'possible exposure',
+      'infection exposure',
+      'blood exposure',
+      'needlestick',
+      'needle stick',
+      'sharps injury',
+      'occupational exposure',
+      'تعرّض',
+      'تعرض لعدوى',
+      'وخزة إبرة',
+      'انجرحت بإبرة',
+      'تعرّض للدم',
+      'تعرّض مهني',
+    ],
+  },
+  contactHistory: {
+    id: 'contactHistory',
+    label: L('Contact history', 'تاريخ المخالطة'),
+    aliases: [
+      'contact',
+      'contacts',
+      'ill contact',
+      'sick contacts',
+      'sick contact',
+      'close contact',
+      'TB contact',
+      'مخالطة',
+      'المخالطة',
+      'مخالطة مريض',
+      'خالطت مريض',
+      'خالطت شخص تعبان',
+      'مخالطة سل',
+    ],
   },
   chills: {
     id: 'chills',
@@ -1221,6 +1280,9 @@ const focusedSection: Partial<Record<Symptom, Section>> = {
   abdomen: 'pain',
   jaundice: 'colour',
   nightSweats: 'associated',
+  exposureHistory: 'exposures',
+  contactHistory: 'contacts',
+  travelHistory: 'journey',
   chills: 'spells',
   rigors: 'spells',
   recurrentInfections: 'infections',

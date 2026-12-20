@@ -1,6 +1,6 @@
 import { L } from '../domain/model.ts'
 import { choice, free, group, number } from './builder.ts'
-import { spellPaths } from './catalog.ts'
+import { acuteInfectionPaths } from './catalog.ts'
 import { is, possible } from './sources.ts'
 
 const urgent = group('urgent', 'infectionAcuity', 'critical', 'recurrentInfections')
@@ -16,7 +16,7 @@ export const infectionChecks = [
     L('Unwell now', 'توعّك حالي'),
     L('Do you feel unwell right now, even without a fever?', 'تحسّ بتوعّك الحين، حتى لو ما عندك حرارة؟'),
     L('feeling unwell now', 'شعور بالتوعّك حاليًا'),
-    { also: spellPaths },
+    { also: acuteInfectionPaths },
   ),
   urgent(
     'infectionCurrent',
@@ -29,7 +29,7 @@ export const infectionChecks = [
       'Current symptoms and their course were described as {}.',
       'وُصفت الأعراض الحالية ومسارها كما يلي {}.',
     ),
-    { ...text, also: spellPaths, when: possible('infectionUnwell') },
+    { ...text, also: acuteInfectionPaths, when: possible('infectionUnwell') },
   ),
 ]
 
@@ -45,7 +45,7 @@ export const infectionHistory = [
       'Reported immunosuppressant use and timing relative to symptoms were {}.',
       'استعمال مثبّطات المناعة وتوقيته بالنسبة للأعراض بحسب الإفادة {}.',
     ),
-    { ...text, also: spellPaths, when: is('feverImmune'), ref: 'infectionTreatment' },
+    { ...text, also: acuteInfectionPaths, when: is('feverImmune'), ref: 'infectionTreatment' },
   ),
   history(
     'infectionDescription',
