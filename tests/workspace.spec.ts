@@ -4175,3 +4175,126 @@ for (const lang of ['en', 'ar'] as const) {
     await clear([cold, reading, observed, background, shaking, interval, residual])
   })
 }
+
+for (const lang of ['en', 'ar'] as const) {
+  test('offline travel, exposure and contact histories in ' + lang, async ({ page, isMobile }) => {
+    const { ar, yes, no, dir, picker, add, fill, clear } = await offlineHistory(
+      page,
+      isMobile,
+      lang,
+      'tripTaken',
+    )
+    const medical = ar ? 'التاريخ الطبي' : 'Medical history'
+    const route = ar ? 'المنطقة الساحلية' : 'coastal region'
+    const returned = ar ? 'الأسبوع الماضي' : 'last week'
+    const timing = ar ? 'قبل ساعتين' : 'two hours earlier'
+    const injury = ar ? 'طرف الإصبع' : 'fingertip'
+    const period = ar ? 'منذ ثلاثة أيام' : 'three days ago'
+    const background = ar ? 'علاج سابق' : 'earlier treatment'
+    const trip = await add(ar ? 'رجعت من السفر' : 'travel', 'travelHistory')
+    await (await choice(page, 'tripTaken', yes)).press('Space')
+    await chooseAnswer(page, 'tripFever', yes)
+    await expect(page.locator('.strip')).toBeInViewport()
+    await section(page, ar ? 'تفاصيل السفر' : 'Travel details')
+    await fill('tripRoute', route)
+    await chooseAnswer(page, 'tripReturned', yes)
+    await fill('tripReturnDate', returned)
+    await section(page, medical)
+    await chooseAnswer(page, 'immuneHistory', yes)
+    await fill('immuneDetails', background)
+    await width(page)
+
+    const exposure = await add(ar ? 'وخزة إبرة' : 'needlestick', 'exposureHistory', 'exposureConcern')
+    await chooseAnswer(page, 'exposureConcern', yes)
+    await expect(await question(page, 'usedSharp')).toContainText(ar ? 'على انفراد' : 'privately')
+    await chooseAnswer(page, 'usedSharp', yes)
+    await fill('fluidTime', timing)
+    await chooseAnswer(page, 'immuneDuring', no)
+    await section(page, ar ? 'التعرّضات' : 'Exposures')
+    await fill('sharpDetail', injury)
+    await width(page)
+
+    const contact = await add(ar ? 'خالطت مريض' : 'sick contact', 'contactHistory', 'contactEpisode')
+    await chooseAnswer(page, 'contactEpisode', yes)
+    await chooseAnswer(page, 'contactTB', yes)
+    await expect(await choice(page, 'immuneDuring', no)).toHaveAttribute('aria-pressed', 'false')
+    await chooseAnswer(page, 'immuneDuring', yes)
+    await chooseAnswer(page, 'infectionUnwell', yes)
+    await section(page, medical)
+    await expect((await question(page, 'immuneDetails')).locator('input')).toHaveValue(background)
+    await section(page, ar ? 'تفاصيل المخالطة' : 'Contact circumstances')
+    await fill('contactDates', period)
+    await chooseAnswer(page, 'contactRepeated', no)
+    await expect(page.locator('#questionIndex option[value=contactFrequency]')).toHaveCount(0)
+    await width(page)
+
+    await page.locator('.strip').press('Enter')
+    await expect(page.locator('#safety')).toBeFocused()
+    const warnings = page.locator('.safety .warning')
+    await expect(warnings).toHaveCount(4)
+    const fluid = warnings.filter({ hasText: 'fluidRoutes' })
+    const fever = warnings.filter({ hasText: 'returnTraveller' })
+    const immune = warnings.filter({ hasText: 'infectionTreatment' })
+    const tb = warnings.filter({ hasText: 'pulmonaryContact' })
+    await expect(immune.locator('.link')).toHaveCount(3)
+    await fluid.locator('.option').press('Enter')
+    await expect(fluid).toBeVisible()
+    await expect(page.locator('.safetyQuestions')).toContainText(ar ? 'تدهور سريع' : 'Rapid worsening')
+    await width(page)
+
+    const presentation = tab(page, ar ? 'العرض' : 'Presentation')
+    const mode = page.locator('.format select')
+    const report = page.locator('.narrative')
+    await presentation.click()
+    for (const format of ['brief', 'standard', 'long']) {
+      await mode.selectOption(format)
+      await expect(report).toHaveAttribute('dir', dir)
+      for (const value of [route, returned, timing, injury, period])
+        await expect(report).toContainText(value)
+      await expect(report).not.toContainText(/malaria|ملاريا|transmission|انتقال العدوى/i)
+      await width(page)
+    }
+    await expect(report).toContainText(background)
+    await report.locator('.statement').filter({ hasText: returned }).press('Enter')
+    await report.locator('.evidence button').filter({ hasText: 'tripReturnDate · r' }).press('Enter')
+    await expect(picker).toHaveValue(trip)
+    await expect(page.locator('#q-tripReturnDate')).toBeFocused()
+    await chooseAnswer(page, 'tripReturned', no)
+    await expect(page.locator('#questionIndex option[value=tripReturnDate]')).toHaveCount(0)
+    await expect(await question(page, 'tripCurrent')).toBeVisible()
+    await presentation.click()
+    await mode.selectOption('reasoning')
+    const teaching = page.locator('.education')
+    await expect(teaching).toHaveAttribute('dir', dir)
+    await expect(teaching.locator('article')).toHaveCount(3)
+    await expect(report).toHaveCount(0)
+    await teaching.locator('summary').filter({ hasText: 'returnTraveller' }).press('Enter')
+    await expect(teaching).toContainText('Fever in a Return Traveler')
+    await width(page)
+    await teaching.locator('button').filter({ hasText: 'contactDates · r' }).press('Enter')
+    await expect(picker).toHaveValue(contact)
+    await expect(page.locator('#q-contactDates')).toBeFocused()
+    await presentation.click()
+
+    for (const [warning, key, id, left] of [
+      [fluid, 'usedSharp', exposure, 3],
+      [immune, 'immuneDuring', contact, 2],
+      [fever, 'tripFever', trip, 1],
+      [tb, 'contactTB', contact, 0],
+    ] as const) {
+      await warning.locator('.link').last().press('Enter')
+      await expect(picker).toHaveValue(id)
+      await expect(page.locator('#q-' + key)).toBeFocused()
+      await chooseAnswer(page, key, no)
+      await presentation.click()
+      await expect(warnings).toHaveCount(left)
+    }
+    await expect(page.locator('.strip')).toHaveCount(0)
+    await expect(page.locator('.log')).toBeVisible()
+    await mode.selectOption('long')
+    for (const value of [injury, returned, timing]) await expect(report).not.toContainText(value)
+    for (const value of [background, route, period]) await expect(report).toContainText(value)
+    await width(page)
+    await clear([route, returned, timing, injury, period, background])
+  })
+}

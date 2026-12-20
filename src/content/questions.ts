@@ -1,3 +1,7 @@
+import { exposureChecks, exposureHistory } from './exposure.ts'
+import { contactChecks, contactHistory } from './contacts.ts'
+import { travelChecks, travelHistory } from './travel.ts'
+import { eventHistory } from './events.ts'
 import { rigorChecks, rigorHistory } from './rigors.ts'
 import { chillChecks, chillHistory } from './chills.ts'
 import { infectionChecks, infectionHistory } from './recurrentInfections.ts'
@@ -188,6 +192,9 @@ export const questions: Question[] = [
     { field: free, priority: 'optional' },
   ),
   ...weightChecks,
+  ...exposureChecks,
+  ...contactChecks,
+  ...travelChecks,
   ...chillChecks,
   ...rigorChecks,
   ...infectionChecks,
@@ -615,6 +622,10 @@ export const questions: Question[] = [
   ...weightHistory,
   ...oncologyHistory,
   ...lossReview,
+  ...eventHistory,
+  ...exposureHistory,
+  ...contactHistory,
+  ...travelHistory,
   ...chillHistory,
   ...rigorHistory,
   ...infectionHistory,

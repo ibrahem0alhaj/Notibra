@@ -20,9 +20,10 @@ export const starts = new Set([
   'bloatStart',
   'looseOnset',
   'colourStart',
+  'eventStart',
   'otherStart',
 ])
-export const durations = new Set(['duration', 'palDuration'])
+export const durations = new Set(['duration', 'palDuration', 'eventDuration'])
 export const isTiming = (key: string) => key === 'visitDate' || starts.has(key) || durations.has(key)
 export const approximate = L('Approximate', 'تقريبي')
 export const dateProblems = {

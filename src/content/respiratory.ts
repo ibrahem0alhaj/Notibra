@@ -1,5 +1,5 @@
 import {
-  spellPaths,
+  acuteInfectionPaths,
   nodeSweatPaths,
   fatiguePallorPaths,
   surfacePaths,
@@ -276,14 +276,14 @@ export const respiratory = [
       'هل استخدمت مؤخرًا دواء يضعف المناعة مثل العلاج الكيميائي؟',
     ),
     L('recent immunosuppressant use', 'استعمال حديث لمثبطات المناعة'),
-    { also: ['diarrhoea', 'recurrentInfections', ...spellPaths] },
+    { also: ['diarrhoea', 'recurrentInfections', ...acuteInfectionPaths] },
   ),
   infection(
     'measured',
     L('Temperature measured', 'قياس الحرارة'),
     L('Did you measure your temperature?', 'هل قست الحرارة؟'),
     L('having measured the temperature', 'قياس للحرارة'),
-    { also: [...nodeSweatPaths, 'recurrentInfections', ...spellPaths] },
+    { also: [...nodeSweatPaths, 'recurrentInfections', ...acuteInfectionPaths] },
   ),
   infection(
     'temperature',
@@ -291,7 +291,7 @@ export const respiratory = [
     L('What was the highest reading and in what unit?', 'كم أعلى قراءة وبأي وحدة؟'),
     L('The highest temperature recalled was {}.', 'أعلى قراءة حرارة مذكورة {}.'),
     {
-      also: [...nodeSweatPaths, 'recurrentInfections', ...spellPaths],
+      also: [...nodeSweatPaths, 'recurrentInfections', ...acuteInfectionPaths],
       when: is('measured'),
       field: free,
     },
@@ -302,7 +302,7 @@ export const respiratory = [
     L('How and where did you measure it?', 'كيف ووين قست الحرارة؟'),
     L('Measurement method reported as {}.', 'طريقة القياس المذكورة {}.'),
     {
-      also: [...nodeSweatPaths, 'recurrentInfections', ...spellPaths],
+      also: [...nodeSweatPaths, 'recurrentInfections', ...acuteInfectionPaths],
       when: is('measured'),
       field: free,
     },

@@ -1,7 +1,7 @@
 import { L, type Symptom } from '../domain/model.ts'
 import { choice, free, group, number } from './builder.ts'
 import {
-  spellPaths,
+  acuteInfectionPaths,
   nodeSweatPaths,
   surfacePaths,
   musclePaths,
@@ -24,7 +24,7 @@ const immunePaths: Symptom[] = [
   ...surfacePaths,
   ...nodeSweatPaths,
   'recurrentInfections',
-  ...spellPaths,
+  ...acuteInfectionPaths,
 ]
 const oralIntake = { also: [...upper.also, 'oralUlcers'] as Symptom[] }
 const overlap = { also: ['dysphagia'] as Symptom[] }

@@ -1,0 +1,257 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`four bilingual formats preserve evidence and drop withdrawn details across histories > ar brief 1`] = `
+"entry.1+1.tripTaken | أُبلغ عن سفر خارج المنطقة المعتادة.
+1.tripFeverCourse | مكان بدء الحمّى وتوقيتها ومسارها بحسب الإفادة «⁨on return⁩».
+1.tripFever | أُبلغ عن شعور بالحمّى أو حمّى مُبلّغ عنها أثناء السفر أو بعده.
+1.surfaceFever | نُفي وجود الشعور بالحمّى حاليًا.
+1.tripRoute | خطّ السير بحسب الإفادة «⁨coastal region⁩».
+entry.2+2.exposureConcern | أُبلغ عن قلق من احتمال التعرّض لعدوى.
+2.fluidTime | توقيت التعرّضات المحتملة بحسب الإفادة «⁨two hours earlier⁩».
+2.usedSharp | أُبلغ عن إصابة جلدية حديثة بأداة حادّة استُعملت لشخص آخر.
+2.sharpDetail | تفاصيل الأداة الحادّة والإصابة بحسب الإفادة «⁨finger⁩».
+entry.3+3.contactEpisode | أُبلغ عن مخالطة شخص مريض أو ذُكر أن لديه عدوى.
+3.contactTB+3.infectionUnwell+3.immuneDuring | أُبلغ عن مخالطة شخص ذُكر أن لديه سلًّا رئويًا نشطًا، وشعور بالتوعّك حاليًا، وتزامن ضعف المناعة المذكور مع هذه النوبة.
+3.contactSetting | المكان الرئيسي للمخالطة بحسب الإفادة مسكن مشترك.
+shared.immuneHistory | بحسب الإفادة، يشمل التاريخ المرضي إبلاغ المريض بضعف المناعة المرتبط بمرض أو علاج."
+`;
+
+exports[`four bilingual formats preserve evidence and drop withdrawn details across histories > ar long 1`] = `
+"entry.1+1.tripTaken | أُبلغ عن سفر خارج المنطقة المعتادة.
+1.tripFeverCourse | مكان بدء الحمّى وتوقيتها ومسارها بحسب الإفادة «⁨on return⁩».
+1.tripFever | أُبلغ عن شعور بالحمّى أو حمّى مُبلّغ عنها أثناء السفر أو بعده.
+1.surfaceFever | نُفي وجود الشعور بالحمّى حاليًا.
+1.tripRoute | خطّ السير بحسب الإفادة «⁨coastal region⁩».
+1.tripNights | عدد الليالي خارج المنزل في هذه الرحلة 0.
+entry.2+2.exposureConcern | أُبلغ عن قلق من احتمال التعرّض لعدوى.
+2.fluidTime | توقيت التعرّضات المحتملة بحسب الإفادة «⁨two hours earlier⁩».
+2.usedSharp | أُبلغ عن إصابة جلدية حديثة بأداة حادّة استُعملت لشخص آخر.
+2.sharpDetail | تفاصيل الأداة الحادّة والإصابة بحسب الإفادة «⁨finger⁩».
+2.exposureWork | نُفي وجود تعرّض محتمل في العمل أو التدريب أو أثناء تقديم الرعاية.
+entry.3+3.contactEpisode | أُبلغ عن مخالطة شخص مريض أو ذُكر أن لديه عدوى.
+3.contactTB+3.infectionUnwell+3.immuneDuring | أُبلغ عن مخالطة شخص ذُكر أن لديه سلًّا رئويًا نشطًا، وشعور بالتوعّك حاليًا، وتزامن ضعف المناعة المذكور مع هذه النوبة.
+3.contactSetting | المكان الرئيسي للمخالطة بحسب الإفادة مسكن مشترك.
+3.contactHome | الأماكن المشتركة في المسكن بحسب الإفادة «⁨shared kitchen⁩».
+3.contactRepeated | نُفي وجود تكرّر المخالطة.
+shared.immuneHistory | بحسب الإفادة، يشمل التاريخ المرضي إبلاغ المريض بضعف المناعة المرتبط بمرض أو علاج."
+`;
+
+exports[`four bilingual formats preserve evidence and drop withdrawn details across histories > ar reasoning 1`] = `
+[
+  [
+    "المرض وتوقيت السفر",
+    "قارن خطّ السير ببداية المرض. قد تستدعي الحمّى أثناء السفر أو بعده تقييمًا عاجلًا لاحتمال الملاريا حسب الوجهة. وقد يكون المرض غير مرتبط بالسفر.",
+    "returnTraveller",
+    [
+      "1.tripTaken",
+      "1.tripFever",
+    ],
+    [
+      "1.surfaceFever",
+    ],
+    [
+      "1.tripRoute",
+      "1.tripFeverCourse",
+    ],
+    [
+      "tripDates",
+      "tripPrevention",
+      "tripHospital",
+    ],
+  ],
+  [
+    "طرق التعرّض المحتملة",
+    "قارن الملامسة المباشرة بالتعرّض غير المباشر عبر الأغراض أو اللدغات. استوضح الموضع ووسائل الحماية والتوقيت قبل ربط أي أعراض بالموقف.",
+    "transmissionRoutes",
+    [
+      "2.exposureConcern",
+      "2.usedSharp",
+    ],
+    [],
+    [
+      "2.sharpDetail",
+      "2.fluidTime",
+    ],
+    [
+      "fluidSplash",
+      "brokenSkin",
+      "intimateExposure",
+      "exposureAccount",
+      "exposureProtection",
+      "exposureObject",
+      "exposureOutdoor",
+      "exposureBites",
+      "exposureSymptoms",
+    ],
+  ],
+  [
+    "ظروف المخالطة وتوقيتها",
+    "قارن الأماكن المشتركة وتكرار المخالطة وتقديم الرعاية. افصل ما ذُكر عن مرض الشخص الآخر عن أعراض من تجري معه المقابلة. لا يحدّد التوقيت وحده اتجاه انتقال العدوى.",
+    "contactPattern",
+    [
+      "3.contactEpisode",
+    ],
+    [
+      "3.contactRepeated",
+    ],
+    [
+      "3.contactSetting",
+    ],
+    [
+      "contactDates",
+      "contactProximity",
+      "contactCare",
+      "contactOwnSymptoms",
+      "contactCluster",
+    ],
+  ],
+]
+`;
+
+exports[`four bilingual formats preserve evidence and drop withdrawn details across histories > ar standard 1`] = `
+"entry.1+1.tripTaken | أُبلغ عن سفر خارج المنطقة المعتادة.
+1.tripFeverCourse | مكان بدء الحمّى وتوقيتها ومسارها بحسب الإفادة «⁨on return⁩».
+1.tripFever | أُبلغ عن شعور بالحمّى أو حمّى مُبلّغ عنها أثناء السفر أو بعده.
+1.surfaceFever | نُفي وجود الشعور بالحمّى حاليًا.
+1.tripRoute | خطّ السير بحسب الإفادة «⁨coastal region⁩».
+1.tripNights | عدد الليالي خارج المنزل في هذه الرحلة 0.
+entry.2+2.exposureConcern | أُبلغ عن قلق من احتمال التعرّض لعدوى.
+2.fluidTime | توقيت التعرّضات المحتملة بحسب الإفادة «⁨two hours earlier⁩».
+2.usedSharp | أُبلغ عن إصابة جلدية حديثة بأداة حادّة استُعملت لشخص آخر.
+2.sharpDetail | تفاصيل الأداة الحادّة والإصابة بحسب الإفادة «⁨finger⁩».
+2.exposureWork | نُفي وجود تعرّض محتمل في العمل أو التدريب أو أثناء تقديم الرعاية.
+entry.3+3.contactEpisode | أُبلغ عن مخالطة شخص مريض أو ذُكر أن لديه عدوى.
+3.contactTB+3.infectionUnwell+3.immuneDuring | أُبلغ عن مخالطة شخص ذُكر أن لديه سلًّا رئويًا نشطًا، وشعور بالتوعّك حاليًا، وتزامن ضعف المناعة المذكور مع هذه النوبة.
+3.contactSetting | المكان الرئيسي للمخالطة بحسب الإفادة مسكن مشترك.
+3.contactHome | الأماكن المشتركة في المسكن بحسب الإفادة «⁨shared kitchen⁩».
+3.contactRepeated | نُفي وجود تكرّر المخالطة.
+shared.immuneHistory | بحسب الإفادة، يشمل التاريخ المرضي إبلاغ المريض بضعف المناعة المرتبط بمرض أو علاج."
+`;
+
+exports[`four bilingual formats preserve evidence and drop withdrawn details across histories > en brief 1`] = `
+"entry.1+1.tripTaken | The patient reports travel outside the usual area.
+1.tripFeverCourse | The reported setting, onset and course of fever were «⁨on return⁩».
+1.tripFever | The patient reports feverishness or a reported fever during or after travel.
+1.surfaceFever | The patient denies feeling feverish now.
+1.tripRoute | The route was described as «⁨coastal region⁩».
+entry.2+2.exposureConcern | The patient reports concern about a possible exposure to infection.
+2.fluidTime | Timing of the possible exposures was reported as «⁨two hours earlier⁩».
+2.usedSharp | The patient reports a recent skin injury from a sharp used on another person.
+2.sharpDetail | The sharp and injury were described as «⁨finger⁩».
+entry.3+3.contactEpisode | The patient reports spending time with someone unwell or reported to have an infection.
+3.contactTB+3.infectionUnwell+3.immuneDuring | The patient reports contact with someone reported to have active pulmonary tuberculosis, feeling unwell now and reported reduced immunity overlapping this episode.
+3.contactSetting | The main setting for contact was a shared home.
+shared.immuneHistory | The reported medical history includes having been told of reduced immunity related to an illness or treatment."
+`;
+
+exports[`four bilingual formats preserve evidence and drop withdrawn details across histories > en long 1`] = `
+"entry.1+1.tripTaken | The patient reports travel outside the usual area.
+1.tripFeverCourse | The reported setting, onset and course of fever were «⁨on return⁩».
+1.tripFever | The patient reports feverishness or a reported fever during or after travel.
+1.surfaceFever | The patient denies feeling feverish now.
+1.tripRoute | The route was described as «⁨coastal region⁩».
+1.tripNights | Nights spent away on this trip — 0.
+entry.2+2.exposureConcern | The patient reports concern about a possible exposure to infection.
+2.fluidTime | Timing of the possible exposures was reported as «⁨two hours earlier⁩».
+2.usedSharp | The patient reports a recent skin injury from a sharp used on another person.
+2.sharpDetail | The sharp and injury were described as «⁨finger⁩».
+2.exposureWork | The patient denies a possible exposure at work, in training or while providing care.
+entry.3+3.contactEpisode | The patient reports spending time with someone unwell or reported to have an infection.
+3.contactTB+3.infectionUnwell+3.immuneDuring | The patient reports contact with someone reported to have active pulmonary tuberculosis, feeling unwell now and reported reduced immunity overlapping this episode.
+3.contactSetting | The main setting for contact was a shared home.
+3.contactHome | Shared areas at home were described as «⁨shared kitchen⁩».
+3.contactRepeated | The patient denies repeated contact.
+shared.immuneHistory | The reported medical history includes having been told of reduced immunity related to an illness or treatment."
+`;
+
+exports[`four bilingual formats preserve evidence and drop withdrawn details across histories > en reasoning 1`] = `
+[
+  [
+    "Illness and travel timing",
+    "Compare the itinerary with illness onset. Fever during or after travel may require urgent assessment for malaria depending on destination. An unrelated illness is also possible.",
+    "returnTraveller",
+    [
+      "1.tripTaken",
+      "1.tripFever",
+    ],
+    [
+      "1.surfaceFever",
+    ],
+    [
+      "1.tripRoute",
+      "1.tripFeverCourse",
+    ],
+    [
+      "tripDates",
+      "tripPrevention",
+      "tripHospital",
+    ],
+  ],
+  [
+    "Possible routes of exposure",
+    "Compare direct contact with indirect exposure through objects or bites. Clarify the site, barriers and timing before linking any symptoms to the event.",
+    "transmissionRoutes",
+    [
+      "2.exposureConcern",
+      "2.usedSharp",
+    ],
+    [],
+    [
+      "2.sharpDetail",
+      "2.fluidTime",
+    ],
+    [
+      "fluidSplash",
+      "brokenSkin",
+      "intimateExposure",
+      "exposureAccount",
+      "exposureProtection",
+      "exposureObject",
+      "exposureOutdoor",
+      "exposureBites",
+      "exposureSymptoms",
+    ],
+  ],
+  [
+    "Contact setting and timing",
+    "Compare shared spaces, repeated encounters and caregiving. Keep the other person’s reported illness separate from the interviewee’s symptoms. Timing alone cannot show who infected whom.",
+    "contactPattern",
+    [
+      "3.contactEpisode",
+    ],
+    [
+      "3.contactRepeated",
+    ],
+    [
+      "3.contactSetting",
+    ],
+    [
+      "contactDates",
+      "contactProximity",
+      "contactCare",
+      "contactOwnSymptoms",
+      "contactCluster",
+    ],
+  ],
+]
+`;
+
+exports[`four bilingual formats preserve evidence and drop withdrawn details across histories > en standard 1`] = `
+"entry.1+1.tripTaken | The patient reports travel outside the usual area.
+1.tripFeverCourse | The reported setting, onset and course of fever were «⁨on return⁩».
+1.tripFever | The patient reports feverishness or a reported fever during or after travel.
+1.surfaceFever | The patient denies feeling feverish now.
+1.tripRoute | The route was described as «⁨coastal region⁩».
+1.tripNights | Nights spent away on this trip — 0.
+entry.2+2.exposureConcern | The patient reports concern about a possible exposure to infection.
+2.fluidTime | Timing of the possible exposures was reported as «⁨two hours earlier⁩».
+2.usedSharp | The patient reports a recent skin injury from a sharp used on another person.
+2.sharpDetail | The sharp and injury were described as «⁨finger⁩».
+2.exposureWork | The patient denies a possible exposure at work, in training or while providing care.
+entry.3+3.contactEpisode | The patient reports spending time with someone unwell or reported to have an infection.
+3.contactTB+3.infectionUnwell+3.immuneDuring | The patient reports contact with someone reported to have active pulmonary tuberculosis, feeling unwell now and reported reduced immunity overlapping this episode.
+3.contactSetting | The main setting for contact was a shared home.
+3.contactHome | Shared areas at home were described as «⁨shared kitchen⁩».
+3.contactRepeated | The patient denies repeated contact.
+shared.immuneHistory | The reported medical history includes having been told of reduced immunity related to an illness or treatment."
+`;

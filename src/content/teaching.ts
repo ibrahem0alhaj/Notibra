@@ -12,7 +12,7 @@ import {
   habitPaths,
   emesisPaths,
 } from './catalog.ts'
-import { is } from './sources.ts'
+import { is, fluidRouteKeys } from './sources.ts'
 
 // An entry opens a comparison for teaching. No weighting or diagnostic classification.
 // Only explicitly listed binary features can be compared as present or denied.
@@ -852,6 +852,63 @@ export const teaching = [
       'antithrombotic',
       'bloodMedicineTiming',
     ],
+  ),
+  haemTopic(
+    'travelComparison',
+    ['travelHistory'],
+    'returnTraveller',
+    L('Illness and travel timing', 'المرض وتوقيت السفر'),
+    L(
+      'Compare the itinerary with illness onset. Fever during or after travel may require urgent assessment for malaria depending on destination. An unrelated illness is also possible.',
+      'قارن خطّ السير ببداية المرض. قد تستدعي الحمّى أثناء السفر أو بعده تقييمًا عاجلًا لاحتمال الملاريا حسب الوجهة. وقد يكون المرض غير مرتبط بالسفر.',
+    ),
+    is('tripTaken'),
+    ['tripFever', 'surfaceFever'],
+    ['tripRoute', 'tripDates', 'tripReturnDate', 'tripFeverCourse', 'tripHospital', 'tripPrevention'],
+  ),
+  haemTopic(
+    'exposureComparison',
+    ['exposureHistory'],
+    'transmissionRoutes',
+    L('Possible routes of exposure', 'طرق التعرّض المحتملة'),
+    L(
+      'Compare direct contact with indirect exposure through objects or bites. Clarify the site, barriers and timing before linking any symptoms to the event.',
+      'قارن الملامسة المباشرة بالتعرّض غير المباشر عبر الأغراض أو اللدغات. استوضح الموضع ووسائل الحماية والتوقيت قبل ربط أي أعراض بالموقف.',
+    ),
+    any(
+      ...[
+        'exposureConcern',
+        ...fluidRouteKeys,
+        'exposureObject',
+        'exposureOutdoor',
+        'exposureBites',
+        'exposureWork',
+      ].map((key) => is(key)),
+    ),
+    [],
+    [
+      'exposureAccount',
+      'exposureSingle',
+      'exposureTiming',
+      'exposureProtection',
+      'exposureSymptoms',
+      'sharpDetail',
+      'fluidDetail',
+      'fluidTime',
+    ],
+  ),
+  haemTopic(
+    'contactComparison',
+    ['contactHistory'],
+    'contactPattern',
+    L('Contact setting and timing', 'ظروف المخالطة وتوقيتها'),
+    L(
+      'Compare shared spaces, repeated encounters and caregiving. Keep the other person’s reported illness separate from the interviewee’s symptoms. Timing alone cannot show who infected whom.',
+      'قارن الأماكن المشتركة وتكرار المخالطة وتقديم الرعاية. افصل ما ذُكر عن مرض الشخص الآخر عن أعراض من تجري معه المقابلة. لا يحدّد التوقيت وحده اتجاه انتقال العدوى.',
+    ),
+    is('contactEpisode'),
+    ['contactRepeated', 'contactCare'],
+    ['contactSetting', 'contactProximity', 'contactDates', 'contactOwnSymptoms', 'contactCluster'],
   ),
   haemTopic(
     'chillComparison',
