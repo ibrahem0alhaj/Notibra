@@ -1,10 +1,13 @@
-export const version = '0.18.0'
+export const version = '0.19.0'
 export type Lang = 'en' | 'ar'
 export type Label = Record<Lang, string>
 export const L = (en: string, ar: string): Label => ({ en, ar })
 export const sections = {
   profile: L('Patient context', 'بيانات الحالة'),
   urgent: L('Initial assessment', 'التقييم الأولي'),
+  personalSafety: L('Personal safety', 'السلامة الشخصية'),
+  mood: L('Mood and interest', 'المزاج والاهتمام'),
+  anxiety: L('Worry and fear', 'القلق والخوف'),
   skin: L('Skin history', 'تاريخ الأعراض الجلدية'),
   oral: L('Mouth ulcers', 'قرح الفم'),
   joints: L('Joint history', 'تاريخ أعراض المفاصل'),
@@ -75,6 +78,8 @@ export type Answer = Input & {
   stale: boolean
 }
 export type Symptom =
+  | 'depressiveSymptoms'
+  | 'anxiety'
   | 'chest'
   | 'other'
   | 'orthopnoea'
@@ -174,6 +179,14 @@ export type Predicate =
   | { op: 'not'; term: Predicate }
   | { op: 'any' | 'all'; terms: Predicate[] }
 export type Source =
+  | 'moodHistory'
+  | 'anxietyHistory'
+  | 'mentalFunction'
+  | 'mentalHistory'
+  | 'safetyInquiry'
+  | 'selfHarmHistory'
+  | 'othersSafety'
+  | 'privateInterview'
   | 'vaccineAccount'
   | 'vaccineRecord'
   | 'airwaySwelling'
@@ -397,6 +410,7 @@ export type Source =
   | 'response'
   | 'practice'
 export type Rule = {
+  scope?: 'encounter'
   id: string
   version: string
   when: Predicate

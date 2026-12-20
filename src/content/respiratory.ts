@@ -14,6 +14,7 @@ import { is } from './sources.ts'
 // The same question may be asked about a different breathing episode.
 const positional: Symptom[] = ['orthopnoea']
 const breathingChecks: Symptom[] = [
+  'anxiety',
   ...positional,
   'claudication',
   'exercise',

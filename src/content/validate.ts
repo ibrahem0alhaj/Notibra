@@ -77,6 +77,10 @@ export function validate(bank = questions, warnings = alerts) {
         r.effect === (q ? 'show' : 'alert') &&
         r.review === 'draft' &&
         r.version === version &&
+        (!r.scope ||
+          (r.effect === 'alert' &&
+            r.scope === 'encounter' &&
+            keys(r.when).every((k) => seen.get(k)?.scope === 'encounter'))) &&
         r.priority in priority &&
         (q || r.priority !== 'optional') &&
         r.refs.length &&

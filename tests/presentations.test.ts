@@ -146,6 +146,8 @@ test('only applicable, explicit facts open each sourced comparison, even on reus
     vaccineComparison: { vaccineReceived: true },
     animalComparison: { animalBite: true },
     foodWaterComparison: { waterConcern: true },
+    moodComparison: { lostInterest: true },
+    anxietyComparison: { worry: true },
     chillComparison: { chillEpisode: true },
     rigorComparison: { shakeEpisode: true },
     infectionComparison: { haemInfections: true },
