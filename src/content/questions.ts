@@ -1,6 +1,9 @@
 import { exposureChecks, exposureHistory } from './exposure.ts'
 import { contactChecks, contactHistory } from './contacts.ts'
 import { travelChecks, travelHistory } from './travel.ts'
+import { vaccineChecks, vaccineHistory } from './vaccination.ts'
+import { animalChecks, animalHistory } from './animals.ts'
+import { foodWaterChecks, foodWaterHistory } from './foodWater.ts'
 import { eventHistory } from './events.ts'
 import { rigorChecks, rigorHistory } from './rigors.ts'
 import { chillChecks, chillHistory } from './chills.ts'
@@ -195,6 +198,9 @@ export const questions: Question[] = [
   ...exposureChecks,
   ...contactChecks,
   ...travelChecks,
+  ...vaccineChecks,
+  ...animalChecks,
+  ...foodWaterChecks,
   ...chillChecks,
   ...rigorChecks,
   ...infectionChecks,
@@ -626,6 +632,9 @@ export const questions: Question[] = [
   ...exposureHistory,
   ...contactHistory,
   ...travelHistory,
+  ...vaccineHistory,
+  ...animalHistory,
+  ...foodWaterHistory,
   ...chillHistory,
   ...rigorHistory,
   ...infectionHistory,

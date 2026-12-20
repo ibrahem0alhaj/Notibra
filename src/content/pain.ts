@@ -15,7 +15,16 @@ export const painPathways = [
     L('Severe abdominal pain', 'ألم شديد بالبطن'),
     L('Do you have severe abdominal pain?', 'هل عندك ألم شديد في البطن؟'),
     L('severe abdominal pain', 'ألم شديد بالبطن'),
-    { also: [...emesisPaths, 'haematemesis', 'jaundice', ...bowelPaths, ...urinaryPaths] },
+    {
+      also: [
+        'foodWaterExposure',
+        ...emesisPaths,
+        'haematemesis',
+        'jaundice',
+        ...bowelPaths,
+        ...urinaryPaths,
+      ],
+    },
   ),
   abdomen(
     'abdominalSwelling',
@@ -24,7 +33,14 @@ export const painPathways = [
     L('abdominal distension', 'انتفاخ البطن'),
     {
       // The newer bowel interviews ask separately about visible changes now and earlier.
-      also: [...emesisPaths, 'haematemesis', 'jaundice', ...stoolPaths, 'diarrhoea'],
+      also: [
+        'foodWaterExposure',
+        ...emesisPaths,
+        'haematemesis',
+        'jaundice',
+        ...stoolPaths,
+        'diarrhoea',
+      ],
     },
   ),
   abdomen(

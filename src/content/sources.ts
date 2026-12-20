@@ -8,6 +8,7 @@ import {
   type Rule,
   type Predicate,
 } from '../domain/model.ts'
+import { preventionSources } from './preventionSources.ts'
 import { eventSources } from './eventSources.ts'
 import { spellSources } from './spellSources.ts'
 import { haematologySources } from './haematologySources.ts'
@@ -44,6 +45,7 @@ const nice = {
   accessed,
 }
 export const sources: Record<Exclude<Source, 'practice'>, Citation> = {
+  ...preventionSources,
   ...eventSources,
   ...spellSources,
   ...haematologySources,
@@ -3419,6 +3421,39 @@ const travelFever = alert(
   'قد تكون للحمّى مع السفر أسباب خطيرة منها الملاريا في بعض المناطق. اطلب تقييم الطبيب المشرف فورًا واستوضح الوجهات والتواريخ وتوقيت الحمّى دون انتظار قياس الحرارة.',
 )
 
+const vaccineAirway = alert(
+  'vaccineAirway',
+  is('vaccineSwellingNow'),
+  'airwaySwelling',
+  'Sudden tongue or throat swelling can block the airway. Involve the supervisor and emergency team immediately. Clarify breathing and onset without waiting to establish a cause.',
+  'قد يسدّ التورّم المفاجئ في اللسان أو الحلق مجرى التنفّس. أشرك الطبيب المشرف وفريق الطوارئ فورًا واستوضح التنفّس ووقت البداية دون انتظار معرفة السبب.',
+)
+const priorReactionReview = alert(
+  'priorReactionReview',
+  is('vaccineSevere'),
+  ['vaccineRecord', 'airwaySwelling'],
+  'A reported severe allergic reaction after a previous vaccination matters for future assessment. Review the product, timing, symptoms and prior care promptly with the supervisor. The cause remains uncertain.',
+  'ما ذُكر عن تفاعل تحسّسي شديد بعد تطعيم سابق مهمّ للتقييم اللاحق. راجع نوع اللقاح والتوقيت والأعراض والرعاية السابقة سريعًا مع الطبيب المشرف. لا يزال السبب غير مؤكّد.',
+  'important',
+)
+
+export const animalRoutes = ['animalBite', 'animalScratch', 'animalSaliva', 'animalBat']
+const animalReview = alert(
+  'animalReview',
+  { op: 'any', terms: animalRoutes.map((key) => is(key)) },
+  ['animalRisk', 'animalWound', 'animalRoutes'],
+  'Some animal contacts need time-sensitive assessment for rabies or wound infection. Involve the supervisor immediately. Clarify species, region, timing, site and care already received. Do not wait for symptoms.',
+  'قد تتطلّب بعض حالات مخالطة الحيوانات تقييمًا عاجلًا لاحتمال داء الكَلَب أو عدوى الجرح. أشرك الطبيب المشرف فورًا واستوضح نوع الحيوان والمنطقة والتوقيت والموضع والرعاية السابقة. لا تنتظر ظهور الأعراض.',
+)
+
+const rapidFluidLoss = alert(
+  'rapidFluidLoss',
+  is('profuseLoose'),
+  'foodRisk',
+  'Large, frequent watery stools can cause rapid fluid loss. Involve the supervisor or emergency team immediately. Clarify onset, intake and urine output without waiting to identify a source.',
+  'قد يؤدّي الإسهال المائي الغزير والمتكرّر إلى فقدان سريع للسوائل. أشرك الطبيب المشرف أو فريق الطوارئ فورًا واستوضح وقت البداية والشرب وكمية البول دون انتظار تحديد المصدر.',
+)
+
 const nodeRules = [
   ...nodeAlerts,
   ...respiratoryAlerts.filter((r) => r.id === 'speech'),
@@ -3540,6 +3575,14 @@ export const pathwayAlerts = {
   exposureHistory: [...acuteInfectionRules, recentFluidExposure],
   contactHistory: [...acuteInfectionRules, tbContactReview],
   travelHistory: [...acuteInfectionRules, travelFever],
+  vaccinationHistory: [...acuteInfectionRules, vaccineAirway, priorReactionReview],
+  animalExposure: [...acuteInfectionRules, animalReview],
+  foodWaterExposure: [
+    ...acuteInfectionRules,
+    rapidFluidLoss,
+    ...emesisAlerts.filter((r) => ['bloodyLoose', 'giIntake'].includes(r.id)),
+    ...abdominalAlerts.filter((r) => r.id === 'abdSeverity'),
+  ],
   chills: spellRules,
   rigors: spellRules,
   recurrentInfections: [
@@ -3650,6 +3693,10 @@ export const pathwayAlerts = {
   other: [],
 }
 export const alerts = [
+  vaccineAirway,
+  priorReactionReview,
+  animalReview,
+  rapidFluidLoss,
   tbContactReview,
   recentFluidExposure,
   travelFever,
@@ -3739,7 +3786,24 @@ export function referenceFor(q: Question, symptom?: Symptom): Source {
     if (['otherStart', 'duration', 'giFever'].includes(q.key))
       return symptom === 'rigors' ? 'rigorPattern' : 'chillPattern'
   }
+  if (symptom === 'foodWaterExposure') {
+    if (
+      [
+        'giLoose',
+        'giLooseCourse',
+        'giVomit',
+        'vomitFrequency',
+        'cannotRetain',
+        'retentionTime',
+      ].includes(q.key)
+    )
+      return 'foodRisk'
+    if (['bloodyLoose', 'severeAbd'].includes(q.key)) return 'entericHistory'
+  }
   if (eventPaths.includes(symptom) && ['eventStart', 'eventDuration'].includes(q.key)) {
+    if (symptom === 'vaccinationHistory') return 'vaccineAccount'
+    if (symptom === 'animalExposure') return 'animalRisk'
+    if (symptom === 'foodWaterExposure') return 'sharedSources'
     if (symptom === 'contactHistory') return 'contactPattern'
     return symptom === 'exposureHistory' ? 'transmissionRoutes' : 'returnTraveller'
   }

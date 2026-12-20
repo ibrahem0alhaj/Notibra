@@ -145,14 +145,17 @@ test.each(eventPaths)(
     set('immuneHistory', false)
     set('immuneHistory', true)
     expect(view().stale).toContain(q('immuneDuring'))
-    const [specific] = pathwayAlerts[path].filter((rule) => !seen.has(rule.id))
-    expect(specific.id).toBe(
+    const specific = pathwayAlerts[path].filter((rule) => !seen.has(rule.id))
+    expect(specific.map((r) => r.id)).toEqual(
       (
         {
-          travelHistory: 'travelFever',
-          exposureHistory: 'recentFluidExposure',
-          contactHistory: 'tbContactReview',
-        } as Record<string, string>
+          vaccinationHistory: ['vaccineAirway', 'priorReactionReview'],
+          animalExposure: ['animalReview'],
+          foodWaterExposure: ['rapidFluidLoss', 'bloodyLoose', 'giIntake', 'abdSeverity'],
+          travelHistory: ['travelFever'],
+          exposureHistory: ['recentFluidExposure'],
+          contactHistory: ['tbContactReview'],
+        } as Record<string, string[]>
       )[path],
     )
   },

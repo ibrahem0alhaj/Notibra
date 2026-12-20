@@ -1,0 +1,269 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`four bilingual formats keep only active evidence from the relevant event and one shared history > ar brief 1`] = `
+"entry.1+1.vaccineReceived | أُبلغ عن تلقّي جرعة اللقاح المقصودة.
+1.vaccineSwellingNow | أُبلغ عن تورّم مفاجئ في اللسان أو الحلق ما زال موجودًا.
+1.vaccineProduct | اسم اللقاح حسب الذاكرة «⁨reported product⁩».
+1.vaccineDate | توقيت التطعيم حسب الذاكرة «⁨last winter⁩».
+1.vaccineSymptoms | الأعراض وتوقيتها بالنسبة للتطعيم بحسب الإفادة «⁨sore arm⁩».
+1.vaccineChanges | أُبلغ عن ظهور أعراض بعد الجرعة المقصودة.
+entry.2+2.animalContact | أُبلغ عن ملامسة حيوان أو لعابه مباشرةً.
+2.animalWoundSite | تفاصيل إصابة الجلد المحتملة «⁨right thumb⁩».
+2.animalScratch | أُبلغ عن التعرّض لخدش من حيوان.
+2.animalSpecies | بحسب المرافق، وصف الحيوان بحسب الإفادة «⁨stray cat⁩».
+entry.3 | ومن الشكاوى الأخرى احتمال التعرّض عن طريق الطعام أو الماء.
+3.profuseLoose+3.infectionUnwell+3.immuneDuring | أُبلغ عن إسهال مائي غزير ومتكرّر حاليًا، وشعور بالتوعّك حاليًا، وتزامن ضعف المناعة المذكور مع هذه النوبة.
+3.foodMeal | الأطعمة ومكان تناولها بحسب الإفادة «⁨shared lunch⁩».
+3.waterSource | مصدر الماء أو الثلج حسب الإفادة «⁨private well⁩».
+3.foodConcern+3.waterConcern | أُبلغ عن قلق بشأن طعام أو وجبة جرى تناولها وقلق بشأن مياه أو ثلج جرى تناوله.
+shared.immuneHistory | بحسب الإفادة، يشمل التاريخ المرضي إبلاغ المريض بضعف المناعة المرتبط بمرض أو علاج."
+`;
+
+exports[`four bilingual formats keep only active evidence from the relevant event and one shared history > ar long 1`] = `
+"entry.1+1.vaccineReceived | أُبلغ عن تلقّي جرعة اللقاح المقصودة.
+1.vaccineSwellingNow | أُبلغ عن تورّم مفاجئ في اللسان أو الحلق ما زال موجودًا.
+1.vaccineProduct | اسم اللقاح حسب الذاكرة «⁨reported product⁩».
+1.vaccineDate | توقيت التطعيم حسب الذاكرة «⁨last winter⁩».
+1.vaccinePrior | عدد الجرعات السابقة حسب الذاكرة 0.
+1.vaccineSymptoms | الأعراض وتوقيتها بالنسبة للتطعيم بحسب الإفادة «⁨sore arm⁩».
+1.vaccineChanges | أُبلغ عن ظهور أعراض بعد الجرعة المقصودة.
+entry.2+2.animalContact | أُبلغ عن ملامسة حيوان أو لعابه مباشرةً.
+2.animalWoundSite | تفاصيل إصابة الجلد المحتملة «⁨right thumb⁩».
+2.animalScratch | أُبلغ عن التعرّض لخدش من حيوان.
+2.animalSpecies | بحسب المرافق، وصف الحيوان بحسب الإفادة «⁨stray cat⁩».
+2.animalAssessment | نُفي وجود تقييم سابق للتعرّض المحتمل للحيوان.
+entry.3 | ومن الشكاوى الأخرى احتمال التعرّض عن طريق الطعام أو الماء.
+3.profuseLoose+3.infectionUnwell+3.immuneDuring | أُبلغ عن إسهال مائي غزير ومتكرّر حاليًا، وشعور بالتوعّك حاليًا، وتزامن ضعف المناعة المذكور مع هذه النوبة.
+3.foodMeal | الأطعمة ومكان تناولها بحسب الإفادة «⁨shared lunch⁩».
+3.waterSource | مصدر الماء أو الثلج حسب الإفادة «⁨private well⁩».
+3.foodConcern+3.waterConcern+3.intakeShared | أُبلغ عن قلق بشأن طعام أو وجبة جرى تناولها، وقلق بشأن مياه أو ثلج جرى تناوله، ومشاركة آخرين في تناول الطعام نفسه أو استعمال الماء نفسه.
+3.intakeOthersIll | نُفي وجود مرض لدى آخرين شاركوا الطعام أو الماء.
+shared.immuneHistory | بحسب الإفادة، يشمل التاريخ المرضي إبلاغ المريض بضعف المناعة المرتبط بمرض أو علاج."
+`;
+
+exports[`four bilingual formats keep only active evidence from the relevant event and one shared history > ar reasoning 1`] = `
+[
+  [
+    "الجرعات والأعراض اللاحقة",
+    "قارن الجرعة وتاريخها حسب الذاكرة بما يتوفّر من سجلّات. استوضح متى بدأت الأعراض وهل حدثت بعد جرعات أخرى. التوقيت وحده لا يثبت أن اللقاح سبّب الأعراض ولا يثبت المناعة.",
+    "vaccineRecord",
+    [
+      "1.vaccineReceived",
+      "1.vaccineChanges",
+    ],
+    [],
+    [
+      "1.vaccineProduct",
+      "1.vaccineDate",
+      "1.vaccinePrior",
+      "1.vaccineSymptoms",
+    ],
+    [
+      "vaccineTarget",
+      "vaccineRecordAvailable",
+    ],
+  ],
+  [
+    "مخالطة الحيوان وطرق التعرّض المحتملة",
+    "ميّز بين القرب من حيوان والتعرّض لعضّة أو خدش أو لعاب. استوضح نوع الحيوان والظروف حتى لو بدا سليمًا. المخالطة وحدها لا تثبت الإصابة بداء الكَلَب.",
+    "animalRisk",
+    [
+      "2.animalContact",
+      "2.animalScratch",
+    ],
+    [],
+    [
+      "2.animalSpecies",
+      "2.animalWoundSite",
+      "2.animalAssessment",
+    ],
+    [
+      "animalRouteTime",
+      "animalBite",
+      "animalSaliva",
+      "animalBat",
+      "animalSetting",
+      "animalDates",
+    ],
+  ],
+  [
+    "المصادر المشتركة وتوقيت المرض",
+    "قارن الوجبات ومصادر الماء والأنشطة بتوقيت الأعراض عند كل شخص. الاشتراك في التعرّض لا يحدّد ما سبّب المرض ولا يثبت حدوث تفشٍّ.",
+    "sharedSources",
+    [
+      "3.foodConcern",
+      "3.waterConcern",
+    ],
+    [
+      "3.intakeOthersIll",
+    ],
+    [
+      "3.foodMeal",
+      "3.waterSource",
+    ],
+    [
+      "foodTime",
+      "waterTime",
+      "intakeTiming",
+      "waterRecreation",
+      "intakeAlert",
+    ],
+  ],
+]
+`;
+
+exports[`four bilingual formats keep only active evidence from the relevant event and one shared history > ar standard 1`] = `
+"entry.1+1.vaccineReceived | أُبلغ عن تلقّي جرعة اللقاح المقصودة.
+1.vaccineSwellingNow | أُبلغ عن تورّم مفاجئ في اللسان أو الحلق ما زال موجودًا.
+1.vaccineProduct | اسم اللقاح حسب الذاكرة «⁨reported product⁩».
+1.vaccineDate | توقيت التطعيم حسب الذاكرة «⁨last winter⁩».
+1.vaccinePrior | عدد الجرعات السابقة حسب الذاكرة 0.
+1.vaccineSymptoms | الأعراض وتوقيتها بالنسبة للتطعيم بحسب الإفادة «⁨sore arm⁩».
+1.vaccineChanges | أُبلغ عن ظهور أعراض بعد الجرعة المقصودة.
+entry.2+2.animalContact | أُبلغ عن ملامسة حيوان أو لعابه مباشرةً.
+2.animalWoundSite | تفاصيل إصابة الجلد المحتملة «⁨right thumb⁩».
+2.animalScratch | أُبلغ عن التعرّض لخدش من حيوان.
+2.animalSpecies | بحسب المرافق، وصف الحيوان بحسب الإفادة «⁨stray cat⁩».
+2.animalAssessment | نُفي وجود تقييم سابق للتعرّض المحتمل للحيوان.
+entry.3 | ومن الشكاوى الأخرى احتمال التعرّض عن طريق الطعام أو الماء.
+3.profuseLoose+3.infectionUnwell+3.immuneDuring | أُبلغ عن إسهال مائي غزير ومتكرّر حاليًا، وشعور بالتوعّك حاليًا، وتزامن ضعف المناعة المذكور مع هذه النوبة.
+3.foodMeal | الأطعمة ومكان تناولها بحسب الإفادة «⁨shared lunch⁩».
+3.waterSource | مصدر الماء أو الثلج حسب الإفادة «⁨private well⁩».
+3.foodConcern+3.waterConcern+3.intakeShared | أُبلغ عن قلق بشأن طعام أو وجبة جرى تناولها، وقلق بشأن مياه أو ثلج جرى تناوله، ومشاركة آخرين في تناول الطعام نفسه أو استعمال الماء نفسه.
+3.intakeOthersIll | نُفي وجود مرض لدى آخرين شاركوا الطعام أو الماء.
+shared.immuneHistory | بحسب الإفادة، يشمل التاريخ المرضي إبلاغ المريض بضعف المناعة المرتبط بمرض أو علاج."
+`;
+
+exports[`four bilingual formats keep only active evidence from the relevant event and one shared history > en brief 1`] = `
+"entry.1+1.vaccineReceived | The patient reports receiving the vaccine dose in question.
+1.vaccineSwellingNow | The patient reports sudden swelling of the tongue or throat present now.
+1.vaccineProduct | The vaccine product recalled was «⁨reported product⁩».
+1.vaccineDate | The timing of vaccination was recalled as «⁨last winter⁩».
+1.vaccineSymptoms | Symptoms and their timing in relation to vaccination were described as «⁨sore arm⁩».
+1.vaccineChanges | The patient reports symptoms after the dose in question.
+entry.2+2.animalContact | The patient reports direct contact with an animal or its saliva.
+2.animalWoundSite | The account of possible skin injury was «⁨right thumb⁩».
+2.animalScratch | The patient reports a scratch from an animal.
+2.animalSpecies | Collateral account — The animal was described as «⁨stray cat⁩».
+entry.3 | The history also includes possible exposure through food or water.
+3.profuseLoose+3.infectionUnwell+3.immuneDuring | The patient reports current frequent, large-volume watery diarrhoea, feeling unwell now and reported reduced immunity overlapping this episode.
+3.foodMeal | The foods and setting were described as «⁨shared lunch⁩».
+3.waterSource | The source of water or ice was described as «⁨private well⁩».
+3.foodConcern+3.waterConcern | The patient reports concern about a food or meal consumed and concern about water or ice consumed.
+shared.immuneHistory | The reported medical history includes having been told of reduced immunity related to an illness or treatment."
+`;
+
+exports[`four bilingual formats keep only active evidence from the relevant event and one shared history > en long 1`] = `
+"entry.1+1.vaccineReceived | The patient reports receiving the vaccine dose in question.
+1.vaccineSwellingNow | The patient reports sudden swelling of the tongue or throat present now.
+1.vaccineProduct | The vaccine product recalled was «⁨reported product⁩».
+1.vaccineDate | The timing of vaccination was recalled as «⁨last winter⁩».
+1.vaccinePrior | The number of earlier doses recalled was 0.
+1.vaccineSymptoms | Symptoms and their timing in relation to vaccination were described as «⁨sore arm⁩».
+1.vaccineChanges | The patient reports symptoms after the dose in question.
+entry.2+2.animalContact | The patient reports direct contact with an animal or its saliva.
+2.animalWoundSite | The account of possible skin injury was «⁨right thumb⁩».
+2.animalScratch | The patient reports a scratch from an animal.
+2.animalSpecies | Collateral account — The animal was described as «⁨stray cat⁩».
+2.animalAssessment | The patient denies previous assessment of the possible animal exposure.
+entry.3 | The history also includes possible exposure through food or water.
+3.profuseLoose+3.infectionUnwell+3.immuneDuring | The patient reports current frequent, large-volume watery diarrhoea, feeling unwell now and reported reduced immunity overlapping this episode.
+3.foodMeal | The foods and setting were described as «⁨shared lunch⁩».
+3.waterSource | The source of water or ice was described as «⁨private well⁩».
+3.foodConcern+3.waterConcern+3.intakeShared | The patient reports concern about a food or meal consumed, concern about water or ice consumed and others eating the same food or using the same water.
+3.intakeOthersIll | The patient denies illness in others sharing the food or water.
+shared.immuneHistory | The reported medical history includes having been told of reduced immunity related to an illness or treatment."
+`;
+
+exports[`four bilingual formats keep only active evidence from the relevant event and one shared history > en reasoning 1`] = `
+[
+  [
+    "Dose history and subsequent symptoms",
+    "Compare the recalled dose and date with any available record. Clarify when symptoms began and whether they occurred after other doses. Timing alone cannot establish a vaccine reaction or immunity.",
+    "vaccineRecord",
+    [
+      "1.vaccineReceived",
+      "1.vaccineChanges",
+    ],
+    [],
+    [
+      "1.vaccineProduct",
+      "1.vaccineDate",
+      "1.vaccinePrior",
+      "1.vaccineSymptoms",
+    ],
+    [
+      "vaccineTarget",
+      "vaccineRecordAvailable",
+    ],
+  ],
+  [
+    "Animal contact and possible routes",
+    "Distinguish being near an animal from a bite, scratch or saliva exposure. Clarify the animal and the circumstances even if it appeared well. Contact alone cannot establish rabies.",
+    "animalRisk",
+    [
+      "2.animalContact",
+      "2.animalScratch",
+    ],
+    [],
+    [
+      "2.animalSpecies",
+      "2.animalWoundSite",
+      "2.animalAssessment",
+    ],
+    [
+      "animalRouteTime",
+      "animalBite",
+      "animalSaliva",
+      "animalBat",
+      "animalSetting",
+      "animalDates",
+    ],
+  ],
+  [
+    "Shared sources and illness timing",
+    "Compare meals, water sources and activities with symptom timing in each person. A shared exposure does not confirm which item caused illness or establish an outbreak.",
+    "sharedSources",
+    [
+      "3.foodConcern",
+      "3.waterConcern",
+    ],
+    [
+      "3.intakeOthersIll",
+    ],
+    [
+      "3.foodMeal",
+      "3.waterSource",
+    ],
+    [
+      "foodTime",
+      "waterTime",
+      "intakeTiming",
+      "waterRecreation",
+      "intakeAlert",
+    ],
+  ],
+]
+`;
+
+exports[`four bilingual formats keep only active evidence from the relevant event and one shared history > en standard 1`] = `
+"entry.1+1.vaccineReceived | The patient reports receiving the vaccine dose in question.
+1.vaccineSwellingNow | The patient reports sudden swelling of the tongue or throat present now.
+1.vaccineProduct | The vaccine product recalled was «⁨reported product⁩».
+1.vaccineDate | The timing of vaccination was recalled as «⁨last winter⁩».
+1.vaccinePrior | The number of earlier doses recalled was 0.
+1.vaccineSymptoms | Symptoms and their timing in relation to vaccination were described as «⁨sore arm⁩».
+1.vaccineChanges | The patient reports symptoms after the dose in question.
+entry.2+2.animalContact | The patient reports direct contact with an animal or its saliva.
+2.animalWoundSite | The account of possible skin injury was «⁨right thumb⁩».
+2.animalScratch | The patient reports a scratch from an animal.
+2.animalSpecies | Collateral account — The animal was described as «⁨stray cat⁩».
+2.animalAssessment | The patient denies previous assessment of the possible animal exposure.
+entry.3 | The history also includes possible exposure through food or water.
+3.profuseLoose+3.infectionUnwell+3.immuneDuring | The patient reports current frequent, large-volume watery diarrhoea, feeling unwell now and reported reduced immunity overlapping this episode.
+3.foodMeal | The foods and setting were described as «⁨shared lunch⁩».
+3.waterSource | The source of water or ice was described as «⁨private well⁩».
+3.foodConcern+3.waterConcern+3.intakeShared | The patient reports concern about a food or meal consumed, concern about water or ice consumed and others eating the same food or using the same water.
+3.intakeOthersIll | The patient denies illness in others sharing the food or water.
+shared.immuneHistory | The reported medical history includes having been told of reduced immunity related to an illness or treatment."
+`;

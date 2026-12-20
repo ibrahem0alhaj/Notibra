@@ -1,0 +1,81 @@
+import { expect, test } from 'vitest'
+import { suggest } from '../src/content/catalog'
+import { byKey } from '../src/content/questions'
+import { referenceFor } from '../src/content/sources'
+import { reasoning } from '../src/engine/reasoning'
+import { history } from './history'
+
+const q = (key: string) => byKey.get(key)!
+
+test('an available record, a planned dose and prior doses cannot establish receipt or immunity', () => {
+  for (const term of ['vaccine', 'immunisation', 'تطعيمات', 'أخذت لقاح'])
+    expect(suggest(term)[0].id).toBe('vaccinationHistory')
+  const { set, view, write, text, all } = history('vaccinationHistory', 'vaccinationHistory')
+  expect(referenceFor(q('eventStart'), 'vaccinationHistory')).toBe('vaccineAccount')
+  set('vaccineRecordAvailable', true)
+  set('vaccineRecordDetail', 'date illegible')
+  set('vaccinePrior', 0)
+  expect(view().visible).not.toContain(q('vaccinePriorDates'))
+  expect(view(1).read('vaccinePrior')).toBeUndefined()
+  write('vaccineReceived', { status: 'unsure' })
+  expect(view().gaps).toContain(q('vaccineReceived'))
+  expect(view().visible).not.toContain(q('vaccineProduct'))
+  expect(reasoning(all(), 'ar')[0].comparisons).toEqual([])
+  set('vaccineReceived', false)
+  set('vaccineMissed', 'postponed')
+  expect(text()).toContain('postponed')
+  expect(text()).toContain('was 0.')
+  set('vaccinePrior', 2)
+  set('vaccinePriorDates', 'last year')
+  set('vaccinePrior', 0)
+  set('vaccineReceived', true)
+  expect(text()).toContain('date illegible')
+  expect(text()).not.toMatch(/postponed|last year|protected|immune|completed/i)
+  set('vaccineRecordAvailable', false)
+  expect(text('ar')).not.toContain('date illegible')
+})
+
+test('dose corrections withdraw its symptom and care history but leave independent warnings', () => {
+  const { set, view, all, write, text } = history('vaccinationHistory')
+  set('vaccineReceived', true)
+  set('vaccineStage', 'other')
+  set('vaccineStageDetail', 'unclear purpose')
+  set('vaccineStage', 'booster')
+  expect(text()).not.toContain('unclear purpose')
+  set('vaccineChanges', true)
+  set('vaccineSymptoms', 'throat swelling yesterday')
+  set('vaccineCare', true)
+  set('vaccineOutcome', 'prior assessment')
+  expect(all().warnings).toEqual([])
+  write('vaccineSevere', { status: 'unknown' })
+  expect(view().gaps).toContain(q('vaccineSevereDetail'))
+  set('vaccineSevere', true)
+  set('vaccineSevereDetail', 'earlier event')
+  set('vaccineSwellingNow', true)
+  set('vaccineReceived', false)
+  expect(all().warnings.map((w) => w.rule.id)).toEqual(['vaccineAirway', 'priorReactionReview'])
+  expect(text('ar')).not.toMatch(/yesterday|prior assessment/)
+  expect(text('ar')).toContain('earlier event')
+  expect(reasoning(all(), 'en')[0].comparisons).toEqual([])
+  write('vaccineSwellingNow', { status: 'declined' })
+  expect(all().immediate).toBe(false)
+  expect(all().warnings[0].triggers.map((t) => t.q.key)).toEqual(['vaccineSevere'])
+  set('vaccineSevere', false)
+  expect(all().warnings).toEqual([])
+  expect(text()).not.toContain('earlier event')
+  set('vaccineReceived', true)
+  expect(view().stale).toContain(q('vaccineChanges'))
+  expect(view().read('vaccineOutcome')).toBeUndefined()
+})
+
+test('disputed swelling remains a safety gap and never becomes an agreed positive', () => {
+  const { set, all, view, lines } = history('vaccinationHistory')
+  set('vaccineSwellingNow', true)
+  const id = view().read('vaccineSwellingNow')!.id
+  set('vaccineSwellingNow', false, 0, 'collateral')
+  expect(all().warnings).toEqual([])
+  expect(all().disputedSafety.map((i) => i.q.key)).toEqual(['vaccineSwellingNow'])
+  expect(all().immediate).toBe(true)
+  for (const lang of ['en', 'ar'] as const)
+    expect(lines(lang).flatMap((l) => l.sources)).not.toContain(id)
+})

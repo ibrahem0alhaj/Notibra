@@ -28,7 +28,14 @@ const normalize = (s: string) =>
     .trim()
 
 export const spellPaths: Symptom[] = ['chills', 'rigors']
-export const eventPaths: Symptom[] = ['travelHistory', 'exposureHistory', 'contactHistory']
+export const eventPaths: Symptom[] = [
+  'travelHistory',
+  'exposureHistory',
+  'contactHistory',
+  'vaccinationHistory',
+  'animalExposure',
+  'foodWaterExposure',
+]
 export const acuteInfectionPaths = [...spellPaths, ...eventPaths]
 export const oncologyPaths: Symptom[] = ['weightLoss', 'recurrentInfections']
 export const nodeSweatPaths: Symptom[] = ['lymphadenopathy', 'nightSweats']
@@ -397,6 +404,66 @@ export const catalog = {
       'خالطت مريض',
       'خالطت شخص تعبان',
       'مخالطة سل',
+    ],
+  },
+  vaccinationHistory: {
+    id: 'vaccinationHistory',
+    label: L('Vaccination history', 'تاريخ التطعيم'),
+    aliases: [
+      'vaccination',
+      'vaccine',
+      'vaccines',
+      'immunisation',
+      'immunization',
+      'immunization history',
+      'vaccination record',
+      'تطعيم',
+      'تطعيمات',
+      'تطعّمت',
+      'لقاح',
+      'لقاحات',
+      'سجل التطعيمات',
+      'أخذت لقاح',
+    ],
+  },
+  animalExposure: {
+    id: 'animalExposure',
+    label: L('Animal exposure', 'التعرّض للحيوانات'),
+    aliases: [
+      'animal contact',
+      'animal bite',
+      'animal scratch',
+      'pet exposure',
+      'dog bite',
+      'cat scratch',
+      'bat contact',
+      'مخالطة حيوان',
+      'عضة حيوان',
+      'عضة كلب',
+      'خدش قطة',
+      'عضني كلب',
+      'خفاش',
+    ],
+  },
+  foodWaterExposure: {
+    id: 'foodWaterExposure',
+    label: L('Food and water exposure', 'التعرّض عن طريق الطعام والماء'),
+    aliases: [
+      'food exposure',
+      'water exposure',
+      'food and water',
+      'shared meal',
+      'drinking water',
+      'untreated water',
+      'food poisoning',
+      'swimming',
+      'أكل وشرب',
+      'تسمم غذائي',
+      'طعام وماء',
+      'وجبة مشتركة',
+      'مياه الشرب',
+      'ماء ملوث',
+      'سباحة',
     ],
   },
   chills: {
@@ -1283,6 +1350,9 @@ const focusedSection: Partial<Record<Symptom, Section>> = {
   exposureHistory: 'exposures',
   contactHistory: 'contacts',
   travelHistory: 'journey',
+  vaccinationHistory: 'vaccines',
+  animalExposure: 'animals',
+  foodWaterExposure: 'foodWater',
   chills: 'spells',
   rigors: 'spells',
   recurrentInfections: 'infections',

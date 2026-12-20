@@ -2,7 +2,7 @@ import { isTiming } from '../content/timeline.ts'
 import { regions, mapped } from '../content/anatomy.ts'
 import { catalog } from '../content/catalog.ts'
 import { byKey, questions } from '../content/questions.ts'
-import { concurrentAlerts, pathwayAlerts } from '../content/sources.ts'
+import { animalRoutes, concurrentAlerts, pathwayAlerts } from '../content/sources.ts'
 import {
   version,
   informants,
@@ -304,6 +304,7 @@ export function assess(e: Encounter, c?: Complaint) {
     ['jointShape', 'jointInjured'],
     ['nodeCollar', 'nodeEpisode'],
     ['nodeGrowing', 'nodeEpisode'],
+    ...animalRoutes.map((key) => [key, 'animalContact']),
     ['contactTB', 'contactEpisode'],
     ['shakeNow', 'shakeEpisode'],
     ['shakeOverlap', 'chillShiver'],
@@ -350,6 +351,7 @@ export function assess(e: Encounter, c?: Complaint) {
     ['effortChest', 'giChest'],
     ['frequentVomiting', 'giVomit'],
     ['rectalOngoing', 'rectalNow'],
+    ['profuseLoose', 'giLoose'],
     ['bloodyLoose', 'giLoose'],
     ['haemNow', 'giVomit'],
     ['haemEarlier', 'giVomit'],

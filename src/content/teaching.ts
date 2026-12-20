@@ -12,7 +12,7 @@ import {
   habitPaths,
   emesisPaths,
 } from './catalog.ts'
-import { is, fluidRouteKeys } from './sources.ts'
+import { is, fluidRouteKeys, animalRoutes } from './sources.ts'
 
 // An entry opens a comparison for teaching. No weighting or diagnostic classification.
 // Only explicitly listed binary features can be compared as present or denied.
@@ -909,6 +909,72 @@ export const teaching = [
     is('contactEpisode'),
     ['contactRepeated', 'contactCare'],
     ['contactSetting', 'contactProximity', 'contactDates', 'contactOwnSymptoms', 'contactCluster'],
+  ),
+  haemTopic(
+    'vaccineComparison',
+    ['vaccinationHistory'],
+    'vaccineRecord',
+    L('Dose history and subsequent symptoms', 'الجرعات والأعراض اللاحقة'),
+    L(
+      'Compare the recalled dose and date with any available record. Clarify when symptoms began and whether they occurred after other doses. Timing alone cannot establish a vaccine reaction or immunity.',
+      'قارن الجرعة وتاريخها حسب الذاكرة بما يتوفّر من سجلّات. استوضح متى بدأت الأعراض وهل حدثت بعد جرعات أخرى. التوقيت وحده لا يثبت أن اللقاح سبّب الأعراض ولا يثبت المناعة.',
+    ),
+    is('vaccineReceived'),
+    ['vaccineChanges'],
+    [
+      'vaccineTarget',
+      'vaccineProduct',
+      'vaccineDate',
+      'vaccinePrior',
+      'vaccineRecordAvailable',
+      'vaccineRecordDetail',
+      'vaccineSymptoms',
+      'vaccineSevereDetail',
+    ],
+  ),
+  haemTopic(
+    'animalComparison',
+    ['animalExposure'],
+    'animalRisk',
+    L('Animal contact and possible routes', 'مخالطة الحيوان وطرق التعرّض المحتملة'),
+    L(
+      'Distinguish being near an animal from a bite, scratch or saliva exposure. Clarify the animal and the circumstances even if it appeared well. Contact alone cannot establish rabies.',
+      'ميّز بين القرب من حيوان والتعرّض لعضّة أو خدش أو لعاب. استوضح نوع الحيوان والظروف حتى لو بدا سليمًا. المخالطة وحدها لا تثبت الإصابة بداء الكَلَب.',
+    ),
+    any(is('animalContact'), ...animalRoutes.map((key) => is(key))),
+    [],
+    [
+      'animalSpecies',
+      'animalDates',
+      'animalSetting',
+      'animalWoundSite',
+      'animalSalivaSite',
+      'animalRouteTime',
+      'animalAssessment',
+      'animalCare',
+    ],
+  ),
+  haemTopic(
+    'foodWaterComparison',
+    ['foodWaterExposure'],
+    'sharedSources',
+    L('Shared sources and illness timing', 'المصادر المشتركة وتوقيت المرض'),
+    L(
+      'Compare meals, water sources and activities with symptom timing in each person. A shared exposure does not confirm which item caused illness or establish an outbreak.',
+      'قارن الوجبات ومصادر الماء والأنشطة بتوقيت الأعراض عند كل شخص. الاشتراك في التعرّض لا يحدّد ما سبّب المرض ولا يثبت حدوث تفشٍّ.',
+    ),
+    any(is('foodConcern'), is('waterConcern'), is('waterRecreation')),
+    ['intakeOthersIll'],
+    [
+      'foodMeal',
+      'foodTime',
+      'waterSource',
+      'waterTime',
+      'waterActivity',
+      'intakeTiming',
+      'intakeOthersDetail',
+      'intakeAlert',
+    ],
   ),
   haemTopic(
     'chillComparison',

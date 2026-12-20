@@ -1,4 +1,4 @@
-export const version = '0.17.0'
+export const version = '0.18.0'
 export type Lang = 'en' | 'ar'
 export type Label = Record<Lang, string>
 export const L = (en: string, ar: string): Label => ({ en, ar })
@@ -33,6 +33,9 @@ export const sections = {
   distribution: L('Swelling distribution', 'توزّع التورّم'),
   course: L('Swelling over time', 'تغيّر التورّم مع الوقت'),
   sputum: L('Cough and sputum', 'السعال والبلغم'),
+  vaccines: L('Vaccination details', 'تفاصيل التطعيم'),
+  animals: L('Animal contact', 'تفاصيل مخالطة الحيوان'),
+  foodWater: L('Food and water details', 'تفاصيل الطعام والماء'),
   contacts: L('Contact circumstances', 'تفاصيل المخالطة'),
   journey: L('Travel details', 'تفاصيل السفر'),
   spells: L('Chills and shaking', 'القشعريرة والرجفة'),
@@ -114,6 +117,9 @@ export type Symptom =
   | 'pallor'
   | 'lymphadenopathy'
   | 'nightSweats'
+  | 'vaccinationHistory'
+  | 'animalExposure'
+  | 'foodWaterExposure'
   | 'exposureHistory'
   | 'contactHistory'
   | 'travelHistory'
@@ -168,6 +174,16 @@ export type Predicate =
   | { op: 'not'; term: Predicate }
   | { op: 'any' | 'all'; terms: Predicate[] }
 export type Source =
+  | 'vaccineAccount'
+  | 'vaccineRecord'
+  | 'airwaySwelling'
+  | 'animalRisk'
+  | 'animalWound'
+  | 'animalRoutes'
+  | 'foodRisk'
+  | 'waterRisk'
+  | 'sharedSources'
+  | 'entericHistory'
   | 'transmissionRoutes'
   | 'fluidRoutes'
   | 'contactPattern'
