@@ -1,6 +1,6 @@
 import { L, type Label, type Informant, type Lang, type Symptom } from '../domain/model.ts'
 
-export const templateVersion = '25'
+export const templateVersion = '26'
 export const formats = {
   brief: L('Brief Case Presentation', 'عرض موجز للحالة'),
   standard: L('Standard Consultant Presentation', 'عرض الحالة للاستشاري'),
@@ -49,6 +49,8 @@ export const concerns: Partial<Record<Symptom, Label>> = {
   jointPain: L('possible joint pain', 'احتمال وجود ألم في المفاصل'),
   jointSwelling: L('possible joint swelling', 'احتمال وجود تورّم في المفاصل'),
   easyBruising: L('possible easy bruising', 'احتمال سهولة التكدّم'),
+  pallor: L('possible pallor', 'احتمال وجود شحوب'),
+  fatigue: L('possible fatigue', 'احتمال وجود إرهاق'),
   bleeding: L('possible bleeding', 'احتمال وجود نزف'),
   skinChanges: L('a possible rash or skin change', 'احتمال وجود طفح أو تغيّر جلدي'),
   oralUlcers: L('possible mouth ulcers', 'احتمال وجود قرح فموية'),
@@ -107,6 +109,8 @@ export const presentingFeatures: Partial<Record<Symptom, string>> = {
   jointSwelling: 'jointSwell',
   morningStiffness: 'jointMorning',
   easyBruising: 'bruiseEasy',
+  pallor: 'paleEpisode',
+  fatigue: 'haemFatigue',
   bleeding: 'bleedEpisode',
   skinChanges: 'skinEpisode',
   oralUlcers: 'oralEpisode',
@@ -170,7 +174,7 @@ export function outputOpening(source: Informant, amount: string, repeated: boole
 export function separateEpisode(phrase: string, lang: Lang) {
   return lang === 'ar'
     ? phrase.replace(/ (خلال|أثناء) (هذه )?(النوبة|الفترة)$/, '') + ' خلال نوبة منفصلة'
-    : phrase.replace(/ during (this|the) (episode|period)$/, '') + ' during a separate episode'
+    : phrase.replace(/ (during|around) (this|the) (episode|period)$/, '') + ' during a separate episode'
 }
 
 export function chestLocation(site: string, diffuse: boolean, lang: Lang) {

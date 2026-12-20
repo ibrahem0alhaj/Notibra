@@ -577,7 +577,7 @@ export const cardiac = [
     L('Thyroid disease', 'أمراض الغدة الدرقية'),
     L('Have you ever been diagnosed with a thyroid condition?', 'سبق شخّصوا عندك مرض بالغدة الدرقية؟'),
     L('a history of thyroid disease', 'مرض سابق في الغدة الدرقية'),
-    { relevantTo: ['palpitations'] },
+    { relevantTo: ['palpitations', 'fatigue'] },
   ),
   family(
     'suddenDeath',

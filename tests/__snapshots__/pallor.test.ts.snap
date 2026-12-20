@@ -1,0 +1,251 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`three bilingual factual formats and separate teaching cite active evidence and reflect parent corrections > ar brief 1`] = `
+"shared.age | العمر 46 سنة.
+entry.1+1.haemFatigue | أُبلغ عن تعب غير معتاد خلال هذه الفترة.
+1.otherStart | بداية الشكوى حسب الإفادة نحو «⁨2026-05⁩».
+1.fatigueCourse | وُصف الإرهاق بأنه متقطّع.
+1.fatigueTasks | النشاط والتغييرات مقارنة بالمعتاد بحسب الإفادة «⁨shorter walks⁩».
+1.fatigueEffort | أُبلغ عن ازدياد الإرهاق بعد الجهد البدني أو الذهني.
+1.giFever | أُبلغ عن إحساس بالحمّى خلال النوبة.
+entry.2+2.paleEpisode | يذكر المرافق وجود شحوب غير معتاد خلال النوبة.
+2.paleNow | نُفي وجود شحوب حالي.
+2.paleObserver | أول من لاحظ التغيّر المحتمل هو شخص آخر.
+2.paleSites | بحسب المرافق، لوحظ تغيّر محتمل في اللون في المواضع الآتية «⁨both hands⁩».
+2.pallorCourse | مسار الشحوب بحسب الإفادة «⁨less marked⁩».
+2.paleTogether | أُبلغ عن تزامن الإرهاق والشحوب.
+2.haemFatigue | أُبلغ عن تعب غير معتاد خلال هذه الفترة."
+`;
+
+exports[`three bilingual factual formats and separate teaching cite active evidence and reflect parent corrections > ar long 1`] = `
+"shared.age | العمر 46 سنة.
+entry.1+1.haemFatigue | أُبلغ عن تعب غير معتاد خلال هذه الفترة.
+1.otherStart | بداية الشكوى حسب الإفادة نحو «⁨2026-05⁩».
+1.bloodMedicineTiming | وصف توقيت مميّع الدم وأي تغييرات «⁨before the first spell⁩».
+1.fatigueCourse | وُصف الإرهاق بأنه متقطّع.
+1.fatigueIntervals | النوبات والفترات بينها بحسب الإفادة «⁨most afternoons⁩».
+1.fatigueTasks | النشاط والتغييرات مقارنة بالمعتاد بحسب الإفادة «⁨shorter walks⁩».
+1.fatigueRecovery | النشاط والتوقيت والتعافي بحسب الإفادة «⁨until the next morning⁩».
+1.fatigueEffort | أُبلغ عن ازدياد الإرهاق بعد الجهد البدني أو الذهني.
+1.fatigueSleepHours | قُدّر عدد ساعات النوم خلال آخر ٢٤ ساعة بنحو 0.
+1.unrefreshed | نُفي وجود نوم غير مريح.
+1.giFever | أُبلغ عن إحساس بالحمّى خلال النوبة.
+entry.2+2.paleEpisode | يذكر المرافق وجود شحوب غير معتاد خلال النوبة.
+2.paleNow | نُفي وجود شحوب حالي.
+2.paleObserver | أول من لاحظ التغيّر المحتمل هو شخص آخر.
+2.paleSites | بحسب المرافق، لوحظ تغيّر محتمل في اللون في المواضع الآتية «⁨both hands⁩».
+2.pallorCourse | مسار الشحوب بحسب الإفادة «⁨less marked⁩».
+2.paleIntervals | الظروف والمدّة وعودة اللون المعتاد بحسب الإفادة «⁨an hour apart⁩».
+2.paleSpells+2.paleTogether | أُبلغ عن زوال الشحوب وعودته خلال النوبة وتزامن الإرهاق والشحوب.
+2.bloodMedicineTiming | وصف توقيت مميّع الدم وأي تغييرات «⁨later that week⁩».
+2.breathEffort | نُفي وجود ضيق نفس عند المجهود.
+2.haemFatigue | أُبلغ عن تعب غير معتاد خلال هذه الفترة.
+shared.antithrombotic | أُبلغ عن استخدام مضاد للتخثر أو للصفائح حاليًا."
+`;
+
+exports[`three bilingual factual formats and separate teaching cite active evidence and reflect parent corrections > ar reasoning 1`] = `
+[
+  [
+    "النوم والعوامل الأخرى التي قد تسهم في الإرهاق",
+    "قد يسهم اضطراب النوم في الإرهاق. قارن جودة النوم واليقظة نهارًا بالتغيّر في النشاط. من العوامل الأخرى المحتملة نقص الحديد واضطرابات الغدة الدرقية والأدوية، وقد تجتمع هذه العوامل.",
+    "energyHistory",
+    [
+      "1.haemFatigue",
+    ],
+    [
+      "1.unrefreshed",
+    ],
+    [
+      "1.fatigueCourse",
+      "1.fatigueEffort",
+      "1.fatigueRecovery",
+      "1.fatigueTasks",
+      "1.fatigueSleepHours",
+    ],
+    [
+      "fatigueRest",
+      "sleepyDay",
+      "thyroidHistory",
+      "priorAnaemia",
+      "priorIron",
+      "medChange",
+    ],
+  ],
+  [
+    "الشحوب المبلّغ عنه وفقر الدم",
+    "قد يصاحب فقر الدم شحوب وإرهاق وضيق نفس مع المجهود. قارن مواضع الشحوب وتوقيته بأي نزف والتقييم السابق. لا يكفي المظهر وحده لإثبات فقر الدم.",
+    "anaemiaHistory",
+    [
+      "2.paleEpisode",
+      "2.haemFatigue",
+    ],
+    [
+      "2.breathEffort",
+    ],
+    [
+      "2.paleObserver",
+      "2.paleSites",
+      "2.pallorCourse",
+      "2.paleTogether",
+      "2.paleNow",
+    ],
+    [
+      "bleedEpisode",
+      "bloodAssessment",
+      "priorAnaemia",
+      "priorIron",
+    ],
+  ],
+]
+`;
+
+exports[`three bilingual factual formats and separate teaching cite active evidence and reflect parent corrections > ar standard 1`] = `
+"shared.age | العمر 46 سنة.
+entry.1+1.haemFatigue | أُبلغ عن تعب غير معتاد خلال هذه الفترة.
+1.otherStart | بداية الشكوى حسب الإفادة نحو «⁨2026-05⁩».
+1.bloodMedicineTiming | وصف توقيت مميّع الدم وأي تغييرات «⁨before the first spell⁩».
+1.fatigueCourse | وُصف الإرهاق بأنه متقطّع.
+1.fatigueIntervals | النوبات والفترات بينها بحسب الإفادة «⁨most afternoons⁩».
+1.fatigueTasks | النشاط والتغييرات مقارنة بالمعتاد بحسب الإفادة «⁨shorter walks⁩».
+1.fatigueRecovery | النشاط والتوقيت والتعافي بحسب الإفادة «⁨until the next morning⁩».
+1.fatigueEffort | أُبلغ عن ازدياد الإرهاق بعد الجهد البدني أو الذهني.
+1.fatigueSleepHours | قُدّر عدد ساعات النوم خلال آخر ٢٤ ساعة بنحو 0.
+1.unrefreshed | نُفي وجود نوم غير مريح.
+1.giFever | أُبلغ عن إحساس بالحمّى خلال النوبة.
+entry.2+2.paleEpisode | يذكر المرافق وجود شحوب غير معتاد خلال النوبة.
+2.paleNow | نُفي وجود شحوب حالي.
+2.paleObserver | أول من لاحظ التغيّر المحتمل هو شخص آخر.
+2.paleSites | بحسب المرافق، لوحظ تغيّر محتمل في اللون في المواضع الآتية «⁨both hands⁩».
+2.pallorCourse | مسار الشحوب بحسب الإفادة «⁨less marked⁩».
+2.paleIntervals | الظروف والمدّة وعودة اللون المعتاد بحسب الإفادة «⁨an hour apart⁩».
+2.paleSpells+2.paleTogether | أُبلغ عن زوال الشحوب وعودته خلال النوبة وتزامن الإرهاق والشحوب.
+2.bloodMedicineTiming | وصف توقيت مميّع الدم وأي تغييرات «⁨later that week⁩».
+2.breathEffort | نُفي وجود ضيق نفس عند المجهود.
+2.haemFatigue | أُبلغ عن تعب غير معتاد خلال هذه الفترة.
+shared.antithrombotic | أُبلغ عن استخدام مضاد للتخثر أو للصفائح حاليًا."
+`;
+
+exports[`three bilingual factual formats and separate teaching cite active evidence and reflect parent corrections > en brief 1`] = `
+"shared.age | The patient is 46 years old.
+entry.1+1.haemFatigue | The patient reports unusual tiredness around this episode.
+1.otherStart | Reported onset was approximately «⁨2026-05⁩».
+1.fatigueCourse | Fatigue was described as intermittent.
+1.fatigueTasks | Changes to usual activities were described as «⁨shorter walks⁩».
+1.fatigueEffort | The patient reports worsening fatigue after physical or mental effort.
+1.giFever | The patient reports feeling feverish during this episode.
+entry.2+2.paleEpisode | The informant reports unusual pallor during this episode.
+2.paleNow | The patient denies current pallor.
+2.paleObserver | The possible change was first noticed by someone else.
+2.paleSites | Collateral account — Sites of a possible colour change were described as «⁨both hands⁩».
+2.pallorCourse | The course of pallor was described as «⁨less marked⁩».
+2.paleTogether | The patient reports concurrent fatigue and pallor.
+2.haemFatigue | The patient reports unusual tiredness around this episode."
+`;
+
+exports[`three bilingual factual formats and separate teaching cite active evidence and reflect parent corrections > en long 1`] = `
+"shared.age | The patient is 46 years old.
+entry.1+1.haemFatigue | The patient reports unusual tiredness around this episode.
+1.otherStart | Reported onset was approximately «⁨2026-05⁩».
+1.bloodMedicineTiming | Blood thinner timing and changes were described as «⁨before the first spell⁩».
+1.fatigueCourse | Fatigue was described as intermittent.
+1.fatigueIntervals | The spells and intervals were described as «⁨most afternoons⁩».
+1.fatigueTasks | Changes to usual activities were described as «⁨shorter walks⁩».
+1.fatigueRecovery | The account of exertion and recovery was «⁨until the next morning⁩».
+1.fatigueEffort | The patient reports worsening fatigue after physical or mental effort.
+1.fatigueSleepHours | Estimated sleep in the last 24 hours was 0 h.
+1.unrefreshed | The patient denies unrefreshing sleep.
+1.giFever | The patient reports feeling feverish during this episode.
+entry.2+2.paleEpisode | The informant reports unusual pallor during this episode.
+2.paleNow | The patient denies current pallor.
+2.paleObserver | The possible change was first noticed by someone else.
+2.paleSites | Collateral account — Sites of a possible colour change were described as «⁨both hands⁩».
+2.pallorCourse | The course of pallor was described as «⁨less marked⁩».
+2.paleIntervals | Circumstances, duration and return of usual colour were described as «⁨an hour apart⁩».
+2.paleSpells+2.paleTogether | The patient reports recurrent pallor with intervening recovery and concurrent fatigue and pallor.
+2.bloodMedicineTiming | Blood thinner timing and changes were described as «⁨later that week⁩».
+2.breathEffort | The patient denies exertional breathlessness.
+2.haemFatigue | The patient reports unusual tiredness around this episode.
+shared.antithrombotic | The patient reports current anticoagulant or antiplatelet use."
+`;
+
+exports[`three bilingual factual formats and separate teaching cite active evidence and reflect parent corrections > en reasoning 1`] = `
+[
+  [
+    "Sleep and other contributors to fatigue",
+    "Sleep disruption can contribute to fatigue. Compare sleep quality and daytime alertness with changes in activity. Iron deficiency, thyroid conditions and medicines are other considerations and can coexist.",
+    "energyHistory",
+    [
+      "1.haemFatigue",
+    ],
+    [
+      "1.unrefreshed",
+    ],
+    [
+      "1.fatigueCourse",
+      "1.fatigueEffort",
+      "1.fatigueRecovery",
+      "1.fatigueTasks",
+      "1.fatigueSleepHours",
+    ],
+    [
+      "fatigueRest",
+      "sleepyDay",
+      "thyroidHistory",
+      "priorAnaemia",
+      "priorIron",
+      "medChange",
+    ],
+  ],
+  [
+    "Reported pallor and anaemia",
+    "Pallor, fatigue and breathlessness with activity can occur with anaemia. Compare the sites and timing with any bleeding and previous assessment. Appearance alone cannot establish anaemia.",
+    "anaemiaHistory",
+    [
+      "2.paleEpisode",
+      "2.haemFatigue",
+    ],
+    [
+      "2.breathEffort",
+    ],
+    [
+      "2.paleObserver",
+      "2.paleSites",
+      "2.pallorCourse",
+      "2.paleTogether",
+      "2.paleNow",
+    ],
+    [
+      "bleedEpisode",
+      "bloodAssessment",
+      "priorAnaemia",
+      "priorIron",
+    ],
+  ],
+]
+`;
+
+exports[`three bilingual factual formats and separate teaching cite active evidence and reflect parent corrections > en standard 1`] = `
+"shared.age | The patient is 46 years old.
+entry.1+1.haemFatigue | The patient reports unusual tiredness around this episode.
+1.otherStart | Reported onset was approximately «⁨2026-05⁩».
+1.bloodMedicineTiming | Blood thinner timing and changes were described as «⁨before the first spell⁩».
+1.fatigueCourse | Fatigue was described as intermittent.
+1.fatigueIntervals | The spells and intervals were described as «⁨most afternoons⁩».
+1.fatigueTasks | Changes to usual activities were described as «⁨shorter walks⁩».
+1.fatigueRecovery | The account of exertion and recovery was «⁨until the next morning⁩».
+1.fatigueEffort | The patient reports worsening fatigue after physical or mental effort.
+1.fatigueSleepHours | Estimated sleep in the last 24 hours was 0 h.
+1.unrefreshed | The patient denies unrefreshing sleep.
+1.giFever | The patient reports feeling feverish during this episode.
+entry.2+2.paleEpisode | The informant reports unusual pallor during this episode.
+2.paleNow | The patient denies current pallor.
+2.paleObserver | The possible change was first noticed by someone else.
+2.paleSites | Collateral account — Sites of a possible colour change were described as «⁨both hands⁩».
+2.pallorCourse | The course of pallor was described as «⁨less marked⁩».
+2.paleIntervals | Circumstances, duration and return of usual colour were described as «⁨an hour apart⁩».
+2.paleSpells+2.paleTogether | The patient reports recurrent pallor with intervening recovery and concurrent fatigue and pallor.
+2.bloodMedicineTiming | Blood thinner timing and changes were described as «⁨later that week⁩».
+2.breathEffort | The patient denies exertional breathlessness.
+2.haemFatigue | The patient reports unusual tiredness around this episode.
+shared.antithrombotic | The patient reports current anticoagulant or antiplatelet use."
+`;

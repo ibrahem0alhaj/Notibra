@@ -414,14 +414,14 @@ export const sleepHistory = [
     L('Unrefreshing sleep', 'نوم غير مريح'),
     L('Do you still feel unrested when you wake up?', 'تصحى من النوم وأنت ما ارتحت؟'),
     L('unrefreshing sleep', 'نوم غير مريح'),
-    { also },
+    { also: [...also, 'fatigue'] },
   ),
   day(
     'sleepyDay',
     L('Daytime sleepiness', 'النعاس نهارًا'),
     L('Do you struggle to stay awake during the day?', 'يصعب عليك البقاء صاحي في النهار؟'),
     L('difficulty staying awake during the day', 'صعوبة في البقاء يقظًا نهارًا'),
-    { also },
+    { also: [...also, 'fatigue'] },
   ),
   day(
     'daySleepPattern',
@@ -434,7 +434,7 @@ export const sleepHistory = [
       'Daytime alertness compared with usual was described as {}.',
       'اليقظة نهارًا مقارنة بالمعتاد حسب الإفادة {}.',
     ),
-    { ...text, when: is('sleepyDay') },
+    { ...text, also: [...also, 'fatigue'], when: is('sleepyDay') },
   ),
   day(
     'dayFatigue',

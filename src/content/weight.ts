@@ -218,12 +218,14 @@ export const weightHistory = [
     L('Feeling unusually cold', 'الشعور ببرد غير معتاد'),
     L('Have you been feeling cold more often than usual?', 'صرت تحس بالبرد أكثر من عادتك؟'),
     L('feeling cold more often than usual', 'تكرار الشعور بالبرد أكثر من المعتاد'),
+    { also: ['fatigue'] },
   ),
   gain(
     'gainConstipation',
     L('Constipation', 'الإمساك'),
     L('Have you had constipation during this period?', 'صار معك إمساك هالفترة؟'),
     L('constipation during this period', 'إمساك خلال هذه الفترة'),
+    { also: ['fatigue'] },
   ),
   gain(
     'gainSwelling',

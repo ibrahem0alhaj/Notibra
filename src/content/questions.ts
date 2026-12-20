@@ -1,3 +1,5 @@
+import { pallorChecks, pallorHistory } from './pallor.ts'
+import { fatigueChecks, fatigueHistory } from './fatigue.ts'
 import { bleedingSafety, bleedingHistory } from './bleeding.ts'
 import { haemChecks, haemHistory } from './haematology.ts'
 import { bruiseHistory } from './bruising.ts'
@@ -20,6 +22,7 @@ import {
 } from './urinary.ts'
 import {
   catalog,
+  fatiguePallorPaths,
   haemPaths,
   rheumPaths,
   musclePaths,
@@ -176,6 +179,8 @@ export const questions: Question[] = [
     L('Reported nationality is {}.', 'الجنسية المذكورة {}.'),
     { field: free, priority: 'optional' },
   ),
+  ...pallorChecks,
+  ...fatigueChecks,
   ...haemChecks,
   ...bleedingSafety,
   ...muscleChecks,
@@ -215,6 +220,7 @@ export const questions: Question[] = [
     L('ongoing chest pain', 'ألم في الصدر حاليًا'),
     {
       also: [
+        ...fatiguePallorPaths,
         'claudication',
         'exercise',
         'cyanosis',
@@ -519,7 +525,7 @@ export const questions: Question[] = [
     L('Palpitations', 'الخفقان'),
     L('Does your heart race or skip beats?', 'هل تحس بخفقان أو عدم انتظام ضربات قلبك؟'),
     L('palpitations', 'الخفقان'),
-    chestPain,
+    { also: [...chestPain.also, ...fatiguePallorPaths] },
   ),
   assoc(
     'cough',
@@ -569,6 +575,8 @@ export const questions: Question[] = [
   ...haemHistory,
   ...bruiseHistory,
   ...bleedingHistory,
+  ...fatigueHistory,
+  ...pallorHistory,
   ...muscleHistory,
   ...weaknessHistory,
   ...musclePainHistory,
@@ -891,6 +899,7 @@ export const questions: Question[] = [
         'fever',
         'headache',
         ...haemPaths,
+        ...fatiguePallorPaths,
         ...rheumPaths,
         ...musclePaths,
         'backPain',
@@ -945,6 +954,7 @@ export const questions: Question[] = [
       field: free,
       also: [
         ...haemPaths,
+        ...fatiguePallorPaths,
         ...rheumPaths,
         'jaundice',
         'haematemesis',

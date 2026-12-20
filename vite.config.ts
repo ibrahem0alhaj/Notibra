@@ -18,6 +18,10 @@ export default defineConfig({
               name: 'musculoskeletal',
               test: /[/\\]src[/\\]content[/\\](back|joints|movement|muscle|musculoskeletal|mucocutaneous|rheumatologySources|raynaud)\.ts/,
             },
+            {
+              name: 'haematology',
+              test: /[/\\]src[/\\]content[/\\](bleeding|bruising|fatigue|haematology|pallor)\.ts/,
+            },
             { name: 'history', test: /[/\\]src[/\\]content[/\\]/ },
           ],
         },

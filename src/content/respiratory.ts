@@ -1,4 +1,4 @@
-import { surfacePaths, musclePaths, upperPaths, sleepPaths } from './catalog.ts'
+import { fatiguePallorPaths, surfacePaths, musclePaths, upperPaths, sleepPaths } from './catalog.ts'
 import { L, type Symptom } from '../domain/model.ts'
 import { group, number, free, choice } from './builder.ts'
 import { is } from './sources.ts'
@@ -77,7 +77,7 @@ export const respiratory = [
     L('Exertional dyspnoea', 'ضيق النفس عند المجهود'),
     L('Does activity bring on breathlessness?', 'هل يضيق نفسك مع المجهود؟'),
     L('exertional breathlessness', 'ضيق نفس عند المجهود'),
-    { also: positional },
+    { also: [...positional, ...fatiguePallorPaths] },
   ),
   breath(
     'usualEffort',

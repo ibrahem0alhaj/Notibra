@@ -15,6 +15,7 @@ import { jointSources } from './jointSources.ts'
 import { endocrineSources } from './endocrineSources.ts'
 import { urinarySources } from './urinarySources.ts'
 import {
+  fatiguePallorPaths,
   haemPaths,
   surfacePaths,
   musclePaths,
@@ -3208,6 +3209,80 @@ const haemRules = [
   ...surfaceAlerts.filter((r) => r.id === 'surfaceSpots'),
 ]
 
+const pallorAlerts = [
+  alert(
+    'suddenPallor',
+    is('paleSudden'),
+    ['acuteBleeding', 'perfusionChanges', 'bloodLoss'],
+    'Sudden widespread pallor can accompany acute blood loss. Seek immediate supervisory assessment of circulation, alertness and possible bleeding.',
+    'قد يرافق الشحوب المفاجئ واسع الانتشار فقد الدم الحاد. اطلب تقييمًا فوريًا من الطبيب المشرف للدورة الدموية والوعي واحتمال وجود نزف.',
+  ),
+  alert(
+    'pallorReview',
+    {
+      op: 'any',
+      terms: [is('paleTogether'), { op: 'all', terms: [is('paleEpisode'), is('bleedEpisode')] }],
+    },
+    ['anaemiaHistory', 'acuteBleeding'],
+    'These reports can occur with anaemia or blood loss. Discuss promptly with the supervisor and clarify progression, breathing, bleeding and previous blood tests.',
+    'قد تظهر هذه الأعراض مع فقر الدم أو فقد الدم. ناقشها دون تأخير مع الطبيب المشرف واستوضح تطوّرها والتنفّس والنزف وتحاليل الدم السابقة.',
+    'important',
+  ),
+]
+const fatigueAlerts = [
+  alert(
+    'rapidFatigue',
+    is('fatigueRapid'),
+    ['acuteBleeding', 'bloodLoss'],
+    'Sudden severe fatigue can accompany acute blood loss. Seek immediate supervisory assessment of onset, bleeding and alertness even if no bleeding is visible.',
+    'قد يصاحب فقد الدم الحاد إرهاق شديد مفاجئ. اطلب تقييمًا فوريًا من الطبيب المشرف لبداية الأعراض والنزف والوعي حتى إن لم يظهر نزف.',
+  ),
+  alert(
+    'circulationChange',
+    { op: 'any', terms: [is('haemLoss'), is('coldClammy')] },
+    ['bloodFaint', 'perfusionChanges'],
+    'Collapse or cold, clammy skin can signal impaired circulation. Involve the emergency team immediately. Clarify timing, recovery and possible blood loss.',
+    'قد يشير فقدان الوعي أو برودة الجلد مع التعرّق اللزج إلى ضعف التروية. أشرك فريق الطوارئ فورًا واستوضح التوقيت والتعافي واحتمال فقد الدم.',
+  ),
+  alert(
+    'faintWithLoss',
+    { op: 'all', terms: [is('haemFaint'), is('bleedEpisode')] },
+    ['bloodFaint', 'bloodLoss'],
+    'Faintness or dizziness and bleeding in this episode raise concern about circulation. Seek immediate assessment. Check their relative timing and how much bleeding occurred.',
+    'تستدعي الدوخة أو الشعور بقرب الإغماء مع وجود نزف خلال هذه النوبة الانتباه إلى احتمال تأثّر الدورة الدموية. اطلب تقييمًا فوريًا واستوضح توقيت كلّ عرض وكمية النزف.',
+  ),
+  alert(
+    'fatigueSystemic',
+    {
+      op: 'all',
+      terms: [
+        is('haemFatigue'),
+        {
+          op: 'any',
+          terms: [
+            is('giFever'),
+            is('weightLoss'),
+            is('bruiseEasy'),
+            is('haemInfections'),
+            is('nightSweats'),
+          ],
+        },
+      ],
+    },
+    ['bloodContext', 'bloodChanges', 'systemicFeatures'],
+    'Fatigue with these additional reports can occur in serious systemic illness. Discuss promptly with the supervisor. Clarify timing, infection history and bleeding.',
+    'قد يرافق الإرهاق مع هذه الأعراض مرضًا جهازيًا خطيرًا. ناقش ذلك دون تأخير مع الطبيب المشرف واستوضح التوقيت وتاريخ العدوى والنزف.',
+    'important',
+  ),
+]
+const fatigueRules = [
+  ...pallorAlerts,
+  ...fatigueAlerts,
+  ...haemAlerts.filter((r) => r.id === 'ongoingLoss'),
+  ...chestAlerts.filter((r) => r.id === 'ongoing'),
+  ...giDangerAlerts,
+]
+
 const rayAlerts = [
   alert(
     'digitFlow',
@@ -3246,6 +3321,8 @@ const movementAlert = alert(
 
 // Each alert is indexed only for the pathways with applicable trigger questions.
 export const pathwayAlerts = {
+  fatigue: fatigueRules,
+  pallor: [...fatigueRules, ...colourAlerts.filter((r) => r.id === 'colourLimbChange')],
   easyBruising: haemRules,
   bleeding: [
     ...haemRules,
@@ -3345,6 +3422,8 @@ export const pathwayAlerts = {
   other: [],
 }
 export const alerts = [
+  ...pallorAlerts,
+  ...fatigueAlerts,
   procedureAlert,
   ...haemAlerts,
   ...muscleAlerts,
@@ -3412,6 +3491,22 @@ export function referenceFor(q: Question, symptom?: Symptom): Source {
     if (symptom === 'jaundice') return 'yellowHistory'
     if (symptom === 'heartburn') return 'burnHistory'
     if (['haematemesis', 'melaena', 'rectalBleeding'].includes(symptom)) return 'giBleeding'
+  }
+  if (fatiguePallorPaths.includes(symptom)) {
+    if (symptom === 'pallor' && ['duration', 'otherStart'].includes(q.key)) return 'pallorHistory'
+    if (['haemFatigue', 'otherStart', 'duration', 'meds', 'medChange', 'diabetes'].includes(q.key))
+      return 'energyHistory'
+    if (['coldSensitivity', 'gainConstipation', 'thyroidHistory'].includes(q.key)) return 'energyThyroid'
+    if (['unrefreshed', 'sleepyDay', 'daySleepPattern'].includes(q.key)) return 'energySleep'
+    if (['breathEffort', 'kidneyDisease', 'antithrombotic', 'bloodMedicineTiming'].includes(q.key))
+      return 'anaemiaHistory'
+    if (q.key === 'nightSweats') return 'systemicFeatures'
+    if (['haemInfections', 'liverDisease', 'bruiseEasy'].includes(q.key)) return 'bloodContext'
+    if (['weightLoss', 'weightLossDetail', 'giFever'].includes(q.key)) return 'bloodChanges'
+    if (['haemLoss', 'haemFaint'].includes(q.key)) return 'bloodFaint'
+    if (q.key === 'giBreathing') return 'vomitingBlood'
+    if (q.key === 'giAlertness') return 'perfusionChanges'
+    if (q.key === 'palpitations') return 'palpitations'
   }
   if (haemPaths.includes(symptom)) {
     if (['otherStart', 'duration'].includes(q.key))

@@ -27,6 +27,7 @@ const normalize = (s: string) =>
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim()
 
+export const fatiguePallorPaths: Symptom[] = ['fatigue', 'pallor']
 export const haemPaths: Symptom[] = ['easyBruising', 'bleeding']
 export const surfacePaths: Symptom[] = ['skinChanges', 'oralUlcers']
 export const rheumPaths: Symptom[] = [...surfacePaths, 'raynaud']
@@ -768,6 +769,55 @@ export const catalog = {
       'نزيف الأنف',
     ],
   },
+  fatigue: {
+    id: 'fatigue',
+    label: L('Fatigue', 'التعب والإرهاق'),
+    aliases: [
+      'tired',
+      'tiredness',
+      'exhaustion',
+      'low energy',
+      'no energy',
+      'feeling tired',
+      'always tired',
+      'lack of energy',
+      'fatigued',
+      'تعب',
+      'التعب',
+      'إرهاق',
+      'الإرهاق',
+      'إعياء',
+      'تعبان',
+      'تعبانة',
+      'أحس بتعب',
+      'تعب مستمر',
+      'ما عندي طاقة',
+      'ما فيني حيل',
+      'أتعب بسرعة',
+    ],
+  },
+  pallor: {
+    id: 'pallor',
+    label: L('Pallor', 'الشحوب'),
+    aliases: [
+      'pale',
+      'paleness',
+      'pale skin',
+      'looking pale',
+      'paler than usual',
+      'pale face',
+      'washed out',
+      'pallour',
+      'شحوب',
+      'شاحب',
+      'شاحبة',
+      'شحوب الوجه',
+      'وجهي شاحب',
+      'وجهي باهت',
+      'لوني شاحب',
+      'لوني باهت',
+    ],
+  },
   skinChanges: {
     id: 'skinChanges',
     label: L('Rash or skin changes', 'طفح أو تغيّرات الجلد'),
@@ -1063,9 +1113,15 @@ export function suggestsChest(input: string) {
 }
 // Keep the presenting history immediately after initial assessment when
 // reusing questions from other sections (such as nausea or exposures).
+const focusedSection: Partial<Record<Symptom, Section>> = {
+  abdomen: 'pain',
+  jaundice: 'colour',
+  pallor: 'colour',
+  fatigue: 'associated',
+}
 export function sectionOrder(id?: Symptom): Section[] {
   const order = Object.keys(sections) as Section[]
-  const focus = id === 'abdomen' ? 'pain' : id === 'jaundice' ? 'colour' : undefined
+  const focus = id && focusedSection[id]
   if (focus) {
     order.splice(order.indexOf(focus), 1)
     order.splice(order.indexOf('urgent') + 1, 0, focus)
