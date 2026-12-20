@@ -1,4 +1,4 @@
-# Architecture · M03-08g/h
+# Architecture · M03-09a/b
 
 [BodyFigure](../src/features/BodyFigure.tsx) draws original local SVG contours, landmarks and markers. It shares 48 view-specific IDs and bilingual labels from [anatomy](../src/content/anatomy.ts) with the native checkbox list. The geometry stays fixed in RTL. The region buttons use one Tab stop and arrow navigation. The view and keyboard position are transient. The active account drives pressed and checked states. The overlay for the other question uses only the active answer from the same episode. Stale or disputed alternatives stay out of the overlay. Regions and optional text share an account revision in the encounter. Clearing the last region and text returns the answer to unasked. Origin and spread have independent evidence IDs. Chest and pleuritic radiation use the existing gated `whereTo` answer, including its stale-answer review. Other episodes use `bodySpread`. The map never infers answers to warning or location predicates. Labels are rendered in the requested language when displayed.
 
@@ -11,6 +11,12 @@ Chief offers six shortcuts. Browse reads the catalog and search uses the full bi
 Workspace remembers each episode’s last section and the question key within each section. QuestionIndex lists eligible questions with their current answer or review status. Only the focused card mounts. The section progress bar uses documented counts. Step navigation uses the current position and crosses a section boundary at its first or last eligible question. The sidebar omits the focused question from suggestions. Review links focus the safety or clarification heading. Priority filtering only narrows the clarification list. A navigation jump records the prior episode, section, question, tab and scroll position. Return checks eligibility again after edits. A removed question falls back to the first eligible question in that section and a removed section falls back to the initial assessment. Partial numbers belong to the unasked account revision and cannot populate the presentation. Warnings, gaps and formats continue to use the encounter overview across all episodes.
 
 The encounter ID stays internal. For repeated complaints, [episodeLabels](../src/features/episodeLabels.ts) selects a short, distinct location or timing detail from active, undisputed answers. It quotes free text in its original language. If no detail distinguishes an episode, the label uses recording order. Reordering the history leaves that order unchanged. Edits can change a label while navigation, evidence and warning acknowledgement continue to use stable IDs.
+
+## Chills and rigors
+
+[Chills](../src/content/chills.ts) and [rigors](../src/content/rigors.ts) reuse question definitions across two episode types. Each episode has its own reports of feeling cold, shaking, feverishness, measured temperature, recent medicines and timing. The existing fever question `rigors` asks about teeth chattering in its own episode. It cannot populate `shakeEpisode` or `shakeNow`. The shared immune history can open `immuneDuring` separately in each episode. Correcting the shared answer retires dependent answers across episodes.
+
+Affirmative answers about both symptoms open the overlap question. Confirmed overlap opens the order question in the rigors interview. Recovery requires reported shaking and an explicit denial of ongoing shaking. Witness details require a separate answer about permission and witness availability. Correcting the patient's account leaves the witness account intact. [Conflict review](../src/engine/session.ts) flags inconsistent reports of current shaking, overlap or responsiveness. A direct positive observation can still trigger a warning when another question contradicts it. The presentation withholds conflicting claims.
 
 ## Weight loss and recurrent infections
 
@@ -166,7 +172,9 @@ Both paths reuse episode definitions for neurological changes, chest pain, heada
 
 The time pattern gates spell length, frequency and intervals. The postural branch explores the delay on rising. A positional spinning question requires affirmative spinning and onset with head movement. Worsening alone cannot open it. A finished single spell with ongoing symptoms, continuous current symptoms with a denial, and severe nausea with nausea denied require clarification. Direct safety signals stay visible. No rule parses a quoted duration or infers that symptoms began together.
 
-## Four presentation formats · template v28
+## Four presentation formats · template v29
+
+The new openings use `chillEpisode` and `shakeEpisode`. The `spells` section groups the event details. Factual formats link to the individual answers and preserve the source of direct witness observations. The separate teaching comparisons use active episode evidence and show missing information. Neither a search match nor a complaint selection supplies a positive answer.
 
 The direct opening for recurrent infections uses `haemInfections`. The `infections` section participates in interview navigation and factual rendering. Brief selection includes frequency, sites, clearing between bouts, extra weight loss, assessment outcome and explicit answers on overlap. Both teaching comparisons use the same active evidence and show missing information separately.
 

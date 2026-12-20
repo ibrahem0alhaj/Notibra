@@ -80,6 +80,7 @@ const icons = {
   distribution: UserRound,
   course: History,
   sputum: NotebookPen,
+  spells: Activity,
   infections: History,
   infection: Activity,
   associated: ListChecks,

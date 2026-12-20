@@ -1,0 +1,233 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`bilingual factual and teaching formats retain episode and shared evidence through corrections > ar brief 1`] = `
+"entry.1+1.chillEpisode | أُبلغ عن إحساس مفاجئ بالبرد.
+1.immuneDuring | نُفي وجود تزامن ضعف المناعة المذكور مع هذه النوبة.
+1.chillLength | مدّة الإحساس بالبرد بحسب الإفادة «⁨five minutes⁩».
+1.spellFeverTiming | توقيت الإحساس بالحمّى بالنسبة لبقية الأعراض بحسب الإفادة «⁨hot later⁩».
+1.chillShiver | نُفي وجود رجفة أثناء الإحساس بالبرد.
+1.giFever | أُبلغ عن إحساس بالحمّى خلال النوبة.
+entry.2+2.shakeEpisode | أُبلغ عن رجفة شديدة تعذّر إيقافها.
+2.chillEpisode+2.infectionUnwell+2.immuneDuring | أُبلغ عن إحساس مفاجئ بالبرد، وشعور بالتوعّك حاليًا، وتزامن ضعف المناعة المذكور مع هذه النوبة.
+2.shakeNow | نُفي وجود رجفة شديدة يتعذّر إيقافها حاليًا.
+2.shakeUnresponsive | ينفي المرافق وجود فترة انقطاع الاستجابة للكلام خلال النوبة.
+2.shakeLength | مدّة الرجفة الشديدة بحسب الإفادة «⁨two minutes⁩».
+2.shakeWitness | أُبلغ عن توفّر شاهد مباشر على النوبة.
+2.shakeOverlap+2.shakeRecovery | نُفي وجود تزامن الرجفة الشديدة مع الإحساس المفاجئ بالبرد وعودة كاملة إلى الحالة المعتادة بعد آخر نوبة رجفة.
+shared.immuneHistory | بحسب الإفادة، يشمل التاريخ المرضي إبلاغ المريض بضعف المناعة المرتبط بمرض أو علاج."
+`;
+
+exports[`bilingual factual and teaching formats retain episode and shared evidence through corrections > ar long 1`] = `
+"entry.1+1.chillEpisode | أُبلغ عن إحساس مفاجئ بالبرد.
+1.immuneDuring | نُفي وجود تزامن ضعف المناعة المذكور مع هذه النوبة.
+1.chillLength | مدّة الإحساس بالبرد بحسب الإفادة «⁨five minutes⁩».
+1.chillDays | عدد أيام القشعريرة خلال الأسبوع الماضي 0.
+1.coldDetail | وُصف التعرّض للبرد وما تلاه من أعراض كما يلي «⁨outdoors⁩».
+1.spellFeverTiming | توقيت الإحساس بالحمّى بالنسبة لبقية الأعراض بحسب الإفادة «⁨hot later⁩».
+1.chillRepeated+1.coldSetting | أُبلغ عن عودة القشعريرة بعد زوالها والتعرّض لجوّ أو ماء بارد قبل بدء الأعراض.
+1.chillShiver | نُفي وجود رجفة أثناء الإحساس بالبرد.
+1.giFever | أُبلغ عن إحساس بالحمّى خلال النوبة.
+entry.2+2.shakeEpisode | أُبلغ عن رجفة شديدة تعذّر إيقافها.
+2.chillEpisode+2.infectionUnwell+2.immuneDuring | أُبلغ عن إحساس مفاجئ بالبرد، وشعور بالتوعّك حاليًا، وتزامن ضعف المناعة المذكور مع هذه النوبة.
+2.shakeNow | نُفي وجود رجفة شديدة يتعذّر إيقافها حاليًا.
+2.shakeAccount | بحسب المرافق، وُصفت الحركات وتوقيتها كما يلي «⁨hands shaking⁩».
+2.shakeUnresponsive | ينفي المرافق وجود فترة انقطاع الاستجابة للكلام خلال النوبة.
+2.shakeLength | مدّة الرجفة الشديدة بحسب الإفادة «⁨two minutes⁩».
+2.shakeResidual | وُصفت الأعراض بعد الرجفة كما يلي «⁨tired afterwards⁩».
+2.shakeWitness | أُبلغ عن توفّر شاهد مباشر على النوبة.
+2.shakeOverlap+2.shakeRecovery | نُفي وجود تزامن الرجفة الشديدة مع الإحساس المفاجئ بالبرد وعودة كاملة إلى الحالة المعتادة بعد آخر نوبة رجفة.
+shared.immuneHistory | بحسب الإفادة، يشمل التاريخ المرضي إبلاغ المريض بضعف المناعة المرتبط بمرض أو علاج."
+`;
+
+exports[`bilingual factual and teaching formats retain episode and shared evidence through corrections > ar reasoning 1`] = `
+[
+  [
+    "القشعريرة والتعرّض للبرد والحمّى",
+    "قد تصاحب الرجفة التعرّض للبرد أو الحمّى. قارن الظروف وتسلسل الأحاسيس وقراءات الحرارة إن وُجدت. لا يكفي الإحساس بالبرد لإثبات انخفاض حرارة الجسم أو ارتفاعها.",
+    "chillPattern",
+    [
+      "1.chillEpisode",
+      "1.giFever",
+    ],
+    [
+      "1.chillShiver",
+    ],
+    [
+      "1.chillLength",
+      "1.coldSetting",
+      "1.coldDetail",
+      "1.spellFeverTiming",
+      "shared.immuneHistory",
+      "1.immuneDuring",
+    ],
+    [
+      "coldStill",
+      "chillPale",
+    ],
+  ],
+  [
+    "الرجفة الشديدة واحتمال العدوى",
+    "قد تصاحب الرجفة الشديدة مع القشعريرة عدوى. قارن توقيت الإحساس بالبرد والحمّى بتوقيت الحركات واستوضح الوعي والتعافي. لا تحدّد الرجفة وحدها السبب.",
+    "rigorPattern",
+    [
+      "2.shakeEpisode",
+    ],
+    [
+      "2.shakeOverlap",
+    ],
+    [
+      "2.shakeLength",
+      "2.shakeUnresponsive",
+      "2.shakeAccount",
+      "2.shakeRecovery",
+      "2.shakeResidual",
+      "shared.immuneHistory",
+      "2.immuneDuring",
+    ],
+    [
+      "spellTransfusion",
+      "shakeAwareness",
+      "giFever",
+      "shakeDistribution",
+    ],
+  ],
+]
+`;
+
+exports[`bilingual factual and teaching formats retain episode and shared evidence through corrections > ar standard 1`] = `
+"entry.1+1.chillEpisode | أُبلغ عن إحساس مفاجئ بالبرد.
+1.immuneDuring | نُفي وجود تزامن ضعف المناعة المذكور مع هذه النوبة.
+1.chillLength | مدّة الإحساس بالبرد بحسب الإفادة «⁨five minutes⁩».
+1.chillDays | عدد أيام القشعريرة خلال الأسبوع الماضي 0.
+1.coldDetail | وُصف التعرّض للبرد وما تلاه من أعراض كما يلي «⁨outdoors⁩».
+1.spellFeverTiming | توقيت الإحساس بالحمّى بالنسبة لبقية الأعراض بحسب الإفادة «⁨hot later⁩».
+1.chillRepeated+1.coldSetting | أُبلغ عن عودة القشعريرة بعد زوالها والتعرّض لجوّ أو ماء بارد قبل بدء الأعراض.
+1.chillShiver | نُفي وجود رجفة أثناء الإحساس بالبرد.
+1.giFever | أُبلغ عن إحساس بالحمّى خلال النوبة.
+entry.2+2.shakeEpisode | أُبلغ عن رجفة شديدة تعذّر إيقافها.
+2.chillEpisode+2.infectionUnwell+2.immuneDuring | أُبلغ عن إحساس مفاجئ بالبرد، وشعور بالتوعّك حاليًا، وتزامن ضعف المناعة المذكور مع هذه النوبة.
+2.shakeNow | نُفي وجود رجفة شديدة يتعذّر إيقافها حاليًا.
+2.shakeAccount | بحسب المرافق، وُصفت الحركات وتوقيتها كما يلي «⁨hands shaking⁩».
+2.shakeUnresponsive | ينفي المرافق وجود فترة انقطاع الاستجابة للكلام خلال النوبة.
+2.shakeLength | مدّة الرجفة الشديدة بحسب الإفادة «⁨two minutes⁩».
+2.shakeResidual | وُصفت الأعراض بعد الرجفة كما يلي «⁨tired afterwards⁩».
+2.shakeWitness | أُبلغ عن توفّر شاهد مباشر على النوبة.
+2.shakeOverlap+2.shakeRecovery | نُفي وجود تزامن الرجفة الشديدة مع الإحساس المفاجئ بالبرد وعودة كاملة إلى الحالة المعتادة بعد آخر نوبة رجفة.
+shared.immuneHistory | بحسب الإفادة، يشمل التاريخ المرضي إبلاغ المريض بضعف المناعة المرتبط بمرض أو علاج."
+`;
+
+exports[`bilingual factual and teaching formats retain episode and shared evidence through corrections > en brief 1`] = `
+"entry.1+1.chillEpisode | The patient reports a sudden feeling of cold.
+1.immuneDuring | The patient denies reported reduced immunity overlapping this episode.
+1.chillLength | The duration of the cold sensation was described as «⁨five minutes⁩».
+1.spellFeverTiming | The timing of feverishness relative to other symptoms was «⁨hot later⁩».
+1.chillShiver | The patient denies shivering while feeling cold.
+1.giFever | The patient reports feeling feverish during this episode.
+entry.2+2.shakeEpisode | The patient reports severe uncontrollable shaking.
+2.chillEpisode+2.infectionUnwell+2.immuneDuring | The patient reports a sudden feeling of cold, feeling unwell now and reported reduced immunity overlapping this episode.
+2.shakeNow | The patient denies severe uncontrollable shaking now.
+2.shakeUnresponsive | The informant denies a period without response to speech during the spell.
+2.shakeLength | The reported duration of severe shaking was «⁨two minutes⁩».
+2.shakeWitness | The patient reports availability of a direct witness to the spell.
+2.shakeOverlap+2.shakeRecovery | The patient denies severe shaking coinciding with the sudden cold sensation and a full return to the usual state after the last shaking spell.
+shared.immuneHistory | The reported medical history includes having been told of reduced immunity related to an illness or treatment."
+`;
+
+exports[`bilingual factual and teaching formats retain episode and shared evidence through corrections > en long 1`] = `
+"entry.1+1.chillEpisode | The patient reports a sudden feeling of cold.
+1.immuneDuring | The patient denies reported reduced immunity overlapping this episode.
+1.chillLength | The duration of the cold sensation was described as «⁨five minutes⁩».
+1.chillDays | Chills in the last seven days (days affected) — 0.
+1.coldDetail | Cold exposure and subsequent symptoms were described as «⁨outdoors⁩».
+1.spellFeverTiming | The timing of feverishness relative to other symptoms was «⁨hot later⁩».
+1.chillRepeated+1.coldSetting | The patient reports a return of chills after they had stopped and exposure to cold surroundings or water before onset.
+1.chillShiver | The patient denies shivering while feeling cold.
+1.giFever | The patient reports feeling feverish during this episode.
+entry.2+2.shakeEpisode | The patient reports severe uncontrollable shaking.
+2.chillEpisode+2.infectionUnwell+2.immuneDuring | The patient reports a sudden feeling of cold, feeling unwell now and reported reduced immunity overlapping this episode.
+2.shakeNow | The patient denies severe uncontrollable shaking now.
+2.shakeAccount | Collateral account — The movements and timing were described as «⁨hands shaking⁩».
+2.shakeUnresponsive | The informant denies a period without response to speech during the spell.
+2.shakeLength | The reported duration of severe shaking was «⁨two minutes⁩».
+2.shakeResidual | Symptoms after the shaking were described as «⁨tired afterwards⁩».
+2.shakeWitness | The patient reports availability of a direct witness to the spell.
+2.shakeOverlap+2.shakeRecovery | The patient denies severe shaking coinciding with the sudden cold sensation and a full return to the usual state after the last shaking spell.
+shared.immuneHistory | The reported medical history includes having been told of reduced immunity related to an illness or treatment."
+`;
+
+exports[`bilingual factual and teaching formats retain episode and shared evidence through corrections > en reasoning 1`] = `
+[
+  [
+    "Chills, cold exposure and fever",
+    "Shivering can accompany exposure to cold or fever. Compare the setting, the sequence of sensations and any temperature readings. Feeling cold alone cannot establish a low or high body temperature.",
+    "chillPattern",
+    [
+      "1.chillEpisode",
+      "1.giFever",
+    ],
+    [
+      "1.chillShiver",
+    ],
+    [
+      "1.chillLength",
+      "1.coldSetting",
+      "1.coldDetail",
+      "1.spellFeverTiming",
+      "shared.immuneHistory",
+      "1.immuneDuring",
+    ],
+    [
+      "coldStill",
+      "chillPale",
+    ],
+  ],
+  [
+    "Severe shaking and possible infection",
+    "Severe shaking with chills can accompany infection. Compare the timing of the cold sensation and feverishness with the movements. Ask about awareness and recovery. Shaking alone cannot identify the cause.",
+    "rigorPattern",
+    [
+      "2.shakeEpisode",
+    ],
+    [
+      "2.shakeOverlap",
+    ],
+    [
+      "2.shakeLength",
+      "2.shakeUnresponsive",
+      "2.shakeAccount",
+      "2.shakeRecovery",
+      "2.shakeResidual",
+      "shared.immuneHistory",
+      "2.immuneDuring",
+    ],
+    [
+      "spellTransfusion",
+      "shakeAwareness",
+      "giFever",
+      "shakeDistribution",
+    ],
+  ],
+]
+`;
+
+exports[`bilingual factual and teaching formats retain episode and shared evidence through corrections > en standard 1`] = `
+"entry.1+1.chillEpisode | The patient reports a sudden feeling of cold.
+1.immuneDuring | The patient denies reported reduced immunity overlapping this episode.
+1.chillLength | The duration of the cold sensation was described as «⁨five minutes⁩».
+1.chillDays | Chills in the last seven days (days affected) — 0.
+1.coldDetail | Cold exposure and subsequent symptoms were described as «⁨outdoors⁩».
+1.spellFeverTiming | The timing of feverishness relative to other symptoms was «⁨hot later⁩».
+1.chillRepeated+1.coldSetting | The patient reports a return of chills after they had stopped and exposure to cold surroundings or water before onset.
+1.chillShiver | The patient denies shivering while feeling cold.
+1.giFever | The patient reports feeling feverish during this episode.
+entry.2+2.shakeEpisode | The patient reports severe uncontrollable shaking.
+2.chillEpisode+2.infectionUnwell+2.immuneDuring | The patient reports a sudden feeling of cold, feeling unwell now and reported reduced immunity overlapping this episode.
+2.shakeNow | The patient denies severe uncontrollable shaking now.
+2.shakeAccount | Collateral account — The movements and timing were described as «⁨hands shaking⁩».
+2.shakeUnresponsive | The informant denies a period without response to speech during the spell.
+2.shakeLength | The reported duration of severe shaking was «⁨two minutes⁩».
+2.shakeResidual | Symptoms after the shaking were described as «⁨tired afterwards⁩».
+2.shakeWitness | The patient reports availability of a direct witness to the spell.
+2.shakeOverlap+2.shakeRecovery | The patient denies severe shaking coinciding with the sudden cold sensation and a full return to the usual state after the last shaking spell.
+shared.immuneHistory | The reported medical history includes having been told of reduced immunity related to an illness or treatment."
+`;

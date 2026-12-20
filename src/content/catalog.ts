@@ -27,6 +27,7 @@ const normalize = (s: string) =>
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim()
 
+export const spellPaths: Symptom[] = ['chills', 'rigors']
 export const oncologyPaths: Symptom[] = ['weightLoss', 'recurrentInfections']
 export const nodeSweatPaths: Symptom[] = ['lymphadenopathy', 'nightSweats']
 export const fatiguePallorPaths: Symptom[] = ['fatigue', 'pallor']
@@ -338,6 +339,42 @@ export const catalog = {
     id: 'fever',
     label: L('Fever', 'الحمى'),
     aliases: ['high temperature', 'feverish', 'حمى', 'حرارة', 'سخونة', 'حرارتي مرتفعة'],
+  },
+  chills: {
+    id: 'chills',
+    label: L('Chills', 'قشعريرة'),
+    aliases: [
+      'chill',
+      'sudden cold feeling',
+      'feeling suddenly cold',
+      'shivering',
+      'القشعريرة',
+      'قشعريره',
+      'جتني قشعريرة',
+      'أحس ببرد فجأة',
+      'رجفة برد',
+    ],
+  },
+  rigors: {
+    id: 'rigors',
+    label: L('Rigors', 'رجفة شديدة'),
+    aliases: [
+      'rigor',
+      'rigours',
+      'rigour',
+      'shaking chills',
+      'severe shivering',
+      'uncontrollable shaking',
+      'teeth chattering',
+      'shivering',
+      'رجفة برد',
+      'رجفة قوية',
+      'رعشة شديدة',
+      'نافض',
+      'نوافض',
+      'رجفة ما قدرت أوقفها',
+      'أسناني تضرب ببعض',
+    ],
   },
   jaundice: {
     id: 'jaundice',
@@ -1184,6 +1221,8 @@ const focusedSection: Partial<Record<Symptom, Section>> = {
   abdomen: 'pain',
   jaundice: 'colour',
   nightSweats: 'associated',
+  chills: 'spells',
+  rigors: 'spells',
   recurrentInfections: 'infections',
   lymphadenopathy: 'distribution',
   pallor: 'colour',

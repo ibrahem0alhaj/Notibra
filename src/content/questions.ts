@@ -1,3 +1,5 @@
+import { rigorChecks, rigorHistory } from './rigors.ts'
+import { chillChecks, chillHistory } from './chills.ts'
 import { infectionChecks, infectionHistory } from './recurrentInfections.ts'
 import { sweatHistory } from './nightSweats.ts'
 import { nodeChecks, nodeHistory } from './lymphadenopathy.ts'
@@ -25,6 +27,7 @@ import {
   urgencyHistory,
 } from './urinary.ts'
 import {
+  spellPaths,
   catalog,
   nodeSweatPaths,
   fatiguePallorPaths,
@@ -185,6 +188,8 @@ export const questions: Question[] = [
     { field: free, priority: 'optional' },
   ),
   ...weightChecks,
+  ...chillChecks,
+  ...rigorChecks,
   ...infectionChecks,
   ...nodeChecks,
   ...pallorChecks,
@@ -610,6 +615,8 @@ export const questions: Question[] = [
   ...weightHistory,
   ...oncologyHistory,
   ...lossReview,
+  ...chillHistory,
+  ...rigorHistory,
   ...infectionHistory,
   ...urinaryHistory,
   ...dysuriaHistory,
@@ -923,6 +930,7 @@ export const questions: Question[] = [
         'headache',
         ...haemPaths,
         'recurrentInfections',
+        ...spellPaths,
         ...nodeSweatPaths,
         ...fatiguePallorPaths,
         ...rheumPaths,
@@ -980,6 +988,7 @@ export const questions: Question[] = [
       also: [
         ...haemPaths,
         'recurrentInfections',
+        ...spellPaths,
         ...nodeSweatPaths,
         ...fatiguePallorPaths,
         ...rheumPaths,
