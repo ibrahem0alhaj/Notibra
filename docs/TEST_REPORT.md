@@ -1,3 +1,36 @@
+# M03-08 Fatigue and pallor
+
+2026-12-20 · Verified the clean Cloud checkout on `work` at `f8c4cb7`, HTTPS origin, public `ibrahem0alhaj/Notibra`, default branch main and remote HEAD. [M03-08a/b #36](https://github.com/ibrahem0alhaj/Notibra/pull/36) merged with head `600ad5b5f8c1a130b109b6a75a52a7c6503ffdd4`. Its [PR workflow](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50559363852) passed. Waited for the [main workflow](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50559952721) to pass and confirmed the latest remote main before creating `codex/m03-08-fatigue-pallor` at `1344d709d9821378eef6e997dae0027c72d11b3c`.
+
+## Fatigue and pallor checks and corrections
+
+- M03-08c · Content validation caught a missing warning registration. Added the fatigue rules to the global list and rechecked the pathway lists. `node_modules/.bin/vitest run tests/{fatigue,bruising,bleeding,sleepHistory,exertional,muscle,presentations,timeline}.test.ts` passed 64/64. [Fatigue cases](../tests/fatigue.test.ts) distinguish sleepiness, weakness, effort and recovery, preserve zero sleep hours and verify warning activation, gaps, denials, corrections, shared details and evidence attribution.
+- M03-08d · Validation caught a question ID already used by the yellowing history. Changed the new ID to `pallorCourse`. `node_modules/.bin/vitest run tests/{fatigue,pallor,bruising,bleeding,sleepHistory,exertional,muscle,presentations,timeline,cyanosis,jaundice,weight,waterBalance}.test.ts` passed 94/94, including a rerun after wording changes. [Pallor cases](../tests/pallor.test.ts) cover reported appearance, uncertainty, site, observer, repeated episodes, separate collateral accounts, concurrence, local and widespread changes, independent warning reversal and stale evidence.
+- Reviewed [eight snapshots](../tests/__snapshots__/pallor.test.ts.snap) across both languages and four formats. Refined wording for a single spell, sleep estimates, Arabic attribution and timing in repeated English openings. Checked that unsupported explanations stay out of factual statements. Correcting shared or episode answers invalidated the dependent evidence and marked affected edits for review.
+- A separate Node sweep covered 123 pathway and question combinations, including relevant shared questions, alternative conditions, both binary values, choices and numeric boundaries. In 458 English and Arabic long case checks, each active answer linked once. Clearing a controlling answer in 91 examples withdrew the dependent evidence from teaching and all 546 factual format checks.
+
+## Fatigue and pallor offline checks
+
+`npm run test:e2e -- -g 'offline fatigue' --max-failures=1` passed 4/4. The [production cases](../tests/workspace.spec.ts) switched to offline mode after local assets and fonts loaded. In English and Arabic, keyboard selection opened the correct episode. Prior anaemia and medicine use carried over. The second medicine timing started blank. The long case showed both timings. All three factual reports included the functional change, sites and explicit overlap. The teaching summary showed two separate comparisons with gaps and a local Anemia citation.
+
+Followed statement and teaching evidence to the recovery and site questions. Correcting the effort, recurrence and medicine answers withdrew the recovery, intervals and both timings. Prior history and unrelated details stayed visible. The unanswered breathing question remained available in safety review. Marking a warning seen left the banner in place. Following the fever, concurrence and sudden pallor evidence links and correcting each answer reduced three warnings to two, one and zero.
+
+The four cases recorded no external requests, requests while offline, page errors or console activity. The URL stayed unchanged. Cookies, local and session storage, IndexedDB, caches and service worker registrations were empty before and after clearing. Clearing removed episode text, reports, warnings and history from the screen.
+
+Repeated the four cases with extra Playwright captures on the rebuilt app. All 32 views at 1280 × 900 and 360 × 800 matched the intended direction and fit the page width. Inspected the recovery and recurrence prompts, RTL layout, keyboard focus, warning banner, report text, evidence navigation and expanded teaching reference. The narrow question selector can shorten long labels. The focused card displays its prompt separately.
+
+Four additional offline runs switched interview, interface and report languages independently at both sizes. Each prompt changed while the interface direction stayed fixed. Warning text followed the interface language. All four formats followed the report language. The three factual formats preserved sites and activities in their original language. Evidence links, corrections and clearing still worked after switching back.
+
+## M03-08c/d local gates
+
+Node 24.22.3, npm 11.19.1 and Chromium 156.0.8078.79. `npm ls --depth=0` confirmed the installed dependencies. Only the project version changed in the lockfile.
+
+- `npm run check` passed type checking, lint, content validation (1,492 bilingual questions, 703 branches, 238 warning rules), 263/263 tests in 40 files and the production build. Early builds warned about the history asset exceeding 500 kB. It was still 509.41 kB after naming the citations explicitly. Preloading the haematology interviews separately reduced history to 466.58 kB with a 42.91 kB haematology file. Confirmed four local module preloads in the rebuilt HTML.
+- Stopped an earlier browser run after 16 passes for the bundle change and repeated the full checks on the new build. `npm run test:e2e` passed 128/128 in 7.2 minutes, 64 desktop and 64 at 360 × 800. Desktop navigation to load measured 176 ms.
+- `npm audit --audit-level=high` reported zero vulnerabilities. Prettier passed on changed TypeScript. Verified all 46 local links in the Markdown changes, including heading targets. `git diff --cached --check` passed.
+
+Verified nine VUMC chapter paths and revision dates, 11 HPO definitions and the Eyes rows of two OpenStax tables. An initial text search matched a cross-reference before the table. XML lookup by table ID confirmed both rows. MSD, MedlinePlus, NICE and AAFP returned HTTP 403 on retry. See [original passages and limits](CLINICAL_CONTENT.md#m03-08-fatigue-and-pallor). Current guidance, Saudi protocols and independent clinical and language review remain open. No physical device, spoken screen reader, installed offline reload or export checks for these histories.
+
 # M03-08 Bruising and bleeding
 
 2026-12-20 · Verified the clean Cloud checkout on `work` at `43c36ca`, public `ibrahem0alhaj/Notibra`, HTTPS origin, default branch main and remote HEAD. [M03-07e–g #35](https://github.com/ibrahem0alhaj/Notibra/pull/35) merged with head `f445573090f89d1bff05fc6877936cbe15d213bd`. The [PR workflow](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50556816462) passed. Waited for the [main workflow](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50557582350) to pass on `f8c4cb7b7b97fd9c7871a4b2bc746eb0c89615c2` and branched `codex/m03-08-bruising-bleeding` from that commit.

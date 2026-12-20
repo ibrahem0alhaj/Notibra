@@ -302,6 +302,10 @@ export function assess(e: Encounter, c?: Complaint) {
     ['jointSevere', 'jointAche'],
     ['jointBlocked', 'jointAche'],
     ['jointShape', 'jointInjured'],
+    ['paleSudden', 'paleEpisode'],
+    ['paleNow', 'paleEpisode'],
+    ['colourLimbPale', 'paleEpisode'],
+    ['fatigueRapid', 'haemFatigue'],
     ['bleedUncontrolled', 'bleedNow'],
     ['bleedUncontrolled', 'bleedEpisode'],
     ['haemDisorder', 'bleedingTendency'],
@@ -360,6 +364,10 @@ export function assess(e: Encounter, c?: Complaint) {
       conflicts.add(positive)
       conflicts.add(denied)
     }
+  }
+  if (value('paleSudden') === true && value('paleExtent') === 'local') {
+    conflicts.add('paleSudden')
+    conflicts.add('paleExtent')
   }
   // A complete block now and a partial limit at worst must refer to the same joint.
   if (value('jointBlocked') === true && value('jointMultiple') === false) {

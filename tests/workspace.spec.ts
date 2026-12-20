@@ -3442,44 +3442,68 @@ for (const lang of ['en', 'ar'] as const) {
   )
 }
 
+async function offlineHistory(page: Page, isMobile: boolean, lang: 'ar' | 'en', first: string) {
+  const context = page.context()
+  const ar = lang === 'ar'
+  const yes = ar ? 'نعم' : 'Yes',
+    no = ar ? 'لا' : 'No',
+    dir = ar ? 'rtl' : 'ltr'
+  const activity: string[] = []
+  page.on('console', () => activity.push('console'))
+  page.on('pageerror', () => activity.push('error'))
+  context.on('request', (r) => {
+    if (new URL(r.url()).origin !== 'http://127.0.0.1:4173') activity.push('external')
+  })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  if (isMobile) expect(page.viewportSize()?.width).toBe(360)
+  await page.getByRole('button', { name: 'Languages' }).press('Enter')
+  const settings = page.locator('dialog .langrow')
+  if (ar) {
+    await settings.nth(2).getByText('العربية').click()
+    await settings.first().getByText('العربية').click()
+  } else await settings.nth(1).getByText('English').click()
+  await page.keyboard.press('Escape')
+  await expect(page.locator('html')).toHaveAttribute('dir', dir)
+  await page.evaluate(() => document.fonts.ready)
+  await context.setOffline(true)
+  context.on('request', () => activity.push('request while offline'))
+  const picker = page.locator('.episodebar select')
+  const add = async (term: string, id: string) => {
+    if (await picker.isVisible()) await page.locator('.episodebar button').click()
+    await page.locator('#complaint').fill(term)
+    await page.locator('[data-path=' + id + ']').press('Enter')
+    await expect(page.locator('#q-' + first)).toBeFocused()
+    await expect(page.locator('.question .prompt')).toHaveAttribute('lang', lang)
+    await width(page)
+    return picker.inputValue()
+  }
+  const fill = async (key: string, value: string) =>
+    (await question(page, key)).locator('input').fill(value)
+  const emptyStores = async () => {
+    expect(await stores(page)).toEqual([0, 0, 0, 0, 0, ''])
+    expect(await context.cookies()).toEqual([])
+    expect(page.url()).toBe('http://127.0.0.1:4173/')
+  }
+  const clear = async (values: string[]) => {
+    await emptyStores()
+    await page.locator('.tools .clear').click()
+    await expect(page.locator('.episodebar,.narrative,.education,.strip,.log')).toHaveCount(0)
+    for (const value of values) await expect(page.locator('body')).not.toContainText(value)
+    await emptyStores()
+    expect(activity).toEqual([])
+  }
+  return { ar, yes, no, dir, picker, add, fill, clear }
+}
+
 for (const lang of ['en', 'ar'] as const) {
-  test('offline bruising and bleeding evidence in ' + lang, async ({ page, context, isMobile }) => {
-    const ar = lang === 'ar'
-    const yes = ar ? 'نعم' : 'Yes',
-      no = ar ? 'لا' : 'No',
-      dir = ar ? 'rtl' : 'ltr'
-    const activity: string[] = []
-    page.on('console', () => activity.push('console'))
-    page.on('pageerror', () => activity.push('error'))
-    context.on('request', (r) => {
-      if (new URL(r.url()).origin !== 'http://127.0.0.1:4173') activity.push('external')
-    })
-    await page.emulateMedia({ reducedMotion: 'reduce' })
-    await page.goto('/')
-    if (isMobile) expect(page.viewportSize()?.width).toBe(360)
-    await page.getByRole('button', { name: 'Languages' }).press('Enter')
-    const settings = page.locator('dialog .langrow')
-    if (ar) {
-      await settings.nth(2).getByText('العربية').click()
-      await settings.first().getByText('العربية').click()
-    } else await settings.nth(1).getByText('English').click()
-    await page.keyboard.press('Escape')
-    await expect(page.locator('html')).toHaveAttribute('dir', dir)
-    await page.evaluate(() => document.fonts.ready)
-    await context.setOffline(true)
-    context.on('request', () => activity.push('request while offline'))
-    const picker = page.locator('.episodebar select')
-    const add = async (term: string, id: string) => {
-      if (await picker.isVisible()) await page.locator('.episodebar button').click()
-      await page.locator('#complaint').fill(term)
-      await page.locator('[data-path=' + id + ']').press('Enter')
-      await expect(page.locator('#q-bleedUncontrolled')).toBeFocused()
-      await expect(page.locator('.question .prompt')).toHaveAttribute('lang', lang)
-      await width(page)
-      return picker.inputValue()
-    }
-    const fill = async (key: string, value: string) =>
-      (await question(page, key)).locator('input').fill(value)
+  test('offline bruising and bleeding evidence in ' + lang, async ({ page, isMobile }) => {
+    const { ar, yes, no, dir, picker, add, fill, clear } = await offlineHistory(
+      page,
+      isMobile,
+      lang,
+      'bleedUncontrolled',
+    )
     const skinSite = ar ? 'الساعد الأيمن' : 'right forearm'
     const noseSite = ar ? 'فتحة الأنف اليسرى' : 'left nostril'
     const amount = ar ? 'بضع قطرات' : 'a few drops'
@@ -3592,17 +3616,138 @@ for (const lang of ['en', 'ar'] as const) {
     for (const value of [skinSite, injury, intervals, firstDose, secondDose])
       await expect(report).not.toContainText(value)
     await expect(report).toContainText(noseSite)
-    const emptyStores = async () => {
-      expect(await stores(page)).toEqual([0, 0, 0, 0, 0, ''])
-      expect(await context.cookies()).toEqual([])
-      expect(page.url()).toBe('http://127.0.0.1:4173/')
+    await clear([skinSite, noseSite, amount, injury, intervals, firstDose, secondDose])
+  })
+
+  test('offline fatigue and pallor evidence in ' + lang, async ({ page, isMobile }) => {
+    const { ar, yes, no, dir, picker, add, fill, clear } = await offlineHistory(
+      page,
+      isMobile,
+      lang,
+      'paleSudden',
+    )
+    const associated = ar ? 'الأعراض المصاحبة' : 'Associated symptoms'
+    const medical = ar ? 'التاريخ الطبي' : 'Medical history'
+    const medicines = ar ? 'الأدوية' : 'Medicines'
+    const exposures = ar ? 'التعرّضات' : 'Exposures'
+    const tasks = ar ? 'مشي لمسافة أقصر' : 'shorter walks'
+    const recovery = ar ? 'حتى صباح اليوم التالي' : 'until the next morning'
+    const sites = ar ? 'كلتا اليدين' : 'both hands'
+    const interval = ar ? 'فاصل ساعتين' : 'two hours apart'
+    const previous = ar ? 'قبل عام' : 'one year ago'
+    const firstDose = ar ? 'قبل بدء التعب' : 'before the fatigue'
+    const secondDose = ar ? 'صباح اليوم' : 'this morning'
+    const fatigue = await add(ar ? 'ما عندي طاقة' : 'low energy', 'fatigue')
+    await section(page, associated)
+    await (await choice(page, 'haemFatigue', yes)).press('Space')
+    await chooseAnswer(page, 'giFever', yes)
+    await section(page, ar ? 'القدرة على النشاط اليومي' : 'Daily function')
+    await fill('fatigueTasks', tasks)
+    await chooseAnswer(page, 'fatigueEffort', yes)
+    await fill('fatigueRecovery', recovery)
+    await width(page)
+    await section(page, medical)
+    await chooseAnswer(page, 'priorAnaemia', yes)
+    await fill('anaemiaDetail', previous)
+    await section(page, medicines)
+    await chooseAnswer(page, 'antithrombotic', yes)
+    await section(page, exposures)
+    await fill('bloodMedicineTiming', firstDose)
+
+    const pallor = await add(ar ? 'وجهي باهت' : 'pale skin', 'pallor')
+    await chooseAnswer(page, 'paleSudden', yes)
+    await expect(page.locator('.strip')).toBeInViewport()
+    await chooseAnswer(page, 'paleEpisode', yes)
+    await section(page, associated)
+    await expect(await choice(page, 'haemFatigue', yes)).toHaveAttribute('aria-pressed', 'false')
+    await chooseAnswer(page, 'haemFatigue', yes)
+    await section(page, ar ? 'تاريخ تغيّر اللون' : 'Colour history')
+    await fill('paleSites', sites)
+    await chooseAnswer(page, 'paleSpells', yes)
+    await fill('paleIntervals', interval)
+    await chooseAnswer(page, 'paleTogether', yes)
+    await width(page)
+    await section(page, medical)
+    await expect((await question(page, 'anaemiaDetail')).locator('input')).toHaveValue(previous)
+    await section(page, exposures)
+    await expect((await question(page, 'bloodMedicineTiming')).locator('input')).toHaveValue('')
+    await fill('bloodMedicineTiming', secondDose)
+    await page.locator('.strip').press('Enter')
+    await expect(page.locator('#safety')).toBeFocused()
+    const warnings = page.locator('.safety .warning')
+    const sudden = warnings.filter({ hasText: 'perfusionChanges' })
+    const overlap = warnings.filter({ hasText: 'anaemiaHistory' })
+    const systemic = warnings.filter({ hasText: 'bloodContext' })
+    await expect(warnings).toHaveCount(3)
+    await expect(systemic.locator('.link')).toHaveCount(2)
+    await sudden.locator('.option').press('Enter')
+    await expect(page.locator('.strip')).toBeVisible()
+    await expect(page.locator('.safetyQuestions')).toContainText(
+      ar ? 'تغيّر التنفس الآن' : 'Breathing changes now',
+    )
+    await width(page)
+    const presentation = tab(page, ar ? 'العرض' : 'Presentation')
+    const mode = page.locator('.format select')
+    const report = page.locator('.narrative')
+    await presentation.click()
+    for (const format of ['brief', 'standard', 'long']) {
+      await mode.selectOption(format)
+      await expect(report).toHaveAttribute('dir', dir)
+      for (const value of [sites, tasks, ar ? 'تزامن الإرهاق والشحوب' : 'concurrent fatigue and pallor'])
+        await expect(report).toContainText(value)
+      await expect(report).not.toContainText(/sleep disruption|اضطراب النوم|thyroid|الدرقية/i)
+      await width(page)
     }
-    await emptyStores()
-    await page.locator('.tools .clear').click()
-    await expect(page.locator('.episodebar,.narrative,.education,.strip,.log')).toHaveCount(0)
-    for (const value of [skinSite, noseSite, amount, injury, intervals, firstDose, secondDose])
-      await expect(page.locator('body')).not.toContainText(value)
-    await emptyStores()
-    expect(activity).toEqual([])
+    for (const value of [firstDose, secondDose, recovery, interval, previous])
+      await expect(report).toContainText(value)
+    const follow = async (value: string, key: string, id: string) => {
+      await report.locator('.statement').filter({ hasText: value }).press('Enter')
+      await report
+        .locator('.evidence button')
+        .filter({ hasText: key + ' · r' })
+        .press('Enter')
+      await expect(picker).toHaveValue(id)
+      await expect(page.locator('#q-' + key)).toBeFocused()
+    }
+    await follow(recovery, 'fatigueRecovery', fatigue)
+    await chooseAnswer(page, 'fatigueEffort', no)
+    await expect(page.locator('#questionIndex option[value=fatigueRecovery]')).toHaveCount(0)
+    await presentation.click()
+    await mode.selectOption('reasoning')
+    const teaching = page.locator('.education')
+    await expect(teaching).toHaveAttribute('dir', dir)
+    await expect(teaching.locator('article')).toHaveCount(2)
+    await expect(report).toHaveCount(0)
+    await teaching.locator('summary').filter({ hasText: 'anaemiaHistory' }).press('Enter')
+    await expect(teaching).toContainText('Anemia')
+    await width(page)
+    await teaching.locator('button').filter({ hasText: 'paleSites · r' }).press('Enter')
+    await expect(picker).toHaveValue(pallor)
+    await expect(page.locator('#q-paleSites')).toBeFocused()
+    await chooseAnswer(page, 'paleSpells', no)
+    await expect(page.locator('#questionIndex option[value=paleIntervals]')).toHaveCount(0)
+    await section(page, medicines)
+    await chooseAnswer(page, 'antithrombotic', no)
+    await presentation.click()
+    for (const [warning, key, id, left] of [
+      [systemic, 'giFever', fatigue, 2],
+      [overlap, 'paleTogether', pallor, 1],
+      [sudden, 'paleSudden', pallor, 0],
+    ] as const) {
+      await warning.locator('.link').last().press('Enter')
+      await expect(picker).toHaveValue(id)
+      await expect(page.locator('#q-' + key)).toBeFocused()
+      await chooseAnswer(page, key, no)
+      await presentation.click()
+      await expect(warnings).toHaveCount(left)
+    }
+    await expect(page.locator('.log')).toBeVisible()
+    await expect(page.locator('.strip')).toHaveCount(0)
+    await mode.selectOption('long')
+    for (const value of [firstDose, secondDose, recovery, interval])
+      await expect(report).not.toContainText(value)
+    for (const value of [sites, tasks, previous]) await expect(report).toContainText(value)
+    await width(page)
+    await clear([sites, tasks, recovery, interval, previous, firstDose, secondDose])
   })
 }

@@ -1,6 +1,6 @@
 import { L } from '../domain/model.ts'
 import { free, group } from './builder.ts'
-import { haemPaths } from './catalog.ts'
+import { haemPaths, fatiguePallorPaths } from './catalog.ts'
 import { is, possible } from './sources.ts'
 
 const initial = group('urgent', 'bloodLoss', 'critical', 'easyBruising')
@@ -12,6 +12,9 @@ const shared = { relevantTo: haemPaths }
 const detail = { field: free }
 const both = { also: haemPaths.filter((path) => path !== 'easyBruising') }
 
+const extended = { also: [...both.also, ...fatiguePallorPaths] }
+const periodHistory = { relevantTo: [...haemPaths, ...fatiguePallorPaths], ref: 'bleedHistory' as const }
+
 // A direct danger report must remain available even if the presenting concern is uncertain.
 export const haemChecks = [
   initial(
@@ -19,7 +22,7 @@ export const haemChecks = [
     L('Bleeding that will not stop', 'نزف لا يتوقّف'),
     L('Is there bleeding you cannot stop right now?', 'فيه نزيف الحين ما قدرت توقفه؟'),
     L('current bleeding that will not stop', 'نزف مستمر حاليًا يتعذّر إيقافه'),
-    both,
+    extended,
   ),
   initial(
     'bleedHeavy',
@@ -29,7 +32,7 @@ export const haemChecks = [
       'هالمرّة، صار فيه نزيف غزير بأي وقت، حتى لو وقف؟',
     ),
     L('heavy bleeding during this episode', 'نزف غزير خلال هذه النوبة'),
-    both,
+    extended,
   ),
   initial(
     'bleedDeep',
@@ -72,14 +75,14 @@ export const haemChecks = [
       'غير الكدمات، لاحظت نزيف من أي مكان هالمرّة، بما فيه الحين؟',
     ),
     L('bleeding apart from bruising during this episode', 'نزف غير الكدمات خلال هذه النوبة'),
-    { ...both, ref: 'bleedHistory' },
+    { ...extended, ref: 'bleedHistory' },
   ),
   initial(
     'bruiseEasy',
     L('Bruising easily', 'سهولة ظهور الكدمات'),
     L('This time, have you noticed that you bruise easily?', 'هالمرّة، لاحظت إن الكدمات تطلع لك بسهولة؟'),
     L('easy bruising during this episode', 'سهولة ظهور الكدمات خلال هذه النوبة'),
-    { ...both, ref: 'bruiseHistory' },
+    { ...extended, ref: 'bruiseHistory' },
   ),
 ]
 
@@ -92,7 +95,7 @@ export const haemHistory = [
       'وين لاحظت الشي اللي ممكن يكون دم؟ وأي مواضع مو متأكّد منها؟',
     ),
     L('Possible bleeding sites were described as {}.', 'المواضع المحتملة للنزف بحسب الإفادة {}.'),
-    { also: ['easyBruising'], ...detail, when: possible('bleedEpisode') },
+    { also: ['easyBruising', ...fatiguePallorPaths], ...detail, when: possible('bleedEpisode') },
   ),
   related(
     'haemTogether',
@@ -138,14 +141,14 @@ export const haemHistory = [
     L('Unusual tiredness', 'تعب غير معتاد'),
     L('Have you been more tired than usual around this time?', 'حسّيت بتعب أكثر من المعتاد هالفترة؟'),
     L('unusual tiredness around this episode', 'تعب غير معتاد خلال هذه الفترة'),
-    { ...both, ref: 'bloodChanges' },
+    { ...extended, ref: 'bloodChanges' },
   ),
   related(
     'haemInfections',
     L('Recent repeated infections', 'عدوى متكرّرة مؤخرًا'),
     L('Have you had repeated infections recently?', 'تكرّرت عندك التهابات بسبب عدوى مؤخرًا؟'),
     L('recent recurrent infections', 'عدوى متكرّرة مؤخرًا'),
-    { ...both, ref: 'bloodChanges' },
+    { ...extended, ref: 'bloodChanges' },
   ),
   related(
     'haemImpact',
@@ -248,7 +251,7 @@ export const haemHistory = [
       'a history of unusually heavy or prolonged periods',
       'تاريخ من غزارة الدورة الشهرية أو طولها على غير المعتاد',
     ),
-    { ...shared, ref: 'bleedHistory', priority: 'optional' },
+    { ...periodHistory, priority: 'optional' },
   ),
   past(
     'haemPeriodDetail',
@@ -261,7 +264,7 @@ export const haemHistory = [
       'The menstrual pattern and its impact were described as {}.',
       'نمط الدورة الشهرية وأثرها بحسب الإفادة {}.',
     ),
-    { ...shared, ...detail, ref: 'bleedHistory', when: is('haemPeriods') },
+    { ...periodHistory, ...detail, when: is('haemPeriods') },
   ),
   family(
     'haemFamily',

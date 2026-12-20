@@ -1,8 +1,8 @@
-# Architecture · M03-08a/b
+# Architecture · M03-08c/d
 
 [BodyFigure](../src/features/BodyFigure.tsx) draws original local SVG contours, landmarks and markers. It shares 48 view-specific IDs and bilingual labels from [anatomy](../src/content/anatomy.ts) with the native checkbox list. The geometry stays fixed in RTL. The region buttons use one Tab stop and arrow navigation. The view and keyboard position are transient. The active account drives pressed and checked states. The overlay for the other question uses only the active answer from the same episode. Stale or disputed alternatives stay out of the overlay. Regions and optional text share an account revision in the encounter. Clearing the last region and text returns the answer to unasked. Origin and spread have independent evidence IDs. Chest and pleuritic radiation use the existing gated `whereTo` answer, including its stale-answer review. Other episodes use `bodySpread`. The map never infers answers to warning or location predicates. Labels are rendered in the requested language when displayed.
 
-React renders a single static workspace. Vite builds relative assets with Tailwind CSS and local fonts. Vite preloads three local modules covering musculoskeletal interviews, the rest of the question bank and the reference, teaching, format and domain definitions. Interview actions require no additional imports. No runtime backend. The only canonical clinical state is the immutable Encounter held by Workspace. Navigation, language settings, theme, search text and incomplete numeric input are transient UI state. Clearing unmounts the entire workspace and assigns new random IDs. Theme and language can survive clear, never case data.
+React renders a single static workspace. Vite builds relative assets with Tailwind CSS and local fonts. Vite preloads four local modules covering haematology interviews, musculoskeletal interviews, the rest of the question bank and the reference, teaching, format and domain definitions. Interview actions require no additional imports. No runtime backend. The only canonical clinical state is the immutable Encounter held by Workspace. Navigation, language settings, theme, search text and incomplete numeric input are transient UI state. Clearing unmounts the entire workspace and assigns new random IDs. Theme and language can survive clear, never case data.
 
 ## Focused interview
 
@@ -11,6 +11,12 @@ Chief offers six shortcuts. Browse reads the catalog and search uses the full bi
 Workspace remembers each episode’s last section and the question key within each section. QuestionIndex lists eligible questions with their current answer or review status. Only the focused card mounts. The section progress bar uses documented counts. Step navigation uses the current position and crosses a section boundary at its first or last eligible question. The sidebar omits the focused question from suggestions. Review links focus the safety or clarification heading. Priority filtering only narrows the clarification list. A navigation jump records the prior episode, section, question, tab and scroll position. Return checks eligibility again after edits. A removed question falls back to the first eligible question in that section and a removed section falls back to the initial assessment. Partial numbers belong to the unasked account revision and cannot populate the presentation. Warnings, gaps and formats continue to use the encounter overview across all episodes.
 
 The encounter ID stays internal. For repeated complaints, [episodeLabels](../src/features/episodeLabels.ts) selects a short, distinct location or timing detail from active, undisputed answers. It quotes free text in its original language. If no detail distinguishes an episode, the label uses recording order. Reordering the history leaves that order unchanged. Edits can change a label while navigation, evidence and warning acknowledgement continue to use stable IDs.
+
+## Fatigue and pallor
+
+[Fatigue](../src/content/fatigue.ts) and [pallor](../src/content/pallor.ts) share [definitions](../src/content/haematology.ts) with bruising and bleeding. The same tiredness prompt has an independent answer in each episode. Each interview asks about overlap only after both symptoms have been reported in that episode. The first observer is a history detail. The source of each answer is tracked separately.
+
+Prior anaemia, iron deficiency and gastric surgery or absorption problems belong to the encounter. Editing a shared parent withdraws dependent details across interviews. Medicine timing, prior assessment for this episode and recovery after effort stay local. The [conflict checks](../src/engine/session.ts) flag denials that contradict more specific reports. An independent report of sudden widespread pallor still triggers review if the account also describes a local change only. The factual formats withhold disputed claims.
 
 ## Bruising and bleeding
 
@@ -146,9 +152,11 @@ Both paths reuse episode definitions for neurological changes, chest pain, heada
 
 The time pattern gates spell length, frequency and intervals. The postural branch explores the delay on rising. A positional spinning question requires affirmative spinning and onset with head movement. Worsening alone cannot open it. A finished single spell with ongoing symptoms, continuous current symptoms with a denial, and severe nausea with nausea denied require clarification. Direct safety signals stay visible. No rule parses a quoted duration or infers that symptoms began together.
 
-## Four presentation formats · template v25
+## Four presentation formats · template v26
 
-The easy bruising and bleeding openings use the direct episode answers. A new unexplained bruise alone cannot establish easy bruising. A denial of current bleeding alone cannot exclude an earlier bleed. The shorter formats prioritise location, course and safety evidence. Two separate comparisons cover bruising and bleeding patterns.
+Fatigue and pallor use direct episode answers in the opening. An unanswered or uncertain concern stays tentative. Short reports prioritise functional change, sites and concurrence. The two teaching comparisons use active evidence and list gaps separately.
+
+The easy bruising and bleeding openings introduced in v25 use the direct episode answers. A new unexplained bruise alone cannot establish easy bruising. A denial of current bleeding alone cannot exclude an earlier bleed. The shorter formats prioritise location, course and safety evidence. Two separate comparisons cover bruising and bleeding patterns.
 
 The four openings added in v24 distinguish a selected concern from an answered symptom question. Searching for Raynaud opens a history of reported colour changes. Shorter formats prioritise sites, movement, skin appearance, ulcer course and digital spells. Each new teaching comparison has its own evidence and gaps in the Clinical Reasoning Summary.
 

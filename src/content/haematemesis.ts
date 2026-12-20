@@ -1,4 +1,4 @@
-import { haemPaths, upperPaths, bowelPaths, stoolPaths } from './catalog.ts'
+import { fatiguePallorPaths, haemPaths, upperPaths, bowelPaths, stoolPaths } from './catalog.ts'
 import { L, type Symptom } from '../domain/model.ts'
 import { group, choice, free } from './builder.ts'
 import { is, possible } from './sources.ts'
@@ -60,14 +60,14 @@ export const haematemesisChecks = [
     L('Faintness or dizziness', 'شعور بالإغماء أو الدوخة'),
     L('Have you felt faint or dizzy during this episode?', 'حسّيت بدوخة أو إنك بتغمى عليك خلال هالنوبة؟'),
     L('faintness or dizziness during this episode', 'شعور بقرب الإغماء أو دوخة خلال النوبة'),
-    { also: [...stoolPaths, ...haemPaths] },
+    { also: [...stoolPaths, ...haemPaths, ...fatiguePallorPaths] },
   ),
   urgent(
     'haemLoss',
     L('Loss of consciousness', 'فقدان الوعي'),
     L('Did you pass out, even briefly, during this episode?', 'فقدت الوعي ولو للحظات خلال هالنوبة؟'),
     L('loss of consciousness during this episode', 'فقدان الوعي خلال النوبة'),
-    { ref: 'giBleeding', also: [...bowelPaths, ...haemPaths] },
+    { ref: 'giBleeding', also: [...bowelPaths, ...haemPaths, ...fatiguePallorPaths] },
   ),
   urgent(
     'haemSkin',

@@ -1,5 +1,6 @@
 import { L, type Symptom } from '../domain/model.ts'
 import {
+  fatiguePallorPaths,
   haemPaths,
   musclePaths,
   weightPaths,
@@ -56,6 +57,7 @@ export const emesisChecks = [
         ...weightPaths,
         ...waterPaths,
         ...haemPaths,
+        ...fatiguePallorPaths,
       ],
     },
   ),
@@ -79,6 +81,7 @@ export const emesisChecks = [
         ...weightPaths,
         ...waterPaths,
         ...haemPaths,
+        ...fatiguePallorPaths,
       ],
     },
   ),
@@ -584,6 +587,7 @@ export const emesisHistory = [
         ...dizzyPaths,
         ...urinaryPaths,
         ...haemPaths,
+        ...fatiguePallorPaths,
         'weightLoss',
       ],
       ref: 'emesisHistory',

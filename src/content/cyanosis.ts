@@ -138,7 +138,7 @@ export const cyanosis = [
       'أثناء هالنوبة، جاك ألم شديد فجأة في الذراع أو اليد أو الرجل أو القدم؟',
     ),
     L('sudden severe limb pain during this episode', 'ألم شديد مفاجئ في أحد الأطراف أثناء النوبة'),
-    { ref: 'acuteLimb' },
+    { ref: 'acuteLimb', also: ['pallor'] },
   ),
   urgent(
     'colourLimbPale',
@@ -148,7 +148,7 @@ export const cyanosis = [
       'خلال هالنوبة، صار لون أي طرف فجأة أشحب بكثير من المعتاد؟',
     ),
     L('sudden limb pallor during this episode', 'شحوب مفاجئ في طرف أثناء النوبة'),
-    { ref: 'acuteLimb' },
+    { ref: 'acuteLimb', also: ['pallor'] },
   ),
   urgent(
     'colourLimbCold',
@@ -161,7 +161,7 @@ export const cyanosis = [
       'sudden unusual limb coldness during this episode',
       'برودة مفاجئة غير معتادة في أحد الأطراف أثناء النوبة',
     ),
-    { ref: 'acuteLimb' },
+    { ref: 'acuteLimb', also: ['pallor'] },
   ),
   urgent(
     'colourLimbNumb',
@@ -174,7 +174,7 @@ export const cyanosis = [
       'sudden loss or reduction of limb sensation during the episode',
       'فقدان أو نقص مفاجئ في إحساس أحد الأطراف أثناء النوبة',
     ),
-    { ref: 'acuteLimb' },
+    { ref: 'acuteLimb', also: ['pallor'] },
   ),
   urgent(
     'colourLimbWeak',
@@ -187,7 +187,7 @@ export const cyanosis = [
       'sudden difficulty moving a limb or digits during the episode',
       'صعوبة مفاجئة في تحريك طرف أو أصابع أثناء النوبة',
     ),
-    { ref: 'acuteLimb' },
+    { ref: 'acuteLimb', also: ['pallor'] },
   ),
   urgent(
     'colourLimbDetails',
@@ -197,7 +197,7 @@ export const cyanosis = [
       'أي طرف وأي جهة؟ متى بدأت الأعراض ووش المستمر الآن؟ وكيف كان توقيتها بالنسبة لتغيّر اللون المذكور؟',
     ),
     L('The limb symptoms, side and timing were described as {}.', 'وصف أعراض الطرف والجهة والتوقيت {}.'),
-    { ...text, when: colourLimbChange, ref: 'acuteLimb' },
+    { ...text, when: colourLimbChange, ref: 'acuteLimb', also: ['pallor'] },
   ),
   urgent(
     'harmfulExposure',

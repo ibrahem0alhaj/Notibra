@@ -20,6 +20,98 @@ const hpo = {
 }
 
 export const haematologySources = {
+  pallorHistory: {
+    ...hpo,
+    part: 'HP:0000980 Pallor and HP:0001017 Anemic pallor, definitions. HP:0033402 Digital ischemia, definition and manifestations',
+    rationale: L(
+      'Ask what looked paler than usual, where, who noticed and whether it returned to baseline. A colour description cannot establish anaemia. Sudden limb symptoms need separate assessment.',
+      'استوضح ما بدا أشحب من المعتاد وموضعه ومن لاحظه وهل عاد اللون إلى طبيعته. لا يثبت وصف اللون فقر الدم. تستلزم الأعراض المفاجئة في الأطراف تقييمًا منفصلًا.',
+    ),
+  },
+  pallorSites: {
+    publisher: 'OpenStax, Rice University',
+    title: 'Assess and Analyze the Impact of Nutrition on the Gastrointestinal System',
+    date: 'repository revision 2026-05-05',
+    accessed,
+    url: 'https://github.com/openstax/osbooks-nursing-external-bundle/blob/128c6c3e0ee66850bd8cbb3aa02be736f10db74e/modules/m00076/index.cnxml',
+    part: 'Assessment of the Normal Gastrointestinal System, table-00003, and Nutritional Deficiencies Related to Abnormal Assessment Findings in the Gastrointestinal System, table-00004 (Eyes rows)',
+    setting: 'Nursing physical assessment adapted to adult accounts of changes already seen.',
+    rationale: L(
+      'Ask about an appearance already noticed inside the eyelids. Document uncertainty and dietary history. The report cannot substitute for examination or identify a particular deficiency.',
+      'استوضح أي تغيّر لوحظ سابقًا داخل الجفون. وثّق عدم اليقين والتاريخ الغذائي. لا تغني الإفادة عن الفحص ولا تحدّد نقص عنصر غذائي بعينه.',
+    ),
+  },
+  energyHistory: {
+    ...handbook,
+    title: 'Fatigue',
+    date: 'chapter revision 2024-05-14',
+    url: book + 'outpatient-medicine/outpatient-medicine-fatigue.md',
+    part: 'Background, Common Etiologies and Evaluation',
+    rationale: L(
+      'Clarify onset, adaptations to daily life, diet, sleep, mood, stress, recent medicines and previous assessment. Several factors may contribute, including iron deficiency without anaemia.',
+      'استوضح البداية والتغييرات في الحياة اليومية والغذاء والنوم والمزاج والضغوط والأدوية الحديثة والتقييم السابق. قد تتعدّد العوامل المساهمة، ومنها نقص الحديد حتى في غياب فقر الدم.',
+    ),
+  },
+  energyPattern: {
+    ...hpo,
+    part: 'HP:0012378 Fatigue, HP:0012431 Episodic fatigue, HP:0012432 Chronic fatigue, HP:0033236 Cognitive fatigue and HP:0001324 Muscle weakness, definitions and comments',
+    rationale: L(
+      'Distinguish low energy from loss of muscle strength. Ask about intervals, attention, worsening after mental or physical effort and recovery with rest. No duration or pattern establishes a syndrome.',
+      'ميّز نقص الطاقة عن ضعف القوة العضلية. استوضح فترات التحسّن والانتباه وازدياد التعب بعد الجهد الذهني أو البدني والتعافي مع الراحة. لا تكفي المدّة أو النمط لتشخيص متلازمة.',
+    ),
+  },
+  energySleep: {
+    ...hpo,
+    part: 'HP:0001262 Excessive daytime somnolence, HP:5200292 Non-restorative sleep and HP:0002360 Sleep disturbance, definitions and comment',
+    rationale: L(
+      'Ask separately about sleep quantity, feeling rested on waking and difficulty staying awake. These experiences may overlap with fatigue.',
+      'اسأل بشكل منفصل عن مدّة النوم والشعور بالراحة عند الاستيقاظ وصعوبة البقاء يقظًا. قد تتداخل هذه التجارب مع الإرهاق.',
+    ),
+  },
+  energyThyroid: {
+    ...handbook,
+    title: 'Hypothyroidism',
+    date: 'chapter revision 2024-05-15',
+    url: book + 'endocrinology/endocrinology-hypothyroidism.md',
+    part: 'Presentation',
+    rationale: L(
+      'Fatigue, feeling cold and constipation can occur with thyroid disease. Check the timing and previous history without attributing these nonspecific symptoms to a cause.',
+      'قد يصاحب الإرهاق والشعور بالبرد والإمساك أمراض الغدة الدرقية. استوضح التوقيت والتاريخ المرضي دون افتراض سبب لهذه الأعراض غير النوعية.',
+    ),
+  },
+  systemicFeatures: {
+    ...handbook,
+    title: 'Myeloproliferative Neoplasms (MPNs)',
+    date: 'chapter revision 2024-05-16',
+    url: book + 'hematology-oncology/hematologyoncology-myeloproliferative-neoplasms.md',
+    part: 'Primary Myelofibrosis (PMF), Presentation',
+    rationale: L(
+      'Fatigue, night sweats, fever and weight loss may accompany serious blood disorders. Clarify timing and persistence. These symptoms also occur in other conditions.',
+      'قد تصاحب اضطرابات الدم الخطيرة أعراض مثل الإرهاق والتعرّق الليلي والحمّى ونقص الوزن. استوضح توقيت الأعراض واستمرارها، فقد تحدث أيضًا في حالات أخرى.',
+    ),
+  },
+  bloodContext: {
+    ...handbook,
+    title: 'Pancytopenia',
+    date: 'chapter revision 2024-05-16',
+    url: book + 'hematology-oncology/hematologyoncology-pancytopenia.md',
+    part: 'Framework for differential and Evaluation (HPI, medications, medical and social history)',
+    rationale: L(
+      'Clarify constitutional symptoms, breathlessness, infections, bleeding and bruising. Ask about medicines, nutrition and absorption. These reports cannot establish a low blood count.',
+      'استوضح الأعراض العامة وضيق النفس والعدوى والنزف والكدمات. اسأل عن الأدوية والتغذية والامتصاص. لا تثبت هذه الإفادات انخفاض تعداد خلايا الدم.',
+    ),
+  },
+  anaemiaHistory: {
+    ...handbook,
+    title: 'Anemia',
+    date: 'chapter revision 2024-09-08',
+    url: book + 'hematology-oncology/hematologyoncology-anemia.md',
+    part: 'Opening acuity assessment, Presentation, Evaluation and RBC Size Framework (normocytic and microcytic causes)',
+    rationale: L(
+      'Fatigue, pallor and breathlessness with activity can occur in anaemia. Ask about previous results, kidney disease, diet, bleeding and recent medicines. Reported features cannot confirm anaemia or its cause.',
+      'قد يصاحب فقر الدم تعب وشحوب وضيق نفس مع الجهد. اسأل عن النتائج السابقة وأمراض الكلى والغذاء والنزف والأدوية الحديثة. لا تؤكّد الأعراض المذكورة فقر الدم أو سببه.',
+    ),
+  },
   bruiseHistory: {
     ...hpo,
     part: 'HP:0000978 Bruising susceptibility, HP:0007420 Spontaneous hematomas, HP:0000967 Petechiae and HP:0000979 Purpura, definitions and size comments',
