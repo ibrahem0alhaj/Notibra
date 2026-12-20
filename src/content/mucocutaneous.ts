@@ -1,7 +1,7 @@
 import { L, type Symptom } from '../domain/model.ts'
 import { choice, free, group } from './builder.ts'
 import { is, possible } from './sources.ts'
-import { haemPaths, rheumPaths } from './catalog.ts'
+import { nodeSweatPaths, haemPaths, rheumPaths } from './catalog.ts'
 
 const check = group('urgent', 'skinReaction', 'critical', 'skinChanges')
 const both = { also: ['oralUlcers'] as Symptom[] }
@@ -78,7 +78,7 @@ export const surfaceChecks = [
     L('Feverish now', 'الإحساس بالحمّى الآن'),
     L('Do you feel feverish right now?', 'تحسّ إن عندك حمّى الحين؟'),
     L('feeling feverish now', 'الشعور بالحمّى حاليًا'),
-    { ...both, ref: 'skinHistory' },
+    { also: [...both.also, ...nodeSweatPaths], ref: 'skinHistory' },
   ),
   check(
     'skinRapid',
@@ -128,7 +128,7 @@ export const surfaceHistory = [
       'على انفراد وإذا يناسبك، فترة ضعف المناعة كانت وقت هالأعراض؟',
     ),
     L('reported reduced immunity overlapping this episode', 'تزامن ضعف المناعة المذكور مع هذه النوبة'),
-    { ...both, ref: 'oralIntake', when: is('immuneHistory') },
+    { also: [...both.also, ...nodeSweatPaths], ref: 'oralIntake', when: is('immuneHistory') },
   ),
   past(
     'connectiveHistory',

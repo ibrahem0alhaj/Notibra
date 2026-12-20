@@ -1,4 +1,5 @@
 import {
+  nodeSweatPaths,
   fatiguePallorPaths,
   haemPaths,
   waterPaths,
@@ -457,7 +458,10 @@ export const expectoration = [
     L('Night sweats', 'تعرّق ليلي'),
     L('Have you been sweating at night lately?', 'هل صرت تتعرّق في الليل مؤخرًا؟'),
     L('recent night sweats', 'تعرّق ليلي مؤخرًا'),
-    { also: [...respiratoryOverlap, 'weightLoss', ...fatiguePallorPaths], ref: 'tbSaudi' },
+    {
+      also: [...respiratoryOverlap, 'weightLoss', ...fatiguePallorPaths, ...nodeSweatPaths],
+      ref: 'tbSaudi',
+    },
   ),
   associated(
     'weightLoss',
@@ -471,6 +475,7 @@ export const expectoration = [
         ...upperPaths,
         'jaundice',
         ...waterPaths,
+        ...nodeSweatPaths,
         ...fatiguePallorPaths,
       ],
       priority: 'critical',
@@ -564,7 +569,7 @@ export const expectoration = [
       'close contact with someone who may have had tuberculosis',
       'مخالطة قريبة لشخص يُحتمل أنه كان مصابًا بالسل',
     ),
-    { relevantTo: [...both, 'pleuritic'], ref: 'tbSaudi' },
+    { relevantTo: [...both, 'pleuritic', ...nodeSweatPaths], ref: 'tbSaudi' },
   ),
   history(
     'tbContext',
@@ -577,7 +582,7 @@ export const expectoration = [
       'Timing and duration of possible contact were described as {}.',
       'وصف توقيت المخالطة المحتملة ومدتها {}.',
     ),
-    { relevantTo: [...both, 'pleuritic'], ...text, when: is('tbContact') },
+    { relevantTo: [...both, 'pleuritic', ...nodeSweatPaths], ...text, when: is('tbContact') },
   ),
   history(
     'chestInfections',

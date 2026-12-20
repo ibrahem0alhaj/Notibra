@@ -1,4 +1,4 @@
-import { haemPaths, urinaryPaths } from './catalog.ts'
+import { nodeSweatPaths, haemPaths, urinaryPaths } from './catalog.ts'
 import { L, type Symptom } from '../domain/model.ts'
 import { group, choice, free } from './builder.ts'
 import { is, possible } from './sources.ts'
@@ -181,6 +181,7 @@ export const yellowHistory = [
     L('Itching', 'الحكّة'),
     L('Have you had itchy skin during this episode?', 'حسّيت بحكّة في جلدك خلال هالفترة؟'),
     L('itching during this episode', 'حكّة خلال هذه الفترة'),
+    { also: nodeSweatPaths },
   ),
   colour(
     'itchTiming',
@@ -190,7 +191,7 @@ export const yellowHistory = [
       'وين الحكّة ومتى بدأت بالنسبة للتغيّرات الثانية؟',
     ),
     L('Itch distribution and timing were described as {}.', 'مواضع الحكّة وتوقيتها حسب الإفادة {}.'),
-    { ...text, when: is('itch') },
+    { ...text, also: nodeSweatPaths, when: is('itch') },
   ),
   related(
     'yellowPain',

@@ -1,4 +1,4 @@
-# Architecture · M03-08c/d
+# Architecture · M03-08e/f
 
 [BodyFigure](../src/features/BodyFigure.tsx) draws original local SVG contours, landmarks and markers. It shares 48 view-specific IDs and bilingual labels from [anatomy](../src/content/anatomy.ts) with the native checkbox list. The geometry stays fixed in RTL. The region buttons use one Tab stop and arrow navigation. The view and keyboard position are transient. The active account drives pressed and checked states. The overlay for the other question uses only the active answer from the same episode. Stale or disputed alternatives stay out of the overlay. Regions and optional text share an account revision in the encounter. Clearing the last region and text returns the answer to unasked. Origin and spread have independent evidence IDs. Chest and pleuritic radiation use the existing gated `whereTo` answer, including its stale-answer review. Other episodes use `bodySpread`. The map never infers answers to warning or location predicates. Labels are rendered in the requested language when displayed.
 
@@ -11,6 +11,12 @@ Chief offers six shortcuts. Browse reads the catalog and search uses the full bi
 Workspace remembers each episode’s last section and the question key within each section. QuestionIndex lists eligible questions with their current answer or review status. Only the focused card mounts. The section progress bar uses documented counts. Step navigation uses the current position and crosses a section boundary at its first or last eligible question. The sidebar omits the focused question from suggestions. Review links focus the safety or clarification heading. Priority filtering only narrows the clarification list. A navigation jump records the prior episode, section, question, tab and scroll position. Return checks eligibility again after edits. A removed question falls back to the first eligible question in that section and a removed section falls back to the initial assessment. Partial numbers belong to the unasked account revision and cannot populate the presentation. Warnings, gaps and formats continue to use the encounter overview across all episodes.
 
 The encounter ID stays internal. For repeated complaints, [episodeLabels](../src/features/episodeLabels.ts) selects a short, distinct location or timing detail from active, undisputed answers. It quotes free text in its original language. If no detail distinguishes an episode, the label uses recording order. Reordering the history leaves that order unchanged. Edits can change a label while navigation, evidence and warning acknowledgement continue to use stable IDs.
+
+## Swollen lymph nodes and night sweats
+
+[Swollen nodes](../src/content/lymphadenopathy.ts) and [night sweats](../src/content/nightSweats.ts) use the same episode questions for a possible swollen gland and recent night sweating. Each episode owns its answers. The overlap prompt requires both reports in that episode. The site can still be described when the nature of a lump is uncertain. Growth and collarbone location remain independently answerable. A denial of a lump alongside either observation creates a clarification. Current feverishness with a denial for the episode also needs clarification.
+
+Possible TB contact and reduced immunity each use one shared history with dependent details. Their timing belongs to the active episode. Changing a shared answer can withdraw timing evidence in several episodes. Changing a local answer affects only its own branch. The airway and systemic review rules reuse active evidence across the two pathways. A separate report of a low overnight glucose reading can prompt review even if sweating is denied. The teaching summary uses local source metadata.
 
 ## Fatigue and pallor
 
@@ -152,7 +158,9 @@ Both paths reuse episode definitions for neurological changes, chest pain, heada
 
 The time pattern gates spell length, frequency and intervals. The postural branch explores the delay on rising. A positional spinning question requires affirmative spinning and onset with head movement. Worsening alone cannot open it. A finished single spell with ongoing symptoms, continuous current symptoms with a denial, and severe nausea with nausea denied require clarification. Direct safety signals stay visible. No rule parses a quoted duration or infers that symptoms began together.
 
-## Four presentation formats · template v26
+## Four presentation formats · template v27
+
+Swollen gland and night sweat openings depend on direct answers. The brief selection includes site, size, tenderness, nights affected, soaking, cool surroundings and explicit overlap or separation. The two concerns alone cannot establish timing. The separate teaching comparisons retain links to their supporting and missing evidence.
 
 Fatigue and pallor use direct episode answers in the opening. An unanswered or uncertain concern stays tentative. Short reports prioritise functional change, sites and concurrence. The two teaching comparisons use active evidence and list gaps separately.
 

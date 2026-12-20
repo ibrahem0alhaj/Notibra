@@ -1,3 +1,5 @@
+import { sweatHistory } from './nightSweats.ts'
+import { nodeChecks, nodeHistory } from './lymphadenopathy.ts'
 import { pallorChecks, pallorHistory } from './pallor.ts'
 import { fatigueChecks, fatigueHistory } from './fatigue.ts'
 import { bleedingSafety, bleedingHistory } from './bleeding.ts'
@@ -22,6 +24,7 @@ import {
 } from './urinary.ts'
 import {
   catalog,
+  nodeSweatPaths,
   fatiguePallorPaths,
   haemPaths,
   rheumPaths,
@@ -179,6 +182,7 @@ export const questions: Question[] = [
     L('Reported nationality is {}.', 'الجنسية المذكورة {}.'),
     { field: free, priority: 'optional' },
   ),
+  ...nodeChecks,
   ...pallorChecks,
   ...fatigueChecks,
   ...haemChecks,
@@ -532,7 +536,18 @@ export const questions: Question[] = [
     L('Cough', 'السعال'),
     L('Have you had a cough with this?', 'هل مع هالمشكلة كحة؟'),
     L('cough', 'السعال'),
-    { also: ['dyspnoea', 'fever', 'orthopnoea', 'sputum', 'haemoptysis', 'wheeze', 'pleuritic'] },
+    {
+      also: [
+        'dyspnoea',
+        'fever',
+        'orthopnoea',
+        'sputum',
+        'haemoptysis',
+        'wheeze',
+        'pleuritic',
+        ...nodeSweatPaths,
+      ],
+    },
   ),
   assoc(
     'productive',
@@ -577,6 +592,8 @@ export const questions: Question[] = [
   ...bleedingHistory,
   ...fatigueHistory,
   ...pallorHistory,
+  ...nodeHistory,
+  ...sweatHistory,
   ...muscleHistory,
   ...weaknessHistory,
   ...musclePainHistory,
@@ -899,6 +916,7 @@ export const questions: Question[] = [
         'fever',
         'headache',
         ...haemPaths,
+        ...nodeSweatPaths,
         ...fatiguePallorPaths,
         ...rheumPaths,
         ...musclePaths,
@@ -954,6 +972,7 @@ export const questions: Question[] = [
       field: free,
       also: [
         ...haemPaths,
+        ...nodeSweatPaths,
         ...fatiguePallorPaths,
         ...rheumPaths,
         'jaundice',

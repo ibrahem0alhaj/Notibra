@@ -1,6 +1,6 @@
 import { L } from '../domain/model.ts'
 import { free, group } from './builder.ts'
-import { haemPaths, fatiguePallorPaths } from './catalog.ts'
+import { nodeSweatPaths, haemPaths, fatiguePallorPaths } from './catalog.ts'
 import { is, possible } from './sources.ts'
 
 const initial = group('urgent', 'bloodLoss', 'critical', 'easyBruising')
@@ -141,7 +141,7 @@ export const haemHistory = [
     L('Unusual tiredness', 'تعب غير معتاد'),
     L('Have you been more tired than usual around this time?', 'حسّيت بتعب أكثر من المعتاد هالفترة؟'),
     L('unusual tiredness around this episode', 'تعب غير معتاد خلال هذه الفترة'),
-    { ...extended, ref: 'bloodChanges' },
+    { also: [...extended.also, ...nodeSweatPaths], ref: 'bloodChanges' },
   ),
   related(
     'haemInfections',
@@ -161,7 +161,7 @@ export const haemHistory = [
       'The impact on daily life and any care so far were described as {}.',
       'الأثر على الحياة اليومية وأي رعاية حتى الآن بحسب الإفادة {}.',
     ),
-    { ...both, ...detail, ref: 'bleedHistory' },
+    { also: [...both.also, ...nodeSweatPaths], ...detail, ref: 'bleedHistory' },
   ),
   past(
     'haemDisorder',

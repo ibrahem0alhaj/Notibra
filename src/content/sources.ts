@@ -15,6 +15,7 @@ import { jointSources } from './jointSources.ts'
 import { endocrineSources } from './endocrineSources.ts'
 import { urinarySources } from './urinarySources.ts'
 import {
+  nodeSweatPaths,
   fatiguePallorPaths,
   haemPaths,
   surfacePaths,
@@ -3209,6 +3210,94 @@ const haemRules = [
   ...surfaceAlerts.filter((r) => r.id === 'surfaceSpots'),
 ]
 
+const sweatAlerts = [
+  alert(
+    'overnightGlucose',
+    is('sweatSugar'),
+    ['lowOvernight', 'nightHistory'],
+    'A reported low overnight glucose reading needs prompt supervisor review. Clarify current symptoms, the reading, units and medicine timing without assuming the reason for sweating.',
+    'تستدعي الإفادة بانخفاض السكّر ليلًا مراجعة سريعة مع الطبيب المشرف. استوضح الأعراض الحالية والقراءة والوحدة وتوقيت الأدوية دون افتراض سبب التعرّق.',
+    'important',
+  ),
+  alert(
+    'sweatAssociated',
+    {
+      op: 'all',
+      terms: [
+        is('nightSweats'),
+        {
+          op: 'any',
+          terms: [is('surfaceFever'), is('giFever'), is('cough'), is('giLoose'), is('weightLoss')],
+        },
+      ],
+    },
+    ['nightAdvice', 'nightHistory', 'tbSaudi'],
+    'Night sweating and these symptoms can accompany infection or other systemic illness. Review promptly with the supervisor and clarify timing, temperature and exposures.',
+    'قد يصاحب التعرّق الليلي وهذه الأعراض عدوى أو مرضًا جهازيًا آخر. راجعها سريعًا مع الطبيب المشرف واستوضح التوقيت والحرارة والتعرّضات.',
+    'important',
+  ),
+  alert(
+    'sweatBurden',
+    {
+      op: 'all',
+      terms: [is('sweatRegular'), { op: 'any', terms: [is('sweatWakes'), is('sweatWorry')] }],
+    },
+    'nightAdvice',
+    'Regular night sweating that interrupts sleep or causes concern deserves review. Discuss sleep disruption, associated symptoms and medicines with the supervisor.',
+    'يستدعي التعرّق الليلي المنتظم الذي يقطع النوم أو يسبّب القلق المراجعة. ناقش اضطراب النوم والأعراض المصاحبة والأدوية مع الطبيب المشرف.',
+    'important',
+  ),
+]
+const nodeAlerts = [
+  alert(
+    'nodeAirway',
+    { op: 'any', terms: [is('nodeSwallow'), is('dyspNow')] },
+    ['swollenGlands', 'breathing'],
+    'Breathing or severe swallowing difficulty may signal an airway problem. Involve the supervisor immediately and check for worsening, choking or difficulty speaking.',
+    'قد تشير صعوبة التنفّس أو الصعوبة الشديدة في البلع إلى مشكلة في مجرى الهواء. أشرك الطبيب المشرف فورًا واستوضح أي تدهور أو اختناق أو صعوبة في الكلام.',
+  ),
+  alert(
+    'nodeChange',
+    {
+      op: 'any',
+      terms: [
+        'nodeCollar',
+        'nodeGrowing',
+        'nodePersistent',
+        'nodeFirm',
+        'nodeMultiple',
+        'nodeUnexplained',
+      ].map((k) => is(k)),
+    },
+    ['swollenGlands', 'nodeHistory', 'nodeReview'],
+    'These lump features warrant prompt assessment for local or systemic illness. Review the sites, course and any previous explanation with the supervisor.',
+    'تستدعي صفات الكتلة المذكورة تقييمًا سريعًا لاحتمال وجود مرض موضعي أو جهازي. راجع المواضع والمسار وأي تفسير سابق مع الطبيب المشرف.',
+    'important',
+  ),
+  alert(
+    'nodeSystemic',
+    {
+      op: 'all',
+      terms: [
+        is('nodeEpisode'),
+        {
+          op: 'any',
+          terms: [is('surfaceFever'), is('giFever'), is('weightLoss'), is('itch'), is('nightSweats')],
+        },
+      ],
+    },
+    ['nodeReview', 'swollenGlands'],
+    'A possible swollen gland and these other reports merit prompt review for serious illness. Clarify their timing and any explanation for the lump with the supervisor.',
+    'يستدعي احتمال تورّم عقدة لمفاوية مع هذه الإفادات مراجعة سريعة لاحتمال وجود مرض خطير. استوضح مع الطبيب المشرف توقيت الأعراض وأي تفسير للكتلة.',
+    'important',
+  ),
+]
+const nodeRules = [
+  ...nodeAlerts,
+  ...respiratoryAlerts.filter((r) => r.id === 'speech'),
+  ...surfaceAlerts.filter((r) => r.id === 'surfaceImmunity'),
+]
+
 const pallorAlerts = [
   alert(
     'suddenPallor',
@@ -3321,6 +3410,8 @@ const movementAlert = alert(
 
 // Each alert is indexed only for the pathways with applicable trigger questions.
 export const pathwayAlerts = {
+  lymphadenopathy: nodeRules,
+  nightSweats: [...nodeRules, ...sweatAlerts],
   fatigue: fatigueRules,
   pallor: [...fatigueRules, ...colourAlerts.filter((r) => r.id === 'colourLimbChange')],
   easyBruising: haemRules,
@@ -3422,6 +3513,8 @@ export const pathwayAlerts = {
   other: [],
 }
 export const alerts = [
+  ...sweatAlerts,
+  ...nodeAlerts,
   ...pallorAlerts,
   ...fatigueAlerts,
   procedureAlert,
@@ -3491,6 +3584,51 @@ export function referenceFor(q: Question, symptom?: Symptom): Source {
     if (symptom === 'jaundice') return 'yellowHistory'
     if (symptom === 'heartburn') return 'burnHistory'
     if (['haematemesis', 'melaena', 'rectalBleeding'].includes(symptom)) return 'giBleeding'
+  }
+  if (nodeSweatPaths.includes(symptom)) {
+    if (symptom === 'nightSweats') {
+      if (['nightSweats', 'giLoose', 'giLooseCourse'].includes(q.key)) return 'nightAdvice'
+      if (
+        [
+          'duration',
+          'otherStart',
+          'haemImpact',
+          'haemFatigue',
+          'meds',
+          'medChange',
+          'giDrugTiming',
+          'diabetes',
+          'giFever',
+          'weightLoss',
+          'weightLossDetail',
+          'travel',
+          'travelInfo',
+        ].includes(q.key)
+      )
+        return 'nightHistory'
+    }
+    if (q.key === 'haemFatigue') return 'nodeFeatures'
+    if (
+      [
+        'surfaceFever',
+        'immuneHistory',
+        'immuneDetails',
+        'immuneDuring',
+        'measured',
+        'method',
+        'temperature',
+      ].includes(q.key)
+    )
+      return 'infectionRisk'
+    if (['tbContact', 'tbContext', 'cough'].includes(q.key)) return 'tbSaudi'
+    if (q.key === 'dyspNow') return 'breathing'
+    if (
+      ['nightSweats', 'weightLoss', 'weightLossDetail', 'giFever', 'itch', 'itchTiming'].includes(q.key)
+    )
+      return 'nodeReview'
+    if (['meds', 'medChange', 'giDrugTiming', 'travel', 'travelInfo'].includes(q.key))
+      return 'nodeFeatures'
+    if (['otherStart', 'duration', 'haemImpact'].includes(q.key)) return 'nodeHistory'
   }
   if (fatiguePallorPaths.includes(symptom)) {
     if (symptom === 'pallor' && ['duration', 'otherStart'].includes(q.key)) return 'pallorHistory'

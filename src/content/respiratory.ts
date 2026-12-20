@@ -1,4 +1,11 @@
-import { fatiguePallorPaths, surfacePaths, musclePaths, upperPaths, sleepPaths } from './catalog.ts'
+import {
+  nodeSweatPaths,
+  fatiguePallorPaths,
+  surfacePaths,
+  musclePaths,
+  upperPaths,
+  sleepPaths,
+} from './catalog.ts'
 import { L, type Symptom } from '../domain/model.ts'
 import { group, number, free, choice } from './builder.ts'
 import { is } from './sources.ts'
@@ -31,14 +38,14 @@ export const respiratory = [
     L('Unable to speak from breathlessness', 'تعذّر الكلام بسبب ضيق النفس'),
     L('Is breathing so difficult you cannot get words out?', 'هل النفس صعب لدرجة ما تقدر تتكلم؟'),
     L('breathlessness preventing speech', 'ضيق نفس يمنع الكلام'),
-    { ref: 'breathing', also: breathingChecks },
+    { ref: 'breathing', also: [...breathingChecks, ...nodeSweatPaths] },
   ),
   dy(
     'dyspNow',
     L('Current breathlessness', 'ضيق النفس الحالي'),
     L('Are you short of breath right now?', 'تحس بضيق في التنفّس الحين؟'),
     L('current breathlessness', 'ضيق نفس حاليًا'),
-    { also: [...breathingChecks, 'weightGain', ...musclePaths, ...surfacePaths] },
+    { also: [...breathingChecks, 'weightGain', ...musclePaths, ...surfacePaths, ...nodeSweatPaths] },
   ),
   dy(
     'dyspRest',
@@ -275,20 +282,21 @@ export const respiratory = [
     L('Temperature measured', 'قياس الحرارة'),
     L('Did you measure your temperature?', 'هل قست الحرارة؟'),
     L('having measured the temperature', 'قياس للحرارة'),
+    { also: nodeSweatPaths },
   ),
   infection(
     'temperature',
     L('Reported reading and unit', 'القراءة والوحدة حسب الإفادة'),
     L('What was the highest reading and in what unit?', 'كم أعلى قراءة وبأي وحدة؟'),
     L('The highest temperature recalled was {}.', 'أعلى قراءة حرارة مذكورة {}.'),
-    { when: is('measured'), field: free },
+    { also: nodeSweatPaths, when: is('measured'), field: free },
   ),
   infection(
     'method',
     L('Measurement method', 'طريقة القياس'),
     L('How and where did you measure it?', 'كيف ووين قست الحرارة؟'),
     L('Measurement method reported as {}.', 'طريقة القياس المذكورة {}.'),
-    { when: is('measured'), field: free },
+    { also: nodeSweatPaths, when: is('measured'), field: free },
   ),
   infection(
     'rigors',
@@ -317,6 +325,7 @@ export const respiratory = [
     L('Recent travel', 'السفر مؤخرًا'),
     L('Have you travelled recently?', 'هل سافرت مؤخرًا؟'),
     L('recent travel', 'سفر مؤخرًا'),
+    { also: nodeSweatPaths },
   ),
   infection(
     'travelInfo',
@@ -326,6 +335,6 @@ export const respiratory = [
       'أي منطقة ومتى رجعت وهل تعرضت للدغات أو اشتبهت بأكل أو ماء؟',
     ),
     L('Travel and exposure details were {}.', 'تفاصيل السفر والتعرضات {}.'),
-    { field: free, when: is('travel') },
+    { also: nodeSweatPaths, field: free, when: is('travel') },
   ),
 ]

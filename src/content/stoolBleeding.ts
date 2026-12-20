@@ -1,6 +1,7 @@
 import { L, type Symptom } from '../domain/model.ts'
 import { group, choice, free } from './builder.ts'
 import {
+  nodeSweatPaths,
   fatiguePallorPaths,
   waterPaths,
   upperPaths,
@@ -606,6 +607,7 @@ export const stoolHistory = [
         ...upperPaths,
         'jaundice',
         ...waterPaths,
+        ...nodeSweatPaths,
         ...fatiguePallorPaths,
       ],
       when: is('weightLoss'),

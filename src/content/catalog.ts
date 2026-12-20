@@ -27,6 +27,7 @@ const normalize = (s: string) =>
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim()
 
+export const nodeSweatPaths: Symptom[] = ['lymphadenopathy', 'nightSweats']
 export const fatiguePallorPaths: Symptom[] = ['fatigue', 'pallor']
 export const haemPaths: Symptom[] = ['easyBruising', 'bleeding']
 export const surfacePaths: Symptom[] = ['skinChanges', 'oralUlcers']
@@ -796,6 +797,51 @@ export const catalog = {
       'أتعب بسرعة',
     ],
   },
+  nightSweats: {
+    id: 'nightSweats',
+    label: L('Night sweats', 'التعرّق الليلي'),
+    aliases: [
+      'night sweat',
+      'nocturnal sweating',
+      'night sweating',
+      'sweating at night',
+      'wake up soaked',
+      'drenching night sweats',
+      'sweating in sleep',
+      'night swets',
+      'تعرق ليلي',
+      'العرق الليلي',
+      'تعرق بالليل',
+      'أتعرق وأنا نايم',
+      'أعرق بالليل',
+      'أصحى غرقان عرق',
+      'تعرق أثناء النوم',
+      'تعرق في الليل',
+    ],
+  },
+  lymphadenopathy: {
+    id: 'lymphadenopathy',
+    label: L('Swollen lymph nodes', 'تورّم العقد اللمفاوية'),
+    aliases: [
+      'lymphadenopathy',
+      'lymphadenopthy',
+      'lymph node swelling',
+      'swollen glands',
+      'swollen lymph gland',
+      'swollen lymph node',
+      'enlarged lymph nodes',
+      'swollen glands in neck',
+      'lump in armpit',
+      'تضخم العقد اللمفاوية',
+      'تضخم الغدد الليمفاوية',
+      'تورم الغدد اللمفاوية',
+      'غدد منتفخة',
+      'غدد رقبتي منتفخة',
+      'غدة منتفخة',
+      'حبة تحت الإبط',
+      'كتلة تحت الإبط',
+    ],
+  },
   pallor: {
     id: 'pallor',
     label: L('Pallor', 'الشحوب'),
@@ -1116,6 +1162,8 @@ export function suggestsChest(input: string) {
 const focusedSection: Partial<Record<Symptom, Section>> = {
   abdomen: 'pain',
   jaundice: 'colour',
+  nightSweats: 'associated',
+  lymphadenopathy: 'distribution',
   pallor: 'colour',
   fatigue: 'associated',
 }
