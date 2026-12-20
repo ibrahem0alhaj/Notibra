@@ -4557,3 +4557,137 @@ for (const lang of ['en', 'ar'] as const) {
     await clear([baseline, timing, avoided, support])
   })
 }
+
+for (const lang of ['en', 'ar'] as const) {
+  test('offline panic, perceptions and beliefs in ' + lang, async ({ page, isMobile }) => {
+    const { ar, yes, no, dir, picker, add, fill, clear } = await offlineHistory(
+      page,
+      isMobile,
+      lang,
+      'panicSurge',
+    )
+    const safety = ar ? 'السلامة الشخصية' : 'Personal safety'
+    const peak = ar ? 'دقيقتان' : 'two minutes'
+    const response = ar ? 'طلبت المساعدة' : 'asked for help'
+    const context = ar ? 'عادة عائلية' : 'a family custom'
+    const observation = ar ? 'توقّف عن الكلام' : 'stopped speaking'
+    const panic = await add(ar ? 'نوبة هلع' : 'panic attack', 'panicAttacks')
+    await expect(page.locator('#private-panicSurge')).toContainText(ar ? 'على انفراد' : 'in private')
+    await (await choice(page, 'panicSurge', yes)).press('Space')
+    await chooseAnswer(page, 'episodePain', yes)
+    await expect(page.locator('.strip')).toBeInViewport()
+    await section(page, ar ? 'نوبات الهلع' : 'Panic episodes')
+    await fill('panicPeak', peak)
+    await section(page, safety)
+    await chooseAnswer(page, 'dangerNow', yes)
+    await (await question(page, 'suicidePlan')).locator('.state').selectOption('declined')
+    await width(page)
+
+    const voices = await add(ar ? 'أسمع أصوات' : 'hearing voices', 'hallucinations', 'hearVoices')
+    await chooseAnswer(page, 'hearVoices', yes)
+    const command = await question(page, 'voiceSelf')
+    await expect(command.locator('.prompt')).toHaveAttribute('dir', dir)
+    await expect(command.locator('.hint')).toContainText(ar ? 'على انفراد' : 'in private')
+    await command.locator('button.icon').press('Enter')
+    await expect(command).toContainText('sensoryChanges')
+    await command.locator('button.icon').press('Enter')
+    await chooseAnswer(page, 'voiceSelf', yes)
+    await fill('voiceResponse', response)
+    await section(page, ar ? 'إفادة الشاهد' : 'Witness account')
+    await chooseAnswer(page, 'mentalWitness', yes)
+    await fill('observedCourse', observation)
+    await expect(page.locator('.accounts')).toContainText(ar ? 'شاهد مباشر' : 'Direct witness')
+    await chooseAnswer(page, 'observedConfusion', yes)
+    await width(page)
+
+    const beliefs = await add(ar ? 'ضلالات' : 'unusual beliefs', 'delusions', 'beliefConcern')
+    await expect(page.locator('#private-beliefConcern')).toContainText(ar ? 'على انفراد' : 'in private')
+    await chooseAnswer(page, 'beliefConcern', yes)
+    await chooseAnswer(page, 'urgentAction', yes)
+    await section(page, ar ? 'الأفكار والمخاوف' : 'Beliefs and concerns')
+    await fill('beliefContext', context)
+    await section(page, ar ? 'إفادة الشاهد' : 'Witness account')
+    await expect(page.locator('#questionIndex option[value=observedConfusion]')).toHaveCount(0)
+    await section(page, safety)
+    await expect(await choice(page, 'dangerNow', yes)).toHaveAttribute('aria-pressed', 'true')
+    await expect((await question(page, 'suicidePlan')).locator('.state')).toHaveValue('declined')
+    await page.locator('.strip').press('Enter')
+    await expect(page.locator('#safety')).toBeFocused()
+    const warnings = page.locator('.safety .warning')
+    await expect(warnings).toHaveCount(6)
+    await expect(page.locator('.safetyQuestions')).toContainText(
+      ar ? 'خطّة انتحار حالية' : 'Current suicide plan',
+    )
+    const harm = warnings.filter({
+      hasText: ar ? 'صوت يأمر بإيذاء النفس' : 'Voice telling you to hurt yourself',
+    })
+    await harm.locator('.option').press('Enter')
+    await expect(harm).toBeVisible()
+    await width(page)
+
+    const presentation = tab(page, ar ? 'العرض' : 'Presentation')
+    const mode = page.locator('.format select')
+    const report = page.locator('.narrative')
+    await presentation.click()
+    for (const format of ['brief', 'standard', 'long']) {
+      await mode.selectOption(format)
+      await expect(report).toHaveAttribute('dir', dir)
+      for (const detail of [peak, context, response]) await expect(report).toContainText(detail)
+      await expect(
+        report.locator('.statement').filter({
+          hasText: ar ? 'خشية من أذى فوري من شخص آخر' : 'immediate harm from another person',
+        }),
+      ).toHaveCount(1)
+      await expect(report).not.toContainText(
+        /panic disorder|psychosis|risk score|suicide plan|ذهان|خطّة حالية للانتحار/i,
+      )
+      await width(page)
+    }
+    await report.locator('.statement').filter({ hasText: observation }).press('Enter')
+    await report.locator('.evidence button').filter({ hasText: 'observedCourse · r' }).press('Enter')
+    await expect(picker).toHaveValue(voices)
+    await expect(page.locator('#q-observedCourse')).toBeFocused()
+    await chooseAnswer(page, 'mentalWitness', no)
+    await chooseAnswer(page, 'mentalWitness', yes)
+    await expect((await question(page, 'observedCourse')).locator('input')).toHaveValue('')
+    await presentation.click()
+    await mode.selectOption('reasoning')
+    const teaching = page.locator('.education')
+    await expect(teaching).toHaveAttribute('dir', dir)
+    await expect(teaching.locator('article')).toHaveCount(3)
+    await expect(report).toHaveCount(0)
+    await width(page)
+    await teaching.locator('button').filter({ hasText: 'beliefContext · r' }).press('Enter')
+    await expect(picker).toHaveValue(beliefs)
+    await expect(page.locator('#q-beliefContext')).toBeFocused()
+    await section(page, ar ? 'التقييم الأولي' : 'Initial assessment')
+    await chooseAnswer(page, 'beliefConcern', no)
+    await presentation.click()
+    for (const [key, label, episode, left] of [
+      ['voiceSelf', ar ? 'صوت يأمر بإيذاء النفس' : 'Voice telling you to hurt yourself', voices, 4],
+      ['hearVoices', ar ? 'سماع أصوات تتكلّم' : 'Hearing voices', voices, 3],
+      [
+        'urgentAction',
+        ar ? 'احتمال تصرّف مؤذٍ طلبًا للحماية' : 'Possible harmful action for protection',
+        beliefs,
+        2,
+      ],
+      ['episodePain', ar ? 'ألم الصدر قبيل النوبة' : 'Chest pain around the event', panic, 1],
+      ['dangerNow', ar ? 'خطر فوري من الآخرين' : 'Immediate danger from others', panic, 0],
+    ] as const) {
+      await warnings.locator('.link').filter({ hasText: label }).press('Enter')
+      await expect(picker).toHaveValue(episode)
+      await expect(page.locator('#q-' + key)).toBeFocused()
+      await chooseAnswer(page, key, no)
+      await presentation.click()
+      await expect(warnings).toHaveCount(left)
+    }
+    await expect(page.locator('.strip')).toHaveCount(0)
+    await expect(page.locator('.log')).toBeVisible()
+    await mode.selectOption('long')
+    for (const detail of [response, observation, context]) await expect(report).not.toContainText(detail)
+    await expect(report).toContainText(peak)
+    await width(page)
+    await clear([peak, response, observation, context])
+  })
+}

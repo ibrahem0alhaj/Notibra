@@ -1,0 +1,393 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`three histories keep shared safety, personal accounts and collateral evidence distinct in all formats > ar brief 1`] = `
+"shared.age | العمر 39 سنة.
+entry.1+1.panicSurge | أُبلغ عن نوبة مفاجئة من الخوف أو الانزعاج الشديد.
+1.otherStart | بداية الشكوى حسب الإفادة «⁨late autumn⁩».
+1.panicPeak | أول تغيّر والوقت حتى الذروة بحسب الإفادة «⁨two minutes⁩».
+1.panicAvoidDetail | تغيّر الروتين وأثره بحسب الإفادة «⁨crowded lifts⁩».
+1.spellHeart+1.spellFaint+1.panicAvoid | أُبلغ عن خفقان أو تسارع القلب أثناء النوبة، وشعور بقرب الإغماء أثناء النوبة، وتغيير الروتين لتجنّب نوبة أخرى.
+entry.2+2.hearVoices | أُبلغ عن سماع صوت يتكلّم بدا أن الآخرين لا يسمعونه.
+2.voiceResponse | توقيت سماع الصوت والاستجابة له بحسب الإفادة «⁨sought company⁩».
+2.voiceSelf | أُبلغ عن سماع صوت يأمر بإيذاء النفس.
+2.observedConfusion | يذكر المرافق وجود تشوّش مفاجئ خلال النوبة.
+2.mentalWitness | أُبلغ عن الموافقة على سماع إفادة شاهد متاح.
+entry.3+3.beliefConcern | أُبلغ عن فكرة يبدو أن الآخرين يجدون صعوبة في فهمها.
+3.actionTiming | التصرّفات والاحتياجات العاجلة بحسب الإفادة «⁨asked for support⁩».
+3.urgentAction | أُبلغ عن شعور حالي بضرورة القيام بتصرّف للحماية قد يسبّب أذى.
+3.suicideEarlier | أُبلغ عن أفكار انتحارية في وقت سابق من هذه الفترة.
+3.beliefContext | السياق الشخصي والثقافي بحسب الإفادة «⁨family tradition⁩».
+3.specialMeaning | أُبلغ عن شعور بأن أحداثًا عادية تحمل رسالة شخصية.
+3.dailyLimit | نُفي وجود صعوبة أداء المسؤوليات المعتادة خلال هذه الفترة.
+shared.suicideNow | نُفي وجود أفكار انتحارية حاليًا.
+shared.harmNow | نُفي وجود أفكار بإيذاء النفس عمدًا حاليًا.
+shared.dangerNow | أُبلغ عن خشية من أذى فوري من شخص آخر."
+`;
+
+exports[`three histories keep shared safety, personal accounts and collateral evidence distinct in all formats > ar long 1`] = `
+"shared.age | العمر 39 سنة.
+entry.1+1.panicSurge | أُبلغ عن نوبة مفاجئة من الخوف أو الانزعاج الشديد.
+1.otherStart | بداية الشكوى حسب الإفادة «⁨late autumn⁩».
+1.panicPeak | أول تغيّر والوقت حتى الذروة بحسب الإفادة «⁨two minutes⁩».
+1.spellSequence | تسلسل الأعراض الجسدية بحسب الإفادة «⁨heartbeat first⁩».
+1.panicAvoidDetail | تغيّر الروتين وأثره بحسب الإفادة «⁨crowded lifts⁩».
+1.spellHeart+1.spellFaint+1.panicAvoid | أُبلغ عن خفقان أو تسارع القلب أثناء النوبة، وشعور بقرب الإغماء أثناء النوبة، وتغيير الروتين لتجنّب نوبة أخرى.
+entry.2+2.hearVoices | أُبلغ عن سماع صوت يتكلّم بدا أن الآخرين لا يسمعونه.
+2.voiceResponse | توقيت سماع الصوت والاستجابة له بحسب الإفادة «⁨sought company⁩».
+2.voiceSelf | أُبلغ عن سماع صوت يأمر بإيذاء النفس.
+2.voiceContent | مضمون الكلام بحسب الإفادة «⁨a greeting⁩».
+2.observedCourse | بحسب المرافق، المشاهدات وتسلسلها بحسب الإفادة «⁨stopped mid-sentence⁩».
+2.observedConfusion | يذكر المرافق وجود تشوّش مفاجئ خلال النوبة.
+2.mentalWitness | أُبلغ عن الموافقة على سماع إفادة شاهد متاح.
+2.changeIntakeTiming | تغيّر الاستخدام وتوقيته بحسب الإفادة «⁨last week⁩».
+2.changeIntake | أُبلغ عن تغيّر استخدام الأدوية أو الكحول أو مواد أخرى في هذه الفترة.
+entry.3+3.beliefConcern | أُبلغ عن فكرة يبدو أن الآخرين يجدون صعوبة في فهمها.
+3.actionTiming | التصرّفات والاحتياجات العاجلة بحسب الإفادة «⁨asked for support⁩».
+3.urgentAction | أُبلغ عن شعور حالي بضرورة القيام بتصرّف للحماية قد يسبّب أذى.
+3.suicideEarlier | أُبلغ عن أفكار انتحارية في وقت سابق من هذه الفترة.
+3.messageExample | المثال ومعناه بحسب الإفادة «⁨a radio broadcast⁩».
+3.beliefContext | السياق الشخصي والثقافي بحسب الإفادة «⁨family tradition⁩».
+3.specialMeaning+3.beliefAlternatives | أُبلغ عن شعور بأن أحداثًا عادية تحمل رسالة شخصية والتفكير في تفسيرات أخرى للتجربة.
+3.dailyLimit | نُفي وجود صعوبة أداء المسؤوليات المعتادة خلال هذه الفترة.
+3.changeIntake | نُفي وجود تغيّر استخدام الأدوية أو الكحول أو مواد أخرى في هذه الفترة.
+shared.suicideNow | نُفي وجود أفكار انتحارية حاليًا.
+shared.harmNow | نُفي وجود أفكار بإيذاء النفس عمدًا حاليًا.
+shared.dangerNow | أُبلغ عن خشية من أذى فوري من شخص آخر."
+`;
+
+exports[`three histories keep shared safety, personal accounts and collateral evidence distinct in all formats > ar reasoning 1`] = `
+[
+  [
+    "الخوف المفاجئ والأعراض الجسدية",
+    "قارن أول إحساس ووقت الذروة والتعافي. استوضح تكرار النوبات وتغيّر الروتين. الخوف من الموت يختلف عن تمنّي الموت. تحقّق مع المشرف من المشكلات الجسدية الحادّة.",
+    "panicHistory",
+    [
+      "1.panicSurge",
+      "1.spellHeart",
+      "1.panicAvoid",
+    ],
+    [],
+    [
+      "1.otherStart",
+      "1.panicPeak",
+      "1.panicAvoidDetail",
+      "shared.dangerNow",
+      "shared.suicideNow",
+      "shared.harmNow",
+    ],
+    [
+      "deathWish",
+      "loss",
+      "episodePain",
+      "dyspNow",
+      "now",
+      "panicRecovery",
+      "panicSetting",
+      "spellBreath",
+      "panicDying",
+      "panicPrevious",
+      "panicWorry",
+      "duration",
+    ],
+  ],
+  [
+    "الإدراك والنوم والتغيّرات الجسدية",
+    "استوضح التجربة بكلمات الشخص نفسه. قارن ما يحدث عند بدء النوم أو الاستيقاظ بما يحدث أثناء اليقظة التامّة. تحقّق مباشرةً من التغيّر السريع وأوامر الإيذاء والمرض الحاد. توجد أسباب محتملة متعدّدة.",
+    "sensoryChanges",
+    [
+      "2.hearVoices",
+    ],
+    [],
+    [
+      "2.voiceContent",
+      "2.voiceSelf",
+      "2.voiceResponse",
+      "2.changeIntake",
+      "2.observedConfusion",
+      "shared.suicideNow",
+      "shared.harmNow",
+      "shared.dangerNow",
+    ],
+    [
+      "voiceOthers",
+      "perceptionRapid",
+      "voicePressure",
+      "dizzyConfusion",
+      "giFever",
+      "hearSounds",
+      "seeThings",
+      "feelTouch",
+      "senseSmell",
+      "senseTaste",
+      "voiceDescription",
+      "sensoryCourse",
+      "sensorySleep",
+      "sensoryMeaning",
+      "changeSleep",
+      "duration",
+      "otherStart",
+    ],
+  ],
+  [
+    "المعنى والسياق والأثر",
+    "اسأل عن فهم الشخص للتجربة وأثرها على حياته اليومية. استوضح مع المشرف السياق الثقافي وأي تهديد محتمل والتغيّرات الجسدية الحديثة. اختلاف وجهات النظر وحده لا يثبت المرض.",
+    "psychosisAssessment",
+    [
+      "3.beliefConcern",
+      "3.specialMeaning",
+    ],
+    [
+      "3.dailyLimit",
+    ],
+    [
+      "3.beliefContext",
+      "3.beliefAlternatives",
+      "3.urgentAction",
+      "shared.dangerNow",
+      "shared.suicideNow",
+      "shared.harmNow",
+      "3.changeIntake",
+    ],
+    [
+      "harmOthersNow",
+      "dizzyConfusion",
+      "thoughtControl",
+      "beliefDistress",
+      "beliefDescription",
+      "beliefCourse",
+      "beliefCertainty",
+      "perceivedThreat",
+      "socialChange",
+      "duration",
+      "otherStart",
+    ],
+  ],
+]
+`;
+
+exports[`three histories keep shared safety, personal accounts and collateral evidence distinct in all formats > ar standard 1`] = `
+"shared.age | العمر 39 سنة.
+entry.1+1.panicSurge | أُبلغ عن نوبة مفاجئة من الخوف أو الانزعاج الشديد.
+1.otherStart | بداية الشكوى حسب الإفادة «⁨late autumn⁩».
+1.panicPeak | أول تغيّر والوقت حتى الذروة بحسب الإفادة «⁨two minutes⁩».
+1.spellSequence | تسلسل الأعراض الجسدية بحسب الإفادة «⁨heartbeat first⁩».
+1.panicAvoidDetail | تغيّر الروتين وأثره بحسب الإفادة «⁨crowded lifts⁩».
+1.spellHeart+1.spellFaint+1.panicAvoid | أُبلغ عن خفقان أو تسارع القلب أثناء النوبة، وشعور بقرب الإغماء أثناء النوبة، وتغيير الروتين لتجنّب نوبة أخرى.
+entry.2+2.hearVoices | أُبلغ عن سماع صوت يتكلّم بدا أن الآخرين لا يسمعونه.
+2.voiceResponse | توقيت سماع الصوت والاستجابة له بحسب الإفادة «⁨sought company⁩».
+2.voiceSelf | أُبلغ عن سماع صوت يأمر بإيذاء النفس.
+2.voiceContent | مضمون الكلام بحسب الإفادة «⁨a greeting⁩».
+2.observedCourse | بحسب المرافق، المشاهدات وتسلسلها بحسب الإفادة «⁨stopped mid-sentence⁩».
+2.observedConfusion | يذكر المرافق وجود تشوّش مفاجئ خلال النوبة.
+2.mentalWitness | أُبلغ عن الموافقة على سماع إفادة شاهد متاح.
+2.changeIntakeTiming | تغيّر الاستخدام وتوقيته بحسب الإفادة «⁨last week⁩».
+2.changeIntake | أُبلغ عن تغيّر استخدام الأدوية أو الكحول أو مواد أخرى في هذه الفترة.
+entry.3+3.beliefConcern | أُبلغ عن فكرة يبدو أن الآخرين يجدون صعوبة في فهمها.
+3.actionTiming | التصرّفات والاحتياجات العاجلة بحسب الإفادة «⁨asked for support⁩».
+3.urgentAction | أُبلغ عن شعور حالي بضرورة القيام بتصرّف للحماية قد يسبّب أذى.
+3.suicideEarlier | أُبلغ عن أفكار انتحارية في وقت سابق من هذه الفترة.
+3.messageExample | المثال ومعناه بحسب الإفادة «⁨a radio broadcast⁩».
+3.beliefContext | السياق الشخصي والثقافي بحسب الإفادة «⁨family tradition⁩».
+3.specialMeaning+3.beliefAlternatives | أُبلغ عن شعور بأن أحداثًا عادية تحمل رسالة شخصية والتفكير في تفسيرات أخرى للتجربة.
+3.dailyLimit | نُفي وجود صعوبة أداء المسؤوليات المعتادة خلال هذه الفترة.
+3.changeIntake | نُفي وجود تغيّر استخدام الأدوية أو الكحول أو مواد أخرى في هذه الفترة.
+shared.suicideNow | نُفي وجود أفكار انتحارية حاليًا.
+shared.harmNow | نُفي وجود أفكار بإيذاء النفس عمدًا حاليًا.
+shared.dangerNow | أُبلغ عن خشية من أذى فوري من شخص آخر."
+`;
+
+exports[`three histories keep shared safety, personal accounts and collateral evidence distinct in all formats > en brief 1`] = `
+"shared.age | The patient is 39 years old.
+entry.1+1.panicSurge | The patient reports a sudden wave of intense fear or discomfort.
+1.otherStart | Reported onset was «⁨late autumn⁩».
+1.panicPeak | The first change and time to peak were described as «⁨two minutes⁩».
+1.panicAvoidDetail | The change in routine and impact were «⁨crowded lifts⁩».
+1.spellHeart+1.spellFaint+1.panicAvoid | The patient reports a pounding or racing heartbeat during the spell, a feeling of impending faint during the spell and changes in routine to avoid another spell.
+entry.2+2.hearVoices | The patient reports hearing a voice that others did not seem to hear.
+2.voiceResponse | The reported timing and response to the voice were «⁨sought company⁩».
+2.voiceSelf | The patient reports hearing a voice telling the person to harm themselves.
+2.observedConfusion | The informant reports sudden confusion during this episode.
+2.mentalWitness | The patient reports agreement to hear from an available witness.
+entry.3+3.beliefConcern | The patient reports an idea that others seem to find hard to understand.
+3.actionTiming | Actions and immediate needs were described as «⁨asked for support⁩».
+3.urgentAction | The patient reports a current urge to act for protection in a way that could cause harm.
+3.suicideEarlier | The patient reports suicidal thoughts earlier in this period.
+3.beliefContext | The personal and cultural context was described as «⁨family tradition⁩».
+3.specialMeaning | The patient reports a sense that everyday events conveyed a personal message.
+3.dailyLimit | The patient denies difficulty with usual responsibilities during this period.
+shared.suicideNow | The patient denies current thoughts of suicide.
+shared.harmNow | The patient denies current thoughts of deliberate self-harm.
+shared.dangerNow | The patient reports concern about immediate harm from another person."
+`;
+
+exports[`three histories keep shared safety, personal accounts and collateral evidence distinct in all formats > en long 1`] = `
+"shared.age | The patient is 39 years old.
+entry.1+1.panicSurge | The patient reports a sudden wave of intense fear or discomfort.
+1.otherStart | Reported onset was «⁨late autumn⁩».
+1.panicPeak | The first change and time to peak were described as «⁨two minutes⁩».
+1.spellSequence | The sequence of physical symptoms was «⁨heartbeat first⁩».
+1.panicAvoidDetail | The change in routine and impact were «⁨crowded lifts⁩».
+1.spellHeart+1.spellFaint+1.panicAvoid | The patient reports a pounding or racing heartbeat during the spell, a feeling of impending faint during the spell and changes in routine to avoid another spell.
+entry.2+2.hearVoices | The patient reports hearing a voice that others did not seem to hear.
+2.voiceResponse | The reported timing and response to the voice were «⁨sought company⁩».
+2.voiceSelf | The patient reports hearing a voice telling the person to harm themselves.
+2.voiceContent | The reported content of the speech was «⁨a greeting⁩».
+2.observedCourse | Collateral account — The observations and sequence were described as «⁨stopped mid-sentence⁩».
+2.observedConfusion | The informant reports sudden confusion during this episode.
+2.mentalWitness | The patient reports agreement to hear from an available witness.
+2.changeIntakeTiming | The change in use and timing were «⁨last week⁩».
+2.changeIntake | The patient reports a change in medicine, alcohol or other substance use around this time.
+entry.3+3.beliefConcern | The patient reports an idea that others seem to find hard to understand.
+3.actionTiming | Actions and immediate needs were described as «⁨asked for support⁩».
+3.urgentAction | The patient reports a current urge to act for protection in a way that could cause harm.
+3.suicideEarlier | The patient reports suicidal thoughts earlier in this period.
+3.messageExample | An example and its meaning were described as «⁨a radio broadcast⁩».
+3.beliefContext | The personal and cultural context was described as «⁨family tradition⁩».
+3.specialMeaning+3.beliefAlternatives | The patient reports a sense that everyday events conveyed a personal message and considering other explanations for the experience.
+3.dailyLimit | The patient denies difficulty with usual responsibilities during this period.
+3.changeIntake | The patient denies a change in medicine, alcohol or other substance use around this time.
+shared.suicideNow | The patient denies current thoughts of suicide.
+shared.harmNow | The patient denies current thoughts of deliberate self-harm.
+shared.dangerNow | The patient reports concern about immediate harm from another person."
+`;
+
+exports[`three histories keep shared safety, personal accounts and collateral evidence distinct in all formats > en reasoning 1`] = `
+[
+  [
+    "Sudden fear and physical symptoms",
+    "Compare the first sensation, time to peak and recovery. Explore recurrent spells and changes in routine. Fear of dying differs from a wish to die. Check for acute physical problems with the supervisor.",
+    "panicHistory",
+    [
+      "1.panicSurge",
+      "1.spellHeart",
+      "1.panicAvoid",
+    ],
+    [],
+    [
+      "1.otherStart",
+      "1.panicPeak",
+      "1.panicAvoidDetail",
+      "shared.dangerNow",
+      "shared.suicideNow",
+      "shared.harmNow",
+    ],
+    [
+      "deathWish",
+      "loss",
+      "episodePain",
+      "dyspNow",
+      "now",
+      "panicRecovery",
+      "panicSetting",
+      "spellBreath",
+      "panicDying",
+      "panicPrevious",
+      "panicWorry",
+      "duration",
+    ],
+  ],
+  [
+    "Perceptions, sleep and physical changes",
+    "Explore the experience in the person’s own words. Compare sleep transitions with full wakefulness. Check rapid changes, harmful commands and acute illness directly. Several causes are possible.",
+    "sensoryChanges",
+    [
+      "2.hearVoices",
+    ],
+    [],
+    [
+      "2.voiceContent",
+      "2.voiceSelf",
+      "2.voiceResponse",
+      "2.changeIntake",
+      "2.observedConfusion",
+      "shared.suicideNow",
+      "shared.harmNow",
+      "shared.dangerNow",
+    ],
+    [
+      "voiceOthers",
+      "perceptionRapid",
+      "voicePressure",
+      "dizzyConfusion",
+      "giFever",
+      "hearSounds",
+      "seeThings",
+      "feelTouch",
+      "senseSmell",
+      "senseTaste",
+      "voiceDescription",
+      "sensoryCourse",
+      "sensorySleep",
+      "sensoryMeaning",
+      "changeSleep",
+      "duration",
+      "otherStart",
+    ],
+  ],
+  [
+    "Meaning, context and impact",
+    "Ask how the person understands the experience and how it affects daily life. Explore cultural context, possible threats and recent physical changes with the supervisor. Disagreement alone cannot establish illness.",
+    "psychosisAssessment",
+    [
+      "3.beliefConcern",
+      "3.specialMeaning",
+    ],
+    [
+      "3.dailyLimit",
+    ],
+    [
+      "3.beliefContext",
+      "3.beliefAlternatives",
+      "3.urgentAction",
+      "shared.dangerNow",
+      "shared.suicideNow",
+      "shared.harmNow",
+      "3.changeIntake",
+    ],
+    [
+      "harmOthersNow",
+      "dizzyConfusion",
+      "thoughtControl",
+      "beliefDistress",
+      "beliefDescription",
+      "beliefCourse",
+      "beliefCertainty",
+      "perceivedThreat",
+      "socialChange",
+      "duration",
+      "otherStart",
+    ],
+  ],
+]
+`;
+
+exports[`three histories keep shared safety, personal accounts and collateral evidence distinct in all formats > en standard 1`] = `
+"shared.age | The patient is 39 years old.
+entry.1+1.panicSurge | The patient reports a sudden wave of intense fear or discomfort.
+1.otherStart | Reported onset was «⁨late autumn⁩».
+1.panicPeak | The first change and time to peak were described as «⁨two minutes⁩».
+1.spellSequence | The sequence of physical symptoms was «⁨heartbeat first⁩».
+1.panicAvoidDetail | The change in routine and impact were «⁨crowded lifts⁩».
+1.spellHeart+1.spellFaint+1.panicAvoid | The patient reports a pounding or racing heartbeat during the spell, a feeling of impending faint during the spell and changes in routine to avoid another spell.
+entry.2+2.hearVoices | The patient reports hearing a voice that others did not seem to hear.
+2.voiceResponse | The reported timing and response to the voice were «⁨sought company⁩».
+2.voiceSelf | The patient reports hearing a voice telling the person to harm themselves.
+2.voiceContent | The reported content of the speech was «⁨a greeting⁩».
+2.observedCourse | Collateral account — The observations and sequence were described as «⁨stopped mid-sentence⁩».
+2.observedConfusion | The informant reports sudden confusion during this episode.
+2.mentalWitness | The patient reports agreement to hear from an available witness.
+2.changeIntakeTiming | The change in use and timing were «⁨last week⁩».
+2.changeIntake | The patient reports a change in medicine, alcohol or other substance use around this time.
+entry.3+3.beliefConcern | The patient reports an idea that others seem to find hard to understand.
+3.actionTiming | Actions and immediate needs were described as «⁨asked for support⁩».
+3.urgentAction | The patient reports a current urge to act for protection in a way that could cause harm.
+3.suicideEarlier | The patient reports suicidal thoughts earlier in this period.
+3.messageExample | An example and its meaning were described as «⁨a radio broadcast⁩».
+3.beliefContext | The personal and cultural context was described as «⁨family tradition⁩».
+3.specialMeaning+3.beliefAlternatives | The patient reports a sense that everyday events conveyed a personal message and considering other explanations for the experience.
+3.dailyLimit | The patient denies difficulty with usual responsibilities during this period.
+3.changeIntake | The patient denies a change in medicine, alcohol or other substance use around this time.
+shared.suicideNow | The patient denies current thoughts of suicide.
+shared.harmNow | The patient denies current thoughts of deliberate self-harm.
+shared.dangerNow | The patient reports concern about immediate harm from another person."
+`;

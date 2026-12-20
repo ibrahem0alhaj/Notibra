@@ -33,14 +33,14 @@ export const cardiac = [
     L('Palpitations now', 'الخفقان الآن'),
     L('Do you feel the unusual heartbeat right now?', 'تحس بالخفقان الحين؟'),
     L('current palpitations', 'خفقان حالي'),
-    { ref: 'palpitationsNhs' },
+    { also: ['panicAttacks'], ref: 'palpitationsNhs' },
   ),
   pal(
     'palPersistent',
     L('Persistent palpitations', 'خفقان مستمر'),
     L('Has this episode continued without settling?', 'من يوم بدأ الخفقان، استمر معك بدون ما يهدأ؟'),
     L('palpitations that have not settled', 'استمرار الخفقان دون أن يهدأ'),
-    { ref: 'palpitationsNhs', when: is('palNow') },
+    { also: ['panicAttacks'], ref: 'palpitationsNhs', when: is('palNow') },
   ),
   pal(
     'palBreath',
@@ -65,7 +65,7 @@ export const cardiac = [
     L('Loss of consciousness', 'فقدان الوعي'),
     L('Did you lose consciousness at any point in this episode?', 'فقدت الوعي ولو للحظات خلال هالنوبة؟'),
     L('loss of consciousness during the episode', 'فقدان الوعي أثناء النوبة'),
-    { also: [...also, ...dizzyPaths] },
+    { also: [...also, ...dizzyPaths, 'panicAttacks'] },
   ),
   event(
     'recoveryState',
@@ -76,7 +76,7 @@ export const cardiac = [
     ),
     L('Recovery is described as {}.', 'وُصف التعافي بأنه {}.'),
     {
-      also,
+      also: [...also, 'panicAttacks'],
       when: possibleLoss,
       field: choice({ full: L('complete', 'كامل'), incomplete: L('incomplete', 'غير مكتمل') }),
     },
@@ -103,7 +103,7 @@ export const cardiac = [
       'حسّيت بألم بالصدر قبل النوبة مباشرة أو خلالها أو بعدها مباشرة؟',
     ),
     L('chest pain around the episode', 'ألم في الصدر قبل النوبة مباشرة أو خلالها أو بعدها مباشرة'),
-    { also, ref: 'syncope' },
+    { also: [...also, 'panicAttacks'], ref: 'syncope' },
   ),
   event(
     'episodeExercise',

@@ -1,6 +1,6 @@
 import { L } from '../domain/model.ts'
 import { free, group } from './builder.ts'
-import { mentalPaths } from './catalog.ts'
+import { experiencePaths, mentalPaths } from './catalog.ts'
 import { is, possible } from './sources.ts'
 
 export const interviewReminder = L(
@@ -10,7 +10,7 @@ export const interviewReminder = L(
 const current = group('personalSafety', 'safetyInquiry', 'critical')
 const episode = group('personalSafety', 'mentalHistory', 'critical', 'depressiveSymptoms')
 const shared = { shared: true, relevantTo: mentalPaths }
-const both = { also: mentalPaths.filter((path) => path !== 'depressiveSymptoms') }
+const perEpisode = { also: mentalPaths.filter((path) => path !== 'depressiveSymptoms') }
 const background = group('history', 'mentalHistory')
 const course = group('function', 'mentalFunction', 'important', 'depressiveSymptoms')
 
@@ -141,6 +141,16 @@ export const personalSafety = [
     L('Available support was described as {}.', 'الدعم المتاح بحسب الإفادة {}.'),
     { ...shared, priority: 'important', field: free, when: is('supportNow') },
   ),
+  current(
+    'dangerNow',
+    L('Immediate danger from others', 'خطر فوري من الآخرين'),
+    L(
+      'If we can speak privately, are you worried someone may hurt you right now?',
+      'إذا يناسبك نتكلّم على انفراد، هل تخشى إن أحد يؤذيك الحين؟',
+    ),
+    L('concern about immediate harm from another person', 'خشية من أذى فوري من شخص آخر'),
+    { shared: true, relevantTo: experiencePaths, ref: 'privateSafety' },
+  ),
   episode(
     'deathWish',
     L('Wish to die during this period', 'تمنّي الموت خلال هذه الفترة'),
@@ -149,7 +159,7 @@ export const personalSafety = [
       'خلال هالفترة، تمنّيت الموت أو إنك تنام وما تصحى؟',
     ),
     L('a wish to die during this period', 'تمنّي الموت خلال هذه الفترة'),
-    both,
+    perEpisode,
   ),
   episode(
     'suicideEarlier',
@@ -159,7 +169,7 @@ export const personalSafety = [
       'في وقت سابق من هالفترة، فكّرت في الانتحار؟',
     ),
     L('suicidal thoughts earlier in this period', 'أفكار انتحارية في وقت سابق من هذه الفترة'),
-    both,
+    perEpisode,
   ),
   episode(
     'harmEarlier',
@@ -172,7 +182,7 @@ export const personalSafety = [
       'thoughts of deliberate self-harm earlier in this period',
       'أفكار بإيذاء النفس عمدًا في وقت سابق من هذه الفترة',
     ),
-    { ...both, ref: 'selfHarmHistory' },
+    { ...perEpisode, ref: 'selfHarmHistory' },
   ),
   episode(
     'thoughtTiming',
@@ -186,7 +196,7 @@ export const personalSafety = [
       'توقيت هذه الأفكار ومسارها بحسب الإفادة {}.',
     ),
     {
-      ...both,
+      ...perEpisode,
       field: free,
       when: { op: 'any', terms: ['deathWish', 'suicideEarlier', 'harmEarlier'].map((k) => is(k)) },
     },
@@ -205,7 +215,7 @@ export const mentalHistory = [
       'difficulty with usual responsibilities during this period',
       'صعوبة أداء المسؤوليات المعتادة خلال هذه الفترة',
     ),
-    both,
+    perEpisode,
   ),
   course(
     'dailyTasks',
@@ -218,7 +228,7 @@ export const mentalHistory = [
       'The change in usual activities was described as {}.',
       'التغيّر في الأنشطة المعتادة بحسب الإفادة {}.',
     ),
-    { ...both, field: free, when: possible('dailyLimit') },
+    { ...perEpisode, field: free, when: possible('dailyLimit') },
   ),
   course(
     'selfCareChange',
@@ -228,7 +238,7 @@ export const mentalHistory = [
       'خلال هالفترة، صعب عليك تعتني بنفسك مثل الأكل أو الاستحمام؟',
     ),
     L('difficulty with personal care during this period', 'صعوبة العناية بالنفس خلال هذه الفترة'),
-    both,
+    perEpisode,
   ),
   course(
     'selfCareNeeds',
@@ -241,7 +251,7 @@ export const mentalHistory = [
       'Personal care needs and help were described as {}.',
       'احتياجات العناية بالنفس والمساعدة بحسب الإفادة {}.',
     ),
-    { ...both, field: free, when: possible('selfCareChange') },
+    { ...perEpisode, field: free, when: possible('selfCareChange') },
   ),
   course(
     'socialChange',
@@ -254,21 +264,21 @@ export const mentalHistory = [
       'a change in relationships or social contact during this period',
       'تغيّر العلاقات أو التواصل الاجتماعي خلال هذه الفترة',
     ),
-    both,
+    perEpisode,
   ),
   course(
     'socialDetail',
     L('Nature of the social change', 'طبيعة التغيّر الاجتماعي'),
     L('What has changed? Please leave out names.', 'وش اللي تغيّر؟ بدون أسماء.'),
     L('The reported social change was {}.', 'التغيّر الاجتماعي المذكور هو {}.'),
-    { ...both, field: free, when: is('socialChange') },
+    { ...perEpisode, field: free, when: is('socialChange') },
   ),
   course(
     'mentalCare',
     L('Previous help for these symptoms', 'مساعدة سابقة لهذه الأعراض'),
     L('Have you sought help for symptoms like these before?', 'سبق وطلبت مساعدة لأعراض مثل هذي؟'),
     L('previous help sought for similar symptoms', 'طلب المساعدة سابقًا لأعراض مشابهة'),
-    { ...both, ref: 'mentalHistory' },
+    { ...perEpisode, ref: 'mentalHistory' },
   ),
   course(
     'mentalCareDetail',
@@ -281,7 +291,7 @@ export const mentalHistory = [
       'Prior assessment, care and response were described as {}.',
       'التقييم والرعاية السابقة والاستجابة بحسب الإفادة {}.',
     ),
-    { ...both, field: free, when: is('mentalCare'), ref: 'mentalHistory' },
+    { ...perEpisode, field: free, when: is('mentalCare'), ref: 'mentalHistory' },
   ),
   background(
     'mentalAdmission',
@@ -365,5 +375,45 @@ export const mentalHistory = [
     ),
     L('The family account was {}.', 'تفاصيل التاريخ العائلي بحسب الإفادة {}.'),
     { ...shared, field: free, when: is('mentalFamily') },
+  ),
+]
+
+// Permission and the account belong to this event, independently of the person's own description.
+const collateral = group('witness', 'privateSafety', 'important', 'panicAttacks')
+const also = experiencePaths.filter((p) => p !== 'panicAttacks')
+const direct = { also, witness: true, when: is('mentalWitness') }
+export const mentalWitness = [
+  collateral(
+    'mentalWitness',
+    L('Permission and available witness', 'الموافقة وتوفّر شاهد'),
+    L(
+      'Would you like us to hear separately from someone available who saw what happened? We do not need names.',
+      'ودّك نسمع على انفراد من أحد موجود شاف اللي صار؟ ما نحتاج أسماء.',
+    ),
+    L('agreement to hear from an available witness', 'الموافقة على سماع إفادة شاهد متاح'),
+    { also },
+  ),
+  collateral(
+    'observedDanger',
+    L('Immediate concern reported by witness', 'قلق فوري لدى الشاهد'),
+    L(
+      'Have you seen or heard anything yourself that makes you concerned someone may be hurt right now?',
+      'شفت أو سمعت بنفسك شي يخليك تخشى إن أحد يتأذّى الحين؟',
+    ),
+    L(
+      'a concern about immediate harm based on direct observation',
+      'خشية من أذى فوري بناءً على ملاحظة مباشرة',
+    ),
+    { ...direct, priority: 'critical' },
+  ),
+  collateral(
+    'observedCourse',
+    L('First-hand account', 'مشاهدات مباشرة'),
+    L(
+      'What did you notice yourself before, during and after this? How did that differ from usual? Please leave out names.',
+      'وش لاحظت بنفسك قبل اللي صار وأثناءه وبعده؟ وش اختلف عن المعتاد؟ بدون أسماء.',
+    ),
+    L('The observations and sequence were described as {}.', 'المشاهدات وتسلسلها بحسب الإفادة {}.'),
+    { ...direct, field: free },
   ),
 ]

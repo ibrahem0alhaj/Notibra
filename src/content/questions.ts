@@ -5,8 +5,12 @@ import { vaccineChecks, vaccineHistory } from './vaccination.ts'
 import { animalChecks, animalHistory } from './animals.ts'
 import { foodWaterChecks, foodWaterHistory } from './foodWater.ts'
 import { eventHistory } from './events.ts'
-import { personalSafety, mentalHistory } from './mentalHistory.ts'
+import { personalSafety, mentalHistory, mentalWitness } from './mentalHistory.ts'
 import { anxietyOpening, anxietyHistory } from './anxiety.ts'
+import { panicOpening, panicHistory } from './panic.ts'
+import { changeChecks, changeHistory } from './mentalChanges.ts'
+import { perceptionsOpening, perceptionsHistory } from './perceptions.ts'
+import { beliefsOpening, beliefsHistory } from './beliefs.ts'
 import { moodOpening, moodHistory } from './mood.ts'
 import { rigorChecks, rigorHistory } from './rigors.ts'
 import { chillChecks, chillHistory } from './chills.ts'
@@ -200,6 +204,10 @@ export const questions: Question[] = [
   ),
   ...moodOpening,
   ...anxietyOpening,
+  ...panicOpening,
+  ...perceptionsOpening,
+  ...beliefsOpening,
+  ...changeChecks,
   ...personalSafety,
   ...weightChecks,
   ...exposureChecks,
@@ -254,6 +262,7 @@ export const questions: Question[] = [
       also: [
         ...fatiguePallorPaths,
         'anxiety',
+        'panicAttacks',
         'claudication',
         'exercise',
         'cyanosis',
@@ -635,7 +644,12 @@ export const questions: Question[] = [
   ...movementHistory,
   ...moodHistory,
   ...anxietyHistory,
+  ...panicHistory,
+  ...perceptionsHistory,
+  ...beliefsHistory,
   ...mentalHistory,
+  ...mentalWitness,
+  ...changeHistory,
   ...weightHistory,
   ...oncologyHistory,
   ...lossReview,
