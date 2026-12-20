@@ -1,0 +1,353 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`four bilingual formats preserve episode evidence, denials and gaps across corrections > ar brief 1`] = `
+"shared.age | العمر 36 سنة.
+chief.1+1.moveLimited | أُبلغ عن محدودية حركة مفصل خلال هذه النوبة.
+1.jointSites | وُصفت المفاصل المتأثرة وجهاتها كما يلي «⁨left shoulder⁩».
+1.moveTasks | مدى الحركة مقارنة بالمعتاد بحسب الإفادة «⁨reaching overhead⁩».
+1.moveExtent | عند اشتداد الأعراض، أمكن تحريك المفصل الأكثر تأثرًا ضمن جزء من مداه المعتاد.
+chief.2+2.skinEpisode | أُبلغ عن طفح أو تغيّر آخر في الجلد خلال هذه النوبة.
+2.otherStart | بداية الشكوى حسب الإفادة نحو «⁨2026-04⁩».
+2.skinPeel | نُفي وجود فقاعات أو انسلاخ جلدي واسع النطاق حديث الظهور ومستمرّ حاليًا.
+2.skinSites | توزّع التغيّرات الجلدية وانتشارها بحسب الإفادة «⁨both cheeks⁩».
+2.skinSun | أُبلغ عن ظهور التغيّرات الجلدية أو تفاقمها بعد التعرّض للشمس.
+chief.3+3.rayEpisode | أُبلغ عن تغيّر لون أصابع اليدين أو القدمين خلال هذه النوبة.
+3.rayUlcer | أُبلغ عن قرحة مفتوحة بطرف إصبع يد أو قدم حاليًا.
+3.raySites | توزّع التغيّر على الأصابع بحسب الإفادة «⁨left index finger⁩».
+3.rayColours | بحسب المرافق، وُصفت الألوان وتسلسلها كما يلي «⁨white then blue⁩».
+3.rayDuration | مدّة تغيّر اللون في المرّة الواحدة بحسب الإفادة «⁨ten minutes⁩».
+3.rayCold | أُبلغ عن تغيّر اللون بعد التعرّض للبرد.
+chief.4+4.oralEpisode | أُبلغ عن قرح في الفم خلال هذه النوبة.
+4.oralSites | مواضع قرح الفم بحسب الإفادة «⁨inner cheek⁩».
+4.oralCourse | خلال هذه النوبة، ظهرت قرح فموية جديدة.
+4.oralPain | نُفي وجود ألم في قرح الفم.
+shared.connectiveHistory | بحسب الإفادة، يشمل التاريخ المرضي إصابة بمرض في النسيج الضام وفق تشخيص سابق."
+`;
+
+exports[`four bilingual formats preserve episode evidence, denials and gaps across corrections > ar long 1`] = `
+"shared.age | العمر 36 سنة.
+chief.1+1.moveLimited | أُبلغ عن محدودية حركة مفصل خلال هذه النوبة.
+1.jointSites | وُصفت المفاصل المتأثرة وجهاتها كما يلي «⁨left shoulder⁩».
+1.moveTasks | مدى الحركة مقارنة بالمعتاد بحسب الإفادة «⁨reaching overhead⁩».
+1.moveExtent | عند اشتداد الأعراض، أمكن تحريك المفصل الأكثر تأثرًا ضمن جزء من مداه المعتاد.
+1.moveCatch | نُفي وجود تعليق المفصل أو انقفاله أثناء الحركة.
+chief.2+2.skinEpisode | أُبلغ عن طفح أو تغيّر آخر في الجلد خلال هذه النوبة.
+2.otherStart | بداية الشكوى حسب الإفادة نحو «⁨2026-04⁩».
+2.skinPeel | نُفي وجود فقاعات أو انسلاخ جلدي واسع النطاق حديث الظهور ومستمرّ حاليًا.
+2.skinSites | توزّع التغيّرات الجلدية وانتشارها بحسب الإفادة «⁨both cheeks⁩».
+2.skinSunDetail | التوقيت والتوزّع بعد التعرّض للشمس بحسب الإفادة «⁨after an hour outside⁩».
+2.skinSun | أُبلغ عن ظهور التغيّرات الجلدية أو تفاقمها بعد التعرّض للشمس.
+chief.3+3.rayEpisode | أُبلغ عن تغيّر لون أصابع اليدين أو القدمين خلال هذه النوبة.
+3.rayUlcer | أُبلغ عن قرحة مفتوحة بطرف إصبع يد أو قدم حاليًا.
+3.raySites | توزّع التغيّر على الأصابع بحسب الإفادة «⁨left index finger⁩».
+3.rayColours | بحسب المرافق، وُصفت الألوان وتسلسلها كما يلي «⁨white then blue⁩».
+3.rayDuration | مدّة تغيّر اللون في المرّة الواحدة بحسب الإفادة «⁨ten minutes⁩».
+3.rayCold | أُبلغ عن تغيّر اللون بعد التعرّض للبرد.
+3.rayStress | نُفي وجود تغيّر اللون مع التوتّر النفسي.
+3.connectiveTiming | توقيت الأعراض بالنسبة لمرض النسيج الضام المذكور أو علاجه «⁨before diagnosis⁩».
+chief.4+4.oralEpisode | أُبلغ عن قرح في الفم خلال هذه النوبة.
+4.oralSites | مواضع قرح الفم بحسب الإفادة «⁨inner cheek⁩».
+4.oralCourse | خلال هذه النوبة، ظهرت قرح فموية جديدة.
+4.oralPrior | أُبلغ عن نوبات سابقة من قرح الفم.
+4.oralPain | نُفي وجود ألم في قرح الفم.
+shared.connectiveHistory | بحسب الإفادة، يشمل التاريخ المرضي إصابة بمرض في النسيج الضام وفق تشخيص سابق."
+`;
+
+exports[`four bilingual formats preserve episode evidence, denials and gaps across corrections > ar reasoning 1`] = `
+[
+  [
+    "ما الذي يحدّ من الحركة؟",
+    "توضح مشكلات الكتف كيف يحدّ الألم أثناء الاستعمال أو التعليق أو الضعف من الحركة. قارن المهام المذكورة بما سبق أن لاحظه المريض عند تحريك المفصل بمساعدة. لا تكفي القصة لقياس مدى الحركة.",
+    "shoulderMovement",
+    [
+      "1.moveLimited",
+    ],
+    [],
+    [
+      "1.jointSites",
+      "1.moveTasks",
+      "1.moveExtent",
+      "1.moveCatch",
+    ],
+    [
+      "jointAche",
+      "jointMorning",
+      "moveWeak",
+      "moveHelp",
+    ],
+  ],
+  [
+    "تغيّرات الجلد والتعرّض للشمس",
+    "قد يظهر طفح بعد التعرّض للشمس في سياق مرض جهازي. قارن المواضع والتوقيت بقرح الفم وتساقط الشعر وأعراض المفاصل. لا يكفي التوقيت لتحديد السبب.",
+    "rheumFeatures",
+    [
+      "2.skinEpisode",
+      "2.skinSun",
+    ],
+    [],
+    [
+      "2.skinSites",
+      "2.skinSunDetail",
+      "shared.connectiveHistory",
+    ],
+    [
+      "oralEpisode",
+      "connectiveTiming",
+      "skinAppearance",
+      "surfaceJoint",
+      "skinAppendages",
+    ],
+  ],
+  [
+    "نوبات تغيّر لون الأصابع",
+    "قد يتغيّر لون الأصابع على مراحل مع البرد أو التوتّر في ظاهرة رينو. قارن تسلسل الألوان والألم والتعافي. لا يكفي النمط وحده لتحديد السبب.",
+    "rayHistory",
+    [
+      "3.rayEpisode",
+      "3.rayCold",
+    ],
+    [
+      "3.rayStress",
+    ],
+    [
+      "3.raySites",
+      "3.rayColours",
+      "3.rayDuration",
+      "3.rayUlcer",
+      "shared.connectiveHistory",
+      "3.connectiveTiming",
+    ],
+    [
+      "skinTight",
+      "rayPain",
+    ],
+  ],
+  [
+    "تكرار قرح الفم",
+    "قد تكون القرح الفموية القلاعية المتكرّرة مؤلمة وتتفاوت حجمًا وعددًا. ميّز بين النوبات المنفصلة والقرحة التي لم تلتئم. لا تكفي القصة لتأكيد نوع القرحة.",
+    "oralPattern",
+    [
+      "4.oralEpisode",
+      "4.oralPrior",
+    ],
+    [
+      "4.oralPain",
+    ],
+    [
+      "4.oralSites",
+      "4.oralCourse",
+    ],
+    [
+      "oralAppearance",
+      "oralIntervals",
+      "oralRecurrence",
+      "oralIntakeChange",
+    ],
+  ],
+]
+`;
+
+exports[`four bilingual formats preserve episode evidence, denials and gaps across corrections > ar standard 1`] = `
+"shared.age | العمر 36 سنة.
+chief.1+1.moveLimited | أُبلغ عن محدودية حركة مفصل خلال هذه النوبة.
+1.jointSites | وُصفت المفاصل المتأثرة وجهاتها كما يلي «⁨left shoulder⁩».
+1.moveTasks | مدى الحركة مقارنة بالمعتاد بحسب الإفادة «⁨reaching overhead⁩».
+1.moveExtent | عند اشتداد الأعراض، أمكن تحريك المفصل الأكثر تأثرًا ضمن جزء من مداه المعتاد.
+1.moveCatch | نُفي وجود تعليق المفصل أو انقفاله أثناء الحركة.
+chief.2+2.skinEpisode | أُبلغ عن طفح أو تغيّر آخر في الجلد خلال هذه النوبة.
+2.otherStart | بداية الشكوى حسب الإفادة نحو «⁨2026-04⁩».
+2.skinPeel | نُفي وجود فقاعات أو انسلاخ جلدي واسع النطاق حديث الظهور ومستمرّ حاليًا.
+2.skinSites | توزّع التغيّرات الجلدية وانتشارها بحسب الإفادة «⁨both cheeks⁩».
+2.skinSunDetail | التوقيت والتوزّع بعد التعرّض للشمس بحسب الإفادة «⁨after an hour outside⁩».
+2.skinSun | أُبلغ عن ظهور التغيّرات الجلدية أو تفاقمها بعد التعرّض للشمس.
+chief.3+3.rayEpisode | أُبلغ عن تغيّر لون أصابع اليدين أو القدمين خلال هذه النوبة.
+3.rayUlcer | أُبلغ عن قرحة مفتوحة بطرف إصبع يد أو قدم حاليًا.
+3.raySites | توزّع التغيّر على الأصابع بحسب الإفادة «⁨left index finger⁩».
+3.rayColours | بحسب المرافق، وُصفت الألوان وتسلسلها كما يلي «⁨white then blue⁩».
+3.rayDuration | مدّة تغيّر اللون في المرّة الواحدة بحسب الإفادة «⁨ten minutes⁩».
+3.rayCold | أُبلغ عن تغيّر اللون بعد التعرّض للبرد.
+3.rayStress | نُفي وجود تغيّر اللون مع التوتّر النفسي.
+3.connectiveTiming | توقيت الأعراض بالنسبة لمرض النسيج الضام المذكور أو علاجه «⁨before diagnosis⁩».
+chief.4+4.oralEpisode | أُبلغ عن قرح في الفم خلال هذه النوبة.
+4.oralSites | مواضع قرح الفم بحسب الإفادة «⁨inner cheek⁩».
+4.oralCourse | خلال هذه النوبة، ظهرت قرح فموية جديدة.
+4.oralPrior | أُبلغ عن نوبات سابقة من قرح الفم.
+4.oralPain | نُفي وجود ألم في قرح الفم.
+shared.connectiveHistory | بحسب الإفادة، يشمل التاريخ المرضي إصابة بمرض في النسيج الضام وفق تشخيص سابق."
+`;
+
+exports[`four bilingual formats preserve episode evidence, denials and gaps across corrections > en brief 1`] = `
+"shared.age | The patient is 36 years old.
+chief.1+1.moveLimited | The patient reports restricted joint movement during this episode.
+1.jointSites | The joints and sides were described as «⁨left shoulder⁩».
+1.moveTasks | Movement compared with baseline was described as «⁨reaching overhead⁩».
+1.moveExtent | At the worst point, some movement remained in the most affected joint.
+chief.2+2.skinEpisode | The patient reports a rash or other skin change during this episode.
+2.otherStart | Reported onset was approximately «⁨2026-04⁩».
+2.skinPeel | The patient denies new widespread blistering or skin peeling now.
+2.skinSites | Skin distribution and spread were described as «⁨both cheeks⁩».
+2.skinSun | The patient reports skin changes appearing or worsening after sun exposure.
+chief.3+3.rayEpisode | The patient reports a change in finger or toe colour during this episode.
+3.rayUlcer | The patient reports a current open sore at the tip of a finger or toe.
+3.raySites | The affected fingers or toes were described as «⁨left index finger⁩».
+3.rayColours | Collateral account — The observed colours and sequence were described as «⁨white then blue⁩».
+3.rayDuration | Duration of an individual colour change was reported as «⁨ten minutes⁩».
+3.rayCold | The patient reports a colour change after cold exposure.
+chief.4+4.oralEpisode | The patient reports mouth ulcers during this episode.
+4.oralSites | Mouth ulcer sites were described as «⁨inner cheek⁩».
+4.oralCourse | During this episode, new mouth ulcers appeared.
+4.oralPain | The patient denies pain in the mouth ulcers.
+shared.connectiveHistory | The reported medical history includes a previous diagnosis of a connective tissue disease."
+`;
+
+exports[`four bilingual formats preserve episode evidence, denials and gaps across corrections > en long 1`] = `
+"shared.age | The patient is 36 years old.
+chief.1+1.moveLimited | The patient reports restricted joint movement during this episode.
+1.jointSites | The joints and sides were described as «⁨left shoulder⁩».
+1.moveTasks | Movement compared with baseline was described as «⁨reaching overhead⁩».
+1.moveExtent | At the worst point, some movement remained in the most affected joint.
+1.moveCatch | The patient denies catching or locking during movement.
+chief.2+2.skinEpisode | The patient reports a rash or other skin change during this episode.
+2.otherStart | Reported onset was approximately «⁨2026-04⁩».
+2.skinPeel | The patient denies new widespread blistering or skin peeling now.
+2.skinSites | Skin distribution and spread were described as «⁨both cheeks⁩».
+2.skinSunDetail | Timing and distribution after sun exposure were described as «⁨after an hour outside⁩».
+2.skinSun | The patient reports skin changes appearing or worsening after sun exposure.
+chief.3+3.rayEpisode | The patient reports a change in finger or toe colour during this episode.
+3.rayUlcer | The patient reports a current open sore at the tip of a finger or toe.
+3.raySites | The affected fingers or toes were described as «⁨left index finger⁩».
+3.rayColours | Collateral account — The observed colours and sequence were described as «⁨white then blue⁩».
+3.rayDuration | Duration of an individual colour change was reported as «⁨ten minutes⁩».
+3.rayCold | The patient reports a colour change after cold exposure.
+3.rayStress | The patient denies a colour change during emotional stress.
+3.connectiveTiming | Timing relative to the reported connective tissue disease or its treatment was «⁨before diagnosis⁩».
+chief.4+4.oralEpisode | The patient reports mouth ulcers during this episode.
+4.oralSites | Mouth ulcer sites were described as «⁨inner cheek⁩».
+4.oralCourse | During this episode, new mouth ulcers appeared.
+4.oralPrior | The patient reports previous episodes of mouth ulcers.
+4.oralPain | The patient denies pain in the mouth ulcers.
+shared.connectiveHistory | The reported medical history includes a previous diagnosis of a connective tissue disease."
+`;
+
+exports[`four bilingual formats preserve episode evidence, denials and gaps across corrections > en reasoning 1`] = `
+[
+  [
+    "What limits movement?",
+    "Shoulder problems illustrate how pain with use, catching and weakness can limit movement. Compare the reported tasks and any previous experience of assisted movement. A history cannot measure joint range.",
+    "shoulderMovement",
+    [
+      "1.moveLimited",
+    ],
+    [],
+    [
+      "1.jointSites",
+      "1.moveTasks",
+      "1.moveExtent",
+      "1.moveCatch",
+    ],
+    [
+      "jointAche",
+      "jointMorning",
+      "moveWeak",
+      "moveHelp",
+    ],
+  ],
+  [
+    "Skin changes and sun exposure",
+    "A rash after sun exposure can accompany a systemic illness. Compare the sites and timing with mouth sores, hair loss and joint symptoms. Timing alone cannot establish the cause.",
+    "rheumFeatures",
+    [
+      "2.skinEpisode",
+      "2.skinSun",
+    ],
+    [],
+    [
+      "2.skinSites",
+      "2.skinSunDetail",
+      "shared.connectiveHistory",
+    ],
+    [
+      "oralEpisode",
+      "connectiveTiming",
+      "skinAppearance",
+      "surfaceJoint",
+      "skinAppendages",
+    ],
+  ],
+  [
+    "Episodic digital colour changes",
+    "Raynaud phenomenon can involve a sequence of colour changes with cold or emotional stress. Compare the reported sequence, pain and recovery. The pattern alone cannot identify the cause.",
+    "rayHistory",
+    [
+      "3.rayEpisode",
+      "3.rayCold",
+    ],
+    [
+      "3.rayStress",
+    ],
+    [
+      "3.raySites",
+      "3.rayColours",
+      "3.rayDuration",
+      "3.rayUlcer",
+      "shared.connectiveHistory",
+      "3.connectiveTiming",
+    ],
+    [
+      "skinTight",
+      "rayPain",
+    ],
+  ],
+  [
+    "Mouth ulcer recurrence",
+    "Recurrent aphthous ulcers can be painful and vary in size and number. Distinguish separate outbreaks from a sore that never healed. The history alone cannot confirm the type of ulcer.",
+    "oralPattern",
+    [
+      "4.oralEpisode",
+      "4.oralPrior",
+    ],
+    [
+      "4.oralPain",
+    ],
+    [
+      "4.oralSites",
+      "4.oralCourse",
+    ],
+    [
+      "oralAppearance",
+      "oralIntervals",
+      "oralRecurrence",
+      "oralIntakeChange",
+    ],
+  ],
+]
+`;
+
+exports[`four bilingual formats preserve episode evidence, denials and gaps across corrections > en standard 1`] = `
+"shared.age | The patient is 36 years old.
+chief.1+1.moveLimited | The patient reports restricted joint movement during this episode.
+1.jointSites | The joints and sides were described as «⁨left shoulder⁩».
+1.moveTasks | Movement compared with baseline was described as «⁨reaching overhead⁩».
+1.moveExtent | At the worst point, some movement remained in the most affected joint.
+1.moveCatch | The patient denies catching or locking during movement.
+chief.2+2.skinEpisode | The patient reports a rash or other skin change during this episode.
+2.otherStart | Reported onset was approximately «⁨2026-04⁩».
+2.skinPeel | The patient denies new widespread blistering or skin peeling now.
+2.skinSites | Skin distribution and spread were described as «⁨both cheeks⁩».
+2.skinSunDetail | Timing and distribution after sun exposure were described as «⁨after an hour outside⁩».
+2.skinSun | The patient reports skin changes appearing or worsening after sun exposure.
+chief.3+3.rayEpisode | The patient reports a change in finger or toe colour during this episode.
+3.rayUlcer | The patient reports a current open sore at the tip of a finger or toe.
+3.raySites | The affected fingers or toes were described as «⁨left index finger⁩».
+3.rayColours | Collateral account — The observed colours and sequence were described as «⁨white then blue⁩».
+3.rayDuration | Duration of an individual colour change was reported as «⁨ten minutes⁩».
+3.rayCold | The patient reports a colour change after cold exposure.
+3.rayStress | The patient denies a colour change during emotional stress.
+3.connectiveTiming | Timing relative to the reported connective tissue disease or its treatment was «⁨before diagnosis⁩».
+chief.4+4.oralEpisode | The patient reports mouth ulcers during this episode.
+4.oralSites | Mouth ulcer sites were described as «⁨inner cheek⁩».
+4.oralCourse | During this episode, new mouth ulcers appeared.
+4.oralPrior | The patient reports previous episodes of mouth ulcers.
+4.oralPain | The patient denies pain in the mouth ulcers.
+shared.connectiveHistory | The reported medical history includes a previous diagnosis of a connective tissue disease."
+`;

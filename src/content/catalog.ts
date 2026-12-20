@@ -27,8 +27,15 @@ const normalize = (s: string) =>
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim()
 
+export const surfacePaths: Symptom[] = ['skinChanges', 'oralUlcers']
+export const rheumPaths: Symptom[] = [...surfacePaths, 'raynaud']
 export const musclePaths: Symptom[] = ['muscleWeakness', 'musclePain']
-export const jointPaths: Symptom[] = ['jointPain', 'jointSwelling', 'morningStiffness']
+export const jointPaths: Symptom[] = [
+  'jointPain',
+  'jointSwelling',
+  'morningStiffness',
+  'restrictedMovement',
+]
 export const waterPaths: Symptom[] = ['polyuria', 'polydipsia']
 export const metabolicPaths: Symptom[] = [...waterPaths, 'weightLoss', 'urinaryFrequency']
 export const weightPaths: Symptom[] = ['weightLoss', 'weightGain']
@@ -715,6 +722,84 @@ export const catalog = {
       'انتفاخ المفاصل',
       'مفاصلي منتفخة',
       'ركبتي وارمة',
+    ],
+  },
+  skinChanges: {
+    id: 'skinChanges',
+    label: L('Rash or skin changes', 'طفح أو تغيّرات الجلد'),
+    aliases: [
+      'rash',
+      'skin rash',
+      'skin manifestations',
+      'skin changes',
+      'sun sensitive rash',
+      'طفح',
+      'طفح جلدي',
+      'تغيّرات جلدية',
+      'طفح بعد الشمس',
+      'طلع لي طفح',
+      'تغير في جلدي',
+    ],
+  },
+  oralUlcers: {
+    id: 'oralUlcers',
+    label: L('Mouth ulcers', 'قرح الفم'),
+    aliases: [
+      'oral ulcers',
+      'oral ulcer',
+      'mouth ulcers',
+      'mouth ulcer',
+      'mouth sores',
+      'canker sores',
+      'aphthous ulcers',
+      'تقرحات الفم',
+      'قرح الفم',
+      'قرحة في الفم',
+      'حمو الفم',
+      'طلع لي قرح بفمي',
+    ],
+  },
+  raynaud: {
+    id: 'raynaud',
+    label: L('Finger or toe colour change (Raynaud phenomenon)', 'تغيّر لون الأصابع (ظاهرة رينو)'),
+    aliases: [
+      'Raynaud',
+      'Raynauds',
+      "Raynaud's",
+      'Raynaud phenomenon',
+      "Raynaud's phenomenon",
+      'Raynaud syndrome',
+      'white fingers',
+      'fingers turn blue in the cold',
+      'fingers turn white',
+      'finger colour change',
+      'toe color change',
+      'colour changes in the cold',
+      'ظاهرة رينو',
+      'متلازمة رينو',
+      'رينو',
+      'أصابعي تبيض مع البرد',
+      'أصابعي تزرق مع البرد',
+      'تغير لون الأصابع',
+      'برودة وتغير لون الأصابع',
+    ],
+  },
+  restrictedMovement: {
+    id: 'restrictedMovement',
+    label: L('Restricted joint movement', 'محدودية حركة المفصل'),
+    aliases: [
+      'restricted movement',
+      'limited movement',
+      'reduced range of motion',
+      'joint locking',
+      'joint stuck',
+      'cannot bend my knee',
+      'limited range of motion',
+      'محدودية الحركة',
+      'صعوبة تحريك المفصل',
+      'مفصلي يعلق',
+      'ما أقدر أثني ركبتي',
+      'ما أقدر أحرك مفصلي',
     ],
   },
   morningStiffness: {

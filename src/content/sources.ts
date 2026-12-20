@@ -8,11 +8,13 @@ import {
   type Rule,
   type Predicate,
 } from '../domain/model.ts'
+import { rheumatologySources } from './rheumatologySources.ts'
 import { spineMuscleSources } from './spineMuscleSources.ts'
 import { jointSources } from './jointSources.ts'
 import { endocrineSources } from './endocrineSources.ts'
 import { urinarySources } from './urinarySources.ts'
 import {
+  surfacePaths,
   musclePaths,
   jointPaths,
   metabolicPaths,
@@ -32,6 +34,7 @@ const nice = {
   accessed,
 }
 export const sources: Record<Exclude<Source, 'practice'>, Citation> = {
+  ...rheumatologySources,
   ...spineMuscleSources,
   ...jointSources,
   ...endocrineSources,
@@ -3073,6 +3076,117 @@ const jointAlerts = [
   ),
 ]
 
+// Both interviews ask directly about the same dangers. Answers remain episode-scoped.
+const surfaceAlerts = [
+  alert(
+    'surfaceAirway',
+    { op: 'any', terms: [is('mouthSwelling'), is('dyspNow')] },
+    'skinAirway',
+    'Airway or breathing problems can progress quickly. Involve the emergency team immediately and clarify the timing of swelling or breathlessness.',
+    'قد تتفاقم مشكلات مجرى الهواء أو التنفّس بسرعة. أشرك فريق الطوارئ فورًا واستوضح توقيت التورّم أو ضيق النفس.',
+  ),
+  alert(
+    'surfaceDamage',
+    { op: 'any', terms: [is('skinPeel'), is('skinDusky')] },
+    ['skinReaction', 'skinEmergency', 'skinHistory'],
+    'These changes can occur with severe skin reactions. Seek immediate review. Clarify spread, mouth or eye involvement and recent medicines.',
+    'قد تظهر هذه التغيّرات مع تفاعلات جلدية شديدة. اطلب تقييمًا فوريًا واستوضح الانتشار وتأثّر الفم أو العينين والأدوية الحديثة.',
+  ),
+  alert(
+    'surfaceSpots',
+    is('skinSpotsNow'),
+    ['skinSpots', 'skinHistory'],
+    'These spots can occur with serious infection. Involve the emergency team immediately. Clarify onset and fever without waiting for more signs.',
+    'قد ترافق هذه البقع عدوى خطيرة. أشرك فريق الطوارئ فورًا واستوضح بدء الأعراض والحمّى دون انتظار علامات أخرى.',
+  ),
+  alert(
+    'surfaceEyes',
+    { op: 'any', terms: [is('surfaceVision'), is('surfaceEye')] },
+    'mucosalEyes',
+    'New eye symptoms may threaten sight. Seek immediate review of vision, pain, side and onset.',
+    'قد تهدّد أعراض العين الجديدة البصر. اطلب تقييمًا فوريًا للنظر والألم والجهة المصابة ووقت البدء.',
+  ),
+  alert(
+    'surfaceSpread',
+    is('skinRapid'),
+    ['skinAirway', 'skinHistory'],
+    'Rapid spread can accompany a serious reaction. Seek immediate review and clarify timing, breathing, swelling and fever.',
+    'قد يرافق الانتشار السريع تفاعلًا خطيرًا. اطلب تقييمًا فوريًا واستوضح التوقيت والتنفس والتورّم والحمّى.',
+  ),
+  alert(
+    'surfaceImmunity',
+    { op: 'all', terms: [is('surfaceFever'), is('immuneHistory'), is('immuneDuring')] },
+    'oralIntake',
+    'Feverishness with reported immune suppression may signal serious infection. Seek immediate review of timing, current immune status and treatment.',
+    'قد يشير الشعور بالحمّى مع ضعف المناعة المذكور إلى عدوى خطيرة. اطلب تقييمًا فوريًا للتوقيت وحالة المناعة الحالية والعلاج.',
+  ),
+  alert(
+    'surfaceMedication',
+    { op: 'all', terms: [is('surfaceDrug'), is('oralEpisode')] },
+    ['skinAirway', 'skinReaction'],
+    'Mouth ulcers and a recent medicine change may indicate a serious reaction. Seek immediate review of timing and skin or eye changes. The cause is uncertain.',
+    'قد يشير اجتماع قرح الفم وتغيير دواء مؤخرًا إلى تفاعل خطير. اطلب تقييمًا فوريًا للتوقيت وتغيّرات الجلد أو العينين. السبب غير مؤكّد.',
+  ),
+  alert(
+    'surfaceOverlapReview',
+    { op: 'all', terms: [is('skinEpisode'), is('oralEpisode'), is('surfaceOverlap')] },
+    ['skinEmergency', 'skinReaction'],
+    'Skin and mouth symptoms together can accompany a serious reaction. Seek immediate review of the sites, timing, medicines and progression.',
+    'قد يترافق اجتماع أعراض الجلد والفم مع تفاعل خطير. اطلب تقييمًا فوريًا للمواضع والتوقيت والأدوية وتطوّر الأعراض.',
+  ),
+  alert(
+    'oralHealingReview',
+    is('oralPersistent'),
+    ['oralPersistence', 'oralHistory'],
+    'An enlarging or non-healing ulcer can have a serious cause even without pain. Discuss promptly with the supervisor and clarify site and continuous duration.',
+    'قد يكون للقرحة التي تكبر أو لا تلتئم سبب خطير حتى دون ألم. ناقشها مع الطبيب المشرف دون تأخير واستوضح الموضع والمدّة المتّصلة.',
+    'important',
+  ),
+]
+const oralIntakeAlert = alert(
+  'oralIntakeReview',
+  { op: 'any', terms: [is('salivaBlocked'), is('noDrinksNow')] },
+  ['oralIntake', 'oralSwallow'],
+  'Inability to swallow can compromise airway protection or hydration. Seek immediate review of breathing, saliva and recent intake. Do not attempt a drink.',
+  'قد يهدّد تعذّر البلع سلامة مجرى الهواء أو توازن السوائل. اطلب تقييمًا فوريًا للتنفّس وبلع الريق وتناول السوائل مؤخرًا. لا تطلب تجربة الشرب.',
+)
+
+const rayAlerts = [
+  alert(
+    'digitFlow',
+    { op: 'any', terms: [is('rayPersistent'), is('raySevere'), is('rayFeeling'), is('rayPower')] },
+    ['digitDanger', 'jointInjury'],
+    'Reduced blood flow can threaten a finger or toe. Seek immediate review. Clarify which digits are affected and when colour, sensation and movement were last usual.',
+    'قد يهدّد نقص التروية سلامة الإصبع. اطلب تقييمًا فوريًا واستوضح الأصابع المتأثّرة وآخر وقت كان فيه اللون والإحساس والحركة كالمعتاد.',
+  ),
+  alert(
+    'digitSore',
+    is('rayUlcer'),
+    ['digitDanger', 'skinTightness'],
+    'A sore on a fingertip or toe may reflect tissue damage. Seek urgent supervisory review of pain, colour and progression.',
+    'قد تشير قرحة بطرف الإصبع إلى تضرّر الأنسجة. اطلب تقييمًا عاجلًا من الطبيب المشرف للألم واللون وتطوّر القرحة.',
+  ),
+  alert(
+    'digitContext',
+    {
+      op: 'all',
+      terms: [is('rayEpisode'), { op: 'any', terms: [is('skinTight'), is('connectiveHistory')] }],
+    },
+    ['skinTightness', 'rayHistory'],
+    'Digital colour changes can accompany connective tissue disorders. Discuss this history promptly and clarify timing, skin changes and sores. An association is uncertain.',
+    'قد تصاحب تغيّرات لون الأصابع أمراض النسيج الضام. ناقش القصة دون تأخير واستوضح التوقيت وتغيّرات الجلد والقرح. العلاقة غير مؤكّدة.',
+    'important',
+  ),
+]
+
+const movementAlert = alert(
+  'movementInjury',
+  is('moveAfterInjury'),
+  ['jointInjury', 'jointPainHistory'],
+  'An injury can compromise blood flow or nerve function. Seek immediate review of the affected limb and the timing of these changes.',
+  'قد تؤثّر الإصابة في تروية الطرف أو وظيفة الأعصاب. اطلب تقييمًا فوريًا للطرف المصاب واستوضح توقيت التغيّرات.',
+)
+
 // Each alert is indexed only for the pathways with applicable trigger questions.
 export const pathwayAlerts = {
   muscleWeakness: muscleAlerts,
@@ -3081,6 +3195,10 @@ export const pathwayAlerts = {
   jointPain: jointAlerts,
   jointSwelling: jointAlerts,
   morningStiffness: jointAlerts,
+  raynaud: rayAlerts,
+  skinChanges: surfaceAlerts,
+  oralUlcers: [...surfaceAlerts, oralIntakeAlert],
+  restrictedMovement: [movementAlert, ...jointAlerts],
   polydipsia: waterRules,
   polyuria: waterRules,
   weightLoss: [...giDangerAlerts, ...metabolicAlerts, unplannedLoss, lossAssociated],
@@ -3165,6 +3283,10 @@ export const alerts = [
   ...muscleAlerts,
   ...backAlerts,
   ...jointAlerts,
+  ...rayAlerts,
+  ...surfaceAlerts,
+  oralIntakeAlert,
+  movementAlert,
   ...metabolicAlerts,
   ...outputAlerts,
   unplannedLoss,
@@ -3223,6 +3345,18 @@ export function referenceFor(q: Question, symptom?: Symptom): Source {
     if (symptom === 'jaundice') return 'yellowHistory'
     if (symptom === 'heartburn') return 'burnHistory'
     if (['haematemesis', 'melaena', 'rectalBleeding'].includes(symptom)) return 'giBleeding'
+  }
+  if (symptom === 'raynaud') {
+    if (['duration', 'otherStart'].includes(q.key)) return 'rayHistory'
+    if (['surfaceJoint', 'surfaceJointDetail', 'connectiveTiming'].includes(q.key))
+      return 'skinTightness'
+  }
+  if (surfacePaths.includes(symptom)) {
+    if (q.key === 'duration' || q.key === 'otherStart')
+      return symptom === 'skinChanges' ? 'skinHistory' : 'oralHistory'
+    if (['dyspNow', 'mouthSwelling'].includes(q.key)) return 'skinAirway'
+    if (['salivaBlocked', 'noDrinksNow'].includes(q.key)) return 'oralSwallow'
+    if (['immuneHistory', 'immuneDetails'].includes(q.key)) return 'oralIntake'
   }
   if (musclePaths.includes(symptom)) {
     if (q.key === 'duration') return 'muscleHistory'

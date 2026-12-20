@@ -1,3 +1,33 @@
+# M03-07e to g
+
+2026-12-19 · Verified the clean Cloud checkout on `work` at `43c36ca`, HTTPS origin, public `ibrahem0alhaj/Notibra`, default branch main and remote HEAD. [M03-07c/d #34](https://github.com/ibrahem0alhaj/Notibra/pull/34) merged with head `2df8bb1`. The [PR workflow](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50553146219) passed. Waited for the [main workflow](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50554823414) to pass on `a9395099cc3bdf04007127ea2b93c88ea84312f7` before branching `codex/m03-07-movement-skin-oral` from that commit.
+
+## Focused checks and corrections
+
+- M03-07e · The first run exposed a missing teaching fixture. Added it and reran `node_modules/.bin/vitest run tests/{movement,joints,morningStiffness,presentations,timeline}.test.ts`, 25/25. [Restricted movement](../tests/movement.test.ts) covers prior assistance, locking, function, separate pain evidence and danger signs despite conflicting answers.
+- M03-07f · Added `mucocutaneous` and `swallowing` to the focused run, 36/36. [Skin and oral cases](../tests/mucocutaneous.test.ts) cover independent and combined triggers, explicit overlap, recent medicine changes, shared immune history, episode-specific timing, healing, recurrence, declined private history and reconfirmation.
+- M03-07g · Added [rheumatology](../tests/rheumatology.test.ts), 41/41. Reviewed [eight snapshots](../tests/__snapshots__/rheumatology.test.ts.snap) and refined the English and Arabic wording. Compared revision IDs, direct denials, approximate timing, informants, omitted details and edited sections. The separate Clinical Reasoning Summary cites its sources and distinguishes gaps from evidence.
+- The first full run found that “blue fingers” also returned Raynaud. Preserved the existing cyanosis search and used cold-related aliases in both languages. All 48 focused tests including cyanosis then passed. A new regression reproduced an unflagged conflict between complete loss of movement due to pain and a report of partial movement at worst or denial of a pain limit. Restricted that check to a confirmed single joint. The direct warning stays visible while both accounts need clarification. Added a further check for the five descriptions of associated symptoms, course and circumstances after edits. Final `node_modules/.bin/vitest run tests/{cyanosis,rheumatology,mucocutaneous,swallowing,movement,joints,morningStiffness,presentations,timeline}.test.ts` passed 50/50.
+- An additional Node sweep covered 209 pathway and question combinations including relevant shared history. Tried both binary values, all choices, representative numeric or text values and alternative ways to open a branch. Verified 692 individual answer links appeared once in English and Arabic long cases. Clearing a controlling answer in 167 examples excluded the previous detail in 1,002 checks across three factual formats and both languages. A separate Node check used partial dates, an approximate date and Western and Arabic-Indic digits across four episodes. The two conflicting onsets left all three factual formats. Corrected dates restored both with no stale revision.
+
+## Offline production checks
+
+`node_modules/.bin/playwright test -g 'offline movement' --max-failures=1` passed 4/4. The [combined browser cases](../tests/workspace.spec.ts) opened all four histories together in English and Arabic on desktop and 360 × 800. Checked keyboard selection and focus, question language, RTL, page width, visible warning and acknowledgement history, and the unassessed vision question. The shared diagnosis stayed available across episodes. Skin peeling in the rash history left the oral history unanswered.
+
+Compared brief, standard and long cases. Followed a statement to the skin episode and a teaching link to the digital episode. Correcting sun and cold exposure removed the dependent details. Following warning links and correcting shared history, the persistent sore, peeling and post-injury answers reduced four alerts to three, two, one and none. No external requests, console activity or page errors. No requests after going offline. Local and session storage, IndexedDB, caches, service worker registrations and cookies were empty before and after clearing. The URL stayed free of case data.
+
+Inspected fictional screenshots at 1280 × 900 and 360 × 800, including the locking, sun exposure, cold recovery and ulcer duration prompts. The Arabic warning links wrapped within the screen and keyboard focus was visible on the review heading and expanded citation.
+
+## M03-07e to g local gates
+
+Node 24.22.3, npm 11.19.1 and Chromium 156.0.8078.79. Reused installed dependencies after `npm ls --depth=0`. Only the root version changed in the lockfile.
+
+- `npm run check` passed type checking, lint, content validation, tests and production build after fixing the search overlap. It passed again with 241/241 tests in 36 files after the single-joint correction and additional regressions. The production HTML preloads all three local content modules.
+- `npm run test:e2e` passed 120/120 in 4.2 minutes, 60 desktop and 60 at 360 × 800. Desktop navigation to load measured 118 ms. This full run used the build before the single-joint correction. After rebuilding, `npm run test:e2e -- -g 'offline movement|offline joint'` passed all 8 affected cases in 28.8 seconds.
+- `npm audit --audit-level=high` reported zero vulnerabilities. Prettier flagged one long line in the skin and oral content. Rewrapped it and rechecked all changed TypeScript files successfully. Verified added local Markdown links and headings and ran `git diff --cached --check`.
+
+Checked [original passages and adaptations](CLINICAL_CONTENT.md#m03-07e-to-g). Matched eight VUMC paths and chapter dates against archive history, both ACRRM files and twelve ontology IDs against their source texts. The NHS Raynaud’s page was blocked (403) even on retry. Later handbook editions, Saudi protocols and independent clinical and language review remain outstanding. Offline checks start after initial load. No installed offline reload, physical device, spoken screen reader or export checks for these histories.
+
 # Back and muscle histories
 
 M03-07c/d · 2026-12-19 · Verified clean Cloud branch `work` at `43c36ca`, public `ibrahem0alhaj/Notibra`, HTTPS origin and default branch main. Verified [UI-02 #33](https://github.com/ibrahem0alhaj/Notibra/pull/33) merged with head `306bcae`. Its [PR workflow](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50550291910) passed. Waited for the [main workflow](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50550978973) to pass and rechecked main at `835fcf2e82292bb24778f766e1da0fb8273d5863` before branching `codex/m03-07-back-muscle`.

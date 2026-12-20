@@ -1,4 +1,4 @@
-# Architecture · M03-07c/d
+# Architecture · M03-07e–g
 
 [BodyFigure](../src/features/BodyFigure.tsx) draws original local SVG contours, landmarks and markers. It shares 48 view-specific IDs and bilingual labels from [anatomy](../src/content/anatomy.ts) with the native checkbox list. The geometry stays fixed in RTL. The region buttons use one Tab stop and arrow navigation. The view and keyboard position are transient. The active account drives pressed and checked states. The overlay for the other question uses only the active answer from the same episode. Stale or disputed alternatives stay out of the overlay. Regions and optional text share an account revision in the encounter. Clearing the last region and text returns the answer to unasked. Origin and spread have independent evidence IDs. Chest and pleuritic radiation use the existing gated `whereTo` answer, including its stale-answer review. Other episodes use `bodySpread`. The map never infers answers to warning or location predicates. Labels are rendered in the requested language when displayed.
 
@@ -12,6 +12,14 @@ Workspace remembers each episode’s last section and the question key within ea
 
 The encounter ID stays internal. For repeated complaints, [episodeLabels](../src/features/episodeLabels.ts) selects a short, distinct location or timing detail from active, undisputed answers. It quotes free text in its original language. If no detail distinguishes an episode, the label uses recording order. Reordering the history leaves that order unchanged. Edits can change a label while navigation, evidence and warning acknowledgement continue to use stable IDs.
 
+## Movement, skin, mouth and digital changes
+
+[Restricted movement](../src/content/movement.ts) reuses the joint interview and onset. [Skin and oral histories](../src/content/mucocutaneous.ts) and [digital colour changes](../src/content/raynaud.ts) reuse `otherStart` and `duration`. Each answer has its own episode address, even when the same question appears in two interviews. A single spell, a continuous sore and the overall symptom history can have different durations. The three modules load with the existing local musculoskeletal asset.
+
+The encounter holds previous connective tissue disease and details once for skin, mouth and digital changes. Each episode records timing separately. The existing reduced immunity history also applies to skin and mouth symptoms. Correcting either shared answer withdraws its dependent details until reconfirmed. An alert for fever with reduced immunity requires fever and explicit overlap in the same episode. A separate alert requires skin and mouth symptoms and explicit concurrence in one episode. A skin change recorded elsewhere cannot supply the tight skin evidence for a digital episode.
+
+Direct danger questions stay available with an uncertain chief concern. [Structured conflicts](../src/engine/session.ts) include a healed sore with a persistent or enlarging sore, or denial of limitation alongside complete loss of movement from pain. When only one joint is affected, complete pain-related loss of movement also conflicts with partial movement at worst or denial that pain limited movement. The factual report withholds conflicting evidence. A positive safety answer remains reviewable. See [clinical limits](CLINICAL_CONTENT.md#m03-07e-to-g).
+
 ## Back and muscle histories
 
 [Back pain](../src/content/back.ts) and [the two muscle histories](../src/content/muscle.ts) reuse [activity, course and prior care prompts](../src/content/musculoskeletal.ts). Each episode stores its own answers. Its start can appear on the timeline. Direct safety questions remain available when the presenting symptom is uncertain. The existing neurological, breathing and urine questions use pathway-specific references.
@@ -22,7 +30,7 @@ The [report](../src/presentation/report.ts) pairs patient-reported peak and curr
 
 ## Joint histories
 
-[Three interviews](../src/content/joints.ts) share definitions for danger signs, pain, swelling and stiffness. Each episode owns its observations, onset, symptom duration and timing of stiffness. Reported swelling has a different key from peripheral oedema. The encounter holds replacement surgery, prior joint disease and family history once. Changing the shared replacement answer invalidates each episode’s answer about new symptoms in a replaced joint.
+[Four interviews](../src/content/joints.ts) share definitions for danger signs, pain, swelling and stiffness. Each episode owns its observations, onset, symptom duration and timing of stiffness. Reported swelling has a different key from peripheral oedema. The encounter holds replacement surgery, prior joint disease and family history once. Changing the shared replacement answer invalidates each episode’s answer about new symptoms in a replaced joint.
 
 A reported hot joint can prompt review on its own. The combined morning stiffness and swelling rule needs both observations in the same episode. Only the separate overlap questions address whether symptoms occurred in the same joint at the same time. See [clinical limits](CLINICAL_CONTENT.md#m03-07-joint-histories).
 
@@ -130,7 +138,9 @@ Both paths reuse episode definitions for neurological changes, chest pain, heada
 
 The time pattern gates spell length, frequency and intervals. The postural branch explores the delay on rising. A positional spinning question requires affirmative spinning and onset with head movement. Worsening alone cannot open it. A finished single spell with ongoing symptoms, continuous current symptoms with a denial, and severe nausea with nausea denied require clarification. Direct safety signals stay visible. No rule parses a quoted duration or infers that symptoms began together.
 
-## Four presentation formats · template v23
+## Four presentation formats · template v24
+
+Four new openings distinguish a selected concern from an answered symptom question. Searching for Raynaud opens a history of reported colour changes. Shorter formats prioritise sites, movement, skin appearance, ulcer course and digital spells. Each new teaching comparison has its own evidence and gaps in the Clinical Reasoning Summary.
 
 Joint sites and sides, affected joints, timed stiffness and pain scores receive priority in oral reports. The broad duration and its minute estimate share a sentence only for the same informant. The patient's peak and current pain can share a sentence. Each pair retains both revision IDs. Separate sources keep their own sentences.
 

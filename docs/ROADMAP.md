@@ -16,8 +16,9 @@ Initial adult GI coverage (#16), the four bilingual formats (#18) and initial di
 8. **[AR-01 · Arabic quality](TASKS.md#ar-01-arabic-quality)** merged in [#31](https://github.com/ibrahem0alhaj/Notibra/pull/31). PR and main CI passed. See [wording and RTL evidence](TEST_REPORT.md#ar-01-arabic-quality) and [remaining review](CLINICAL_CONTENT.md#ar-01-arabic-quality).
 9. **[M03-07 · Adult joint histories](TEST_REPORT.md#m03-07-joint-histories)** merged in [#32](https://github.com/ibrahem0alhaj/Notibra/pull/32). PR and main CI passed. Two batches cover pain, swelling and morning stiffness, including §23 case 7.
 10. **[UI-02 · Interview and body map](TASKS.md#ui-02-interview-and-body-map)** merged in [#33](https://github.com/ibrahem0alhaj/Notibra/pull/33) at `835fcf2`. PR and main CI passed. See [bilingual interview, review and map checks](TEST_REPORT.md#ui-02-interview-and-body-map).
-11. **[M03-07c/d · Adult back pain, muscle weakness and muscle pain](TEST_REPORT.md#back-and-muscle-histories)** awaits owner review.
-12. **M03-07e onward · Remaining systems and specialties**. After merge and both CI checks, resume the [clinical inventory](#required-inventory-beyond-the-slice) with the remaining MSK and rheumatology presentations. Include unfinished histories and extensions from earlier systems.
+11. **[M03-07c/d · Adult back pain, muscle weakness and muscle pain](TEST_REPORT.md#back-and-muscle-histories)** merged in [#34](https://github.com/ibrahem0alhaj/Notibra/pull/34) at `a939509`. PR and main CI passed.
+12. **[M03-07e–g · Restricted movement, skin manifestations, Raynaud phenomenon and oral ulcers](TEST_REPORT.md#m03-07e-to-g)** awaits owner review.
+13. **M03-08 · Haematology and oncology**. After owner merge and both CI checks, start with adult easy bruising and bleeding. Retain the [remaining inventory](#required-inventory-beyond-the-slice), including extensions from earlier systems.
 
 ## Deferred scope
 
@@ -36,7 +37,7 @@ Keep these deliverables visible across milestones. They do not change the order 
 
 ## Required inventory beyond the slice
 
-The full clinical inventories in §§4–6 and 9 are minimum scope. See [clinical content](CLINICAL_CONTENT.md) for the 47 dedicated adult drafts and [earlier checkpoints](TASKS.md#earlier-checkpoints) for batch history. All nine cardiovascular, eight respiratory and 14 GI topics have initial adult coverage. Dyspnoea is shared. Right upper quadrant and epigastric histories are part of abdominal pain. The syncope witness branch leaves neurological loss of consciousness and seizures open. Dedicated fatigue and psychiatric sleep histories remain pending. Associated prompts alone do not count as dedicated pathways. Depth, differential teaching and independent review remain open.
+The full clinical inventories in §§4–6 and 9 are minimum scope. See [clinical content](CLINICAL_CONTENT.md) for the 51 dedicated adult drafts and [earlier checkpoints](TASKS.md#earlier-checkpoints) for batch history. All nine cardiovascular, eight respiratory and 14 GI topics have initial adult coverage. Dyspnoea is shared. Right upper quadrant and epigastric histories are part of abdominal pain. The syncope witness branch leaves neurological loss of consciousness and seizures open. Dedicated fatigue and psychiatric sleep histories remain pending. Associated prompts alone do not count as dedicated pathways. Depth, differential teaching and independent review remain open.
 
 | §5 system | Dedicated adult drafts | Remaining dedicated histories or extensions |
 |---|---|---|
@@ -46,7 +47,7 @@ The full clinical inventories in §§4–6 and 9 are minimum scope. See [clinica
 | Neurology | Headache, dizziness, vertigo | Deepen all three histories. Seizures, broader loss of consciousness, weakness, numbness, tremor, gait, memory, speech, visual symptoms, altered mental status |
 | Renal and GU | Dysuria, urinary frequency, urinary urgency, urine volume change (shared with endocrine) | Haematuria, nocturia, retention, incontinence, flank pain, reduced output, frothy urine and deeper renal assessment of high output |
 | Endocrine | Weight loss, weight gain, urine volume change, thirst and drinking | Heat and cold intolerance, increased appetite, fatigue, neck swelling, sweating, menstrual changes and deeper evaluation of the four drafts |
-| MSK and rheumatology | Joint pain, joint swelling, morning stiffness, back pain, muscle weakness, muscle pain | Restricted movement, skin manifestations, Raynaud phenomenon, oral ulcers. Deepen joint-specific histories, pain descriptors, trauma, spinal risk factors and medication history. Review urgency and timing |
+| MSK and rheumatology | Joint pain, joint swelling, morning stiffness, back pain, muscle weakness, muscle pain, restricted joint movement, skin manifestations, Raynaud phenomenon (reported digital colour changes), oral ulcers | Deepen joint-specific histories, pain descriptors, trauma, spinal risk factors, lesion and exposure history, vascular features and medication history. Review urgency and timing |
 | Haematology and oncology | — | Bruising, bleeding, fatigue, pallor, lymphadenopathy, night sweats, oncology-specific review of unintentional weight loss, recurrent infections |
 | Infection | Fever | Chills, rigors, travel, exposures, contacts, vaccination, animals, food and water |
 | Psychiatry | — | Depression, anxiety, panic, hallucinations, delusions, mania, sleep, substance use, behaviour, self-harm and suicide history, functional impact |
