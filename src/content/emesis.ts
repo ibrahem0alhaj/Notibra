@@ -1,5 +1,6 @@
 import { L, type Symptom } from '../domain/model.ts'
 import {
+  spellPaths,
   nodeSweatPaths,
   fatiguePallorPaths,
   haemPaths,
@@ -60,6 +61,7 @@ export const emesisChecks = [
         ...haemPaths,
         ...fatiguePallorPaths,
         'recurrentInfections',
+        ...spellPaths,
       ],
     },
   ),
@@ -85,6 +87,7 @@ export const emesisChecks = [
         ...haemPaths,
         ...fatiguePallorPaths,
         'recurrentInfections',
+        ...spellPaths,
       ],
     },
   ),
@@ -592,6 +595,7 @@ export const emesisHistory = [
         ...haemPaths,
         ...fatiguePallorPaths,
         'recurrentInfections',
+        ...spellPaths,
         ...nodeSweatPaths,
         'weightLoss',
       ],
@@ -629,7 +633,10 @@ export const emesisHistory = [
       'Reported exposures and treatment timing around onset were {}.',
       'الإفادة عن التعرّضات وتوقيت العلاج حول بداية الأعراض {}.',
     ),
-    { field: free, also: [...withLoose, ...upperPaths, 'jaundice', 'abdomen', ...nodeSweatPaths] },
+    {
+      field: free,
+      also: [...withLoose, ...upperPaths, 'jaundice', 'abdomen', ...nodeSweatPaths, ...spellPaths],
+    },
   ),
   group('history', 'emesis')(
     'giOperation',

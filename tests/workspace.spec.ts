@@ -4042,3 +4042,136 @@ for (const lang of ['en', 'ar'] as const) {
     },
   )
 }
+
+for (const lang of ['en', 'ar'] as const) {
+  test('offline chills and rigors alongside fever in ' + lang, async ({ page, isMobile }) => {
+    const { ar, yes, no, dir, picker, add, fill, clear } = await offlineHistory(
+      page,
+      isMobile,
+      lang,
+      'chillEpisode',
+    )
+    const spells = ar ? 'القشعريرة والرجفة' : 'Chills and shaking'
+    const medical = ar ? 'التاريخ الطبي' : 'Medical history'
+    const fever = ar ? 'تاريخ الحمى' : 'Fever history'
+    const cold = ar ? 'خمس دقائق' : 'five minutes'
+    const interval = ar ? 'مرّتان بفاصل أسبوع' : 'twice a week apart'
+    const background = ar ? 'علاج في الربيع' : 'treatment in spring'
+    const shaking = ar ? 'دقيقتان' : 'two minutes'
+    const observed = ar ? 'حركة اليدين' : 'both hands shaking'
+    const residual = ar ? 'إرهاق بعد الرجفة' : 'tired after shaking'
+    const reading = '38.4 °C'
+    const chills = await add(ar ? 'جتني قشعريرة' : 'chills', 'chills')
+    await (await choice(page, 'chillEpisode', yes)).press('Space')
+    await chooseAnswer(page, 'shakeEpisode', no)
+    await section(page, spells)
+    await fill('chillLength', cold)
+    await chooseAnswer(page, 'chillShiver', no)
+    await chooseAnswer(page, 'chillRepeated', yes)
+    await fill('chillInterval', interval)
+    await section(page, medical)
+    await chooseAnswer(page, 'immuneHistory', yes)
+    await fill('immuneDetails', background)
+    await width(page)
+    const rigors = await add(ar ? 'رجفة قوية' : 'shaking chills', 'rigors')
+    await expect(await choice(page, 'chillEpisode', yes)).toHaveAttribute('aria-pressed', 'false')
+    await chooseAnswer(page, 'chillEpisode', yes)
+    await chooseAnswer(page, 'shakeEpisode', yes)
+    await expect(page.locator('.strip')).toBeInViewport()
+    await chooseAnswer(page, 'shakeNow', no)
+    await chooseAnswer(page, 'infectionUnwell', yes)
+    await chooseAnswer(page, 'immuneDuring', yes)
+    await section(page, medical)
+    await expect((await question(page, 'immuneDetails')).locator('input')).toHaveValue(background)
+    await section(page, spells)
+    await expect((await question(page, 'chillLength')).locator('input')).toHaveValue('')
+    await fill('shakeLength', shaking)
+    await chooseAnswer(page, 'shakeOverlap', no)
+    await expect(page.locator('#questionIndex option[value=shakeSequence]')).toHaveCount(0)
+    await chooseAnswer(page, 'shakeRecovery', no)
+    await fill('shakeResidual', residual)
+    await chooseAnswer(page, 'shakeWitness', yes)
+    await section(page, ar ? 'إفادة الشاهد' : 'Witness account')
+    await expect((await question(page, 'shakeAccount')).locator('.accounts')).toContainText(
+      ar ? 'شاهد مباشر' : 'Direct witness',
+    )
+    await fill('shakeAccount', observed)
+    await chooseAnswer(page, 'shakeUnresponsive', yes)
+    await width(page)
+    await add(ar ? 'حمى' : 'fever', 'fever', 'respOnset')
+    await section(page, fever)
+    await chooseAnswer(page, 'measured', yes)
+    await fill('temperature', reading)
+    await chooseAnswer(page, 'rigors', no)
+    await page.locator('.strip').press('Enter')
+    await expect(page.locator('#safety')).toBeFocused()
+    const warnings = page.locator('.safety .warning')
+    const severe = warnings.filter({ hasText: 'rigorPattern' })
+    const immune = warnings.filter({ hasText: 'infectionTreatment' })
+    const awareness = warnings.filter({ hasText: 'shakeAwareness' })
+    await expect(warnings).toHaveCount(3)
+    await expect(immune.locator('.link')).toHaveCount(3)
+    await severe.locator('.option').press('Enter')
+    await expect(severe).toBeVisible()
+    await expect(page.locator('.safetyQuestions')).toContainText(ar ? 'تدهور سريع' : 'Rapid worsening')
+    await width(page)
+    const presentation = tab(page, ar ? 'العرض' : 'Presentation')
+    const mode = page.locator('.format select')
+    const report = page.locator('.narrative')
+    await presentation.click()
+    for (const format of ['brief', 'standard', 'long']) {
+      await mode.selectOption(format)
+      await expect(report).toHaveAttribute('dir', dir)
+      for (const evidence of [
+        cold,
+        shaking,
+        ar ? 'تزامن الرجفة الشديدة' : 'severe shaking coinciding',
+        ar ? 'انقطاع الاستجابة للكلام' : 'without response to speech',
+      ])
+        await expect(report).toContainText(evidence)
+      await expect(report).not.toContainText(/seizure|sepsis|صرع|إنتان/i)
+      await width(page)
+    }
+    for (const evidence of [reading, interval, background, observed, residual])
+      await expect(report).toContainText(evidence)
+    await report.locator('.statement').filter({ hasText: interval }).press('Enter')
+    await report.locator('.evidence button').filter({ hasText: 'chillInterval · r' }).press('Enter')
+    await expect(picker).toHaveValue(chills)
+    await expect(page.locator('#q-chillInterval')).toBeFocused()
+    await chooseAnswer(page, 'chillRepeated', no)
+    await expect(page.locator('#questionIndex option[value=chillInterval]')).toHaveCount(0)
+    await presentation.click()
+    await mode.selectOption('reasoning')
+    const teaching = page.locator('.education')
+    await expect(teaching).toHaveAttribute('dir', dir)
+    await expect(teaching.locator('article')).toHaveCount(2)
+    await expect(report).toHaveCount(0)
+    await teaching.locator('summary').filter({ hasText: 'rigorPattern' }).press('Enter')
+    await expect(teaching).toContainText('HP:0025145')
+    await width(page)
+    await teaching.locator('button').filter({ hasText: 'shakeResidual · r' }).press('Enter')
+    await expect(picker).toHaveValue(rigors)
+    await expect(page.locator('#q-shakeResidual')).toBeFocused()
+    await chooseAnswer(page, 'shakeRecovery', yes)
+    await presentation.click()
+    for (const [warning, key, left] of [
+      [awareness, 'shakeUnresponsive', 2],
+      [immune, 'immuneDuring', 1],
+      [severe, 'shakeEpisode', 0],
+    ] as const) {
+      await warning.locator('.link').last().press('Enter')
+      await expect(picker).toHaveValue(rigors)
+      await expect(page.locator('#q-' + key)).toBeFocused()
+      await chooseAnswer(page, key, no)
+      await presentation.click()
+      await expect(warnings).toHaveCount(left)
+    }
+    await expect(page.locator('.strip')).toHaveCount(0)
+    await expect(page.locator('.log')).toBeVisible()
+    await mode.selectOption('long')
+    for (const value of [shaking, interval, residual]) await expect(report).not.toContainText(value)
+    for (const value of [cold, reading, observed, background]) await expect(report).toContainText(value)
+    await width(page)
+    await clear([cold, reading, observed, background, shaking, interval, residual])
+  })
+}

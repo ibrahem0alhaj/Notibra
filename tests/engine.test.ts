@@ -202,9 +202,10 @@ describe('chest history and report', () => {
       )
       // A possible blackout is still explored on explicit uncertainty.
       answer(keys(q.gate.when)[0], { status: q.gate.when.op === 'any' ? 'unasked' : 'unknown' })
-      expect(view().visible).not.toContain(q)
-      expect(view().read(q.key)).toBeUndefined()
-      expect(view().stale).toContain(q)
+      const inactive = view()
+      expect(inactive.visible).not.toContain(q)
+      expect(inactive.read(q.key)).toBeUndefined()
+      expect(inactive.stale).toContain(q)
       activate(q.gate.when)
       expect(view().read(q.key)).toBeUndefined()
     }

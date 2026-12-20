@@ -140,6 +140,8 @@ test('only applicable, explicit facts open each sourced comparison, even on reus
     oralPattern: { oralEpisode: true },
     bruisePattern: { bruiseEasy: true },
     bleedingPattern: { bleedEpisode: true },
+    chillComparison: { chillEpisode: true },
+    rigorComparison: { shakeEpisode: true },
     infectionComparison: { haemInfections: true },
     sweatPatternReview: { nightSweats: true },
     nodePattern: { nodeEpisode: true },

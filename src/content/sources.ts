@@ -8,6 +8,7 @@ import {
   type Rule,
   type Predicate,
 } from '../domain/model.ts'
+import { spellSources } from './spellSources.ts'
 import { haematologySources } from './haematologySources.ts'
 import { rheumatologySources } from './rheumatologySources.ts'
 import { spineMuscleSources } from './spineMuscleSources.ts'
@@ -15,6 +16,7 @@ import { jointSources } from './jointSources.ts'
 import { endocrineSources } from './endocrineSources.ts'
 import { urinarySources } from './urinarySources.ts'
 import {
+  spellPaths,
   oncologyPaths,
   nodeSweatPaths,
   fatiguePallorPaths,
@@ -39,6 +41,7 @@ const nice = {
   accessed,
 }
 export const sources: Record<Exclude<Source, 'practice'>, Citation> = {
+  ...spellSources,
   ...haematologySources,
   ...rheumatologySources,
   ...spineMuscleSources,
@@ -3345,6 +3348,50 @@ const infectionAlerts = [
   ),
 ]
 
+const spellAlerts = [
+  alert(
+    'severeShaking',
+    { op: 'any', terms: [is('shakeNow'), is('shakeEpisode')] },
+    ['rigorPattern', 'infectionAcuity'],
+    'Severe uncontrollable shaking may accompany serious infection or another acute illness. Seek immediate supervisory review. Check whether it continues, responsiveness and breathing without waiting for a temperature reading.',
+    'قد ترافق الرجفة الشديدة التي يصعب إيقافها عدوى خطيرة أو مرضًا حادًا آخر. اطلب تقييمًا فوريًا من الطبيب المشرف واستوضح استمرارها والاستجابة والتنفّس دون انتظار قياس الحرارة.',
+  ),
+  alert(
+    'spellAwareness',
+    { op: 'any', terms: [is('shakeAwareness'), is('shakeUnresponsive')] },
+    ['shakeAwareness', 'infectionAcuity'],
+    'Loss of awareness or responsiveness can signal serious illness. Involve the emergency team immediately. Clarify breathing, duration and recovery without delaying help.',
+    'قد يشير فقدان الوعي أو انقطاع الاستجابة إلى مرض خطير. أشرك فريق الطوارئ فورًا واستوضح التنفّس والمدّة والتعافي دون تأخير المساعدة.',
+  ),
+  alert(
+    'chillFever',
+    { op: 'all', terms: [is('chillEpisode'), is('giFever')] },
+    ['chillPattern', 'infectionAcuity'],
+    'Chills and feverishness in the same episode may accompany infection. Discuss promptly with the supervisor. Check the sequence, breathing and alertness.',
+    'قد ترافق القشعريرة والإحساس بالحمّى خلال النوبة نفسها عدوى. ناقش الأمر دون تأخير مع الطبيب المشرف واستوضح تسلسل الأعراض والتنفّس والوعي.',
+    'important',
+  ),
+  alert(
+    'persistentCold',
+    is('coldStill'),
+    'coldExposure',
+    'Persistent intense cold after exposure may indicate dangerous cooling. Involve the supervising clinician or emergency team immediately. Clarify duration and alertness without waiting for a reading.',
+    'قد يدلّ استمرار الشعور بالبرد الشديد بعد التعرّض للبرد على انخفاض خطير في حرارة الجسم. أشرك الطبيب المشرف أو فريق الطوارئ فورًا واستوضح المدّة والوعي دون انتظار قياس الحرارة.',
+  ),
+  alert(
+    'spellTransfusion',
+    is('spellTransfusion'),
+    'transfusionSymptoms',
+    'Symptoms around transfusion could signal a serious reaction. Involve the supervising clinician or emergency team immediately. Clarify timing and breathing without delaying help.',
+    'قد تشير الأعراض قرب وقت نقل الدم إلى تفاعل خطير. أشرك الطبيب المشرف أو فريق الطوارئ فورًا واستوضح التوقيت والتنفّس دون تأخير المساعدة.',
+  ),
+]
+const spellRules = [
+  ...giDangerAlerts,
+  ...infectionAlerts.filter((r) => r.id === 'infectionDecline' || r.id === 'infectionImmunity'),
+  ...spellAlerts,
+]
+
 const nodeRules = [
   ...nodeAlerts,
   ...respiratoryAlerts.filter((r) => r.id === 'speech'),
@@ -3463,6 +3510,8 @@ const movementAlert = alert(
 
 // Each alert is indexed only for the pathways with applicable trigger questions.
 export const pathwayAlerts = {
+  chills: spellRules,
+  rigors: spellRules,
   recurrentInfections: [
     ...giDangerAlerts,
     ...haemAlerts.filter((r) => r.id === 'ongoingLoss'),
@@ -3571,6 +3620,7 @@ export const pathwayAlerts = {
   other: [],
 }
 export const alerts = [
+  ...spellAlerts,
   ...infectionAlerts,
   ...sweatAlerts,
   ...nodeAlerts,
@@ -3651,7 +3701,12 @@ export function referenceFor(q: Question, symptom?: Symptom): Source {
     if (q.key === 'earlyFull') return 'lossFullness'
     if (['giVomit', 'swallowTrouble'].includes(q.key)) return 'lossDigestive'
   }
-  if (symptom === 'recurrentInfections') {
+  if (spellPaths.includes(symptom)) {
+    if (['measured', 'method', 'temperature', 'giDrugTiming'].includes(q.key)) return 'coldExposure'
+    if (['otherStart', 'duration', 'giFever'].includes(q.key))
+      return symptom === 'rigors' ? 'rigorPattern' : 'chillPattern'
+  }
+  if (symptom === 'recurrentInfections' || spellPaths.includes(symptom)) {
     if (['otherStart', 'duration'].includes(q.key)) return 'infectionPattern'
     if (['immuneHistory', 'immuneDetails', 'immuneDuring', 'feverImmune'].includes(q.key))
       return 'infectionTreatment'
@@ -3668,7 +3723,10 @@ export function referenceFor(q: Question, symptom?: Symptom): Source {
       ].includes(q.key)
     )
       return 'infectionAcuity'
-    if (['weightLoss', 'weightLossDetail', 'bruiseEasy', 'bleedEpisode', 'bleedSites'].includes(q.key))
+    if (
+      symptom === 'recurrentInfections' &&
+      ['weightLoss', 'weightLossDetail', 'bruiseEasy', 'bleedEpisode', 'bleedSites'].includes(q.key)
+    )
       return 'bloodChanges'
   }
   if (nodeSweatPaths.includes(symptom)) {
