@@ -1,4 +1,4 @@
-import { upperPaths, sleepPaths } from './catalog.ts'
+import { surfacePaths, upperPaths, sleepPaths } from './catalog.ts'
 import { L, type Symptom } from '../domain/model.ts'
 import { choice, free, group } from './builder.ts'
 import { is, possible } from './sources.ts'
@@ -38,7 +38,7 @@ export const airwayChecks = [
       'sudden swelling of the lips, mouth, tongue or throat during this episode',
       'تورّم مفاجئ في الشفتين أو الفم أو اللسان أو الحلق خلال النوبة',
     ),
-    { ref: 'allergicEmergency' },
+    { ref: 'allergicEmergency', also: surfacePaths },
   ),
   airway(
     'breathingTired',

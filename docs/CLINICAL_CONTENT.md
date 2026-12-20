@@ -1,8 +1,8 @@
-# Content register · 0.10.0
+# Content register · 0.11.0
 
-**Fictional adult practice only. All content and translations remain unreviewed clinical drafts.** The checked-in bank has 1,295 distinct bilingual question IDs, 573 conditional prompts and 212 warning rules. Every question has an English and Arabic prompt, label and report mapping. The release has 47 dedicated pathways and one generic fallback. There are 49 limited educational comparisons. No validated score or completed specialty. The command `npm run validate:content` prints per-pathway question IDs and references, sections, gate IDs, warning predicates, sources and review state. Counts below overlap where a definition is reused by different complaints.
+**Fictional adult practice only. All content and translations remain unreviewed clinical drafts.** The checked-in bank has 1,393 distinct bilingual question IDs, 638 conditional prompts and 226 warning rules. Every question has an English and Arabic prompt, label and report mapping. The release has 51 dedicated pathways and one generic fallback. There are 53 limited educational comparisons. No validated score or completed specialty. The command `npm run validate:content` prints per-pathway question IDs and references, sections, gate IDs, warning predicates, sources and review state. Counts below overlap where a definition is reused by different complaints.
 
-[M03-07c/d](#back-and-muscle-histories) uses [template v23](../src/content/formats.ts) for the three direct openings, paired pain scores and leg radiation with side. [M03-07](#m03-07-joint-histories) used template v22 with three new direct openings. [AR-01](#ar-01-arabic-quality) used template v21. Template v20 added four direct openings for [M03-06](#m03-06-endocrine-histories). The weight change and thirst openings use binary answers. Urine volume uses a reported comparison with baseline over 24 hours.
+[M03-07e–g](#m03-07e-to-g) uses [template v24](../src/content/formats.ts) for four new presenting concerns and direct answers. [M03-07c/d](#back-and-muscle-histories) used template v23 for the three direct openings, paired pain scores and leg radiation with side. [M03-07](#m03-07-joint-histories) used template v22 with three new direct openings. [AR-01](#ar-01-arabic-quality) used template v21. Template v20 added four direct openings for [M03-06](#m03-06-endocrine-histories). The weight change and thirst openings use binary answers. Urine volume uses a reported comparison with baseline over 24 hours.
 
 SUM-01 introduced template v19 for English and Arabic presentation. It changed report wording, grouping and oral selection only. The original 12 direct opening questions keep their existing scope and answer codes. Selection of a complaint alone cannot establish its presence. See the [fictional comparisons](TEST_REPORT.md#sum-01-bilingual-summary-quality). No new clinical predicates or sources. The limits of the [urinary references](#m03-05-urinary-histories) still apply.
 
@@ -61,10 +61,37 @@ M06-02 adds optional location documentation to each episode. Earlier rows retain
 | Back pain | 41 | 19 | 5 | New sensory, motor and bladder or bowel changes, trauma, radiation, activity, cancer history and chronology |
 | Muscle weakness | 68 | 34 | 6 | Distribution, progression, daily tasks, gait, repeated use, recovery, exposures and associated pain |
 | Muscle pain | 68 | 34 | 6 | Sites, severity, injury, exertion and recovery, urine changes, medication timing and associated weakness |
+| Restricted joint movement | 64 | 37 | 6 | Usual movement, tasks, assistance, pain, locking, weakness, injury and return of function |
+| Skin manifestations | 45 | 20 | 9 | Appearance, evolution, sun, products, medicines, itch, pain, tightness and mucosal overlap |
+| Raynaud phenomenon | 38 | 23 | 3 | Reported finger or toe changes, colours, sides, triggers, recovery, current function and sores |
+| Oral ulcers | 46 | 20 | 10 | Sites, number, pain, recurrence, continuous duration, intake, injury and other affected sites |
 | Unclassified | 4 | 0 | 0 | Original wording, onset, duration, course and other symptoms |
-| Shared encounter | 109 | 26 | 0 standalone | Context, risk, medical, surgical, medicines, allergies, family, social and patient perspective |
+| Shared encounter | 111 | 27 | 0 standalone | Context, risk, medical, surgical, medicines, allergies, family, social and patient perspective |
 
 The alert column counts episode rules. The same definition can apply in several interviews. Eighteen rules can join explicit current observations across episodes. Breathlessness can pair with chest pain, chest burning, swelling or a blue or grey change. Chest pain can also pair with a blue or grey change. Coughing up possible blood now can pair with current breathlessness, chest pain or a blue or grey change. Whistling now can pair with current breathlessness or a blue or grey change. Possible blood in vomit now can pair with current abdominal pain. Black stool or possible rectal bleeding now can each pair with current abdominal pain or possible blood in vomit now. Reported inability to pass gas, inability to pass stool and visible increase in abdominal size now can each pair with current abdominal pain. Programme totals count each ID once across all languages, pathways and repeated uses.
+
+## M03-07e to g
+
+Checked original passages on 2026-12-19. The [joint register](../src/content/jointSources.ts) adds Shoulder Pain. The [16 additional entries](../src/content/rheumatologySources.ts) record pinned publisher files, passages, dates, setting and bilingual rationale. Vanderbilt University Medical Center (VUMC) Internal Medicine Housestaff Handbook dates are the last changes to individual archived chapters. The Australian College of Rural and Remote Medicine (ACRRM) and Mondo dates are repository revisions.
+
+| Original passage | Adaptation for adult history |
+|---|---|
+| VUMC Shoulder Pain, Presentation, 2022-06-24. Rechecked [joint sources](#m03-07-joint-histories) including Knee Pain, Approach to Joint Pain, joint infection and ACRRM musculoskeletal emergencies | Ask what the person could do themselves, whether help made a difference, and about pain, weakness, locking and repetitive activity. Extending shoulder examples to other joints and asking about new coldness or numbness after injury are precautionary adaptations. No movement tests. |
+| ACRRM Rural Generalist Curriculum, 2026-08-20, Dermatology CG.K.2 and CG.S.1, 2, 4 and Oral Health CG.K.1 and CG.S.1–4 | Ask for a description, sites, evolution, exposures, medicines, local injury, dental and general history. Reported features remain unexamined. |
+| VUMC Dermatology, Common Rashes, Morbilliform Drug Rash and Erythema Multiforme, and Allergies, Anaphylaxis, Food and Drug allergy, 2024-05-14 | Ask about a painful or dusky rash, spread, mucous membranes, swelling, breathing and changes to medicines. Timing prompts review without assigning a cause. |
+| VUMC lupus and systemic sclerosis chapters, Presentation and vascular, skin, joint and GI features, 2024-05-15. Uveitis, Symptoms, associations and Management, 2022-06-24 | Ask about sun exposure, hair, nasal or painless mouth sores, joints, tight skin, digital changes, swallowing and new eye symptoms. Preserve uncertainty about any relationship. |
+| VUMC Esophageal Disorders, Dysphagias, 2022-06-13 and Neutropenia & Neutropenic Fever, Background, Definition and Mucositis, 2024-05-16 | Ask about prior attempts to swallow, current intake and feverishness. Extending neutropenia teaching to reported reduced immunity is deliberately broad. Neither temperature nor cell count is inferred. |
+| Human Phenotype Ontology release 2026-12-09, HP:0000155, HP:0011107, HP:0032154 and HP:0030413 | Distinguish recurrence after healing from a continuous sore. Extending an enlarging or non-healing tongue lesion to other mouth sites is a precaution. No duration threshold or cancer inference. |
+| Human Phenotype Ontology, same release, HP:0030880, HP:0033402 and HP:0031917. Mondo Disease Ontology, 2026-12-19, MONDO:0008364 | Ask about colour sequence, cold, stress, pain, sensation, movement and fingertip or toe sores without provoking an episode. No required colour sequence or trigger. |
+| Mondo, same revision, MONDO:0018229, MONDO:0019810, MONDO:0018059 and MONDO:0007191 | Check peeling, blistering, previously observed spots that do not fade, and skin, mouth, eye and joint symptoms. Seek permission for private questions about other sores. No pressure test. |
+
+**M03-07e.** [Restricted movement](../src/content/movement.ts) uses the five joint rules and a separate post-injury warning. The interview separates ongoing restriction, worst limitation and change from usual activity.
+
+**M03-07f.** [Skin and oral histories](../src/content/mucocutaneous.ts) ask directly about urgent changes, including eyes and airway. Overlap requires both symptoms and an explicit timing answer. Recent medicine change with sores is separate. Feverishness needs both a shared history of reduced immunity and reported overlap with this episode for the combined alert. The oral interview separately checks inability to swallow saliva or liquids.
+
+**M03-07g.** [Raynaud phenomenon](../src/content/raynaud.ts) is a search term. The factual history describes finger or toe colour changes. Persistent unusual pallor or blue colour, severe pain, new sensory or movement loss and a current open sore prompt review independently of any trigger. A colour change with reported tight skin here or a prior connective tissue diagnosis prompts discussion.
+
+The [NHS Raynaud’s page](https://www.nhs.uk/conditions/raynauds/) was blocked by HTTP 403 on retry and supplied no evidence. Later handbook editions and Saudi protocols were unchecked. Ontology definitions support terminology and descriptions only. The wording, timing and warnings are local drafts. Neither the sources nor the [software checks](TEST_REPORT.md#m03-07e-to-g) validate the urgency rules. Independent MSK, dermatology, rheumatology, vascular, oral health, emergency, Saudi and bilingual review remains open.
 
 ## Back and muscle histories
 

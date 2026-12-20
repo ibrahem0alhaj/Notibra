@@ -1,4 +1,4 @@
-import { musclePaths, upperPaths, sleepPaths } from './catalog.ts'
+import { surfacePaths, musclePaths, upperPaths, sleepPaths } from './catalog.ts'
 import { L, type Symptom } from '../domain/model.ts'
 import { group, number, free, choice } from './builder.ts'
 import { is } from './sources.ts'
@@ -38,7 +38,7 @@ export const respiratory = [
     L('Current breathlessness', 'ضيق النفس الحالي'),
     L('Are you short of breath right now?', 'تحس بضيق في التنفّس الحين؟'),
     L('current breathlessness', 'ضيق نفس حاليًا'),
-    { also: [...breathingChecks, 'weightGain', ...musclePaths] },
+    { also: [...breathingChecks, 'weightGain', ...musclePaths, ...surfacePaths] },
   ),
   dy(
     'dyspRest',

@@ -1,10 +1,12 @@
-export const version = '0.10.0'
+export const version = '0.11.0'
 export type Lang = 'en' | 'ar'
 export type Label = Record<Lang, string>
 export const L = (en: string, ar: string): Label => ({ en, ar })
 export const sections = {
   profile: L('Patient context', 'بيانات الحالة'),
   urgent: L('Initial assessment', 'التقييم الأولي'),
+  skin: L('Skin history', 'تاريخ الأعراض الجلدية'),
+  oral: L('Mouth ulcers', 'قرح الفم'),
   joints: L('Joint history', 'تاريخ أعراض المفاصل'),
   weight: L('Weight history', 'تاريخ تغيّر الوزن'),
   urinary: L('Urinary history', 'تاريخ الأعراض البولية'),
@@ -104,6 +106,10 @@ export type Symptom =
   | 'jointPain'
   | 'jointSwelling'
   | 'morningStiffness'
+  | 'skinChanges'
+  | 'oralUlcers'
+  | 'raynaud'
+  | 'restrictedMovement'
   | 'weightLoss'
   | 'weightGain'
   | 'dysuria'
@@ -165,6 +171,23 @@ export type Source =
   | 'jointAssessment'
   | 'jointImplant'
   | 'kneeHistory'
+  | 'skinHistory'
+  | 'skinReaction'
+  | 'skinEmergency'
+  | 'skinSpots'
+  | 'skinAirway'
+  | 'rheumFeatures'
+  | 'skinTightness'
+  | 'mucosalEyes'
+  | 'oralHistory'
+  | 'oralPattern'
+  | 'oralPersistence'
+  | 'oralSwallow'
+  | 'oralIntake'
+  | 'mucosalPattern'
+  | 'rayHistory'
+  | 'digitDanger'
+  | 'shoulderMovement'
   | 'outputHistory'
   | 'thirstHistory'
   | 'dryMouth'

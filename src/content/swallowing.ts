@@ -1,6 +1,6 @@
 import { L, type Symptom } from '../domain/model.ts'
 import { choice, free, group, number } from './builder.ts'
-import { musclePaths, dizzyPaths, swallowPaths } from './catalog.ts'
+import { surfacePaths, musclePaths, dizzyPaths, swallowPaths } from './catalog.ts'
 import { is, possible } from './sources.ts'
 
 const check = group('urgent', 'swallowHistory', 'critical', 'dysphagia')
@@ -12,6 +12,8 @@ const intake = group('intake', 'swallowReview', 'important', 'dysphagia')
 const both = { also: ['odynophagia'] as Symptom[] }
 const neurological = { also: [...both.also, ...dizzyPaths, ...musclePaths] }
 const upper = { also: ['odynophagia', 'heartburn'] as Symptom[] }
+const immunePaths = [...swallowPaths, ...surfacePaths]
+const oralIntake = { also: [...upper.also, 'oralUlcers'] as Symptom[] }
 const overlap = { also: ['dysphagia'] as Symptom[] }
 const text = { field: free }
 const detail = { ...both, ...text }
@@ -28,7 +30,7 @@ export const swallowChecks = [
       'الحين، هل يتعذّر عليك تبلع ريقك؟ لا تحاول تبلع عشان تورّيني.',
     ),
     L('being unable to swallow saliva now', 'تعذّر بلع الريق حاليًا'),
-    upper,
+    oralIntake,
   ),
   check(
     'droolNow',
@@ -146,7 +148,7 @@ export const swallowChecks = [
       'حسب اللي صار معك، هل يتعذّر عليك الحين تبلع أي سوائل حتى لو بكمية بسيطة؟ لا تجرّب تشرب.',
     ),
     L('an inability to swallow any liquid now', 'تعذّر بلع أي سائل الآن'),
-    upper,
+    oralIntake,
   ),
   check(
     'mealBreath',
@@ -704,7 +706,7 @@ export const swallowingHistory = [
       'having been told of reduced immunity related to an illness or treatment',
       'إبلاغ المريض بضعف المناعة المرتبط بمرض أو علاج',
     ),
-    { relevantTo: swallowPaths },
+    { relevantTo: immunePaths },
   ),
   background(
     'immuneDetails',
@@ -717,7 +719,7 @@ export const swallowingHistory = [
       'The history of reduced immunity was described as {}.',
       'وُصف تاريخ ضعف المناعة على النحو الآتي {}.',
     ),
-    { ...text, relevantTo: swallowPaths, when: is('immuneHistory') },
+    { ...text, relevantTo: immunePaths, when: is('immuneHistory') },
   ),
   swallow(
     'immuneTiming',

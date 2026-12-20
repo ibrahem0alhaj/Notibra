@@ -3268,3 +3268,176 @@ for (const lang of ['en', 'ar'] as const) {
     },
   )
 }
+
+for (const lang of ['en', 'ar'] as const) {
+  test(
+    'offline movement, skin, digital colour and oral evidence in ' + lang,
+    async ({ page, context, isMobile }) => {
+      const ar = lang === 'ar'
+      const yes = ar ? 'نعم' : 'Yes',
+        no = ar ? 'لا' : 'No',
+        dir = ar ? 'rtl' : 'ltr'
+      const activity: string[] = []
+      page.on('console', () => activity.push('console'))
+      page.on('pageerror', () => activity.push('error'))
+      context.on('request', (r) => {
+        if (new URL(r.url()).origin !== 'http://127.0.0.1:4173') activity.push('external')
+      })
+      await page.emulateMedia({ reducedMotion: 'reduce' })
+      await page.goto('/')
+      if (isMobile) expect(page.viewportSize()?.width).toBe(360)
+      await page.getByRole('button', { name: 'Languages' }).press('Enter')
+      const settings = page.locator('dialog .langrow')
+      if (ar) {
+        await settings.nth(2).getByText('العربية').click()
+        await settings.first().getByText('العربية').click()
+      } else await settings.nth(1).getByText('English').click()
+      await page.keyboard.press('Escape')
+      await expect(page.locator('html')).toHaveAttribute('dir', dir)
+      await page.evaluate(() => document.fonts.ready)
+      await context.setOffline(true)
+      context.on('request', () => activity.push('offline request'))
+      const picker = page.locator('.episodebar select')
+      const add = async (term: string, id: string, first: string) => {
+        if (await picker.isVisible()) await page.locator('.episodebar button').click()
+        await page.locator('#complaint').fill(term)
+        await page.locator('[data-path=' + id + ']').press('Enter')
+        await expect(page.locator('#q-' + first)).toBeFocused()
+        await expect(page.locator('.question .prompt')).toHaveAttribute('lang', lang)
+        await width(page)
+        return picker.inputValue()
+      }
+      const fill = async (key: string, value: string) =>
+        (await question(page, key)).locator('input').fill(value)
+      const past = ar ? 'التاريخ الطبي' : 'Medical history'
+      const shoulder = ar ? 'الكتف الأيسر' : 'left shoulder'
+      const cheeks = ar ? 'الخدّان' : 'both cheeks'
+      const finger = ar ? 'السبّابة اليمنى' : 'right index finger'
+      const mouth = ar ? 'باطن الخد' : 'inner cheek'
+      const sun = ar ? 'بعد ساعة في الخارج' : 'after an hour outside'
+      const movement = await add(
+        ar ? 'مفصلي يعلق' : 'limited movement',
+        'restrictedMovement',
+        'moveAfterInjury',
+      )
+      await (await choice(page, 'moveAfterInjury', yes)).press('Space')
+      await expect(page.locator('.strip')).toBeInViewport()
+      await chooseAnswer(page, 'moveLimited', yes)
+      await section(page, ar ? 'تاريخ أعراض المفاصل' : 'Joint history')
+      await fill('jointSites', shoulder)
+      await chooseAnswer(page, 'moveCatch', yes)
+      await expect(await question(page, 'moveRelease')).toBeVisible()
+      await width(page)
+      const skin = await add(ar ? 'طفح جلدي' : 'skin rash', 'skinChanges', 'skinPeel')
+      await chooseAnswer(page, 'skinEpisode', yes)
+      await chooseAnswer(page, 'skinPeel', yes)
+      await section(page, ar ? 'تاريخ الأعراض الجلدية' : 'Skin history')
+      await fill('skinSites', cheeks)
+      await chooseAnswer(page, 'skinSun', yes)
+      await fill('skinSunDetail', sun)
+      await section(page, past)
+      await chooseAnswer(page, 'connectiveHistory', yes)
+      const digit = await add(ar ? 'أصابعي تبيض مع البرد' : 'Raynaud', 'raynaud', 'rayPersistent')
+      await chooseAnswer(page, 'rayEpisode', yes)
+      await section(page, ar ? 'تاريخ تغيّر اللون' : 'Colour history')
+      await fill('raySites', finger)
+      await chooseAnswer(page, 'rayCold', yes)
+      await expect(await question(page, 'rayWarm')).toBeVisible()
+      await width(page)
+      await section(page, past)
+      await expect(await choice(page, 'connectiveHistory', yes)).toHaveAttribute('aria-pressed', 'true')
+      const oral = await add(ar ? 'تقرحات الفم' : 'mouth sores', 'oralUlcers', 'skinPeel')
+      await expect(await choice(page, 'skinPeel', yes)).toHaveAttribute('aria-pressed', 'false')
+      await chooseAnswer(page, 'oralEpisode', yes)
+      await chooseAnswer(page, 'oralPersistent', yes)
+      await section(page, ar ? 'قرح الفم' : 'Mouth ulcers')
+      await fill('oralSites', mouth)
+      await chooseAnswer(page, 'oralPain', no)
+      await expect(page.locator('#questionIndex option[value=oralPainDetail]')).toHaveCount(0)
+      await expect(await question(page, 'oralLongest')).toBeVisible()
+      await width(page)
+      await page.locator('.strip').press('Enter')
+      await expect(page.locator('#safety')).toBeFocused()
+      const warnings = page.locator('.safety .warning')
+      await expect(warnings).toHaveCount(4)
+      const injury = warnings.filter({ hasText: 'jointInjury' })
+      const peeling = warnings.filter({ hasText: 'skinEmergency' })
+      const circulation = warnings.filter({ hasText: 'rayHistory' })
+      const ulcer = warnings.filter({ hasText: 'oralPersistence' })
+      await expect(circulation.locator('.link')).toHaveCount(2)
+      await injury.locator('.option').press('Enter')
+      await expect(page.locator('.strip')).toBeVisible()
+      await expect(page.locator('.safetyQuestions')).toContainText(
+        ar ? 'فقدان مفاجئ للبصر' : 'Sudden loss of vision',
+      )
+      await width(page)
+
+      const presentation = tab(page, ar ? 'العرض' : 'Presentation')
+      const mode = page.locator('.format select')
+      const report = page.locator('.narrative')
+      const compare = async () => {
+        for (const format of ['brief', 'standard', 'long']) {
+          await mode.selectOption(format)
+          await expect(report).toHaveAttribute('dir', dir)
+          for (const value of [shoulder, cheeks, finger, mouth])
+            await expect(report).toContainText(value)
+          await expect(report).not.toContainText(
+            /lupus|arthritis|ischaemia|الذئبة|التهاب المفاصل|نقص التروية/i,
+          )
+          await width(page)
+        }
+      }
+      await presentation.click()
+      await compare()
+      await report.locator('.statement').filter({ hasText: sun }).press('Enter')
+      await report.locator('.evidence button').filter({ hasText: 'skinSunDetail · r' }).press('Enter')
+      await expect(picker).toHaveValue(skin)
+      await expect(page.locator('#q-skinSunDetail')).toBeFocused()
+      await chooseAnswer(page, 'skinSun', no)
+      await expect(page.locator('#questionIndex option[value=skinSunDetail]')).toHaveCount(0)
+      await presentation.click()
+      await mode.selectOption('reasoning')
+      const teaching = page.locator('.education')
+      await expect(teaching).toHaveAttribute('dir', dir)
+      await expect(teaching.locator('article')).toHaveCount(4)
+      await expect(teaching).not.toContainText(sun)
+      await expect(report).toHaveCount(0)
+      await teaching.locator('summary').filter({ hasText: 'rayHistory' }).press('Enter')
+      await expect(teaching).toContainText('MONDO:0008364')
+      await width(page)
+      await teaching.locator('button').filter({ hasText: 'rayCold · r' }).press('Enter')
+      await expect(picker).toHaveValue(digit)
+      await expect(page.locator('#q-rayCold')).toBeFocused()
+      await chooseAnswer(page, 'rayCold', no)
+      await expect(page.locator('#questionIndex option[value=rayWarm]')).toHaveCount(0)
+      for (const [warning, id, key, left] of [
+        [circulation, digit, 'connectiveHistory', 3],
+        [ulcer, oral, 'oralPersistent', 2],
+        [peeling, skin, 'skinPeel', 1],
+        [injury, movement, 'moveAfterInjury', 0],
+      ] as const) {
+        await presentation.click()
+        await warning.locator('.link').last().press('Enter')
+        await expect(picker).toHaveValue(id)
+        await expect(page.locator('#q-' + key)).toBeFocused()
+        await chooseAnswer(page, key, no)
+        await presentation.click()
+        await expect(warnings).toHaveCount(left)
+      }
+      await expect(page.locator('.log')).toBeVisible()
+      await expect(page.locator('.strip')).toHaveCount(0)
+      await compare()
+      await expect(report).not.toContainText(sun)
+      expect(await stores(page)).toEqual([0, 0, 0, 0, 0, ''])
+      expect(await context.cookies()).toEqual([])
+      await page.locator('.tools .clear').click()
+      await expect(page.locator('.episodebar,.education,.narrative,.strip,.log')).toHaveCount(0)
+      for (const value of [shoulder, cheeks, finger, mouth, sun])
+        await expect(page.locator('body')).not.toContainText(value)
+      expect(await stores(page)).toEqual([0, 0, 0, 0, 0, ''])
+      expect(await context.cookies()).toEqual([])
+      expect(page.url()).toBe('http://127.0.0.1:4173/')
+      expect(activity).toEqual([])
+    },
+  )
+}

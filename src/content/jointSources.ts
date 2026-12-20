@@ -60,6 +60,18 @@ export const jointSources = {
       'اسأل عن المفصل الذي استُبدل. يستدعي الاشتباه بعدوى في مفصل اصطناعي تقييمًا اختصاصيًا. وقد تترافق العدوى مع حالات مفصلية أخرى.',
     ),
   },
+  shoulderMovement: {
+    ...handbook,
+    title: 'Shoulder Pain',
+    date: 'chapter revision 2022-06-24',
+    part: 'Presentation, rotator cuff injuries, labral tear, adhesive capsulitis and glenohumeral OA',
+    url: vumc + 'physical-medicine-rehabilitation/physical-medicine-rehabilitation-shoulder-pain.md',
+    setting: 'Adult shoulder history adapted to other joints. Ask about prior experience only.',
+    rationale: L(
+      'Pain, weakness, catching and stiffness can limit movement in different ways. Clarify what happens during ordinary tasks without asking for a demonstration.',
+      'قد يحدّ الألم أو الضعف أو التعليق أو التيبّس من الحركة بطرق مختلفة. استوضح ما يحدث أثناء المهام اليومية دون طلب تجربة الحركة.',
+    ),
+  },
   kneeHistory: {
     ...handbook,
     title: 'Knee Pain',

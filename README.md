@@ -1,6 +1,6 @@
 # Notibra
 
-A browser-local medical history workspace for **fictional adult practice only**. M06-01 introduces a compact complaint picker and a one-question interview. The 47 English and Arabic histories cover back pain, muscle weakness, muscle pain, joint pain, joint swelling, morning stiffness, weight loss, weight gain, changes in urine volume, thirst and drinking, painful urination, urinary frequency, urinary urgency, dizziness, vertigo, possible yellowing, difficulty swallowing, pain on swallowing, heartburn, constipation, change in bowel habit, abdominal distension or bloating, possible melaena, rectal bleeding, diarrhoea, nausea, vomiting, possible blood in vomit, snoring, breathing during sleep, wheeze, breathing-related chest pain, sputum, haemoptysis, reported blue or grey colour change, claudication, reduced exercise tolerance, orthopnoea, peripheral oedema, chest pain, palpitations, possible blackouts, breathlessness, cough, fever, abdominal pain and headache. No clinical validation, triage, diagnosis, treatment advice or real-patient approval. Never wait for a form to finish before involving appropriate supervising or emergency staff.
+A browser-local medical history workspace for **fictional adult practice only**. M06-01 introduces a compact complaint picker and a one-question interview. The 51 English and Arabic histories cover restricted joint movement, rash or skin changes, finger or toe colour changes (Raynaud phenomenon), mouth ulcers, back pain, muscle weakness, muscle pain, joint pain, joint swelling, morning stiffness, weight loss, weight gain, changes in urine volume, thirst and drinking, painful urination, urinary frequency, urinary urgency, dizziness, vertigo, possible yellowing, difficulty swallowing, pain on swallowing, heartburn, constipation, change in bowel habit, abdominal distension or bloating, possible melaena, rectal bleeding, diarrhoea, nausea, vomiting, possible blood in vomit, snoring, breathing during sleep, wheeze, breathing-related chest pain, sputum, haemoptysis, reported blue or grey colour change, claudication, reduced exercise tolerance, orthopnoea, peripheral oedema, chest pain, palpitations, possible blackouts, breathlessness, cough, fever, abdominal pain and headache. No clinical validation, triage, diagnosis, treatment advice or real-patient approval. Never wait for a form to finish before involving appropriate supervising or emergency staff.
 
 ## Body map
 
@@ -68,6 +68,14 @@ Critical findings can extend either oral format. Sparse cases can read alike. Ch
 1. Start a fictional chest pain history with English controls and Arabic questions. Deny current pain, confirm an episode lasting more than 15 minutes and set breathlessness to **Patient unsure**. Confirm radiation and select the patient's left upper arm. Enter “3.6 cm” as an example of mixed text.
 2. Switch just the report to Arabic. In each factual format check the specific denial, **أكثر من ١٥ دقيقة**, the patient's left side and the order of the number and unit. Follow the sentence back to its evidence. In the reasoning summary, breathlessness should appear as a gap.
 3. Switch the interface to Arabic and the questions to English. Acknowledge the duration warning, then correct radiation to **لا**. Its map detail should leave the report. The duration warning should remain until its own answer is corrected. See [AR-01 verification](docs/TEST_REPORT.md#ar-01-arabic-quality).
+
+## Try four fictional histories together
+
+1. Choose **Restricted joint movement**. Report a newly cold or numb hand after injury, limited left shoulder movement and catching. Find the follow-up about locking.
+2. Add **Rash or skin changes**. Report widespread peeling, a rash on both cheeks and changes after sun exposure. Under **Medical history**, confirm a previous connective tissue diagnosis.
+3. Search for **Raynaud** or **ظاهرة رينو**. Add finger colour changes in the cold. Follow the warning to the shared history and the colour change in this episode.
+4. Add **Mouth ulcers**. The skin answers in this episode should still be blank. Report a persistent painless ulcer. Review all four warnings and compare the three factual presentations with the Clinical Reasoning Summary in both languages.
+5. Correct the sun exposure answer and check that its detail leaves the report. Correct the shared diagnosis, persistent sore, peeling and post-injury answers in turn. Check each warning disappears independently, then clear the session.
 
 ## Try the fictional back and muscle histories
 

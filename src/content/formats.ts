@@ -1,6 +1,6 @@
 import { L, type Label, type Informant, type Lang, type Symptom } from '../domain/model.ts'
 
-export const templateVersion = '23'
+export const templateVersion = '24'
 export const formats = {
   brief: L('Brief Case Presentation', 'عرض موجز للحالة'),
   standard: L('Standard Consultant Presentation', 'عرض الحالة للاستشاري'),
@@ -48,6 +48,13 @@ export const concerns: Partial<Record<Symptom, Label>> = {
   backPain: L('possible back pain', 'احتمال وجود ألم في الظهر'),
   jointPain: L('possible joint pain', 'احتمال وجود ألم في المفاصل'),
   jointSwelling: L('possible joint swelling', 'احتمال وجود تورّم في المفاصل'),
+  skinChanges: L('a possible rash or skin change', 'احتمال وجود طفح أو تغيّر جلدي'),
+  oralUlcers: L('possible mouth ulcers', 'احتمال وجود قرح فموية'),
+  raynaud: L(
+    'possible colour changes in the fingers or toes',
+    'احتمال تغيّر لون أصابع اليدين أو القدمين',
+  ),
+  restrictedMovement: L('possible restriction of joint movement', 'احتمال وجود محدودية في حركة المفصل'),
   morningStiffness: L('possible morning joint stiffness', 'احتمال تيبّس المفاصل صباحًا'),
   weightLoss: L('possible weight loss', 'احتمال نقص الوزن'),
   weightGain: L('possible weight gain', 'احتمال زيادة الوزن'),
@@ -97,6 +104,10 @@ export const presentingFeatures: Partial<Record<Symptom, string>> = {
   jointPain: 'jointAche',
   jointSwelling: 'jointSwell',
   morningStiffness: 'jointMorning',
+  skinChanges: 'skinEpisode',
+  oralUlcers: 'oralEpisode',
+  raynaud: 'rayEpisode',
+  restrictedMovement: 'moveLimited',
   weightLoss: 'weightDown',
   weightGain: 'weightUp',
   dysuria: 'voidPain',

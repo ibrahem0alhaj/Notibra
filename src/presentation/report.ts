@@ -172,6 +172,8 @@ export function present(
   const groups: Section[] = [
     'profile',
     'urgent',
+    'skin',
+    'oral',
     'joints',
     'weight',
     'urinary',

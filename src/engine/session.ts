@@ -302,6 +302,16 @@ export function assess(e: Encounter, c?: Complaint) {
     ['jointSevere', 'jointAche'],
     ['jointBlocked', 'jointAche'],
     ['jointShape', 'jointInjured'],
+    ['rayPersistent', 'rayEpisode'],
+    ['skinPeel', 'skinEpisode'],
+    ['skinDusky', 'skinEpisode'],
+    ['skinSpotsNow', 'skinEpisode'],
+    ['skinRapid', 'skinEpisode'],
+    ['skinTight', 'skinEpisode'],
+    ['oralPersistent', 'oralEpisode'],
+    ['moveAfterInjury', 'jointInjured'],
+    ['jointBlocked', 'moveLimited'],
+    ['jointBlocked', 'moveStill'],
     ['suddenGain', 'weightUp'],
     ['veryNauseous', 'giNausea'],
     ['salivaBlocked', 'swallowTrouble'],
@@ -341,6 +351,21 @@ export function assess(e: Encounter, c?: Complaint) {
       conflicts.add(positive)
       conflicts.add(denied)
     }
+  }
+  // A complete block now and a partial limit at worst must refer to the same joint.
+  if (value('jointBlocked') === true && value('jointMultiple') === false) {
+    if (value('moveExtent') === 'some') {
+      conflicts.add('jointBlocked')
+      conflicts.add('moveExtent')
+    }
+    if (value('movePain') === false) {
+      conflicts.add('jointBlocked')
+      conflicts.add('movePain')
+    }
+  }
+  if (value('oralPersistent') === true && value('oralCourse') === 'healed') {
+    conflicts.add('oralPersistent')
+    conflicts.add('oralCourse')
   }
   // A completely uniform account cannot also alternate between hard and loose.
   // A zero count this week says nothing about earlier weeks or current ability.

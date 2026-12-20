@@ -1,6 +1,9 @@
 import { muscleChecks, muscleHistory, weaknessHistory, musclePainHistory } from './muscle.ts'
 import { backChecks, backHistory } from './back.ts'
 import { activityHistory } from './musculoskeletal.ts'
+import { surfaceChecks, surfaceHistory, ulcerHistory } from './mucocutaneous.ts'
+import { rayChecks, rayHistory } from './raynaud.ts'
+import { movementChecks, movementHistory } from './movement.ts'
 import { jointChecks, jointHistory } from './joints.ts'
 import { waterChecks, waterHistory } from './waterBalance.ts'
 import { weightChecks, weightHistory } from './weight.ts'
@@ -14,6 +17,7 @@ import {
 } from './urinary.ts'
 import {
   catalog,
+  rheumPaths,
   musclePaths,
   jointPaths,
   weightPaths,
@@ -170,6 +174,9 @@ export const questions: Question[] = [
   ),
   ...muscleChecks,
   ...backChecks,
+  ...rayChecks,
+  ...surfaceChecks,
+  ...movementChecks,
   ...jointChecks,
   ...weightChecks,
   ...urinaryChecks,
@@ -559,6 +566,10 @@ export const questions: Question[] = [
   ...backHistory,
   ...activityHistory,
   ...jointHistory,
+  ...surfaceHistory,
+  ...rayHistory,
+  ...ulcerHistory,
+  ...movementHistory,
   ...weightHistory,
   ...urinaryHistory,
   ...dysuriaHistory,
@@ -870,6 +881,7 @@ export const questions: Question[] = [
         'cough',
         'fever',
         'headache',
+        ...rheumPaths,
         ...musclePaths,
         'backPain',
         ...jointPaths,
@@ -919,7 +931,10 @@ export const questions: Question[] = [
     L('Onset', 'بداية العرض'),
     L('When did this begin?', 'متى بدأت المشكلة؟'),
     L('Reported onset was {}.', 'بداية الشكوى حسب الإفادة {}.'),
-    { field: free, also: ['jaundice', 'haematemesis', 'melaena', 'rectalBleeding', 'heartburn'] },
+    {
+      field: free,
+      also: [...rheumPaths, 'jaundice', 'haematemesis', 'melaena', 'rectalBleeding', 'heartburn'],
+    },
   ),
   other(
     'otherCourse',
