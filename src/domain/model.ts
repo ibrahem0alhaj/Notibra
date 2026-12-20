@@ -1,4 +1,4 @@
-export const version = '0.19.0'
+export const version = '0.20.0'
 export type Lang = 'en' | 'ar'
 export type Label = Record<Lang, string>
 export const L = (en: string, ar: string): Label => ({ en, ar })
@@ -8,6 +8,9 @@ export const sections = {
   personalSafety: L('Personal safety', 'السلامة الشخصية'),
   mood: L('Mood and interest', 'المزاج والاهتمام'),
   anxiety: L('Worry and fear', 'القلق والخوف'),
+  panic: L('Panic episodes', 'نوبات الهلع'),
+  perceptions: L('Sensory experiences', 'التجارب الحسيّة'),
+  beliefs: L('Beliefs and concerns', 'الأفكار والمخاوف'),
   skin: L('Skin history', 'تاريخ الأعراض الجلدية'),
   oral: L('Mouth ulcers', 'قرح الفم'),
   joints: L('Joint history', 'تاريخ أعراض المفاصل'),
@@ -80,6 +83,9 @@ export type Answer = Input & {
 export type Symptom =
   | 'depressiveSymptoms'
   | 'anxiety'
+  | 'delusions'
+  | 'hallucinations'
+  | 'panicAttacks'
   | 'chest'
   | 'other'
   | 'orthopnoea'
@@ -179,6 +185,16 @@ export type Predicate =
   | { op: 'not'; term: Predicate }
   | { op: 'any' | 'all'; terms: Predicate[] }
 export type Source =
+  | 'sensoryChanges'
+  | 'thoughtChanges'
+  | 'psychosisHistory'
+  | 'acuteConfusion'
+  | 'postnatalChange'
+  | 'psychosisAssessment'
+  | 'saudiSymptoms'
+  | 'panicHistory'
+  | 'panicAssessment'
+  | 'privateSafety'
   | 'moodHistory'
   | 'anxietyHistory'
   | 'mentalFunction'

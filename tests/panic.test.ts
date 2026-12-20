@@ -1,0 +1,108 @@
+import { expect, test } from 'vitest'
+import { suggest } from '../src/content/catalog'
+import { byKey } from '../src/content/questions'
+import { referenceFor } from '../src/content/sources'
+import { reasoning } from '../src/engine/reasoning'
+import { history } from './history'
+
+test('a spell, fear of death and a wish to die stay separate', () => {
+  const { set, all, view, text, write } = history('panicAttacks', 'panicAttacks', 'anxiety')
+  for (const term of ['panic attack', 'panic attacks', 'هلع', 'يجيني خوف فجأة'])
+    expect(suggest(term)[0].id).toBe('panicAttacks')
+  expect(referenceFor(byKey.get('duration')!, 'panicAttacks')).toBe('panicHistory')
+  expect(text()).not.toMatch(/panic|disorder/i)
+  set('panicSurge', true)
+  set('panicPeak', 'two minutes')
+  set('panicRecovery', 'settled slowly')
+  set('panicDying', true)
+  set('deathWish', false)
+  set('panicPrevious', true)
+  set('panicPattern', 'weekly')
+  set('panicAvoid', true)
+  set('panicAvoidDetail', 'stopped using lifts')
+  set('panicWorry', false)
+  write('panicTrigger', { status: 'unsure' })
+  set('triggerDetail', 'perhaps noise')
+  expect(view(1).read('panicPeak')).toBeUndefined()
+  expect(view(2).read('fearSurge')).toBeUndefined()
+  expect(all().warnings).toEqual([])
+  expect(text()).toContain('fear of dying')
+  expect(text('ar')).toContain('خوف من الموت')
+  expect(text()).not.toMatch(/panic disorder|caused by|suicidal/i)
+  expect(reasoning(all(), 'en')[0].comparisons[0].differences).toContain(view().read('panicWorry')!.id)
+  set('panicSurge', false)
+  set('panicPrevious', false)
+  set('panicAvoid', false)
+  write('panicTrigger', { status: 'declined' })
+  expect(text()).not.toMatch(/weekly|minutes|slowly|lifts|noise/)
+  expect(reasoning(all(), 'ar')[0].comparisons).toEqual([])
+  set('panicSurge', true)
+  expect(view().stale).toContain(byKey.get('panicPeak'))
+  expect(view().gaps).toContain(byKey.get('panicPeak'))
+})
+
+test('physical danger remains assessable without fear, with distinct episode and current evidence', () => {
+  const { set, all, view, write, text } = history('panicAttacks', 'anxiety')
+  const ids = () => all().warnings.map((w) => w.rule.id)
+  set('panicSurge', false)
+  set('loss', true)
+  set('recoveryState', 'incomplete')
+  set('episodePain', true)
+  set('spellSequence', 'pain first')
+  set('now', true)
+  set('dyspNow', true, 1)
+  set('palNow', true)
+  set('palPersistent', true)
+  expect(ids().sort()).toEqual([
+    'currentChestBreath',
+    'ongoing',
+    'persistentPalpitations',
+    'spellConcern',
+  ])
+  expect(
+    all()
+      .warnings.find((w) => w.rule.id === 'spellConcern')!
+      .triggers.map((t) => t.q.key),
+  ).toEqual(['episodePain', 'loss', 'recoveryState'])
+  set('episodePain', false)
+  set('palNow', false)
+  set('now', false)
+  expect(ids()).toEqual(['spellConcern'])
+  expect(text()).not.toMatch(/pain first|not settled/)
+  write('loss', { status: 'unsure' })
+  expect(ids()).toEqual([])
+  expect(view().stale).toContain(byKey.get('recoveryState'))
+  set('palNow', true)
+  set('dyspNow', true)
+  expect(all().warnings[0].triggers.map((t) => t.q.key)).toEqual(['palNow', 'dyspNow'])
+  set('palNow', false)
+  set('spellHeart', true)
+  set('spellBreath', true)
+  set('spellFaint', true)
+  expect(ids()).toEqual(['spellPulse'])
+  set('spellFaint', false)
+  expect(all().warnings[0].triggers.map((t) => t.q.key)).toEqual(['spellHeart', 'spellBreath'])
+  set('spellHeart', false)
+  expect(ids()).toEqual([])
+})
+
+test('consent and witness detail apply to one episode, current danger is shared', () => {
+  const { set, all, view, text } = history('panicAttacks', 'panicAttacks')
+  expect(() => set('observedDanger', true)).toThrow('Inactive')
+  set('mentalWitness', true)
+  expect(() => set('observedCourse', 'fiction', 0, 'patient')).toThrow('Witness account required')
+  set('observedCourse', 'a sudden pause')
+  set('observedDanger', true)
+  set('dangerNow', true, 1)
+  expect(view(1).read('dangerNow')).toEqual(view().read('dangerNow'))
+  expect(all().warnings.map((w) => w.rule.id)).toEqual(['dangerFromOthers', 'witnessDanger'])
+  expect(text()).toContain('Collateral account')
+  expect(view().read('observedDanger')?.source).toBe('collateral')
+  set('mentalWitness', false)
+  expect(text()).not.toContain('a sudden pause')
+  expect(all().alertCount).toBe(1)
+  set('mentalWitness', true)
+  expect(view().read('observedDanger')).toBeUndefined()
+  set('dangerNow', false)
+  expect(all().alertCount).toBe(0)
+})

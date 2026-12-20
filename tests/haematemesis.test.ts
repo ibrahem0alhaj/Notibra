@@ -53,7 +53,7 @@ test('uncertain appearance, amount and recurrence are attributed without assigni
     expect(line.text).toContain('«\u2068two streaks\u2069»')
     expect(line.text).toContain(lang === 'ar' ? 'بحسب المرافق' : 'Collateral account')
     expect(line.complaintId).toBe(amount.scope)
-    expect(line.templateVersion).toBe('32')
+    expect(line.templateVersion).toBe('33')
     expect(text(lang)).toContain(
       lang === 'ar' ? 'حبيبات تشبه تفل القهوة' : 'granular like coffee grounds',
     )

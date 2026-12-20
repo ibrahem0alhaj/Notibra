@@ -1,4 +1,4 @@
-import { musclePaths } from './catalog.ts'
+import { musclePaths, perceptionPaths } from './catalog.ts'
 import { L, type Predicate, type Question } from '../domain/model.ts'
 import { choice, free, group } from './builder.ts'
 import { is, possible } from './sources.ts'
@@ -78,7 +78,7 @@ export const dizzyChecks = [
       'صار فيه تشوّش مفاجئ بالتفكير هالمرة حتى لو راح؟',
     ),
     L('sudden confusion during this episode', 'تشوّش مفاجئ خلال النوبة'),
-    { ref: 'suddenNeuro' },
+    { ref: 'suddenNeuro', also: perceptionPaths },
   ),
   urgent(
     'doubleVision',

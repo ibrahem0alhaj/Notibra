@@ -1,4 +1,4 @@
-# Architecture · M03-10a/b
+# Architecture · M03-10c–e
 
 [BodyFigure](../src/features/BodyFigure.tsx) draws original local SVG contours, landmarks and markers. It shares 48 view-specific IDs and bilingual labels from [anatomy](../src/content/anatomy.ts) with the native checkbox list. The geometry stays fixed in RTL. The region buttons use one Tab stop and arrow navigation. The view and keyboard position are transient. The active account drives pressed and checked states. The overlay for the other question uses only the active answer from the same episode. Stale or disputed alternatives stay out of the overlay. Regions and optional text share an account revision in the encounter. Clearing the last region and text returns the answer to unasked. Origin and spread have independent evidence IDs. Chest and pleuritic radiation use the existing gated `whereTo` answer, including its stale-answer review. Other mapped episodes use `bodySpread`. Depressive symptoms and anxiety omit the body map. The map never infers answers to warning or location predicates. Labels are rendered in the requested language when displayed.
 
@@ -12,9 +12,13 @@ Workspace remembers each episode’s last section and the question key within ea
 
 The encounter ID stays internal. For repeated complaints, [episodeLabels](../src/features/episodeLabels.ts) selects a short, distinct location or timing detail from active, undisputed answers. It quotes free text in its original language. If no detail distinguishes an episode, the label uses recording order. Reordering the history leaves that order unchanged. Edits can change a label while navigation, evidence and warning acknowledgement continue to use stable IDs.
 
-## Depressive symptoms and anxiety
+## Mental health histories
 
-[Personal safety and background](../src/content/mentalHistory.ts) use encounter addresses for current concerns, recent harm, lifetime attempts, immediate support and background. The two presenting histories reuse definitions for earlier thoughts, function and previous help at separate episode addresses. Interview cards include a private discussion reminder in the interface language. Patient wording and report language stay independent.
+[Personal safety and background](../src/content/mentalHistory.ts) use encounter addresses for current concerns, recent harm, lifetime attempts, immediate support and background. All five presenting histories reuse definitions for earlier thoughts, function and previous help at separate episode addresses. Interview cards include a private discussion reminder in the interface language. Patient wording and report language stay independent.
+
+[Panic attacks](../src/content/panic.ts), [hallucinations](../src/content/perceptions.ts) and [delusions](../src/content/beliefs.ts) add one shared question on immediate danger from others. Current physical symptoms and events during a spell have different keys. The [shared definitions for changes in perception and thinking](../src/content/mentalChanges.ts) keep each answer in its own episode. The private discussion reminder stays visible for these histories.
+
+A separate account is optional for each episode. Changing `mentalWitness` withdraws dependent witness details and warnings. Direct safety prompts do not depend on permission for an additional account or on the opening symptom. [Conflict rules](../src/engine/session.ts) flag harmful commands despite a denial of voices and observed confusion despite a direct denial. Contradictory statements stay out of factual reports. A specific positive warning remains actionable. Disputed answers to the same question require account review.
 
 [Content validation](../src/content/validate.ts) requires encounter warnings to use only shared inputs. Each relevant pathway can surface them. The [overview](../src/engine/overview.ts) keeps one copy per rule and fingerprints it with the encounter and supporting answer revisions. The log shows shared history without assigning the finding to the first complaint. Reordering leaves the acknowledgement intact. A changed trigger requires a fresh acknowledgement. Episode rules retain their own links and revision histories.
 
@@ -194,9 +198,11 @@ Both paths reuse episode definitions for neurological changes, chest pain, heada
 
 The time pattern gates spell length, frequency and intervals. The postural branch explores the delay on rising. A positional spinning question requires affirmative spinning and onset with head movement. Worsening alone cannot open it. A finished single spell with ongoing symptoms, continuous current symptoms with a denial, and severe nausea with nausea denied require clarification. Direct safety signals stay visible. No rule parses a quoted duration or infers that symptoms began together.
 
-## Four presentation formats · template v32
+## Four presentation formats · template v33
 
-The new openings use direct `lowMood` and `anxious` answers. Short formats retain functional changes, interest, worry, avoidance and critical findings. Personal safety statements keep separate links for current and earlier concerns, explicit denials and available support. See [eight fictional outputs](../tests/__snapshots__/mentalPresentation.test.ts.snap).
+The three new histories use answers about the spell, individual sensory experiences and reported concerns for their openings. [Bilingual examples](../tests/__snapshots__/experiencePresentation.test.ts.snap) show shared safety evidence once, episode details and informant attribution. The brief, standard and long formats keep confirmed warning inputs. The separate reasoning summary links to the supporting history and outstanding questions.
+
+The depressive symptoms and anxiety openings use direct `lowMood` and `anxious` answers. Short formats retain functional changes, interest, worry, avoidance and critical findings. Personal safety statements keep separate links for current and earlier concerns, explicit denials and available support. See [eight fictional outputs](../tests/__snapshots__/mentalPresentation.test.ts.snap).
 
 Direct `vaccineReceived` and `animalContact` answers can supply the opening. Food and water retain a possible-exposure opening because no single route represents the entire history. The shorter formats give priority to the product, timing, symptom details, animal, injury site, meal and water sources. The three teaching comparisons link to their own evidence and gaps. See the [eight bilingual examples](../tests/__snapshots__/prevention.test.ts.snap).
 

@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { suggest } from '../src/content/catalog'
+import { mentalPaths, suggest } from '../src/content/catalog'
 import { byKey } from '../src/content/questions'
 import { pathwayAlerts, referenceFor } from '../src/content/sources'
 import { reasoning } from '../src/engine/reasoning'
@@ -94,15 +94,22 @@ test('anxiety cannot explain away physical warning signs, or duplicate shared sa
   expect(alerts()).toEqual([])
 })
 
-test.each(['depressiveSymptoms', 'anxiety'] as const)(
+test.each(mentalPaths)(
   'all conditional mental health details in %s require fresh evidence after a correction',
   (path) => {
-    const { set, view, all, write, lines } = history(path)
     const covered = new Set<string>()
-    const exercise = (parent: string) => {
+    const exercise = (parent: string, prerequisite?: string) => {
+      // Denials from an earlier case can conflict with a later independent safety answer.
+      const { set, view, all, write, lines } = history(path)
+      if (prerequisite) set(prerequisite, true)
       set(parent, true)
       for (const child of view().visible.filter((q) => q.gate && !covered.has(q.key))) {
-        const value = child.field.type === 'binary' ? true : 'fictional detail'
+        const value =
+          child.field.type === 'binary'
+            ? true
+            : child.field.type === 'choice'
+              ? Object.keys(child.field.options)[0]
+              : 'fictional detail'
         covered.add(child.key)
         set(child.key, value)
         const id = view().read(child.key)!.id
@@ -120,16 +127,14 @@ test.each(['depressiveSymptoms', 'anxiety'] as const)(
       }
       set(parent, false)
     }
-    for (const item of view().visible)
+    for (const item of history(path).view().visible)
       if (
         (item.scope === 'complaint' || item.relevantTo?.includes(path)) &&
         item.field.type === 'binary'
       )
         exercise(item.key)
-    if (path === 'anxiety') {
-      set('worry', true)
-      exercise('worryControl')
-    }
+    if (path === 'anxiety') exercise('worryControl', 'worry')
+    if (path === 'hallucinations') exercise('sensorySleep', 'hearVoices')
     const expected = [...byKey.values()].filter(
       (q) => q.gate && (q.symptom === path || q.also?.includes(path) || q.relevantTo?.includes(path)),
     )

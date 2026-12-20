@@ -27,7 +27,9 @@ const normalize = (s: string) =>
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim()
 
-export const mentalPaths: Symptom[] = ['depressiveSymptoms', 'anxiety']
+export const perceptionPaths: Symptom[] = ['hallucinations', 'delusions']
+export const experiencePaths: Symptom[] = ['panicAttacks', ...perceptionPaths]
+export const mentalPaths: Symptom[] = ['depressiveSymptoms', 'anxiety', ...experiencePaths]
 export const spellPaths: Symptom[] = ['chills', 'rigors']
 export const eventPaths: Symptom[] = [
   'travelHistory',
@@ -448,6 +450,63 @@ export const catalog = {
       'شايل هم',
       'قلقان',
       'أشيل هم',
+    ],
+  },
+  panicAttacks: {
+    id: 'panicAttacks',
+    label: L('Panic attacks', 'نوبات هلع'),
+    aliases: [
+      'panic',
+      'panic attack',
+      'panic attacks',
+      'sudden fear',
+      'wave of fear',
+      'panic spells',
+      'نوبة هلع',
+      'نوبات الهلع',
+      'هلع',
+      'نوبة فزع',
+      'خوف مفاجئ',
+      'يجيني خوف فجأة',
+    ],
+  },
+  hallucinations: {
+    id: 'hallucinations',
+    label: L('Hallucinations or unusual perceptions', 'هلوسة أو تجارب حسّية غير معتادة'),
+    aliases: [
+      'hallucinations',
+      'hallucination',
+      'hearing voices',
+      'seeing things',
+      'voices',
+      'auditory hallucinations',
+      'visual hallucinations',
+      'هلاوس',
+      'هلوسات',
+      'أسمع أصوات',
+      'اسمع أصوات ما يسمعها غيري',
+      'أشوف أشياء',
+      'هلوسة سمعية',
+    ],
+  },
+  delusions: {
+    id: 'delusions',
+    label: L('Delusions or unusual beliefs', 'ضلالات أو معتقدات غير معتادة'),
+    aliases: [
+      'delusion',
+      'delusions',
+      'unusual beliefs',
+      'fixed belief',
+      'special messages',
+      'feeling watched',
+      'paranoia',
+      'أوهام',
+      'ضلالات',
+      'ضلالة',
+      'أفكار اضطهادية',
+      'أحس أحد يراقبني',
+      'أفكار غريبة',
+      'رسائل خاصة لي',
     ],
   },
   vaccinationHistory: {

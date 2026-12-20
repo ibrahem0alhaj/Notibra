@@ -19,6 +19,7 @@ import { jointSources } from './jointSources.ts'
 import { endocrineSources } from './endocrineSources.ts'
 import { urinarySources } from './urinarySources.ts'
 import {
+  perceptionPaths,
   mentalPaths,
   eventPaths,
   acuteInfectionPaths,
@@ -3644,14 +3645,153 @@ const mentalAlerts: Rule[] = [
   ),
 ]
 
+const anxietyAlerts = [
+  ...mentalAlerts,
+  ...chestAlerts.filter((r) => r.id === 'ongoing'),
+  ...respiratoryAlerts.filter((r) => ['speech', 'dyspRest'].includes(r.id)),
+  concurrent,
+]
+const safeguarding: Rule[] = [
+  {
+    ...alert(
+      'dangerFromOthers',
+      is('dangerNow'),
+      'privateSafety',
+      'Take any immediate threat seriously. Involve the supervisor or local emergency team now. Check immediate safety privately and follow local safeguarding procedures.',
+      'خذ أي تهديد فوري بجدّية. أشرك المشرف أو فريق الطوارئ المحلي الآن وتحقّق من السلامة على انفراد واتّبع إجراءات الحماية المحلية.',
+    ),
+    scope: 'encounter',
+  },
+  alert(
+    'witnessDanger',
+    is('observedDanger'),
+    'privateSafety',
+    'An informant describes possible immediate danger. Involve the supervisor or emergency team now. Clarify what was observed without delaying help or disclosing private information.',
+    'أفاد المرافق باحتمال وجود خطر فوري. أشرك المشرف أو فريق الطوارئ الآن واستوضح ما لوحظ دون تأخير المساعدة أو كشف معلومات خاصة.',
+  ),
+]
+const panicAlerts = [
+  alert(
+    'spellPulse',
+    {
+      op: 'any',
+      terms: [
+        { op: 'all', terms: [is('palNow'), is('dyspNow')] },
+        {
+          op: 'all',
+          terms: [is('spellHeart'), { op: 'any', terms: [is('spellBreath'), is('spellFaint')] }],
+        },
+      ],
+    },
+    ['palpitationsNhs', 'panicAssessment'],
+    'Palpitations and difficulty breathing or near fainting need urgent review. Involve the supervisor now. Clarify overlap and seek emergency help immediately if ongoing.',
+    'يستدعي الخفقان مع صعوبة التنفّس أو قرب الإغماء مراجعة عاجلة. أشرك المشرف الآن وتحقّق من تزامن الأعراض واطلب المساعدة الطارئة فورًا إذا استمرّت.',
+  ),
+  alert(
+    'spellConcern',
+    { op: 'any', terms: [is('episodePain'), is('loss'), is('recoveryState', 'incomplete')] },
+    ['panicAssessment', 'acute', 'blackouts'],
+    'Chest pain, a blackout or incomplete recovery may have a serious physical cause. Involve the supervisor immediately. Clarify timing, exertion and recovery. Seek emergency help now for ongoing danger.',
+    'قد يكون لألم الصدر أو فقدان الوعي أو عدم اكتمال التعافي سبب جسدي خطير. أشرك المشرف فورًا واستوضح التوقيت والمجهود والتعافي. اطلب المساعدة الطارئة الآن عند استمرار الخطر.',
+  ),
+]
+
+const changeAlerts = [
+  alert(
+    'attentionConcern',
+    { op: 'any', terms: ['dizzyConfusion', 'attentionChange', 'observedConfusion'].map((k) => is(k)) },
+    ['acuteConfusion', 'sensoryChanges'],
+    'Sudden confusion or fluctuating attention can reflect acute illness. Involve the supervisor or emergency team immediately. Check alertness, timing and recent changes with an informant if available.',
+    'قد يشير التشوّش المفاجئ أو تقلّب الانتباه إلى مرض حاد. أشرك المشرف أو فريق الطوارئ فورًا وتحقّق من اليقظة والتوقيت والتغيّرات الحديثة مع المرافق إن أمكن.',
+  ),
+  alert(
+    'physicalChange',
+    {
+      op: 'any',
+      terms: ['changeInjury', 'changeSeizure', 'changeHeadache', 'giFever'].map((k) => is(k)),
+    },
+    ['psychosisHistory', 'psychosisAssessment'],
+    'A physical or neurological cause may need urgent attention. Involve the supervisor now. Check the sequence, current symptoms and consciousness. Seek emergency help immediately for ongoing danger.',
+    'قد يستدعي سبب جسدي أو عصبي انتباهًا عاجلًا. أشرك المشرف الآن وتحقّق من التسلسل والأعراض الحالية والوعي واطلب مساعدة طارئة فورًا عند استمرار الخطر.',
+  ),
+  alert(
+    'postnatalConcern',
+    is('postnatalOnset'),
+    'postnatalChange',
+    'Sudden changes in thinking or perception soon after birth may be an emergency. Involve the supervisor or emergency team immediately. Check timing and safety for the person and baby.',
+    'قد يكون التغيّر المفاجئ في التفكير أو الإدراك بعد الولادة حالة طارئة. أشرك المشرف أو فريق الطوارئ فورًا وتحقّق من التوقيت وسلامة الشخص والمولود.',
+  ),
+  alert(
+    'agitationConcern',
+    is('severeAgitation'),
+    ['sensoryChanges', 'acuteConfusion'],
+    'Severe agitation may accompany acute illness or distress. Involve the supervisor or emergency team immediately. Clarify recent changes and safety without assuming violent intent.',
+    'قد يصاحب الهياج الشديد مرضًا حادًا أو ضيقًا شديدًا. أشرك المشرف أو فريق الطوارئ فورًا واستوضح التغيّرات الحديثة والسلامة دون افتراض نيّة العنف.',
+  ),
+]
+export const sensoryKeys = [
+  'hearVoices',
+  'hearSounds',
+  'seeThings',
+  'feelTouch',
+  'senseSmell',
+  'senseTaste',
+]
+export const commandKeys = ['voiceSelf', 'voiceOthers', 'voicePressure']
+const sensoryAlerts = [
+  alert(
+    'harmCommand',
+    { op: 'any', terms: commandKeys.map((k) => is(k)) },
+    'sensoryChanges',
+    'A voice urging harm may signal immediate danger regardless of stated intent. Involve the supervisor or emergency team immediately. Check timing, pressure to act, any actions and current safety.',
+    'قد يشير صوت يحثّ على الإيذاء إلى خطر فوري بصرف النظر عن النيّة المذكورة. أشرك المشرف أو فريق الطوارئ فورًا واستوضح التوقيت والإلحاح وأي تصرّف والسلامة الحالية.',
+  ),
+  alert(
+    'rapidPerception',
+    is('perceptionRapid'),
+    'sensoryChanges',
+    'Rapidly worsening sensory changes may reflect acute illness. Involve the supervisor or emergency team immediately. Check for confusion and immediate danger.',
+    'قد يشير التفاقم السريع للتغيّرات الحسّية إلى مرض حاد. أشرك المشرف أو فريق الطوارئ فورًا وتحقّق من التشوّش وأي خطر مباشر.',
+  ),
+  alert(
+    'sensoryReview',
+    { op: 'any', terms: sensoryKeys.map((k) => is(k)) },
+    ['sensoryChanges', 'psychosisAssessment'],
+    'Changes in perception need prompt assessment. Discuss timing, possible physical causes and safety with the supervisor now. Escalate any immediate danger without delay.',
+    'تستدعي تغيّرات الإدراك تقييمًا عاجلًا. ناقش التوقيت والأسباب الجسدية المحتملة والسلامة مع المشرف الآن واطلب المساعدة فورًا عند أي خطر مباشر.',
+    'important',
+  ),
+]
+
+const beliefAlerts = [
+  alert(
+    'protectiveAction',
+    is('urgentAction'),
+    ['psychosisAssessment', 'privateSafety'],
+    'Acting on a perceived threat may put someone in immediate danger. Involve the supervisor or emergency team now. Clarify actions and immediate safety. Do not dismiss a possible real threat.',
+    'قد يعرّض التصرّف استجابةً للشعور بتهديد أحدًا لخطر مباشر. أشرك المشرف أو فريق الطوارئ الآن واستوضح التصرّفات والسلامة الحالية. لا تستبعد وجود تهديد حقيقي.',
+  ),
+  alert(
+    'beliefReview',
+    { op: 'any', terms: [is('specialMeaning'), is('thoughtControl'), is('beliefDistress')] },
+    ['psychosisAssessment', 'thoughtChanges', 'saudiSymptoms'],
+    'Discuss the reported experience and its impact with the supervisor now. Check for changes in function, physical illness and immediate danger without assuming a diagnosis. Seek emergency help for immediate danger.',
+    'ناقش التجربة المذكورة وأثرها مع المشرف الآن. تحقّق من تغيّر الأداء وأي مرض جسدي أو خطر مباشر دون افتراض تشخيص. اطلب مساعدة طارئة عند وجود خطر مباشر.',
+    'important',
+  ),
+]
+
 // Each alert is indexed only for the pathways with applicable trigger questions.
 export const pathwayAlerts = {
   depressiveSymptoms: mentalAlerts,
-  anxiety: [
-    ...mentalAlerts,
-    ...chestAlerts.filter((r) => r.id === 'ongoing'),
-    ...respiratoryAlerts.filter((r) => ['speech', 'dyspRest'].includes(r.id)),
-    concurrent,
+  anxiety: anxietyAlerts,
+  delusions: [...mentalAlerts, ...safeguarding, ...changeAlerts, ...beliefAlerts],
+  hallucinations: [...mentalAlerts, ...safeguarding, ...changeAlerts, ...sensoryAlerts],
+  panicAttacks: [
+    ...anxietyAlerts,
+    ...safeguarding,
+    ...panicAlerts,
+    ...palpitationAlerts.filter((r) => r.id === 'persistentPalpitations'),
   ],
   exposureHistory: [...acuteInfectionRules, recentFluidExposure],
   contactHistory: [...acuteInfectionRules, tbContactReview],
@@ -3774,6 +3914,11 @@ export const pathwayAlerts = {
   other: [],
 }
 export const alerts = [
+  ...safeguarding,
+  ...panicAlerts,
+  ...changeAlerts,
+  ...sensoryAlerts,
+  ...beliefAlerts,
   ...mentalAlerts,
   vaccineAirway,
   priorReactionReview,
@@ -3851,6 +3996,15 @@ export const alerts = [
 export function referenceFor(q: Question, symptom?: Symptom): Source {
   if (!symptom) return q.ref
   // Use the same history references as the episode's specific timing prompts.
+  if (perceptionPaths.includes(symptom)) {
+    if (q.key === 'dizzyConfusion') return 'acuteConfusion'
+    if (['giFever', 'duration', 'otherStart'].includes(q.key)) return 'psychosisHistory'
+    if (q.ref === 'mentalFunction') return 'psychosisAssessment'
+  }
+  if (symptom === 'panicAttacks') {
+    if (['duration', 'otherStart'].includes(q.key) || q.ref === 'mentalFunction') return 'panicHistory'
+    if (q.key === 'episodePain') return 'panicAssessment'
+  }
   if (mentalPaths.includes(symptom) && ['duration', 'otherStart'].includes(q.key))
     return symptom === 'depressiveSymptoms' ? 'moodHistory' : 'anxietyHistory'
   if (symptom === 'depressiveSymptoms' && q.ref === 'mentalFunction') return 'moodHistory'

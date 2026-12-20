@@ -15,6 +15,7 @@ import { is } from './sources.ts'
 const positional: Symptom[] = ['orthopnoea']
 const breathingChecks: Symptom[] = [
   'anxiety',
+  'panicAttacks',
   ...positional,
   'claudication',
   'exercise',

@@ -2,6 +2,7 @@ import { L, type Symptom } from '../domain/model.ts'
 import {
   acuteInfectionPaths,
   spellPaths,
+  perceptionPaths,
   nodeSweatPaths,
   fatiguePallorPaths,
   haemPaths,
@@ -608,6 +609,7 @@ export const emesisHistory = [
         'recurrentInfections',
         ...spellPaths,
         ...nodeSweatPaths,
+        ...perceptionPaths,
         'weightLoss',
       ],
       ref: 'emesisHistory',

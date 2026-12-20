@@ -28,6 +28,142 @@ const moduleUrl =
   'https://github.com/openstax/osbooks-nursing-external-bundle/blob/128c6c3e0ee66850bd8cbb3aa02be736f10db74e/modules/'
 
 export const mentalSources = {
+  sensoryChanges: {
+    publisher: 'NHS',
+    title: 'Hallucinations and hearing voices',
+    date: '2025-07-28',
+    accessed,
+    url: 'https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/hallucinations-hearing-voices/',
+    part: 'Types, Causes, Urgent advice and Immediate action required',
+    setting:
+      'UK symptom guidance adapted for supervised adult interviews. Local emergency procedures apply.',
+    rationale: L(
+      'Ask what was experienced and when, including around sleep. Ask directly about commands to harm, rapid worsening and severe agitation. Seek immediate help for these concerns.',
+      'استوضح طبيعة التجربة وتوقيتها وعلاقتها بالنوم. اسأل مباشرةً عن أوامر بالإيذاء والتفاقم السريع والهياج الشديد واطلب المساعدة فورًا عند وجودها.',
+    ),
+  },
+  thoughtChanges: {
+    publisher: 'National Institute of Mental Health',
+    title: 'Understanding Psychosis',
+    date: 'NIH Publication No. 23-MH-8110, no revision date shown',
+    accessed,
+    url: 'https://www.nimh.nih.gov/health/publications/understanding-psychosis',
+    part: 'What are the signs and symptoms of psychosis? What causes psychosis?',
+    setting: 'US public education adapted for adult symptom histories.',
+    rationale: L(
+      'Explore the meaning of experiences, changes in sleep or function and the timing of medicines or substances. No single experience establishes a cause.',
+      'استوضح معنى التجربة وتغيّر النوم أو الأداء وتوقيت استخدام الأدوية أو المواد. التجربة وحدها لا تحدّد السبب.',
+    ),
+  },
+  saudiSymptoms: {
+    publisher: 'Saudi Ministry of Health',
+    title: 'Schizophrenia (الفصام)',
+    date: '2023-08-31 (article update)',
+    accessed,
+    url: 'https://www.moh.gov.sa/en/HealthAwareness/EducationalContent/Diseases/Mental/Pages/008.aspx',
+    part: 'Positive symptoms, changes in behaviour and thoughts, and When to see a doctor',
+    setting: 'Saudi public information. Symptom descriptions only, without assuming a disorder.',
+    rationale: L(
+      'Ask about changes in perception, how strongly a view is held and its effect on behaviour. Take the experience seriously and avoid assigning a diagnosis.',
+      'استوضح التغيّر في الإدراك ومدى القناعة بالفكرة وأثرها على التصرّف. خذ التجربة بجدّية وتجنّب افتراض تشخيص.',
+    ),
+  },
+  psychosisHistory: {
+    publisher: 'American Academy of Family Physicians',
+    title: 'Recognition and Differential Diagnosis of Psychosis in Primary Care',
+    date: '2015-06-15',
+    accessed,
+    url: 'https://www.aafp.org/pubs/afp/issues/2015/0615/p856.html',
+    part: 'Differential Diagnosis and Diagnostic Strategy, History and Physical Examination (neurological history, fever, culture, collateral and mental status)',
+    setting:
+      'Primary care review, adult history only. Physical and neurological concerns require clinical assessment.',
+    rationale: L(
+      'Check for recent illness, injury, seizures and new headache. Explore course and cultural context, compare accounts and seek supervision promptly. Do not presume a psychiatric cause.',
+      'اسأل عن المرض والإصابة والتشنّجات الحديثة والصداع الجديد. استوضح المسار والسياق الثقافي وقارن الإفادات واطلب إشرافًا عاجلًا دون افتراض سبب نفسي.',
+    ),
+  },
+  acuteConfusion: {
+    publisher: 'NICE',
+    title: 'Delirium: prevention, diagnosis and management in hospital and long-term care (CG103)',
+    date: '2023-01-18',
+    accessed,
+    url: 'https://www.nice.org.uk/guidance/cg103/chapter/recommendations',
+    part: '1.3.1–2, Indicators of delirium at presentation',
+    setting:
+      'Adults at risk in hospital or long-term care. History prompts extended to changes from usual functioning.',
+    rationale: L(
+      'Ask about confusion or fluctuating attention over hours or days, including changes noticed by others. Involve the supervisor immediately for acute changes.',
+      'اسأل عن التشوّش أو تقلّب الانتباه خلال ساعات أو أيام، بما فيه ما لاحظه الآخرون. أشرك المشرف فورًا عند أي تغيّر حاد.',
+    ),
+  },
+  postnatalChange: {
+    publisher: 'NICE',
+    title: 'Antenatal and postnatal mental health (CG192)',
+    date: '2020-02-11',
+    accessed,
+    url: 'https://www.nice.org.uk/guidance/cg192/chapter/Recommendations',
+    part: '1.5.11–12 and 1.6.3–4, sudden postnatal symptoms and safeguarding',
+    setting:
+      'Postnatal mental health. Ask only where relevant without inferring pregnancy or parenthood.',
+    rationale: L(
+      'Sudden changes in perception or thinking after giving birth need immediate clinical assessment. Clarify timing and safety for the person and baby with the supervisor.',
+      'يستدعي التغيّر المفاجئ في الإدراك أو التفكير بعد الولادة تقييمًا طبيًا فوريًا. استوضح التوقيت وسلامة الشخص والمولود مع المشرف.',
+    ),
+  },
+  psychosisAssessment: {
+    publisher: 'NICE',
+    title: 'Psychosis and schizophrenia in adults (CG178)',
+    date: '2026-09-04',
+    accessed,
+    url: 'https://www.nice.org.uk/guidance/cg178/chapter/recommendations',
+    part: '1.1.1.1, 1.1.4.2–3, 1.2.1.1, 1.3.1.2, 1.3.3.1–4 and 1.4.5, culture, information sharing, early assessment and safety',
+    setting:
+      'Adults with possible psychotic symptoms. Student review prompts, no diagnostic or referral algorithm.',
+    rationale: L(
+      'Explore distress, social changes, medical history, substance use and safety with attention to cultural context. Agree what may be shared. Discuss concerning changes with the supervisor without delay.',
+      'استوضح الضيق والتغيّرات الاجتماعية والتاريخ الطبي واستخدام المواد والسلامة مع مراعاة السياق الثقافي. اتّفق على ما يمكن مشاركته وناقش التغيّرات المقلقة مع المشرف دون تأخير.',
+    ),
+  },
+  panicHistory: {
+    publisher: 'National Institute of Mental Health',
+    title: 'Panic Disorder: What You Need to Know',
+    url: 'https://www.nimh.nih.gov/health/publications/panic-disorder-when-fear-overwhelms',
+    date: 'revised 2025',
+    accessed,
+    part: 'What is panic disorder? Signs and symptoms, diagnosis and co-occurring illnesses',
+    setting: 'US public education adapted to an adult history of individual spells.',
+    rationale: L(
+      'Ask how the spell built up and settled, what the person felt, and whether fear of recurrence changed everyday activities. A single spell does not establish panic disorder.',
+      'استوضح كيف اشتدّت النوبة وهدأت وما شعر به الشخص، وهل غيّر الخوف من تكرارها نشاطه اليومي. النوبة الواحدة لا تثبت اضطراب الهلع.',
+    ),
+  },
+  panicAssessment: {
+    publisher: 'NICE',
+    title: 'Generalised anxiety disorder and panic disorder in adults (CG113)',
+    date: '2020-06-15',
+    accessed,
+    url: 'https://www.nice.org.uk/guidance/cg113/chapter/Recommendations',
+    part: '1.3.2–6, Diagnosis, Comorbidities and Presentation in A&E with panic attacks',
+    setting: 'Adult assessment, including acute presentations. Supervisory prompt adapted for students.',
+    rationale: L(
+      'Ask about physical symptoms, prior care, medicines and the sequence of events. Acute physical problems need separate assessment even when fear is prominent.',
+      'اسأل عن الأعراض الجسدية والرعاية السابقة والأدوية وتسلسل الأحداث. تتطلّب المشكلات الجسدية الحادّة تقييمًا مستقلًا حتى عند وجود خوف شديد.',
+    ),
+  },
+  privateSafety: {
+    publisher: 'NICE',
+    title: 'Self-harm: assessment, management and preventing recurrence (NG225)',
+    url: 'https://www.nice.org.uk/guidance/ng225/chapter/Recommendations',
+    date: '2022-09-07',
+    accessed,
+    part: '1.2.2, 1.3.1, 1.4.1 and 1.6.1–5, consent, safeguarding, carers and safety without stratification',
+    setting:
+      'Principles from self-harm guidance adapted for a private adult interview. Local rules govern consent and emergency action.',
+    rationale: L(
+      'Ask privately about danger from other people. Discuss consent before inviting a separate account. Record direct observations without names. Involve supervising staff immediately for any urgent concern.',
+      'اسأل على انفراد عن أي خطر من الآخرين. ناقش الموافقة قبل طلب إفادة منفصلة. سجّل المشاهدات المباشرة بلا أسماء وأشرك المشرف فورًا عند أي قلق عاجل.',
+    ),
+  },
   moodHistory: {
     ...psychology,
     part: 'Major Depressive Disorder, Results of Major Depressive Disorder, Bipolar Disorder, Unspecified Mood Disorder and A Diathesis-Stress Model and Major Depressive Disorders',
