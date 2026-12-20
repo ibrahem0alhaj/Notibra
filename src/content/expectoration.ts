@@ -459,7 +459,13 @@ export const expectoration = [
     L('Have you been sweating at night lately?', 'هل صرت تتعرّق في الليل مؤخرًا؟'),
     L('recent night sweats', 'تعرّق ليلي مؤخرًا'),
     {
-      also: [...respiratoryOverlap, 'weightLoss', ...fatiguePallorPaths, ...nodeSweatPaths],
+      also: [
+        ...respiratoryOverlap,
+        'weightLoss',
+        'recurrentInfections',
+        ...fatiguePallorPaths,
+        ...nodeSweatPaths,
+      ],
       ref: 'tbSaudi',
     },
   ),
@@ -476,6 +482,7 @@ export const expectoration = [
         'jaundice',
         ...waterPaths,
         ...nodeSweatPaths,
+        'recurrentInfections',
         ...fatiguePallorPaths,
       ],
       priority: 'critical',

@@ -608,6 +608,7 @@ export const stoolHistory = [
         'jaundice',
         ...waterPaths,
         ...nodeSweatPaths,
+        'recurrentInfections',
         ...fatiguePallorPaths,
       ],
       when: is('weightLoss'),

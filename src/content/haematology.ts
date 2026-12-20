@@ -1,6 +1,6 @@
 import { L } from '../domain/model.ts'
 import { free, group } from './builder.ts'
-import { nodeSweatPaths, haemPaths, fatiguePallorPaths } from './catalog.ts'
+import { oncologyPaths, nodeSweatPaths, haemPaths, fatiguePallorPaths } from './catalog.ts'
 import { is, possible } from './sources.ts'
 
 const initial = group('urgent', 'bloodLoss', 'critical', 'easyBruising')
@@ -12,7 +12,7 @@ const shared = { relevantTo: haemPaths }
 const detail = { field: free }
 const both = { also: haemPaths.filter((path) => path !== 'easyBruising') }
 
-const extended = { also: [...both.also, ...fatiguePallorPaths] }
+const extended = { also: [...both.also, ...fatiguePallorPaths, 'recurrentInfections' as const] }
 const periodHistory = { relevantTo: [...haemPaths, ...fatiguePallorPaths], ref: 'bleedHistory' as const }
 
 // A direct danger report must remain available even if the presenting concern is uncertain.
@@ -95,7 +95,11 @@ export const haemHistory = [
       'وين لاحظت الشي اللي ممكن يكون دم؟ وأي مواضع مو متأكّد منها؟',
     ),
     L('Possible bleeding sites were described as {}.', 'المواضع المحتملة للنزف بحسب الإفادة {}.'),
-    { also: ['easyBruising', ...fatiguePallorPaths], ...detail, when: possible('bleedEpisode') },
+    {
+      also: ['easyBruising', ...fatiguePallorPaths, 'recurrentInfections'],
+      ...detail,
+      when: possible('bleedEpisode'),
+    },
   ),
   related(
     'haemTogether',
@@ -148,7 +152,7 @@ export const haemHistory = [
     L('Recent repeated infections', 'عدوى متكرّرة مؤخرًا'),
     L('Have you had repeated infections recently?', 'تكرّرت عندك التهابات بسبب عدوى مؤخرًا؟'),
     L('recent recurrent infections', 'عدوى متكرّرة مؤخرًا'),
-    { ...extended, ref: 'bloodChanges' },
+    { also: [...extended.also, 'weightLoss'], ref: 'bloodChanges' },
   ),
   related(
     'haemImpact',
@@ -161,7 +165,7 @@ export const haemHistory = [
       'The impact on daily life and any care so far were described as {}.',
       'الأثر على الحياة اليومية وأي رعاية حتى الآن بحسب الإفادة {}.',
     ),
-    { also: [...both.also, ...nodeSweatPaths], ...detail, ref: 'bleedHistory' },
+    { also: [...both.also, ...nodeSweatPaths, ...oncologyPaths], ...detail, ref: 'bleedHistory' },
   ),
   past(
     'haemDisorder',

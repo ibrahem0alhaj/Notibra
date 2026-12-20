@@ -1,0 +1,341 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`two oncology histories keep shared attribution, explicit overlap, teaching and corrections traceable in four formats > ar brief 1`] = `
+"entry.1+1.weightDown | أُبلغ عن نقص الوزن خلال هذه الفترة.
+1.lossIntent | كان نقص الوزن مقصودًا جزئيًا فقط.
+1.nodeEpisode | أُبلغ عن كتلة قد تكون عقدة لمفاوية متورّمة خلال النوبة.
+1.lossAmount | مقدار نقص الوزن ومدّته حسب الإفادة «⁨4 kg over three months⁩».
+1.lossBeyondPlan | وُصف النقص المقصود وما زاد عليه كما يلي «⁨2 kg beyond the goal⁩».
+1.lossExplanation | بحسب الإفادة، ما زال التقييم جاريًا.
+1.lossAssessed | أُبلغ عن تقييم سابق لنقص الوزن غير المقصود.
+1.lossNodeOverlap | نُفي وجود كتلة أثناء نقص الوزن.
+1.earlyFull | أُبلغ عن الشبع قبل إكمال الوجبة المعتادة.
+1.nodeSites | حُدّدت مواضع الكتل المحتملة كما يلي «⁨left armpit⁩».
+entry.2+2.haemInfections | يذكر المرافق وجود عدوى متكرّرة مؤخرًا.
+2.bruiseEasy | نُفي وجود سهولة ظهور الكدمات خلال هذه النوبة.
+2.infectionFrequency | عدد النوبات والفواصل بينها والتغيّر في تكرارها بحسب الإفادة «⁨three bouts in winter⁩».
+2.infectionSites | وُصفت مواضع العدوى المحتملة وأعراضها كما يلي «⁨skin and chest⁩».
+2.infectionClear | أُبلغ عن زوال الأعراض تمامًا بين جميع النوبات.
+2.infectionWeightOverlap | نُفي وجود تزامن نوبات العدوى مع نقص الوزن المذكور.
+2.weightLoss | أُبلغ عن نقص الوزن مؤخرًا دون قصد.
+shared.pastCancer | بحسب الإفادة، يشمل التاريخ المرضي تاريخ مرض سرطاني لم يعد نشطًا."
+`;
+
+exports[`two oncology histories keep shared attribution, explicit overlap, teaching and corrections traceable in four formats > ar long 1`] = `
+"entry.1+1.weightDown | أُبلغ عن نقص الوزن خلال هذه الفترة.
+1.lossIntent | كان نقص الوزن مقصودًا جزئيًا فقط.
+1.nodeEpisode | أُبلغ عن كتلة قد تكون عقدة لمفاوية متورّمة خلال النوبة.
+1.lossAmount | مقدار نقص الوزن ومدّته حسب الإفادة «⁨4 kg over three months⁩».
+1.lossBeyondPlan | وُصف النقص المقصود وما زاد عليه كما يلي «⁨2 kg beyond the goal⁩».
+1.lossExplanation | بحسب الإفادة، ما زال التقييم جاريًا.
+1.lossFullDetail | وُصفت بداية الشبع المبكّر والتغيّر في حجم الوجبات كما يلي «⁨half a meal⁩».
+1.lossAssessed | أُبلغ عن تقييم سابق لنقص الوزن غير المقصود.
+1.lossNodeOverlap | نُفي وجود كتلة أثناء نقص الوزن.
+1.earlyFull | أُبلغ عن الشبع قبل إكمال الوجبة المعتادة.
+1.nodeSites | حُدّدت مواضع الكتل المحتملة كما يلي «⁨left armpit⁩».
+1.oncologyTiming | وُصف التوقيت بالنسبة لرعاية السرطان كما يلي «⁨weight stable until spring⁩».
+entry.2+2.haemInfections | يذكر المرافق وجود عدوى متكرّرة مؤخرًا.
+2.bruiseEasy | نُفي وجود سهولة ظهور الكدمات خلال هذه النوبة.
+2.infectionFrequency | عدد النوبات والفواصل بينها والتغيّر في تكرارها بحسب الإفادة «⁨three bouts in winter⁩».
+2.infectionSites | وُصفت مواضع العدوى المحتملة وأعراضها كما يلي «⁨skin and chest⁩».
+2.infectionIntervals | وُصفت الفترات الخالية من الأعراض كما يلي «⁨a month between bouts⁩».
+2.infectionDays | عدد الأيام التي ظهرت فيها الأعراض خلال الأسبوع الماضي 0.
+2.infectionResults | الفحوصات ونتائجها بحسب الإفادة «⁨no result recalled⁩».
+2.infectionClear+2.infectionTests | أُبلغ عن زوال الأعراض تمامًا بين جميع النوبات وفحوصات سابقة لاشتباه بعدوى.
+2.infectionWeightOverlap | نُفي وجود تزامن نوبات العدوى مع نقص الوزن المذكور.
+2.oncologyTiming | وُصف التوقيت بالنسبة لرعاية السرطان كما يلي «⁨bouts began last winter⁩».
+2.weightLoss | أُبلغ عن نقص الوزن مؤخرًا دون قصد.
+shared.oncologyCare | تاريخ السرطان والرعاية بحسب الإفادة «⁨care five years ago⁩».
+shared.pastCancer | بحسب الإفادة، يشمل التاريخ المرضي تاريخ مرض سرطاني لم يعد نشطًا."
+`;
+
+exports[`two oncology histories keep shared attribution, explicit overlap, teaching and corrections traceable in four formats > ar reasoning 1`] = `
+[
+  [
+    "نقص الوزن وتناول الطعام",
+    "قد تختلف الشهية عن كمية الطعام المتناولة فعليًا. راجع البلع وتوفّر الوجبات وأعراض الأمعاء والقياسات السابقة قبل بحث الأسباب.",
+    "lossHistory",
+    [
+      "1.weightDown",
+    ],
+    [],
+    [
+      "1.lossIntent",
+      "1.lossAmount",
+      "1.lossBeyondPlan",
+      "1.lossAssessed",
+      "1.lossExplanation",
+      "1.earlyFull",
+      "1.lossFullDetail",
+    ],
+    [
+      "swallowTrouble",
+      "lossContinuing",
+      "lossAssessmentDetail",
+      "weightMeasured",
+      "weightAppetite",
+      "weightIntake",
+      "mealAccess",
+      "lossBowel",
+      "upperCancerFamily",
+    ],
+  ],
+  [
+    "نقص الوزن مع أعراض عامة",
+    "قد يصاحب اللمفومة وأمراضًا أخرى نقص في الوزن مع حمّى أو تعرّق غزير أو تورّم العقد اللمفاوية. استوضح التوقيت وما لوحظ بالفعل. لا يكفي وجود كتلة أو تغيّر الوزن لإثبات التشخيص.",
+    "lossSystemic",
+    [
+      "1.weightDown",
+      "1.nodeEpisode",
+    ],
+    [],
+    [
+      "1.lossIntent",
+      "1.nodeSites",
+      "1.lossNodeOverlap",
+      "shared.pastCancer",
+      "shared.oncologyCare",
+      "1.oncologyTiming",
+    ],
+    [
+      "nightSweats",
+      "giFever",
+      "haemInfections",
+      "boneAche",
+      "waterFatigue",
+      "activeCancer",
+    ],
+  ],
+  [
+    "تكرّر العدوى أو استمرارها واضطرابات الدم",
+    "قد تجتمع العدوى والكدمات والنزف والإرهاق في اضطرابات الدم. قارن المواضع والتعافي بين النوبات والفحوصات السابقة وتوقيت العلاج. لا تثبت الأعراض وحدها انخفاض تعداد خلايا الدم أو نقص المناعة.",
+    "bloodContext",
+    [
+      "2.haemInfections",
+      "2.weightLoss",
+    ],
+    [
+      "2.bruiseEasy",
+    ],
+    [
+      "2.infectionSites",
+      "2.infectionFrequency",
+      "2.infectionClear",
+      "2.infectionIntervals",
+      "2.infectionResults",
+      "2.infectionWeightOverlap",
+      "shared.oncologyCare",
+      "2.oncologyTiming",
+    ],
+    [
+      "bleedEpisode",
+      "feverImmune",
+      "infectionPersistent",
+      "infectionUnusual",
+      "immuneHistory",
+      "infectionDistribution",
+      "haemFatigue",
+      "boneAche",
+      "infectionAdmission",
+    ],
+  ],
+]
+`;
+
+exports[`two oncology histories keep shared attribution, explicit overlap, teaching and corrections traceable in four formats > ar standard 1`] = `
+"entry.1+1.weightDown | أُبلغ عن نقص الوزن خلال هذه الفترة.
+1.lossIntent | كان نقص الوزن مقصودًا جزئيًا فقط.
+1.nodeEpisode | أُبلغ عن كتلة قد تكون عقدة لمفاوية متورّمة خلال النوبة.
+1.lossAmount | مقدار نقص الوزن ومدّته حسب الإفادة «⁨4 kg over three months⁩».
+1.lossBeyondPlan | وُصف النقص المقصود وما زاد عليه كما يلي «⁨2 kg beyond the goal⁩».
+1.lossExplanation | بحسب الإفادة، ما زال التقييم جاريًا.
+1.lossFullDetail | وُصفت بداية الشبع المبكّر والتغيّر في حجم الوجبات كما يلي «⁨half a meal⁩».
+1.lossAssessed | أُبلغ عن تقييم سابق لنقص الوزن غير المقصود.
+1.lossNodeOverlap | نُفي وجود كتلة أثناء نقص الوزن.
+1.earlyFull | أُبلغ عن الشبع قبل إكمال الوجبة المعتادة.
+1.nodeSites | حُدّدت مواضع الكتل المحتملة كما يلي «⁨left armpit⁩».
+1.oncologyTiming | وُصف التوقيت بالنسبة لرعاية السرطان كما يلي «⁨weight stable until spring⁩».
+entry.2+2.haemInfections | يذكر المرافق وجود عدوى متكرّرة مؤخرًا.
+2.bruiseEasy | نُفي وجود سهولة ظهور الكدمات خلال هذه النوبة.
+2.infectionFrequency | عدد النوبات والفواصل بينها والتغيّر في تكرارها بحسب الإفادة «⁨three bouts in winter⁩».
+2.infectionSites | وُصفت مواضع العدوى المحتملة وأعراضها كما يلي «⁨skin and chest⁩».
+2.infectionIntervals | وُصفت الفترات الخالية من الأعراض كما يلي «⁨a month between bouts⁩».
+2.infectionDays | عدد الأيام التي ظهرت فيها الأعراض خلال الأسبوع الماضي 0.
+2.infectionResults | الفحوصات ونتائجها بحسب الإفادة «⁨no result recalled⁩».
+2.infectionClear+2.infectionTests | أُبلغ عن زوال الأعراض تمامًا بين جميع النوبات وفحوصات سابقة لاشتباه بعدوى.
+2.infectionWeightOverlap | نُفي وجود تزامن نوبات العدوى مع نقص الوزن المذكور.
+2.oncologyTiming | وُصف التوقيت بالنسبة لرعاية السرطان كما يلي «⁨bouts began last winter⁩».
+2.weightLoss | أُبلغ عن نقص الوزن مؤخرًا دون قصد.
+shared.oncologyCare | تاريخ السرطان والرعاية بحسب الإفادة «⁨care five years ago⁩».
+shared.pastCancer | بحسب الإفادة، يشمل التاريخ المرضي تاريخ مرض سرطاني لم يعد نشطًا."
+`;
+
+exports[`two oncology histories keep shared attribution, explicit overlap, teaching and corrections traceable in four formats > en brief 1`] = `
+"entry.1+1.weightDown | The patient reports weight loss during this period.
+1.lossIntent | The weight loss was only partly intentional.
+1.nodeEpisode | The patient reports a lump described as a possible swollen lymph node during this episode.
+1.lossAmount | Reported weight loss and interval were «⁨4 kg over three months⁩».
+1.lossBeyondPlan | The intended and additional losses were described as «⁨2 kg beyond the goal⁩».
+1.lossExplanation | According to the history, the assessment was still in progress.
+1.lossAssessed | The patient reports prior assessment of the unintended loss.
+1.lossNodeOverlap | The patient denies a lump present while weight was falling.
+1.earlyFull | The patient reports feeling full before finishing a usual meal.
+1.nodeSites | Possible lump sites were described as «⁨left armpit⁩».
+entry.2+2.haemInfections | The informant reports recent recurrent infections.
+2.bruiseEasy | The patient denies easy bruising during this episode.
+2.infectionFrequency | The reported number, spacing and change in frequency of bouts were «⁨three bouts in winter⁩».
+2.infectionSites | Sites and symptoms of suspected infections were described as «⁨skin and chest⁩».
+2.infectionClear | The patient reports complete clearing of symptoms between all bouts.
+2.infectionWeightOverlap | The patient denies infection episodes overlapping the reported weight loss.
+2.weightLoss | The patient reports recent unintended weight loss.
+shared.pastCancer | The reported medical history includes a history of cancer no longer active."
+`;
+
+exports[`two oncology histories keep shared attribution, explicit overlap, teaching and corrections traceable in four formats > en long 1`] = `
+"entry.1+1.weightDown | The patient reports weight loss during this period.
+1.lossIntent | The weight loss was only partly intentional.
+1.nodeEpisode | The patient reports a lump described as a possible swollen lymph node during this episode.
+1.lossAmount | Reported weight loss and interval were «⁨4 kg over three months⁩».
+1.lossBeyondPlan | The intended and additional losses were described as «⁨2 kg beyond the goal⁩».
+1.lossExplanation | According to the history, the assessment was still in progress.
+1.lossFullDetail | The onset of early fullness and change in meal size were described as «⁨half a meal⁩».
+1.lossAssessed | The patient reports prior assessment of the unintended loss.
+1.lossNodeOverlap | The patient denies a lump present while weight was falling.
+1.earlyFull | The patient reports feeling full before finishing a usual meal.
+1.nodeSites | Possible lump sites were described as «⁨left armpit⁩».
+1.oncologyTiming | Timing relative to cancer care was described as «⁨weight stable until spring⁩».
+entry.2+2.haemInfections | The informant reports recent recurrent infections.
+2.bruiseEasy | The patient denies easy bruising during this episode.
+2.infectionFrequency | The reported number, spacing and change in frequency of bouts were «⁨three bouts in winter⁩».
+2.infectionSites | Sites and symptoms of suspected infections were described as «⁨skin and chest⁩».
+2.infectionIntervals | Symptom-free intervals were described as «⁨a month between bouts⁩».
+2.infectionDays | Symptoms affected 0 of the last seven days.
+2.infectionResults | The tests and results recalled were «⁨no result recalled⁩».
+2.infectionClear+2.infectionTests | The patient reports complete clearing of symptoms between all bouts and previous tests for suspected infection.
+2.infectionWeightOverlap | The patient denies infection episodes overlapping the reported weight loss.
+2.oncologyTiming | Timing relative to cancer care was described as «⁨bouts began last winter⁩».
+2.weightLoss | The patient reports recent unintended weight loss.
+shared.oncologyCare | The recalled cancer history and care were «⁨care five years ago⁩».
+shared.pastCancer | The reported medical history includes a history of cancer no longer active."
+`;
+
+exports[`two oncology histories keep shared attribution, explicit overlap, teaching and corrections traceable in four formats > en reasoning 1`] = `
+[
+  [
+    "Weight loss and food intake",
+    "Appetite and actual intake may differ. Compare swallowing, access to meals, bowel symptoms and previous measurements before considering a cause.",
+    "lossHistory",
+    [
+      "1.weightDown",
+    ],
+    [],
+    [
+      "1.lossIntent",
+      "1.lossAmount",
+      "1.lossBeyondPlan",
+      "1.lossAssessed",
+      "1.lossExplanation",
+      "1.earlyFull",
+      "1.lossFullDetail",
+    ],
+    [
+      "swallowTrouble",
+      "lossContinuing",
+      "lossAssessmentDetail",
+      "weightMeasured",
+      "weightAppetite",
+      "weightIntake",
+      "mealAccess",
+      "lossBowel",
+      "upperCancerFamily",
+    ],
+  ],
+  [
+    "Weight loss with systemic features",
+    "Lymphoma and other illnesses can cause weight loss with fever, drenching sweats or swollen glands. Check the timing and what was actually noticed. Neither a lump nor a change in weight establishes a diagnosis.",
+    "lossSystemic",
+    [
+      "1.weightDown",
+      "1.nodeEpisode",
+    ],
+    [],
+    [
+      "1.lossIntent",
+      "1.nodeSites",
+      "1.lossNodeOverlap",
+      "shared.pastCancer",
+      "shared.oncologyCare",
+      "1.oncologyTiming",
+    ],
+    [
+      "nightSweats",
+      "giFever",
+      "haemInfections",
+      "boneAche",
+      "waterFatigue",
+      "activeCancer",
+    ],
+  ],
+  [
+    "Repeated or persistent infection and blood disorders",
+    "Infections, bruising, bleeding and fatigue can occur together in blood disorders. Compare sites, recovery between bouts, past tests and treatment timing. Symptoms alone cannot establish a low blood count or immune deficiency.",
+    "bloodContext",
+    [
+      "2.haemInfections",
+      "2.weightLoss",
+    ],
+    [
+      "2.bruiseEasy",
+    ],
+    [
+      "2.infectionSites",
+      "2.infectionFrequency",
+      "2.infectionClear",
+      "2.infectionIntervals",
+      "2.infectionResults",
+      "2.infectionWeightOverlap",
+      "shared.oncologyCare",
+      "2.oncologyTiming",
+    ],
+    [
+      "bleedEpisode",
+      "feverImmune",
+      "infectionPersistent",
+      "infectionUnusual",
+      "immuneHistory",
+      "infectionDistribution",
+      "haemFatigue",
+      "boneAche",
+      "infectionAdmission",
+    ],
+  ],
+]
+`;
+
+exports[`two oncology histories keep shared attribution, explicit overlap, teaching and corrections traceable in four formats > en standard 1`] = `
+"entry.1+1.weightDown | The patient reports weight loss during this period.
+1.lossIntent | The weight loss was only partly intentional.
+1.nodeEpisode | The patient reports a lump described as a possible swollen lymph node during this episode.
+1.lossAmount | Reported weight loss and interval were «⁨4 kg over three months⁩».
+1.lossBeyondPlan | The intended and additional losses were described as «⁨2 kg beyond the goal⁩».
+1.lossExplanation | According to the history, the assessment was still in progress.
+1.lossFullDetail | The onset of early fullness and change in meal size were described as «⁨half a meal⁩».
+1.lossAssessed | The patient reports prior assessment of the unintended loss.
+1.lossNodeOverlap | The patient denies a lump present while weight was falling.
+1.earlyFull | The patient reports feeling full before finishing a usual meal.
+1.nodeSites | Possible lump sites were described as «⁨left armpit⁩».
+1.oncologyTiming | Timing relative to cancer care was described as «⁨weight stable until spring⁩».
+entry.2+2.haemInfections | The informant reports recent recurrent infections.
+2.bruiseEasy | The patient denies easy bruising during this episode.
+2.infectionFrequency | The reported number, spacing and change in frequency of bouts were «⁨three bouts in winter⁩».
+2.infectionSites | Sites and symptoms of suspected infections were described as «⁨skin and chest⁩».
+2.infectionIntervals | Symptom-free intervals were described as «⁨a month between bouts⁩».
+2.infectionDays | Symptoms affected 0 of the last seven days.
+2.infectionResults | The tests and results recalled were «⁨no result recalled⁩».
+2.infectionClear+2.infectionTests | The patient reports complete clearing of symptoms between all bouts and previous tests for suspected infection.
+2.infectionWeightOverlap | The patient denies infection episodes overlapping the reported weight loss.
+2.oncologyTiming | Timing relative to cancer care was described as «⁨bouts began last winter⁩».
+2.weightLoss | The patient reports recent unintended weight loss.
+shared.oncologyCare | The recalled cancer history and care were «⁨care five years ago⁩».
+shared.pastCancer | The reported medical history includes a history of cancer no longer active."
+`;

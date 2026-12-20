@@ -78,7 +78,7 @@ export const surfaceChecks = [
     L('Feverish now', 'الإحساس بالحمّى الآن'),
     L('Do you feel feverish right now?', 'تحسّ إن عندك حمّى الحين؟'),
     L('feeling feverish now', 'الشعور بالحمّى حاليًا'),
-    { also: [...both.also, ...nodeSweatPaths], ref: 'skinHistory' },
+    { also: [...both.also, ...nodeSweatPaths, 'recurrentInfections'], ref: 'skinHistory' },
   ),
   check(
     'skinRapid',
@@ -128,7 +128,11 @@ export const surfaceHistory = [
       'على انفراد وإذا يناسبك، فترة ضعف المناعة كانت وقت هالأعراض؟',
     ),
     L('reported reduced immunity overlapping this episode', 'تزامن ضعف المناعة المذكور مع هذه النوبة'),
-    { also: [...both.also, ...nodeSweatPaths], ref: 'oralIntake', when: is('immuneHistory') },
+    {
+      also: [...both.also, ...nodeSweatPaths, 'recurrentInfections'],
+      ref: 'oralIntake',
+      when: is('immuneHistory'),
+    },
   ),
   past(
     'connectiveHistory',

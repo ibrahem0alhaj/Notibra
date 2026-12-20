@@ -1,3 +1,4 @@
+import { infectionChecks, infectionHistory } from './recurrentInfections.ts'
 import { sweatHistory } from './nightSweats.ts'
 import { nodeChecks, nodeHistory } from './lymphadenopathy.ts'
 import { pallorChecks, pallorHistory } from './pallor.ts'
@@ -13,7 +14,8 @@ import { rayChecks, rayHistory } from './raynaud.ts'
 import { movementChecks, movementHistory } from './movement.ts'
 import { jointChecks, jointHistory } from './joints.ts'
 import { waterChecks, waterHistory } from './waterBalance.ts'
-import { weightChecks, weightHistory } from './weight.ts'
+import { oncologyHistory } from './oncology.ts'
+import { weightChecks, weightHistory, lossReview } from './weight.ts'
 import { dizzyChecks, dizzyHistory, lightheadedHistory, vertigoHistory } from './dizziness.ts'
 import {
   urinaryChecks,
@@ -182,6 +184,8 @@ export const questions: Question[] = [
     L('Reported nationality is {}.', 'الجنسية المذكورة {}.'),
     { field: free, priority: 'optional' },
   ),
+  ...weightChecks,
+  ...infectionChecks,
   ...nodeChecks,
   ...pallorChecks,
   ...fatigueChecks,
@@ -193,7 +197,6 @@ export const questions: Question[] = [
   ...surfaceChecks,
   ...movementChecks,
   ...jointChecks,
-  ...weightChecks,
   ...urinaryChecks,
   ...waterChecks,
   ...dizzyChecks,
@@ -605,6 +608,9 @@ export const questions: Question[] = [
   ...ulcerHistory,
   ...movementHistory,
   ...weightHistory,
+  ...oncologyHistory,
+  ...lossReview,
+  ...infectionHistory,
   ...urinaryHistory,
   ...dysuriaHistory,
   ...frequencyHistory,
@@ -916,6 +922,7 @@ export const questions: Question[] = [
         'fever',
         'headache',
         ...haemPaths,
+        'recurrentInfections',
         ...nodeSweatPaths,
         ...fatiguePallorPaths,
         ...rheumPaths,
@@ -972,6 +979,7 @@ export const questions: Question[] = [
       field: free,
       also: [
         ...haemPaths,
+        'recurrentInfections',
         ...nodeSweatPaths,
         ...fatiguePallorPaths,
         ...rheumPaths,

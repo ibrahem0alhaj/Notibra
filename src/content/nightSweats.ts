@@ -27,7 +27,7 @@ export const sweatHistory = [
       'وصل العرق لدرجة إنه بلّل ملابس النوم أو الفراش بالكامل؟',
     ),
     L('sweat soaking through nightclothes or bedding', 'ابتلال ملابس النوم أو الفراش بالكامل من التعرّق'),
-    { ...reported, also: ['lymphadenopathy'], ref: 'nightAdvice' },
+    { ...reported, also: ['lymphadenopathy', 'weightLoss', 'recurrentInfections'], ref: 'nightAdvice' },
   ),
   sleep(
     'sweatChange',

@@ -51,7 +51,7 @@ export const waterChecks = [
     L('Rapid worsening', 'تدهور سريع'),
     L('Are your symptoms getting worse quickly now?', 'الأعراض قاعدة تزيد بسرعة الحين؟'),
     L('rapid worsening of symptoms now', 'تفاقم الأعراض بسرعة حاليًا'),
-    { ...overlap, ref: 'diabetesUrgency' },
+    { also: [...overlap.also, 'recurrentInfections'], ref: 'diabetesUrgency' },
   ),
   check(
     'unusualSleepiness',
