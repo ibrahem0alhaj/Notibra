@@ -18,6 +18,7 @@ const contextKeys = [
   'muscleSites',
   'weakSites',
   'backSites',
+  'nodeSites',
   'paleSites',
   'bruiseSites',
   'bleedSites',

@@ -1,4 +1,4 @@
-export const version = '0.13.0'
+export const version = '0.14.0'
 export type Lang = 'en' | 'ar'
 export type Label = Record<Lang, string>
 export const L = (en: string, ar: string): Label => ({ en, ar })
@@ -108,6 +108,8 @@ export type Symptom =
   | 'morningStiffness'
   | 'fatigue'
   | 'pallor'
+  | 'lymphadenopathy'
+  | 'nightSweats'
   | 'easyBruising'
   | 'bleeding'
   | 'skinChanges'
@@ -156,6 +158,14 @@ export type Predicate =
   | { op: 'not'; term: Predicate }
   | { op: 'any' | 'all'; terms: Predicate[] }
 export type Source =
+  | 'lowOvernight'
+  | 'nightAdvice'
+  | 'nightHistory'
+  | 'nodeHistory'
+  | 'nodeFeatures'
+  | 'nodeReview'
+  | 'swollenGlands'
+  | 'infectionRisk'
   | 'pallorHistory'
   | 'pallorSites'
   | 'energyHistory'

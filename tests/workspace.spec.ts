@@ -3750,4 +3750,153 @@ for (const lang of ['en', 'ar'] as const) {
     await width(page)
     await clear([sites, tasks, recovery, interval, previous, firstDose, secondDose])
   })
+
+  test('offline lymphadenopathy and night sweats in ' + lang, async ({ page, isMobile }) => {
+    const { ar, yes, no, dir, picker, add, fill, clear } = await offlineHistory(
+      page,
+      isMobile,
+      lang,
+      'nodeSwallow',
+    )
+    const associated = ar ? 'الأعراض المصاحبة' : 'Associated symptoms'
+    const medical = ar ? 'التاريخ الطبي' : 'Medical history'
+    const exposures = ar ? 'التعرّضات' : 'Exposures'
+    const site = ar ? 'تحت الفك الأيسر' : 'under the left jaw'
+    const pain = ar ? 'ألم عند اللمس' : 'sore to touch'
+    const contact = ar ? 'مخالطة قبل عام' : 'contact last year'
+    const bedding = ar ? 'تبديل الغطاء مرّتين' : 'changed covers twice'
+    const delay = ar ? 'ساعة حتى عاد النوم' : 'one hour to fall back asleep'
+    const language = async (row: number, arabic: boolean) => {
+      await page.getByRole('button', { name: ar ? 'اللغات' : 'Languages' }).press('Enter')
+      await page
+        .locator('dialog .langrow')
+        .nth(row)
+        .getByText(arabic ? 'العربية' : 'English')
+        .click()
+      await page.keyboard.press('Escape')
+      await expect(page.locator('html')).toHaveAttribute('dir', dir)
+    }
+    const gland = await add(ar ? 'غدد رقبتي منتفخة' : 'swollen glands', 'lymphadenopathy')
+    await (await choice(page, 'nodeSwallow', yes)).press('Space')
+    await expect(page.locator('.strip')).toBeInViewport()
+    await chooseAnswer(page, 'nodeEpisode', yes)
+    await section(page, ar ? 'توزّع التورّم' : 'Swelling distribution')
+    await fill('nodeSites', site)
+    await chooseAnswer(page, 'nodeTender', yes)
+    await fill('nodePainDetail', pain)
+    await width(page)
+    await section(page, associated)
+    await chooseAnswer(page, 'nightSweats', yes)
+    await chooseAnswer(page, 'nodeSweatOverlap', yes)
+    await section(page, medical)
+    await chooseAnswer(page, 'tbContact', yes)
+    await fill('tbContext', contact)
+    await section(page, exposures)
+    await chooseAnswer(page, 'tbEpisodeTiming', yes)
+
+    const sweating = await add(ar ? 'أعرق بالليل' : 'sweating at night', 'nightSweats')
+    await expect(await choice(page, 'nodeEpisode', yes)).toHaveAttribute('aria-pressed', 'false')
+    await section(page, medical)
+    await expect((await question(page, 'tbContext')).locator('input')).toHaveValue(contact)
+    await section(page, exposures)
+    await expect(await choice(page, 'tbEpisodeTiming', yes)).toHaveAttribute('aria-pressed', 'false')
+    await chooseAnswer(page, 'tbEpisodeTiming', no)
+    await section(page, associated)
+    await expect(await choice(page, 'nightSweats', yes)).toHaveAttribute('aria-pressed', 'false')
+    await chooseAnswer(page, 'nightSweats', yes)
+    await section(page, ar ? 'الوضعية والنوم' : 'Position and sleep')
+    await chooseAnswer(page, 'sweatSoaked', yes)
+    await fill('sweatChange', bedding)
+    await chooseAnswer(page, 'sweatRegular', yes)
+    await chooseAnswer(page, 'sweatWakes', yes)
+    await fill('sweatSleep', delay)
+    await language(1, !ar)
+    await expect(page.locator('#q-sweatSleep .prompt')).toHaveAttribute('lang', ar ? 'en' : 'ar')
+    await language(1, ar)
+    await width(page)
+
+    await page.locator('.strip').press('Enter')
+    await expect(page.locator('#safety')).toBeFocused()
+    const warnings = page.locator('.safety .warning')
+    const airway = warnings.filter({ hasText: 'breathing' })
+    const systemic = warnings.filter({ hasText: 'nodeReview' })
+    const regular = warnings.filter({ hasText: 'nightAdvice' })
+    await expect(warnings).toHaveCount(3)
+    await expect(systemic.locator('.link')).toHaveCount(2)
+    await airway.locator('.option').press('Enter')
+    await expect(page.locator('.strip')).toBeVisible()
+    await expect(page.locator('.safetyQuestions')).toContainText(
+      ar ? 'ضيق النفس الحالي' : 'Current breathlessness',
+    )
+    await width(page)
+
+    const presentation = tab(page, ar ? 'العرض' : 'Presentation')
+    const mode = page.locator('.format select')
+    const report = page.locator('.narrative')
+    await presentation.click()
+    for (const format of ['brief', 'standard', 'long']) {
+      await mode.selectOption(format)
+      await expect(report).toHaveAttribute('dir', dir)
+      await expect(report).toContainText(site)
+      await expect(report).toContainText(ar ? 'ابتلال ملابس النوم' : 'sweat soaking through')
+      await expect(report).toContainText(ar ? 'أثناء وجود الكتلة' : 'while the lump was present')
+      await expect(report).not.toContainText(/lymphoma|malignancy|لمفومة|مرضًا خبيثًا/i)
+      await width(page)
+    }
+    for (const value of [contact, pain, bedding, delay]) await expect(report).toContainText(value)
+    await language(2, !ar)
+    await expect(report).toHaveAttribute('dir', ar ? 'ltr' : 'rtl')
+    await expect(report).toContainText(site)
+    await language(2, ar)
+    await report.locator('.statement').filter({ hasText: pain }).press('Enter')
+    await report.locator('.evidence button').filter({ hasText: 'nodePainDetail · r' }).press('Enter')
+    await expect(picker).toHaveValue(gland)
+    await expect(page.locator('#q-nodePainDetail')).toBeFocused()
+    await chooseAnswer(page, 'nodeTender', no)
+    await expect(page.locator('#questionIndex option[value=nodePainDetail]')).toHaveCount(0)
+    await presentation.click()
+    await mode.selectOption('reasoning')
+    const teaching = page.locator('.education')
+    await expect(teaching).toHaveAttribute('dir', dir)
+    await expect(teaching.locator('article')).toHaveCount(2)
+    await expect(report).toHaveCount(0)
+    await teaching.locator('summary').filter({ hasText: 'nightHistory' }).press('Enter')
+    await expect(teaching).toContainText('Persistent Night Sweats')
+    await width(page)
+    await teaching.locator('button').filter({ hasText: 'sweatSleep · r' }).press('Enter')
+    await expect(picker).toHaveValue(sweating)
+    await expect(page.locator('#q-sweatSleep')).toBeFocused()
+    await chooseAnswer(page, 'sweatSoaked', no)
+    await expect(page.locator('#questionIndex option[value=sweatChange]')).toHaveCount(0)
+    await section(page, medical)
+    await chooseAnswer(page, 'tbContact', no)
+    await presentation.click()
+    for (const [warning, key, id, left] of [
+      [regular, 'sweatWakes', sweating, 2],
+      [systemic, 'nightSweats', gland, 1],
+      [airway, 'nodeSwallow', gland, 0],
+    ] as const) {
+      await warning.locator('.link').last().press('Enter')
+      await expect(picker).toHaveValue(id)
+      await expect(page.locator('#q-' + key)).toBeFocused()
+      await chooseAnswer(page, key, no)
+      await presentation.click()
+      await expect(warnings).toHaveCount(left)
+    }
+    await expect(page.locator('.log')).toBeVisible()
+    await expect(page.locator('.strip')).toHaveCount(0)
+    await mode.selectOption('long')
+    for (const value of [
+      contact,
+      delay,
+      pain,
+      bedding,
+      ar ? 'أثناء وجود الكتلة' : 'while the lump was present',
+      ar ? 'قبل هذه النوبة' : 'before this episode',
+    ])
+      await expect(report).not.toContainText(value)
+    await expect(report).toContainText(site)
+    await width(page)
+    await clear([site, contact, pain, bedding, delay])
+  })
 }

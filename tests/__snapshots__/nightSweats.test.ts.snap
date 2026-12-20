@@ -1,0 +1,249 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`all four bilingual formats trace a combined case and withdraw corrected evidence > ar brief 1`] = `
+"shared.age | العمر 42 سنة.
+entry.1+1.nodeEpisode | أُبلغ عن كتلة قد تكون عقدة لمفاوية متورّمة خلال النوبة.
+1.otherStart | بداية الشكوى حسب الإفادة نحو «⁨2026-04⁩».
+1.nodeGrowing | أُبلغ عن ازدياد حجم كتلة خلال النوبة.
+1.nodeSites | بحسب المرافق، حُدّدت مواضع الكتل المحتملة كما يلي «⁨left neck⁩».
+1.nodeTender | أُبلغ عن ألم أو إيلام في موضع كتلة.
+1.nodeMultiple | نُفي وجود كتل في مناطق مختلفة من الجسم.
+1.nightSweats+1.nodeSweatOverlap | أُبلغ عن تعرّق ليلي مؤخرًا ونُفي وجود تعرّق ليلي أثناء وجود الكتلة.
+entry.2+2.nightSweats | يذكر المرافق وجود تعرّق ليلي مؤخرًا.
+2.sweatNights | عدد ليالي التعرّق في الأسبوع الماضي 4.
+2.sweatSoaked+2.sweatCool+2.sweatRegular | أُبلغ عن ابتلال ملابس النوم أو الفراش بالكامل من التعرّق، وتعرّق ليلي في غرفة باردة مع غطاء خفيف، وتكرّر التعرّق الليلي بانتظام.
+2.sweatWakes | أُبلغ عن الاستيقاظ بسبب التعرّق.
+2.weightLoss | نُفي وجود نقص الوزن مؤخرًا دون قصد."
+`;
+
+exports[`all four bilingual formats trace a combined case and withdraw corrected evidence > ar long 1`] = `
+"shared.age | العمر 42 سنة.
+entry.1+1.nodeEpisode | أُبلغ عن كتلة قد تكون عقدة لمفاوية متورّمة خلال النوبة.
+1.otherStart | بداية الشكوى حسب الإفادة نحو «⁨2026-04⁩».
+1.nodeGrowing | أُبلغ عن ازدياد حجم كتلة خلال النوبة.
+1.tbEpisodeTiming | أُبلغ عن مخالطة محتملة لمصاب بالسل قبل هذه النوبة.
+1.nodeSites | بحسب المرافق، حُدّدت مواضع الكتل المحتملة كما يلي «⁨left neck⁩».
+1.nodePainDetail | وصف الألم في موضع الكتلة «⁨on turning⁩».
+1.nodeTender | أُبلغ عن ألم أو إيلام في موضع كتلة.
+1.nodeMultiple | نُفي وجود كتل في مناطق مختلفة من الجسم.
+1.nodeInfectionDetail | الأعراض الموضعية وتوقيتها بحسب الإفادة «⁨sore throat⁩».
+1.nightSweats+1.nodeInfection+1.nodeSweatOverlap | أُبلغ عن تعرّق ليلي مؤخرًا وجرح أو إصابة أو التهاب قريب من موضع التورّم عند بدايته ونُفي وجود تعرّق ليلي أثناء وجود الكتلة.
+entry.2+2.nightSweats | يذكر المرافق وجود تعرّق ليلي مؤخرًا.
+2.tbEpisodeTiming | نُفي وجود مخالطة محتملة لمصاب بالسل قبل هذه النوبة.
+2.sweatChange | تبديل الملابس أو الفراش بحسب الإفادة «⁨changed covers twice⁩».
+2.sweatNights | عدد ليالي التعرّق في الأسبوع الماضي 4.
+2.sweatSleep | انقطاع النوم والعودة إليه بحسب الإفادة «⁨awake until dawn⁩».
+2.sweatSoaked+2.sweatCool+2.sweatRegular | أُبلغ عن ابتلال ملابس النوم أو الفراش بالكامل من التعرّق، وتعرّق ليلي في غرفة باردة مع غطاء خفيف، وتكرّر التعرّق الليلي بانتظام.
+2.sweatWakes | أُبلغ عن الاستيقاظ بسبب التعرّق.
+2.weightLoss | نُفي وجود نقص الوزن مؤخرًا دون قصد.
+shared.tbContext | وصف توقيت المخالطة المحتملة ومدتها «⁨last winter⁩».
+shared.tbContact | بحسب الإفادة، يشمل التاريخ المرضي مخالطة قريبة لشخص يُحتمل أنه كان مصابًا بالسل."
+`;
+
+exports[`all four bilingual formats trace a combined case and withdraw corrected evidence > ar reasoning 1`] = `
+[
+  [
+    "الأسباب الموضعية والجهازية للكتلة",
+    "قد يصاحب تورّم العقدة اللمفاوية التهاب قريب منها. يثير تعدّد المناطق المتأثّرة أو وجود أعراض عامة احتمالات أخرى منها اللمفومة. لا تكفي القصة وحدها لتأكيد أن الكتلة عقدة لمفاوية.",
+    "nodeHistory",
+    [
+      "1.nodeEpisode",
+      "1.nightSweats",
+    ],
+    [
+      "1.nodeMultiple",
+    ],
+    [
+      "1.nodeSites",
+      "1.nodeTender",
+      "1.nodeInfection",
+      "1.nodeInfectionDetail",
+      "1.nodeSweatOverlap",
+      "shared.tbContact",
+      "1.tbEpisodeTiming",
+    ],
+    [
+      "weightLoss",
+      "giFever",
+      "nodeSize",
+      "nodeVaccine",
+    ],
+  ],
+  [
+    "التعرّق الليلي والأمراض الجهازية",
+    "قد ترافق الحمّى ونقص الوزن وتورّم العقد عدوى أو مرضًا خبيثًا. قارن التوقيت بظروف الغرفة وهبّات الحرارة واستعمال الأدوية. لا تميّز كمية التعرّق وحدها بين هذه الأسباب.",
+    "nightHistory",
+    [
+      "2.nightSweats",
+    ],
+    [
+      "2.weightLoss",
+    ],
+    [
+      "2.sweatSoaked",
+      "2.sweatCool",
+      "2.sweatWakes",
+      "2.sweatSleep",
+      "2.sweatNights",
+      "shared.tbContact",
+      "2.tbEpisodeTiming",
+    ],
+    [
+      "nodeEpisode",
+      "cough",
+      "giFever",
+      "sweatSugar",
+      "giDrugTiming",
+      "sweatFlush",
+    ],
+  ],
+]
+`;
+
+exports[`all four bilingual formats trace a combined case and withdraw corrected evidence > ar standard 1`] = `
+"shared.age | العمر 42 سنة.
+entry.1+1.nodeEpisode | أُبلغ عن كتلة قد تكون عقدة لمفاوية متورّمة خلال النوبة.
+1.otherStart | بداية الشكوى حسب الإفادة نحو «⁨2026-04⁩».
+1.nodeGrowing | أُبلغ عن ازدياد حجم كتلة خلال النوبة.
+1.tbEpisodeTiming | أُبلغ عن مخالطة محتملة لمصاب بالسل قبل هذه النوبة.
+1.nodeSites | بحسب المرافق، حُدّدت مواضع الكتل المحتملة كما يلي «⁨left neck⁩».
+1.nodePainDetail | وصف الألم في موضع الكتلة «⁨on turning⁩».
+1.nodeTender | أُبلغ عن ألم أو إيلام في موضع كتلة.
+1.nodeMultiple | نُفي وجود كتل في مناطق مختلفة من الجسم.
+1.nodeInfectionDetail | الأعراض الموضعية وتوقيتها بحسب الإفادة «⁨sore throat⁩».
+1.nightSweats+1.nodeInfection+1.nodeSweatOverlap | أُبلغ عن تعرّق ليلي مؤخرًا وجرح أو إصابة أو التهاب قريب من موضع التورّم عند بدايته ونُفي وجود تعرّق ليلي أثناء وجود الكتلة.
+entry.2+2.nightSweats | يذكر المرافق وجود تعرّق ليلي مؤخرًا.
+2.tbEpisodeTiming | نُفي وجود مخالطة محتملة لمصاب بالسل قبل هذه النوبة.
+2.sweatChange | تبديل الملابس أو الفراش بحسب الإفادة «⁨changed covers twice⁩».
+2.sweatNights | عدد ليالي التعرّق في الأسبوع الماضي 4.
+2.sweatSleep | انقطاع النوم والعودة إليه بحسب الإفادة «⁨awake until dawn⁩».
+2.sweatSoaked+2.sweatCool+2.sweatRegular | أُبلغ عن ابتلال ملابس النوم أو الفراش بالكامل من التعرّق، وتعرّق ليلي في غرفة باردة مع غطاء خفيف، وتكرّر التعرّق الليلي بانتظام.
+2.sweatWakes | أُبلغ عن الاستيقاظ بسبب التعرّق.
+2.weightLoss | نُفي وجود نقص الوزن مؤخرًا دون قصد.
+shared.tbContext | وصف توقيت المخالطة المحتملة ومدتها «⁨last winter⁩».
+shared.tbContact | بحسب الإفادة، يشمل التاريخ المرضي مخالطة قريبة لشخص يُحتمل أنه كان مصابًا بالسل."
+`;
+
+exports[`all four bilingual formats trace a combined case and withdraw corrected evidence > en brief 1`] = `
+"shared.age | The patient is 42 years old.
+entry.1+1.nodeEpisode | The patient reports a lump described as a possible swollen lymph node during this episode.
+1.otherStart | Reported onset was approximately «⁨2026-04⁩».
+1.nodeGrowing | The patient reports a lump increasing in size during this episode.
+1.nodeSites | Collateral account — Possible lump sites were described as «⁨left neck⁩».
+1.nodeTender | The patient reports pain or tenderness at a lump.
+1.nodeMultiple | The patient denies lumps in separate body regions.
+1.nightSweats+1.nodeSweatOverlap | The patient reports recent night sweats but denies night sweats while the lump was present.
+entry.2+2.nightSweats | The informant reports recent night sweats.
+2.sweatNights | Sweating affected 4 of the last seven nights.
+2.sweatSoaked+2.sweatCool+2.sweatRegular | The patient reports sweat soaking through nightclothes or bedding, night sweating in a cool room with light bedding and regular episodes of night sweating.
+2.sweatWakes | The patient reports being woken by sweating.
+2.weightLoss | The patient denies recent unintended weight loss."
+`;
+
+exports[`all four bilingual formats trace a combined case and withdraw corrected evidence > en long 1`] = `
+"shared.age | The patient is 42 years old.
+entry.1+1.nodeEpisode | The patient reports a lump described as a possible swollen lymph node during this episode.
+1.otherStart | Reported onset was approximately «⁨2026-04⁩».
+1.nodeGrowing | The patient reports a lump increasing in size during this episode.
+1.tbEpisodeTiming | The patient reports possible tuberculosis contact before this episode.
+1.nodeSites | Collateral account — Possible lump sites were described as «⁨left neck⁩».
+1.nodePainDetail | Pain at the lump was described as «⁨on turning⁩».
+1.nodeTender | The patient reports pain or tenderness at a lump.
+1.nodeMultiple | The patient denies lumps in separate body regions.
+1.nodeInfectionDetail | Nearby symptoms and their timing were described as «⁨sore throat⁩».
+1.nightSweats+1.nodeInfection+1.nodeSweatOverlap | The patient reports recent night sweats and a nearby sore, injury or infection around the onset of swelling but denies night sweats while the lump was present.
+entry.2+2.nightSweats | The informant reports recent night sweats.
+2.tbEpisodeTiming | The patient denies possible tuberculosis contact before this episode.
+2.sweatChange | Changes of clothes or bedding were described as «⁨changed covers twice⁩».
+2.sweatNights | Sweating affected 4 of the last seven nights.
+2.sweatSleep | Sleep interruption and return to sleep were described as «⁨awake until dawn⁩».
+2.sweatSoaked+2.sweatCool+2.sweatRegular | The patient reports sweat soaking through nightclothes or bedding, night sweating in a cool room with light bedding and regular episodes of night sweating.
+2.sweatWakes | The patient reports being woken by sweating.
+2.weightLoss | The patient denies recent unintended weight loss.
+shared.tbContext | Timing and duration of possible contact were described as «⁨last winter⁩».
+shared.tbContact | The reported medical history includes close contact with someone who may have had tuberculosis."
+`;
+
+exports[`all four bilingual formats trace a combined case and withdraw corrected evidence > en reasoning 1`] = `
+[
+  [
+    "Local and systemic causes of a lump",
+    "A nearby infection can accompany a swollen gland. Several affected regions or systemic symptoms raise other possibilities, including lymphoma. The history alone cannot confirm that a lump is a lymph node.",
+    "nodeHistory",
+    [
+      "1.nodeEpisode",
+      "1.nightSweats",
+    ],
+    [
+      "1.nodeMultiple",
+    ],
+    [
+      "1.nodeSites",
+      "1.nodeTender",
+      "1.nodeInfection",
+      "1.nodeInfectionDetail",
+      "1.nodeSweatOverlap",
+      "shared.tbContact",
+      "1.tbEpisodeTiming",
+    ],
+    [
+      "weightLoss",
+      "giFever",
+      "nodeSize",
+      "nodeVaccine",
+    ],
+  ],
+  [
+    "Night sweats and systemic illness",
+    "Fever, weight loss and swollen glands may accompany infection or malignancy. Compare the timing with room conditions, hot flushes and medicines. The amount of sweating alone cannot distinguish these causes.",
+    "nightHistory",
+    [
+      "2.nightSweats",
+    ],
+    [
+      "2.weightLoss",
+    ],
+    [
+      "2.sweatSoaked",
+      "2.sweatCool",
+      "2.sweatWakes",
+      "2.sweatSleep",
+      "2.sweatNights",
+      "shared.tbContact",
+      "2.tbEpisodeTiming",
+    ],
+    [
+      "nodeEpisode",
+      "cough",
+      "giFever",
+      "sweatSugar",
+      "giDrugTiming",
+      "sweatFlush",
+    ],
+  ],
+]
+`;
+
+exports[`all four bilingual formats trace a combined case and withdraw corrected evidence > en standard 1`] = `
+"shared.age | The patient is 42 years old.
+entry.1+1.nodeEpisode | The patient reports a lump described as a possible swollen lymph node during this episode.
+1.otherStart | Reported onset was approximately «⁨2026-04⁩».
+1.nodeGrowing | The patient reports a lump increasing in size during this episode.
+1.tbEpisodeTiming | The patient reports possible tuberculosis contact before this episode.
+1.nodeSites | Collateral account — Possible lump sites were described as «⁨left neck⁩».
+1.nodePainDetail | Pain at the lump was described as «⁨on turning⁩».
+1.nodeTender | The patient reports pain or tenderness at a lump.
+1.nodeMultiple | The patient denies lumps in separate body regions.
+1.nodeInfectionDetail | Nearby symptoms and their timing were described as «⁨sore throat⁩».
+1.nightSweats+1.nodeInfection+1.nodeSweatOverlap | The patient reports recent night sweats and a nearby sore, injury or infection around the onset of swelling but denies night sweats while the lump was present.
+entry.2+2.nightSweats | The informant reports recent night sweats.
+2.tbEpisodeTiming | The patient denies possible tuberculosis contact before this episode.
+2.sweatChange | Changes of clothes or bedding were described as «⁨changed covers twice⁩».
+2.sweatNights | Sweating affected 4 of the last seven nights.
+2.sweatSleep | Sleep interruption and return to sleep were described as «⁨awake until dawn⁩».
+2.sweatSoaked+2.sweatCool+2.sweatRegular | The patient reports sweat soaking through nightclothes or bedding, night sweating in a cool room with light bedding and regular episodes of night sweating.
+2.sweatWakes | The patient reports being woken by sweating.
+2.weightLoss | The patient denies recent unintended weight loss.
+shared.tbContext | Timing and duration of possible contact were described as «⁨last winter⁩».
+shared.tbContact | The reported medical history includes close contact with someone who may have had tuberculosis."
+`;

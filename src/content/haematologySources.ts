@@ -20,6 +20,116 @@ const hpo = {
 }
 
 export const haematologySources = {
+  lowOvernight: {
+    publisher: 'NHS',
+    title: 'Low blood sugar (hypoglycaemia)',
+    date: 'last reviewed 2023-08-03',
+    part: 'Symptoms of low blood sugar and See a GP if (including night episodes with diabetes)',
+    url: 'https://www.nhs.uk/conditions/low-blood-sugar-hypoglycaemia/',
+    accessed,
+    setting:
+      'UK public guidance. Supervisor review extended to any reported low overnight reading. Listed review due 2026-08-03.',
+    rationale: L(
+      'Sweating may accompany low blood sugar. Ask about a reading already noticed and when it occurred. Neither a symptom nor a recalled value verifies the glucose level now.',
+      'قد يرافق التعرّق انخفاض السكّر. استوضح أي قراءة لوحظت سابقًا وتوقيتها. لا يؤكّد العَرَض أو تذكّر قراءة سابقة مستوى السكّر الحالي.',
+    ),
+  },
+  nightHistory: {
+    publisher: 'American Academy of Family Physicians',
+    title: 'Persistent Night Sweats: Diagnostic Evaluation',
+    date: '2020-10-01',
+    part: 'Pathophysiology, Medical History (Endocrinologic, Sleep Disorders, Infections, Malignancy and Table 2), Physical Examination and SORT recommendations',
+    url: 'https://www.aafp.org/pubs/afp/issues/2020/1001/p427.html',
+    accessed,
+    setting:
+      'Adult primary care history. Adaptations describe change over time without a diagnostic frequency threshold.',
+    rationale: L(
+      'Clarify bedding, awakenings, impact, hot flushes, medicines and any reported overnight glucose readings. Fever, weight loss or swollen glands warrant closer assessment. Sweats alone do not identify the cause.',
+      'استوضح الأغطية والاستيقاظ والأثر اليومي وهبّات الحرارة والأدوية وأي قراءات للسكّر ليلًا. تستدعي الحمّى أو نقص الوزن أو تورّم العقد تقييمًا أدقّ. لا يحدّد التعرّق وحده السبب.',
+    ),
+  },
+  nightAdvice: {
+    publisher: 'NHS',
+    title: 'Night sweats',
+    date: 'last reviewed 2023-11-09',
+    part: 'What night sweats are, See a GP if and Causes of night sweats',
+    url: 'https://www.nhs.uk/symptoms/night-sweats/',
+    accessed,
+    setting:
+      'UK public guidance adapted for adult history and supervisor review. Listed review due 2026-11-09.',
+    rationale: L(
+      'Ask separately about soaking, sleep temperature, regular waking and concern. Check for feverishness, cough, diarrhoea and unintended weight loss even if the room was warm.',
+      'اسأل بشكل منفصل عن ابتلال الملابس أو الفراش وحرارة الغرفة وتكرّر الاستيقاظ والقلق. استوضح الإحساس بالحمّى والسعال والإسهال ونقص الوزن دون قصد حتى لو كانت الغرفة دافئة.',
+    ),
+  },
+  nodeHistory: {
+    publisher: 'American Academy of Family Physicians',
+    title: 'Lymphadenopathy: Evaluation and Differential Diagnosis',
+    date: 'September 2025, Am Fam Physician 112(3), 286–293',
+    part: 'Abstract, introductory differential and SORT table (lymph node assessment)',
+    url: 'https://www.aafp.org/afp/2025/0900/lymphadenopathy',
+    accessed,
+    setting: 'Primary care review, adapted to adult history. Only publicly visible sections used.',
+    rationale: L(
+      'Ask about sites, size changes, duration and other regions. Multiple areas may suggest systemic illness. A reported lump may have another origin and needs assessment.',
+      'استوضح المواضع وتغيّر الحجم والمدّة وتأثّر مناطق أخرى. قد يشير تعدّد المناطق إلى مرض جهازي. قد يكون للكتلة الموصوفة منشأ آخر وتحتاج إلى تقييم.',
+    ),
+  },
+  nodeFeatures: {
+    publisher: 'American Academy of Family Physicians',
+    title: 'Unexplained Lymphadenopathy: Evaluation and Differential Diagnosis',
+    date: '2016-12-01',
+    part: 'History, Table 2, Exposures, Associated Symptoms and Physical Examination (Nodal Character and Size)',
+    url: 'https://www.aafp.org/pubs/afp/issues/2016/1201/p896.html',
+    accessed,
+    setting:
+      'Primary care review. Adult interview adaptation of historical clues and changes already noticed.',
+    rationale: L(
+      'Ask about nearby illness, changes in the skin, medicines, vaccination, travel and animal contact. Discuss sensitive exposures privately. Tenderness and timing alone cannot establish a cause.',
+      'اسأل عن أي التهاب موضعي وتغيّرات الجلد والأدوية واللقاحات والسفر ومخالطة الحيوانات. ناقش المسائل الحسّاسة على انفراد. لا يكفي الإيلام والتوقيت لتحديد السبب.',
+    ),
+  },
+  nodeReview: {
+    publisher: 'NICE',
+    title: 'Suspected cancer: recognition and referral (NG12)',
+    date: 'updated 2026-04-15, recommendations from 2015',
+    part: 'Haematological cancers, adult recommendations 1.10.6 and 1.10.8',
+    url: 'https://www.nice.org.uk/guidance/ng12/chapter/recommendations-organised-by-site-of-cancer#haematological-cancers',
+    accessed,
+    setting:
+      'UK adult referral considerations adapted to prompt discussion with a supervisor. Local pathways and age boundaries vary.',
+    rationale: L(
+      'Unexplained lymph node enlargement warrants review for serious causes including lymphoma. Clarify fever, sweats, breathlessness, itching and weight loss. A symptom report cannot establish the nature of a lump.',
+      'يستدعي تضخّم العقد اللمفاوية غير المفسّر تقييم الأسباب الخطيرة ومنها اللمفومة. استوضح الحمّى والتعرّق وضيق النفس والحكّة ونقص الوزن. لا تحدّد الأعراض وحدها طبيعة الكتلة.',
+    ),
+  },
+  swollenGlands: {
+    publisher: 'NHS',
+    title: 'Swollen glands',
+    date: 'last reviewed 2023-09-29',
+    part: 'Symptoms of swollen glands, See a GP if, Urgent advice and Causes',
+    url: 'https://www.nhs.uk/symptoms/swollen-glands/',
+    accessed,
+    setting: 'UK public guidance adapted for supervised adult practice. Listed review due 2026-09-29.',
+    rationale: L(
+      'Check breathing and swallowing immediately. Ask about growth, lack of improvement after a week, hardness, mobility, collarbone sites and night sweats. Earlier concerns also warrant review.',
+      'تحقّق من التنفّس والبلع فورًا. اسأل عن ازدياد الحجم وعدم التحسّن بعد أسبوع والصلابة والحركة والمواضع قرب الترقوة والتعرّق الليلي. تستدعي المخاوف التي تظهر قبل ذلك التقييم أيضًا.',
+    ),
+  },
+  infectionRisk: {
+    publisher: 'NHS',
+    title: 'Sepsis',
+    date: 'last reviewed 2026-05-14',
+    part: 'Symptoms of sepsis in adults, urgent advice and Causes of sepsis (Who’s at risk of getting sepsis)',
+    url: 'https://www.nhs.uk/conditions/sepsis/',
+    accessed,
+    setting:
+      'UK public information, adapted to adult histories of reduced immunity. No sepsis screening score.',
+    rationale: L(
+      'Reduced immunity increases the risk of serious infection. Check when it applied and clarify current feverishness, breathing and reported temperatures. Feeling feverish does not establish a measured fever.',
+      'يزيد ضعف المناعة من خطر العدوى الخطيرة. استوضح توقيته والإحساس بالحمّى حاليًا وحالة التنفّس وقراءات الحرارة المذكورة. لا يثبت الإحساس بالحمّى ارتفاع الحرارة بالقياس.',
+    ),
+  },
   pallorHistory: {
     ...hpo,
     part: 'HP:0000980 Pallor and HP:0001017 Anemic pallor, definitions. HP:0033402 Digital ischemia, definition and manifestations',

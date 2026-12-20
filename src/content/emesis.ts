@@ -1,5 +1,6 @@
 import { L, type Symptom } from '../domain/model.ts'
 import {
+  nodeSweatPaths,
   fatiguePallorPaths,
   haemPaths,
   musclePaths,
@@ -517,7 +518,7 @@ export const emesisHistory = [
     L('Diarrhoea', 'إسهال'),
     L('Have you had diarrhoea during this episode?', 'صار عندك إسهال خلال هالنوبة؟'),
     L('diarrhoea during this episode', 'إسهال خلال النوبة'),
-    { also: withStool },
+    { also: [...withStool, 'nightSweats'] },
   ),
   intake(
     'giLooseCourse',
@@ -527,7 +528,7 @@ export const emesisHistory = [
       'The timing and extent of diarrhoea were described as {}.',
       'وصف توقيت الإسهال وكميته وتكراره {}.',
     ),
-    { field: free, also: withStool, when: is('giLoose') },
+    { field: free, also: [...withStool, 'nightSweats'], when: is('giLoose') },
   ),
   intake(
     'giBowel',
@@ -588,6 +589,7 @@ export const emesisHistory = [
         ...urinaryPaths,
         ...haemPaths,
         ...fatiguePallorPaths,
+        ...nodeSweatPaths,
         'weightLoss',
       ],
       ref: 'emesisHistory',
@@ -624,7 +626,7 @@ export const emesisHistory = [
       'Reported exposures and treatment timing around onset were {}.',
       'الإفادة عن التعرّضات وتوقيت العلاج حول بداية الأعراض {}.',
     ),
-    { field: free, also: [...withLoose, ...upperPaths, 'jaundice', 'abdomen'] },
+    { field: free, also: [...withLoose, ...upperPaths, 'jaundice', 'abdomen', ...nodeSweatPaths] },
   ),
   group('history', 'emesis')(
     'giOperation',
