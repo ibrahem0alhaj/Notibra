@@ -20,8 +20,9 @@ Initial adult GI coverage (#16), the four bilingual formats (#18) and initial di
 12. **[M03-07e–g · Restricted movement, skin manifestations, Raynaud phenomenon and oral ulcers](TEST_REPORT.md#m03-07e-to-g)** merged in [#35](https://github.com/ibrahem0alhaj/Notibra/pull/35) at `f8c4cb7`. PR and main CI passed.
 13. **[M03-08a/b · Adult easy bruising and bleeding](TEST_REPORT.md#m03-08-bruising-and-bleeding)** merged in [#36](https://github.com/ibrahem0alhaj/Notibra/pull/36). [PR and main CI passed](TEST_REPORT.md#m03-08-fatigue-and-pallor).
 14. **[M03-08c/d · Adult fatigue and pallor](TEST_REPORT.md#m03-08-fatigue-and-pallor)** merged in [#37](https://github.com/ibrahem0alhaj/Notibra/pull/37). [PR and main CI passed](TEST_REPORT.md#m03-08-lymphadenopathy-and-night-sweats).
-15. **[M03-08e/f · Adult lymphadenopathy and night sweats](TEST_REPORT.md#m03-08-lymphadenopathy-and-night-sweats)** awaits owner review.
-16. **M03-08g/h · Adult oncology review of unintentional weight loss and recurrent infections** follows owner merge of M03-08e/f and verification of PR and latest main CI. Extend the existing weight loss history. Retain the [remaining inventory](#required-inventory-beyond-the-slice), including extensions from earlier systems.
+15. **[M03-08e/f · Adult lymphadenopathy and night sweats](TEST_REPORT.md#m03-08-lymphadenopathy-and-night-sweats)** merged in [#38](https://github.com/ibrahem0alhaj/Notibra/pull/38). [PR and main CI passed](TEST_REPORT.md#m03-08-unintentional-weight-loss-and-recurrent-infections).
+16. **[M03-08g/h · Adult oncology review of unintentional weight loss and recurrent infections](TEST_REPORT.md#m03-08-unintentional-weight-loss-and-recurrent-infections)** awaits owner review.
+17. **M03-09a/b · Adult chills and rigors** follows owner merge of M03-08g/h and verification of PR and latest main CI. Preserve the fever history and the [remaining inventory](#required-inventory-beyond-the-slice), including extensions from earlier systems.
 
 ## Deferred scope
 
@@ -40,7 +41,7 @@ Keep these deliverables visible across milestones. They do not change the order 
 
 ## Required inventory beyond the slice
 
-The full clinical inventories in §§4–6 and 9 are minimum scope. See [clinical content](CLINICAL_CONTENT.md) for the 57 dedicated adult drafts and [earlier checkpoints](TASKS.md#earlier-checkpoints) for batch history. All nine cardiovascular, eight respiratory and 14 GI topics have initial adult coverage. Dyspnoea is shared. Right upper quadrant and epigastric histories are part of abdominal pain. The syncope witness branch leaves neurological loss of consciousness and seizures open. Fatigue has one shared adult pathway across systems. A dedicated psychiatric sleep history remains pending. Associated prompts alone do not count as dedicated pathways. Depth, differential teaching and independent review remain open.
+The full clinical inventories in §§4–6 and 9 are minimum scope. See [clinical content](CLINICAL_CONTENT.md) for the 58 dedicated adult drafts and [earlier checkpoints](TASKS.md#earlier-checkpoints) for batch history. All nine cardiovascular, eight respiratory and 14 GI topics have initial adult coverage. Dyspnoea is shared. Right upper quadrant and epigastric histories are part of abdominal pain. The syncope witness branch leaves neurological loss of consciousness and seizures open. Fatigue and weight loss each have one adult pathway across systems. A dedicated psychiatric sleep history remains pending. Associated prompts alone do not count as dedicated pathways. Depth, differential teaching and independent review remain open.
 
 | §5 system | Dedicated adult drafts | Remaining dedicated histories or extensions |
 |---|---|---|
@@ -51,7 +52,7 @@ The full clinical inventories in §§4–6 and 9 are minimum scope. See [clinica
 | Renal and GU | Dysuria, urinary frequency, urinary urgency, urine volume change (shared with endocrine) | Haematuria, nocturia, retention, incontinence, flank pain, reduced output, frothy urine and deeper renal assessment of high output |
 | Endocrine | Weight loss, weight gain, urine volume change, thirst and drinking, fatigue | Heat and cold intolerance, increased appetite, neck swelling, sweating, menstrual changes and deeper endocrine evaluation of these drafts |
 | MSK and rheumatology | Joint pain, joint swelling, morning stiffness, back pain, muscle weakness, muscle pain, restricted joint movement, skin manifestations, Raynaud phenomenon (reported digital colour changes), oral ulcers | Deepen joint-specific histories, pain descriptors, trauma, spinal risk factors, lesion and exposure history, vascular features and medication history. Review urgency and timing |
-| Haematology and oncology | Easy bruising, bleeding, fatigue, pallor, lymphadenopathy, night sweats | Oncology-specific review of unintentional weight loss, recurrent infections |
+| Haematology and oncology | Easy bruising, bleeding, fatigue, pallor, lymphadenopathy, night sweats, unintentional weight loss, recurrent infections | Deeper systemic symptom histories, differential teaching and independent specialty review |
 | Infection | Fever | Chills, rigors, travel, exposures, contacts, vaccination, animals, food and water |
 | Psychiatry | — | Depression, anxiety, panic, hallucinations, delusions, mania, sleep, substance use, behaviour, self-harm and suicide history, functional impact |
 

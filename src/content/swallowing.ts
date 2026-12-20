@@ -12,7 +12,12 @@ const intake = group('intake', 'swallowReview', 'important', 'dysphagia')
 const both = { also: ['odynophagia'] as Symptom[] }
 const neurological = { also: [...both.also, ...dizzyPaths, ...musclePaths] }
 const upper = { also: ['odynophagia', 'heartburn'] as Symptom[] }
-const immunePaths = [...swallowPaths, ...surfacePaths, ...nodeSweatPaths]
+const immunePaths: Symptom[] = [
+  ...swallowPaths,
+  ...surfacePaths,
+  ...nodeSweatPaths,
+  'recurrentInfections',
+]
 const oralIntake = { also: [...upper.also, 'oralUlcers'] as Symptom[] }
 const overlap = { also: ['dysphagia'] as Symptom[] }
 const text = { field: free }

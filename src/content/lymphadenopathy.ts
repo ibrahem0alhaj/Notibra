@@ -1,6 +1,6 @@
 import { L } from '../domain/model.ts'
 import { choice, free, group } from './builder.ts'
-import { nodeSweatPaths } from './catalog.ts'
+import { nodeSweatPaths, oncologyPaths } from './catalog.ts'
 import { is, possible } from './sources.ts'
 
 const check = group('urgent', 'swollenGlands', 'critical', 'lymphadenopathy')
@@ -34,7 +34,7 @@ export const nodeChecks = [
       'a lump described as a possible swollen lymph node during this episode',
       'كتلة قد تكون عقدة لمفاوية متورّمة خلال النوبة',
     ),
-    both,
+    { also: [...both.also, ...oncologyPaths] },
   ),
   check(
     'nodeCollar',
@@ -70,7 +70,7 @@ export const nodeHistory = [
       'وين ممكن تكون الكتلة؟ في أي جهة، مثلًا بالرقبة أو تحت الإبط أو أعلى الفخذ؟',
     ),
     L('Possible lump sites were described as {}.', 'حُدّدت مواضع الكتل المحتملة كما يلي {}.'),
-    { ...both, ...text, when: possible('nodeEpisode') },
+    { also: [...both.also, ...oncologyPaths], ...text, when: possible('nodeEpisode') },
   ),
   nodes(
     'nodeBasis',

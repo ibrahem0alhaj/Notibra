@@ -3469,11 +3469,11 @@ async function offlineHistory(page: Page, isMobile: boolean, lang: 'ar' | 'en', 
   await context.setOffline(true)
   context.on('request', () => activity.push('request while offline'))
   const picker = page.locator('.episodebar select')
-  const add = async (term: string, id: string) => {
+  const add = async (term: string, id: string, initial = first) => {
     if (await picker.isVisible()) await page.locator('.episodebar button').click()
     await page.locator('#complaint').fill(term)
     await page.locator('[data-path=' + id + ']').press('Enter')
-    await expect(page.locator('#q-' + first)).toBeFocused()
+    await expect(page.locator('#q-' + initial)).toBeFocused()
     await expect(page.locator('.question .prompt')).toHaveAttribute('lang', lang)
     await width(page)
     return picker.inputValue()
@@ -3899,4 +3899,146 @@ for (const lang of ['en', 'ar'] as const) {
     await width(page)
     await clear([site, contact, pain, bedding, delay])
   })
+  test(
+    'offline oncology weight loss and recurrent infections in ' + lang,
+    async ({ page, isMobile }) => {
+      const { ar, yes, no, dir, picker, add, fill, clear } = await offlineHistory(
+        page,
+        isMobile,
+        lang,
+        'weightDown',
+      )
+      const associated = ar ? 'الأعراض المصاحبة' : 'Associated symptoms'
+      const medical = ar ? 'التاريخ الطبي' : 'Medical history'
+      const initial = ar ? 'التقييم الأولي' : 'Initial assessment'
+      const loss = ar ? 'أربعة كيلوجرامات خلال شهرين' : 'four kilograms over two months'
+      const beyond = ar ? 'كيلوجرام إضافي' : 'one extra kilogram'
+      const care = ar ? 'متابعة قبل خمس سنوات' : 'follow-up five years ago'
+      const timing = ar ? 'نقص منذ الربيع' : 'loss since spring'
+      const site = ar ? 'الجلد والصدر' : 'skin and chest'
+      const interval = ar ? 'شهر بين النوبات' : 'one month between bouts'
+      const weight = await add(ar ? 'نزل وزني بدون قصد' : 'unintentional weight loss', 'weightLoss')
+      await (await choice(page, 'weightDown', yes)).press('Space')
+      await chooseAnswer(page, 'lossIntent', ar ? 'مقصودًا جزئيًا فقط' : 'only partly intentional')
+      await expect(page.locator('.strip')).toBeInViewport()
+      await section(page, ar ? 'تاريخ تغيّر الوزن' : 'Weight history')
+      await fill('lossAmount', loss)
+      await fill('lossBeyondPlan', beyond)
+      await chooseAnswer(page, 'lossAssessed', yes)
+      await chooseAnswer(
+        page,
+        'lossExplanation',
+        ar ? 'ما زال التقييم جاريًا' : 'the assessment was still in progress',
+      )
+      await width(page)
+      await section(page, medical)
+      await chooseAnswer(page, 'pastCancer', yes)
+      await fill('oncologyCare', care)
+      await section(page, associated)
+      await fill('oncologyTiming', timing)
+      await chooseAnswer(page, 'haemInfections', no)
+
+      const infections = await add(
+        ar ? 'عدوى متكررة' : 'recurrent infections',
+        'recurrentInfections',
+        'infectionUnwell',
+      )
+      await chooseAnswer(page, 'infectionUnwell', yes)
+      await chooseAnswer(page, 'feverImmune', yes)
+      await section(page, medical)
+      await expect((await question(page, 'oncologyCare')).locator('input')).toHaveValue(care)
+      await section(page, associated)
+      await expect((await question(page, 'oncologyTiming')).locator('input')).toHaveValue('')
+      await expect(await choice(page, 'haemInfections', no)).toHaveAttribute('aria-pressed', 'false')
+      await chooseAnswer(page, 'haemInfections', yes)
+      await chooseAnswer(page, 'weightLoss', yes)
+      await section(page, ar ? 'تاريخ العدوى' : 'Infection history')
+      await fill('infectionSites', site)
+      await chooseAnswer(page, 'infectionClear', yes)
+      await fill('infectionIntervals', interval)
+      await chooseAnswer(page, 'infectionWeightOverlap', no)
+      await width(page)
+      await page.locator('.strip').press('Enter')
+      await expect(page.locator('#safety')).toBeFocused()
+      const warnings = page.locator('.safety .warning')
+      const immune = warnings.filter({ hasText: 'infectionTreatment' })
+      const repeated = warnings.filter({ hasText: 'infectionCourse' })
+      const unintended = warnings.filter({ hasText: 'lossReview' })
+      await expect(warnings).toHaveCount(3)
+      await expect(immune.locator('.link')).toHaveCount(2)
+      await immune.locator('.option').press('Enter')
+      await expect(page.locator('.strip')).toBeVisible()
+      await expect(page.locator('.safetyQuestions')).toContainText(ar ? 'تدهور سريع' : 'Rapid worsening')
+      await width(page)
+      const presentation = tab(page, ar ? 'العرض' : 'Presentation')
+      const mode = page.locator('.format select')
+      const report = page.locator('.narrative')
+      await presentation.click()
+      for (const format of ['brief', 'standard', 'long']) {
+        await mode.selectOption(format)
+        await expect(report).toHaveAttribute('dir', dir)
+        for (const value of [
+          site,
+          loss,
+          beyond,
+          ar ? 'تزامن نوبات العدوى' : 'overlapping the reported weight loss',
+        ])
+          await expect(report).toContainText(value)
+        await expect(report).not.toContainText(/lymphoma|leukemia|sepsis|لمفومة|ابيضاض|إنتان/i)
+        await width(page)
+      }
+      for (const value of [care, timing, interval]) await expect(report).toContainText(value)
+      await report.locator('.statement').filter({ hasText: beyond }).press('Enter')
+      await report.locator('.evidence button').filter({ hasText: 'lossBeyondPlan · r' }).press('Enter')
+      await expect(picker).toHaveValue(weight)
+      await expect(page.locator('#q-lossBeyondPlan')).toBeFocused()
+      await section(page, initial)
+      await chooseAnswer(page, 'lossIntent', ar ? 'غير مقصود' : 'unintentional')
+      await presentation.click()
+      await mode.selectOption('reasoning')
+      const teaching = page.locator('.education')
+      await expect(teaching).toHaveAttribute('dir', dir)
+      await expect(teaching.locator('article')).toHaveCount(2)
+      await expect(report).toHaveCount(0)
+      await teaching.locator('summary').filter({ hasText: 'bloodContext' }).press('Enter')
+      await expect(teaching).toContainText('Pancytopenia')
+      await width(page)
+      await teaching.locator('button').filter({ hasText: 'infectionIntervals · r' }).press('Enter')
+      await expect(picker).toHaveValue(infections)
+      await expect(page.locator('#q-infectionIntervals')).toBeFocused()
+      await chooseAnswer(page, 'infectionClear', no)
+      await expect(page.locator('#questionIndex option[value=infectionIntervals]')).toHaveCount(0)
+      await expect(await question(page, 'infectionResidual')).toBeVisible()
+      await section(page, medical)
+      await chooseAnswer(page, 'pastCancer', no)
+      await presentation.click()
+      for (const [warning, key, id, answer, left] of [
+        [immune, 'feverImmune', infections, no, 2],
+        [repeated, 'haemInfections', infections, no, 1],
+        [unintended, 'lossIntent', weight, ar ? 'مقصودًا' : 'intentional', 0],
+      ] as const) {
+        await warning.locator('.link').last().press('Enter')
+        await expect(picker).toHaveValue(id)
+        await expect(page.locator('#q-' + key)).toBeFocused()
+        await chooseAnswer(page, key, answer)
+        await presentation.click()
+        await expect(warnings).toHaveCount(left)
+      }
+      await expect(page.locator('.log')).toBeVisible()
+      await expect(page.locator('.strip')).toHaveCount(0)
+      await mode.selectOption('long')
+      for (const value of [
+        beyond,
+        site,
+        care,
+        timing,
+        interval,
+        ar ? 'ما زال التقييم جاريًا' : 'the assessment was still in progress',
+      ])
+        await expect(report).not.toContainText(value)
+      await expect(report).toContainText(loss)
+      await width(page)
+      await clear([loss, beyond, site, care, timing, interval])
+    },
+  )
 }

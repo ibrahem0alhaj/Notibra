@@ -27,6 +27,7 @@ const normalize = (s: string) =>
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim()
 
+export const oncologyPaths: Symptom[] = ['weightLoss', 'recurrentInfections']
 export const nodeSweatPaths: Symptom[] = ['lymphadenopathy', 'nightSweats']
 export const fatiguePallorPaths: Symptom[] = ['fatigue', 'pallor']
 export const haemPaths: Symptom[] = ['easyBruising', 'bleeding']
@@ -797,6 +798,22 @@ export const catalog = {
       'أتعب بسرعة',
     ],
   },
+  recurrentInfections: {
+    id: 'recurrentInfections',
+    label: L('Recurrent infections', 'عدوى متكرّرة'),
+    aliases: [
+      'repeated infections',
+      'frequent infections',
+      'recurring infections',
+      'infections keep coming back',
+      'keep getting infections',
+      'تكرار العدوى',
+      'تكرر العدوى',
+      'العدوى ترجع لي',
+      'تجيني عدوى كل شوي',
+      'التهابات متكررة',
+    ],
+  },
   nightSweats: {
     id: 'nightSweats',
     label: L('Night sweats', 'التعرّق الليلي'),
@@ -964,6 +981,10 @@ export const catalog = {
       'lost weight',
       'losing weight',
       'unintentional weight loss',
+      'unplanned weight loss',
+      'نزل وزني بدون قصد',
+      'نقص الوزن دون قصد',
+      'نحفت بدون رجيم',
       'weight down',
       'نزول الوزن',
       'فقدان الوزن',
@@ -1163,6 +1184,7 @@ const focusedSection: Partial<Record<Symptom, Section>> = {
   abdomen: 'pain',
   jaundice: 'colour',
   nightSweats: 'associated',
+  recurrentInfections: 'infections',
   lymphadenopathy: 'distribution',
   pallor: 'colour',
   fatigue: 'associated',
@@ -1173,6 +1195,10 @@ export function sectionOrder(id?: Symptom): Section[] {
   if (focus) {
     order.splice(order.indexOf(focus), 1)
     order.splice(order.indexOf('urgent') + 1, 0, focus)
+  }
+  if (id === 'recurrentInfections') {
+    order.splice(order.indexOf('associated'), 1)
+    order.splice(order.indexOf('infections'), 0, 'associated')
   }
   return order
 }

@@ -1,6 +1,6 @@
 import { L, type Label, type Informant, type Lang, type Symptom } from '../domain/model.ts'
 
-export const templateVersion = '27'
+export const templateVersion = '28'
 export const formats = {
   brief: L('Brief Case Presentation', 'عرض موجز للحالة'),
   standard: L('Standard Consultant Presentation', 'عرض الحالة للاستشاري'),
@@ -49,6 +49,7 @@ export const concerns: Partial<Record<Symptom, Label>> = {
   jointPain: L('possible joint pain', 'احتمال وجود ألم في المفاصل'),
   jointSwelling: L('possible joint swelling', 'احتمال وجود تورّم في المفاصل'),
   easyBruising: L('possible easy bruising', 'احتمال سهولة التكدّم'),
+  recurrentInfections: L('possible recurrent infections', 'احتمال تكرّر العدوى'),
   nightSweats: L('possible night sweats', 'احتمال وجود تعرّق ليلي'),
   lymphadenopathy: L('possible lymph node swelling', 'احتمال تورّم العقد اللمفاوية'),
   pallor: L('possible pallor', 'احتمال وجود شحوب'),
@@ -111,6 +112,7 @@ export const presentingFeatures: Partial<Record<Symptom, string>> = {
   jointSwelling: 'jointSwell',
   morningStiffness: 'jointMorning',
   easyBruising: 'bruiseEasy',
+  recurrentInfections: 'haemInfections',
   nightSweats: 'nightSweats',
   lymphadenopathy: 'nodeEpisode',
   pallor: 'paleEpisode',

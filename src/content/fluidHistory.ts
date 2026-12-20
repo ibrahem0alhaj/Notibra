@@ -1,4 +1,5 @@
 import {
+  oncologyPaths,
   fatiguePallorPaths,
   haemPaths,
   waterPaths,
@@ -599,6 +600,6 @@ export const fluidHistory = [
       'هل عندك حاليًا مرض سرطاني أو تتلقى علاج له؟',
     ),
     L('current cancer or cancer treatment', 'مرض سرطاني حالي أو علاج له'),
-    { relevantTo: [...relevantTo, 'backPain'], ref: 'peripheral' },
+    { relevantTo: [...relevantTo, 'backPain', ...oncologyPaths], ref: 'peripheral' },
   ),
 ]

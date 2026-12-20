@@ -181,6 +181,7 @@ export const distensionHistory = [
       'تشبع قبل ما تكمّل كمية الأكل اللي تعوّدت عليها؟',
     ),
     L('feeling full before finishing a usual meal', 'الشبع قبل إكمال الوجبة المعتادة'),
+    { also: ['weightLoss'] },
   ),
   size(
     'afterStool',

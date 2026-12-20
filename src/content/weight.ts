@@ -1,6 +1,6 @@
 import { L, type Question } from '../domain/model.ts'
 import { choice, free, group } from './builder.ts'
-import { is } from './sources.ts'
+import { is, unintendedLoss } from './sources.ts'
 
 const down = group('urgent', 'lossHistory', 'critical', 'weightLoss')
 const up = group('urgent', 'gainHistory', 'critical', 'weightGain')
@@ -248,5 +248,128 @@ export const weightHistory = [
       'stopping smoking shortly before or during this period',
       'التوقف عن التدخين قبل هذه الفترة بقليل أو خلالها',
     ),
+  ),
+]
+
+const review = group('weight', 'lossDigestive', 'important', 'weightLoss')
+const upperFamily = group('family', 'lossDigestive')
+const family = { relevantTo: ['weightLoss'] } satisfies Pick<Question, 'relevantTo'>
+
+// Only the person reporting the loss can distinguish an unintended component
+// from the total change. A lack of intent does not mean a cause was sought.
+export const lossReview = [
+  review(
+    'lossBeyondPlan',
+    L('Loss beyond the goal', 'النقص الزائد عن الهدف'),
+    L(
+      'How much did you mean to lose? How much came off beyond that and over what time?',
+      'كم كنت ناوي تنزّل؟ وكم نزل زيادة عن اللي قصدته وخلال كم من الوقت؟',
+    ),
+    L(
+      'The intended and additional losses were described as {}.',
+      'وُصف النقص المقصود وما زاد عليه كما يلي {}.',
+    ),
+    { ...text, when: is('lossIntent', 'partial') },
+  ),
+  review(
+    'lossContinuing',
+    L('Ongoing unintended loss', 'استمرار النقص دون قصد'),
+    L('Are you still losing weight without trying?', 'إلى الحين وزنك ينزل من غير ما تحاول؟'),
+    L('continuing unintended weight loss', 'استمرار نقص الوزن دون قصد'),
+    { when: unintendedLoss, ref: 'lossReview' },
+  ),
+  review(
+    'lossAssessed',
+    L('Previous assessment of the loss', 'تقييم سابق لنقص الوزن'),
+    L(
+      'Has a clinician assessed the weight you lost without trying?',
+      'سبق راجعت طبيب بخصوص الوزن اللي نزل من غير قصد؟',
+    ),
+    L('prior assessment of the unintended loss', 'تقييم سابق لنقص الوزن غير المقصود'),
+    { when: unintendedLoss },
+  ),
+  review(
+    'lossExplanation',
+    L('Explanation after assessment', 'التفسير بعد التقييم'),
+    L('What did they tell you after that assessment?', 'وش قالوا لك بعد التقييم؟'),
+    L('According to the history, {}.', 'بحسب الإفادة، {}.'),
+    {
+      when: is('lossAssessed'),
+      field: choice({
+        unexplained: L('the loss was still unexplained', 'بقي نقص الوزن دون تفسير'),
+        suggested: L('a possible explanation was given', 'طُرح تفسير محتمل'),
+        pending: L('the assessment was still in progress', 'ما زال التقييم جاريًا'),
+      }),
+    },
+  ),
+  review(
+    'lossAssessmentDetail',
+    L('Recalled assessment and follow-up', 'التقييم والمتابعة بحسب الإفادة'),
+    L(
+      'What checks, findings and follow-up do you recall, if any?',
+      'وش تتذكّر من فحوصات ونتائج ومتابعة إن وجدت؟',
+    ),
+    L('The account of assessment and follow-up was {}.', 'التقييم والمتابعة بحسب الإفادة {}.'),
+    { ...text, when: is('lossAssessed') },
+  ),
+  review(
+    'lossFullDetail',
+    L('Early fullness and meal size', 'الشبع المبكّر وحجم الوجبة'),
+    L(
+      'When did you start feeling full sooner? How much can you finish now compared with before?',
+      'متى صرت تشبع أسرع؟ كم تقدر تكمّل من الوجبة الحين مقارنة بأول؟',
+    ),
+    L(
+      'The onset of early fullness and change in meal size were described as {}.',
+      'وُصفت بداية الشبع المبكّر والتغيّر في حجم الوجبات كما يلي {}.',
+    ),
+    { ...text, when: is('earlyFull'), ref: 'lossFullness' },
+  ),
+  review(
+    'lossSwallowCourse',
+    L('Swallowing over time', 'البلع مع مرور الوقت'),
+    L(
+      'How has swallowing changed over time for solids and liquids? Please do not try now.',
+      'وش تغيّر في بلع الأكل والسوائل مع الوقت؟ ما يحتاج تجرّب الحين.',
+    ),
+    L('The course of swallowing difficulty was described as {}.', 'وُصف مسار صعوبة البلع كما يلي {}.'),
+    { ...text, when: is('swallowTrouble') },
+  ),
+  review(
+    'lossOngoingVomit',
+    L('Persistent or repeated vomiting', 'قيء مستمر أو متكرّر'),
+    L(
+      'Has the vomiting persisted or kept coming back during this period?',
+      'استمرّ الاستفراغ أو صار يرجع لك هالفترة؟',
+    ),
+    L('persistent or repeated vomiting during this period', 'قيء مستمر أو متكرّر خلال هذه الفترة'),
+    { when: is('giVomit'), priority: 'critical' },
+  ),
+  review(
+    'lossNodeOverlap',
+    L('Lump present during weight loss', 'وجود الكتلة أثناء نقص الوزن'),
+    L('Was the lump there while you were losing weight?', 'كانت الكتلة موجودة وقت ما كان وزنك ينزل؟'),
+    L('a lump present while weight was falling', 'كتلة أثناء نقص الوزن'),
+    { when: { op: 'all', terms: [is('weightDown'), is('nodeEpisode')] }, ref: 'lossSystemic' },
+  ),
+  upperFamily(
+    'upperCancerFamily',
+    L('Stomach or oesophageal cancer in relatives', 'سرطان المعدة أو المريء لدى الأقارب'),
+    L(
+      'Has any blood relative had cancer of the stomach or food pipe?',
+      'أحد من أقاربك بالدم سبق أصيب بسرطان المعدة أو المريء؟',
+    ),
+    L('a family history of stomach or oesophageal cancer', 'تاريخ عائلي لسرطان المعدة أو المريء'),
+    family,
+  ),
+  upperFamily(
+    'upperCancerRelative',
+    L('Relationship and age at diagnosis', 'صلة القرابة والعمر عند التشخيص'),
+    L(
+      'Without names, which relatives, what type and roughly how old were they when diagnosed?',
+      'بدون أسماء، وش صلة القرابة ونوع المرض وكم كانت أعمارهم تقريبًا وقت التشخيص؟',
+    ),
+    L('The reported family history details were {}.', 'تفاصيل التاريخ العائلي بحسب الإفادة {}.'),
+    { ...family, ...text, when: is('upperCancerFamily') },
   ),
 ]

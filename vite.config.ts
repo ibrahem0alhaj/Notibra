@@ -20,7 +20,7 @@ export default defineConfig({
             },
             {
               name: 'haematology',
-              test: /[/\\]src[/\\]content[/\\](bleeding|bruising|fatigue|haematology|lymphadenopathy|nightSweats|pallor)\.ts/,
+              test: /[/\\]src[/\\]content[/\\](bleeding|bruising|fatigue|haematology|lymphadenopathy|nightSweats|oncology|recurrentInfections|pallor)\.ts/,
             },
             { name: 'history', test: /[/\\]src[/\\]content[/\\]/ },
           ],

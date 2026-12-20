@@ -200,6 +200,7 @@ export function present(
     'distribution',
     'course',
     'sputum',
+    'infections',
     'infection',
     'associated',
     'other',

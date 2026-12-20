@@ -1,3 +1,4 @@
+import { oncologyPaths } from './catalog.ts'
 import { L } from '../domain/model.ts'
 import { choice, free, group, number } from './builder.ts'
 import { is, possible } from './sources.ts'
@@ -296,7 +297,7 @@ export const backHistory = [
       'سبق كان عندك مرض سرطاني وقالوا لك إنه ما عاد نشط؟',
     ),
     L('a history of cancer no longer active', 'تاريخ مرض سرطاني لم يعد نشطًا'),
-    { relevantTo: ['backPain'] },
+    { relevantTo: ['backPain', ...oncologyPaths] },
   ),
   pain(
     'backCancerDetails',

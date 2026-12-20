@@ -15,6 +15,7 @@ import { jointSources } from './jointSources.ts'
 import { endocrineSources } from './endocrineSources.ts'
 import { urinarySources } from './urinarySources.ts'
 import {
+  oncologyPaths,
   nodeSweatPaths,
   fatiguePallorPaths,
   haemPaths,
@@ -2836,9 +2837,13 @@ const urinaryAlerts = [
 ]
 const urinaryRules = [...giDangerAlerts, ...urinaryAlerts]
 
+export const unintendedLoss: Predicate = {
+  op: 'any',
+  terms: [is('lossIntent', 'unplanned'), is('lossIntent', 'partial')],
+}
 const unplannedLoss = alert(
   'unplannedLoss',
-  { op: 'any', terms: [is('lossIntent', 'unplanned'), is('lossIntent', 'partial')] },
+  unintendedLoss,
   ['lossReview', 'lossHistory'],
   'Some or all of the loss was unintended. Discuss it with the supervisor and clarify progression and other symptoms promptly, even without a measured weight.',
   'كان بعض النقص أو كلّه غير مقصود. ناقش ذلك مع المشرف واستوضح دون تأخير تطوّره والأعراض الأخرى حتى إن لم يتوفر قياس للوزن.',
@@ -2850,10 +2855,22 @@ const lossAssociated = alert(
     op: 'all',
     terms: [
       is('weightDown'),
-      { op: 'any', terms: [is('giFever'), is('nightSweats'), is('swallowTrouble')] },
+      {
+        op: 'any',
+        terms: [
+          is('giFever'),
+          is('nightSweats'),
+          is('swallowTrouble'),
+          is('earlyFull'),
+          is('lossOngoingVomit'),
+          is('nodeEpisode'),
+          is('boneAche'),
+          is('haemInfections'),
+        ],
+      },
     ],
   },
-  ['lossHistory', 'lossReview'],
+  ['lossHistory', 'lossDigestive', 'lossSystemic', 'boneSymptoms', 'bloodChanges'],
   'Associated symptoms during weight loss may reflect serious illness. Seek prompt supervisor review and clarify their timing, intake and whether the loss was intended.',
   'قد تشير الأعراض المصاحبة لنقص الوزن إلى مرض خطير. اطلب مراجعة المشرف سريعًا واستوضح توقيتها وكمية الطعام وما إذا كان النقص مقصودًا.',
   'important',
@@ -3292,6 +3309,42 @@ const nodeAlerts = [
     'important',
   ),
 ]
+// Do not make acute deterioration or illness after immune suppression depend
+// on establishing that there were multiple infections.
+const infectionAlerts = [
+  alert(
+    'infectionDecline',
+    is('rapidDecline'),
+    'infectionAcuity',
+    'Rapid deterioration may signal serious illness. Involve the emergency team immediately. Clarify onset, breathing and alertness without delaying help.',
+    'قد يدلّ التدهور السريع على مرض خطير. أشرك فريق الطوارئ فورًا واستوضح وقت البدء والتنفس والوعي دون تأخير المساعدة.',
+  ),
+  alert(
+    'infectionImmunity',
+    {
+      op: 'all',
+      terms: [
+        { op: 'any', terms: [is('infectionUnwell'), is('surfaceFever')] },
+        {
+          op: 'any',
+          terms: [is('feverImmune'), { op: 'all', terms: [is('immuneHistory'), is('immuneDuring')] }],
+        },
+      ],
+    },
+    ['infectionTreatment', 'infectionAcuity'],
+    'Current illness with possible immune suppression may deteriorate quickly. Involve the supervisor or emergency team immediately. Clarify medicines and timing without waiting for a temperature reading.',
+    'قد تتدهور الحالة سريعًا مع التوعّك الحالي واحتمال ضعف المناعة. أشرك الطبيب المشرف أو فريق الطوارئ فورًا واستوضح الأدوية وتوقيتها دون انتظار قياس الحرارة.',
+  ),
+  alert(
+    'infectionReview',
+    { op: 'any', terms: [is('haemInfections'), is('infectionPersistent'), is('infectionUnusual')] },
+    ['infectionCourse', 'bloodChanges', 'bloodContext'],
+    'This infection history can accompany immune or blood disorders. Discuss promptly with the supervisor. Clarify separate bouts, recovery, prior assessment, bruising and bleeding.',
+    'قد يرافق هذا النمط من العدوى اضطرابات المناعة أو الدم. ناقشه دون تأخير مع الطبيب المشرف واستوضح النوبات المنفصلة والتعافي والتقييم السابق والكدمات والنزف.',
+    'important',
+  ),
+]
+
 const nodeRules = [
   ...nodeAlerts,
   ...respiratoryAlerts.filter((r) => r.id === 'speech'),
@@ -3410,6 +3463,11 @@ const movementAlert = alert(
 
 // Each alert is indexed only for the pathways with applicable trigger questions.
 export const pathwayAlerts = {
+  recurrentInfections: [
+    ...giDangerAlerts,
+    ...haemAlerts.filter((r) => r.id === 'ongoingLoss'),
+    ...infectionAlerts,
+  ],
   lymphadenopathy: nodeRules,
   nightSweats: [...nodeRules, ...sweatAlerts],
   fatigue: fatigueRules,
@@ -3513,6 +3571,7 @@ export const pathwayAlerts = {
   other: [],
 }
 export const alerts = [
+  ...infectionAlerts,
   ...sweatAlerts,
   ...nodeAlerts,
   ...pallorAlerts,
@@ -3584,6 +3643,33 @@ export function referenceFor(q: Question, symptom?: Symptom): Source {
     if (symptom === 'jaundice') return 'yellowHistory'
     if (symptom === 'heartburn') return 'burnHistory'
     if (['haematemesis', 'melaena', 'rectalBleeding'].includes(symptom)) return 'giBleeding'
+  }
+  if (oncologyPaths.includes(symptom)) {
+    if (['activeCancer', 'pastCancer'].includes(q.key)) return 'cancerContext'
+    if (['nodeEpisode', 'nodeSites', 'nightSweats', 'sweatSoaked'].includes(q.key)) return 'lossSystemic'
+    if (['haemImpact', 'haemFatigue', 'haemInfections'].includes(q.key)) return 'bloodChanges'
+    if (q.key === 'earlyFull') return 'lossFullness'
+    if (['giVomit', 'swallowTrouble'].includes(q.key)) return 'lossDigestive'
+  }
+  if (symptom === 'recurrentInfections') {
+    if (['otherStart', 'duration'].includes(q.key)) return 'infectionPattern'
+    if (['immuneHistory', 'immuneDetails', 'immuneDuring', 'feverImmune'].includes(q.key))
+      return 'infectionTreatment'
+    if (
+      [
+        'giBreathing',
+        'giAlertness',
+        'surfaceFever',
+        'giFever',
+        'rapidDecline',
+        'measured',
+        'method',
+        'temperature',
+      ].includes(q.key)
+    )
+      return 'infectionAcuity'
+    if (['weightLoss', 'weightLossDetail', 'bruiseEasy', 'bleedEpisode', 'bleedSites'].includes(q.key))
+      return 'bloodChanges'
   }
   if (nodeSweatPaths.includes(symptom)) {
     if (symptom === 'nightSweats') {

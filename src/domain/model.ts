@@ -1,4 +1,4 @@
-export const version = '0.14.0'
+export const version = '0.15.0'
 export type Lang = 'en' | 'ar'
 export type Label = Record<Lang, string>
 export const L = (en: string, ar: string): Label => ({ en, ar })
@@ -33,6 +33,7 @@ export const sections = {
   distribution: L('Swelling distribution', 'توزّع التورّم'),
   course: L('Swelling over time', 'تغيّر التورّم مع الوقت'),
   sputum: L('Cough and sputum', 'السعال والبلغم'),
+  infections: L('Infection history', 'تاريخ العدوى'),
   infection: L('Fever history', 'تاريخ الحمى'),
   associated: L('Associated symptoms', 'الأعراض المصاحبة'),
   other: L('Symptom history', 'تاريخ العرض'),
@@ -110,6 +111,7 @@ export type Symptom =
   | 'pallor'
   | 'lymphadenopathy'
   | 'nightSweats'
+  | 'recurrentInfections'
   | 'easyBruising'
   | 'bleeding'
   | 'skinChanges'
@@ -158,6 +160,17 @@ export type Predicate =
   | { op: 'not'; term: Predicate }
   | { op: 'any' | 'all'; terms: Predicate[] }
 export type Source =
+  | 'infectionPattern'
+  | 'infectionSites'
+  | 'infectionCourse'
+  | 'infectionAcuity'
+  | 'infectionCare'
+  | 'infectionTreatment'
+  | 'lossSystemic'
+  | 'lossDigestive'
+  | 'lossFullness'
+  | 'boneSymptoms'
+  | 'cancerContext'
   | 'lowOvernight'
   | 'nightAdvice'
   | 'nightHistory'

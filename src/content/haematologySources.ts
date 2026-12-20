@@ -20,6 +20,120 @@ const hpo = {
 }
 
 export const haematologySources = {
+  infectionPattern: {
+    ...hpo,
+    part: 'HP:0002719 Recurrent infections, HP:0031796 Recurrent and HP:0025303 Episodic, definitions and comment',
+    rationale: L(
+      'Clarify how many bouts occurred, their duration, timing and whether symptoms cleared in between. Repeated symptoms do not prove separate infections.',
+      'استوضح عدد النوبات ومدّتها وتوقيتها وهل زالت الأعراض بينها. تكرّر الأعراض لا يثبت حدوث عدوى منفصلة في كل مرّة.',
+    ),
+  },
+  infectionSites: {
+    ...hpo,
+    part: 'Definitions of recurrent infections involving the respiratory tract (HP:0002205), skin (HP:0001581), urinary tract (HP:0000010) and gastrointestinal tract (HP:0004798)',
+    rationale: L(
+      'Compare sites across episodes. Clarify symptoms in each area before accepting a reported site as the source of an infection.',
+      'قارن المواضع بين النوبات واستوضح أعراض كل منطقة قبل اعتبار الموضع المذكور مصدرًا للعدوى.',
+    ),
+  },
+  infectionCourse: {
+    ...hpo,
+    part: 'HP:0032101 Unusual infection (definition and comment), HP:0031035 Chronic infection and HP:0032169 Severe infection',
+    rationale: L(
+      'Clarify persistence, severity, response to previous treatment and any unusual site or organism reported by a clinician. These observations alone cannot establish an immune disorder.',
+      'استوضح استمرار العدوى وشدّتها والاستجابة للعلاج السابق وأي موضع أو ميكروب وصفه الطبيب بأنه غير معتاد. لا تكفي هذه الملاحظات لإثبات اضطراب مناعي.',
+    ),
+  },
+  infectionAcuity: {
+    ...handbook,
+    title: 'Sepsis',
+    date: 'chapter revision 2024-05-15',
+    url: book + 'critical-care/critical-care-sepsis.md',
+    part: 'Definitions, Evaluation (early identification) and Management (early intervention)',
+    rationale: L(
+      'Ask immediately about worsening illness, changes in breathing or alertness and temperature. Serious infection may progress quickly. Symptoms alone cannot establish sepsis.',
+      'اسأل فورًا عن تدهور الحالة وتغيّر التنفّس أو الوعي والحرارة. قد تتفاقم العدوى الخطيرة بسرعة. لا تكفي الأعراض لتشخيص الإنتان.',
+    ),
+  },
+  infectionCare: {
+    ...handbook,
+    title: 'Sepsis',
+    date: 'chapter revision 2024-05-15',
+    url: book + 'critical-care/critical-care-sepsis.md',
+    part: 'Evaluation (source and devices) and Management (risk factors, recent antibiotics and hospitalisation)',
+    rationale: L(
+      'Clarify previous hospital care, tests, medicines, response and any devices in place. Recalled results need verification. Timing alone cannot establish where an infection began.',
+      'استوضح الرعاية السابقة بالمستشفى والفحوصات والأدوية والاستجابة وأي أجهزة كانت موجودة. تحتاج النتائج المذكورة إلى تحقّق ولا يحدّد التوقيت وحده مصدر العدوى.',
+    ),
+  },
+  infectionTreatment: {
+    ...handbook,
+    title: 'Neutropenia & Neutropenic Fever',
+    date: 'chapter revision 2024-05-16',
+    url: book + 'hematology-oncology/hematologyoncology-neutropenia-and-neutropenic-fever.md',
+    part: 'Background (drug-associated causes) and Neutropenic Fever, Definition',
+    setting:
+      'Archived adult teaching. Extending immediate review to feeling unwell with possible immune suppression is a precaution. No laboratory criteria or temperature threshold applied.',
+    rationale: L(
+      'Some cancer treatments and other medicines can lower infection defences. New illness can be serious. Clarify treatment and timing without assuming a low blood count or waiting for a reading.',
+      'قد تُضعف بعض علاجات السرطان وأدوية أخرى مقاومة العدوى. قد يكون التوعّك حديث العهد خطيرًا. استوضح العلاج وتوقيته دون افتراض انخفاض تعداد الدم أو انتظار قياس الحرارة.',
+    ),
+  },
+  lossSystemic: {
+    ...handbook,
+    title: 'Lymphoma',
+    date: 'chapter revision 2024-05-16',
+    url: book + 'hematology-oncology/hematologyoncology-lymphoma.md',
+    part: 'Background and General Evaluation (history)',
+    rationale: L(
+      'Clarify weight loss, fever, drenching night sweats and possible gland swelling. Ask whether they overlapped. A lump or this combination alone cannot establish lymphoma.',
+      'استوضح نقص الوزن والحمّى والتعرّق الليلي الغزير واحتمال تورّم العقد اللمفاوية. اسأل عن تزامنها. لا تكفي كتلة أو مجموعة الأعراض هذه لتشخيص اللمفومة.',
+    ),
+  },
+  lossDigestive: {
+    ...handbook,
+    title: 'Peptic Ulcer Disease',
+    date: 'chapter revision 2022-06-13',
+    url: book + 'gastroenterology/gastroenterology-peptic-ulcer-disease.md',
+    part: 'Presentation, alarm features',
+    rationale: L(
+      'Ask about unintended loss, progressive difficulty swallowing, persistent vomiting, early fullness and upper digestive tract cancers in the family. These features warrant assessment without assuming a particular cause.',
+      'اسأل عن نقص الوزن دون قصد وتفاقم صعوبة البلع واستمرار القيء والشبع المبكّر وسرطانات الجهاز الهضمي العلوي في العائلة. تستدعي هذه الأعراض تقييمًا دون افتراض سبب محدّد.',
+    ),
+  },
+  lossFullness: {
+    ...handbook,
+    title: 'Myeloproliferative Neoplasms (MPNs)',
+    date: 'chapter revision 2024-05-16',
+    url: book + 'hematology-oncology/hematologyoncology-myeloproliferative-neoplasms.md',
+    part: 'Chronic Myeloid Leukemia, Background, chronic phase',
+    rationale: L(
+      'Weight loss, fatigue and early fullness can occur together in blood disorders. Ask how much can be eaten and when fullness began. A feeling of fullness cannot establish an enlarged spleen.',
+      'قد يجتمع نقص الوزن والإرهاق والشبع المبكّر في أمراض الدم. اسأل عن كمية الطعام الممكن تناولها ووقت بدء الشبع المبكّر. لا يثبت الشعور بالامتلاء تضخّم الطحال.',
+    ),
+  },
+  boneSymptoms: {
+    ...handbook,
+    title: 'Plasma Cell Dyscrasias',
+    date: 'chapter revision 2024-05-16',
+    url: book + 'hematology-oncology/hematologyoncology-plasma-cell-dyscrasias.md',
+    part: 'Background, complications and symptoms table',
+    rationale: L(
+      'Some blood disorders can cause bone pain, weight loss and susceptibility to infections. Ask where the pain seems to be and how it has changed. Its origin remains uncertain.',
+      'قد تصاحب بعض أمراض الدم آلام العظام ونقص الوزن وزيادة القابلية للعدوى. اسأل عن موضع الألم كما يشعر به المريض وكيف تغيّر. يظلّ مصدر الألم غير مؤكّد.',
+    ),
+  },
+  cancerContext: {
+    ...handbook,
+    title: 'Pancytopenia',
+    date: 'chapter revision 2024-05-16',
+    url: book + 'hematology-oncology/hematologyoncology-pancytopenia.md',
+    part: 'Evaluation, HPI, medications and PMHx',
+    rationale: L(
+      'Clarify previous and current cancer, chemotherapy and radiation. Record past treatment once and establish its timing for each complaint without inferring active disease or immune suppression.',
+      'استوضح التاريخ السابق والحالي للسرطان والعلاج الكيميائي والإشعاعي. وثّق العلاج السابق مرّة واحدة واستوضح توقيته لكل شكوى دون افتراض نشاط المرض أو ضعف المناعة.',
+    ),
+  },
   lowOvernight: {
     publisher: 'NHS',
     title: 'Low blood sugar (hypoglycaemia)',
