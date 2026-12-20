@@ -1,3 +1,6 @@
+import { bleedingSafety, bleedingHistory } from './bleeding.ts'
+import { haemChecks, haemHistory } from './haematology.ts'
+import { bruiseHistory } from './bruising.ts'
 import { muscleChecks, muscleHistory, weaknessHistory, musclePainHistory } from './muscle.ts'
 import { backChecks, backHistory } from './back.ts'
 import { activityHistory } from './musculoskeletal.ts'
@@ -17,6 +20,7 @@ import {
 } from './urinary.ts'
 import {
   catalog,
+  haemPaths,
   rheumPaths,
   musclePaths,
   jointPaths,
@@ -172,6 +176,8 @@ export const questions: Question[] = [
     L('Reported nationality is {}.', 'الجنسية المذكورة {}.'),
     { field: free, priority: 'optional' },
   ),
+  ...haemChecks,
+  ...bleedingSafety,
   ...muscleChecks,
   ...backChecks,
   ...rayChecks,
@@ -560,6 +566,9 @@ export const questions: Question[] = [
   ...vertigoHistory,
   ...yellowHistory,
   ...upperPain,
+  ...haemHistory,
+  ...bruiseHistory,
+  ...bleedingHistory,
   ...muscleHistory,
   ...weaknessHistory,
   ...musclePainHistory,
@@ -881,6 +890,7 @@ export const questions: Question[] = [
         'cough',
         'fever',
         'headache',
+        ...haemPaths,
         ...rheumPaths,
         ...musclePaths,
         'backPain',
@@ -933,7 +943,15 @@ export const questions: Question[] = [
     L('Reported onset was {}.', 'بداية الشكوى حسب الإفادة {}.'),
     {
       field: free,
-      also: [...rheumPaths, 'jaundice', 'haematemesis', 'melaena', 'rectalBleeding', 'heartburn'],
+      also: [
+        ...haemPaths,
+        ...rheumPaths,
+        'jaundice',
+        'haematemesis',
+        'melaena',
+        'rectalBleeding',
+        'heartburn',
+      ],
     },
   ),
   other(

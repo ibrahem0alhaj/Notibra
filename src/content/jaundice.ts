@@ -1,4 +1,4 @@
-import { urinaryPaths } from './catalog.ts'
+import { haemPaths, urinaryPaths } from './catalog.ts'
 import { L, type Symptom } from '../domain/model.ts'
 import { group, choice, free } from './builder.ts'
 import { is, possible } from './sources.ts'
@@ -53,7 +53,8 @@ export const yellowChecks = [
     'newBruises',
     L('New unexplained bruises', 'كدمات جديدة غير مفسّرة'),
     L('Have you noticed new bruises without a clear reason?', 'لاحظت كدمات جديدة بدون سبب واضح؟'),
-    L('new unexplained bruising', 'ظهور كدمات جديدة غير مفسّرة'),
+    L('new unexplained bruising', 'كدمات جديدة غير مفسّرة'),
+    { also: haemPaths },
   ),
   urgent(
     'giChills',

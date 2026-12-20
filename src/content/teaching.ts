@@ -46,6 +46,10 @@ const recentTopic = (...args: Parameters<typeof topic>) => ({
   ...topic(...args),
   checked: '2026-12-19',
 })
+const haemTopic = (...args: Parameters<typeof topic>) => ({
+  ...topic(...args),
+  checked: '2026-12-20',
+})
 const any = (...terms: Predicate[]): Predicate => ({ op: 'any', terms })
 const both = (...terms: Predicate[]): Predicate => ({ op: 'all', terms })
 const chest: Symptom[] = ['chest', 'pleuritic']
@@ -760,6 +764,58 @@ export const teaching = [
       'oralLongest',
       'oralRecurrence',
       'oralIntakeChange',
+    ],
+  ),
+  haemTopic(
+    'bruisePattern',
+    ['easyBruising'],
+    'bruiseHistory',
+    L('Pattern of easy bruising', 'نمط سهولة التكدّم'),
+    L(
+      'Frequent bruising or bruising after very little trauma can indicate increased susceptibility. Compare the distribution, previous pattern and any other bleeding. A remembered knock may explain only one mark.',
+      'قد يشير تكرار الكدمات أو ظهورها بعد إصابة طفيفة إلى زيادة قابلية التكدّم. قارن توزيعها ونمطها السابق وأي نزف آخر. قد يفسّر الاصطدام المذكور علامة واحدة فقط.',
+    ),
+    is('bruiseEasy'),
+    ['newBruises', 'bruiseMinor'],
+    [
+      'bruiseSites',
+      'bruiseAppearance',
+      'bruiseBaseline',
+      'bruiseFrequency',
+      'bruiseKnock',
+      'bleedEpisode',
+      'haemTogether',
+      'haemFamily',
+      'antithrombotic',
+      'bloodMedicineTiming',
+    ],
+  ),
+  haemTopic(
+    'bleedingPattern',
+    ['bleeding'],
+    'bleedingPatterns',
+    L('Sites and timing of bleeding', 'مواضع النزف وتوقيته'),
+    L(
+      'Nose or gum bleeding may occur with platelet problems. Deeper bleeding and delayed bleeding after surgery may occur with clotting factor disorders. Compare the sites and timing without inferring a diagnosis.',
+      'قد يصاحب نزف الأنف أو اللثة اضطرابات الصفائح، وقد يحدث النزف العميق أو المتأخّر بعد الجراحة مع اضطرابات عوامل التخثّر. قارن مواضع النزف وتوقيته دون استنتاج تشخيص.',
+    ),
+    is('bleedEpisode'),
+    [],
+    [
+      'bleedSites',
+      'bleedNose',
+      'bleedGums',
+      'bleedDeep',
+      'bleedProcedure',
+      'bleedDelay',
+      'bleedAmount',
+      'bleedDuration',
+      'bleedSpontaneous',
+      'haemAfter',
+      'haemFamily',
+      'haemDisorder',
+      'antithrombotic',
+      'bloodMedicineTiming',
     ],
   ),
   recentTopic(

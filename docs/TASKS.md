@@ -1,6 +1,6 @@
 # Work register
 
-**M03-07e–g · Adult restricted movement, skin manifestations, Raynaud phenomenon and oral ulcers** awaits owner review. See [local verification](TEST_REPORT.md#m03-07e-to-g) and [sources and review gaps](CLINICAL_CONTENT.md#m03-07e-to-g). Start M03-08a/b after merge and CI verification. See [delivery order](ROADMAP.md#delivery-order) and the [current checkpoint](HANDOVER.md). Engineering completion does not confer clinical approval.
+**M03-08a/b · Adult easy bruising and bleeding** awaits owner review. See [local verification](TEST_REPORT.md#m03-08-bruising-and-bleeding) and [sources and review gaps](CLINICAL_CONTENT.md#m03-08-bruising-and-bleeding). Start M03-08c/d after merge and CI verification. See [delivery order](ROADMAP.md#delivery-order) and the [current checkpoint](HANDOVER.md). Engineering completion does not confer clinical approval.
 
 ## UI-01 acceptance
 
@@ -11,6 +11,8 @@ Inspect the current app first. Verify already-correct behavior and fix only gaps
 - Preserve internal IDs, warning activation, reversal and acknowledgement, keyboard access, focus, privacy safeguards and session clearing. Keep the Clinical Reasoning Summary separate. Exclude the body map and other feature work.
 
 ## Earlier checkpoints
+
+M03-07e–g · [#35](https://github.com/ibrahem0alhaj/Notibra/pull/35) merged at `f8c4cb7`. [PR and main workflows](TEST_REPORT.md#m03-08-bruising-and-bleeding) passed. See [movement, skin, digital changes and oral checks](TEST_REPORT.md#m03-07e-to-g).
 
 M03-07c/d · [#34](https://github.com/ibrahem0alhaj/Notibra/pull/34) merged at `a939509`. [PR and main workflows](TEST_REPORT.md#m03-07e-to-g) passed. See [back and muscle checks](TEST_REPORT.md#back-and-muscle-histories).
 
@@ -111,8 +113,10 @@ The table lists functional prerequisites. Follow the [roadmap](ROADMAP.md#delive
 | M03-07e P1 | M03-07c/d | 4–9, 22–23, 27–30, 34 | Restricted movement, baseline function, locking, trauma, shared joint history, independent warning reversal and stale answers | [Movement cases](../tests/movement.test.ts) · 25 focused checks passed with related suites | Adult MSK, injury, Saudi and bilingual review pending |
 | M03-07f P1 | M03-07e | 4–9, 22–23, 27–30, 34 | Skin manifestations and oral ulcers, reported overlap, exposures, intake, eye and airway danger, shared immune history and episode timing | [Skin and oral cases](../tests/mucocutaneous.test.ts) · 36 focused checks passed across the first two batches and related suites | Dermatology, oral health, emergency, Saudi and bilingual review pending |
 | M03-07g P1 | M03-07f | 4–9, 22–23, 27–30, 34 | Raynaud phenomenon, digital changes and recovery, shared connective tissue history, local danger signs, corrections, gaps, four bilingual formats and offline privacy for all four pathways | [Digital and combined cases](../tests/rheumatology.test.ts) · 41 focused checks, then 50 with cyanosis and additional regressions. [Browser and source evidence](TEST_REPORT.md#m03-07e-to-g) | Rheumatology, vascular, emergency, Saudi and bilingual review pending |
-| M03-08a/b P1 | M03-07e–g | 4–9, 22–23, 27–30, 34 | Adult easy bruising, then bleeding. Check original passages, bilingual branches, shared risks and episode evidence, reversible warnings, gaps, corrections, four formats and offline privacy at both sizes | Planned after merge and CI | Pending |
-| M03-08c onward P1 | M03-08a/b | 4–9, 22–23, 27–30, 34 | Continue the [remaining inventory](ROADMAP.md#required-inventory-beyond-the-slice) with sourced bilingual histories and §0A batch checks | Planned | Pending |
+| M03-08a P1 | M03-07e–g | 4–9, 22–23, 27–30, 34 | Adult easy bruising, minor injury, distribution, changing pattern, shared risks, prompt review and safety evidence | [Bruising cases](../tests/bruising.test.ts) · 31 focused checks passed with related suites | Haematology, emergency, bilingual and Saudi review pending |
+| M03-08b P1 | M03-08a | 4–9, 22–23, 27–30, 34 | Adult bleeding, sites, timing, recurrence, shared risks and episode evidence, warning reversals, corrections, four formats and offline privacy at both sizes | [Bleeding cases](../tests/bleeding.test.ts) · 73 focused checks passed with related suites and [browser verification](TEST_REPORT.md#m03-08-bruising-and-bleeding) | Haematology, emergency, medicines, bilingual and Saudi review pending |
+| M03-08c/d P1 | M03-08a/b merged and PR and main CI passed | 4–9, 22–23, 27–30, 34 | Adult fatigue and pallor, original sources, bilingual branches, independent warnings and reversal, shared and episode evidence, corrections, gaps, four formats and offline privacy at both sizes | Planned | Pending |
+| M03-08e onward P1 | M03-08c/d | 4–9, 22–23, 27–30, 34 | Continue the [remaining inventory](ROADMAP.md#required-inventory-beyond-the-slice) with sourced bilingual histories and §0A batch checks | Planned | Pending |
 | M04-03 P1 | M04-02 | 13, 28, 31–32, 34 | Verify local selection, privacy confirmation, copy, print, PDF and DOCX including RTL pagination and exclusions | Deferred separately | Pending |
 | M05-01 P1 | M02 | 9–10, 15, 30 | Full histories, specialties and referenced calculators with boundary cases | Partial history | Pending |
 | M06-03 P1 | M04-01 | 7, 14, 30 | Check referenced consultant preparation against recorded facts. Keep teaching answers separate from factual notes | Deferred | Pending |

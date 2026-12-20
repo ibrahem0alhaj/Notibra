@@ -8,12 +8,14 @@ import {
   type Rule,
   type Predicate,
 } from '../domain/model.ts'
+import { haematologySources } from './haematologySources.ts'
 import { rheumatologySources } from './rheumatologySources.ts'
 import { spineMuscleSources } from './spineMuscleSources.ts'
 import { jointSources } from './jointSources.ts'
 import { endocrineSources } from './endocrineSources.ts'
 import { urinarySources } from './urinarySources.ts'
 import {
+  haemPaths,
   surfacePaths,
   musclePaths,
   jointPaths,
@@ -34,6 +36,7 @@ const nice = {
   accessed,
 }
 export const sources: Record<Exclude<Source, 'practice'>, Citation> = {
+  ...haematologySources,
   ...rheumatologySources,
   ...spineMuscleSources,
   ...jointSources,
@@ -3151,6 +3154,60 @@ const oralIntakeAlert = alert(
   'قد يهدّد تعذّر البلع سلامة مجرى الهواء أو توازن السوائل. اطلب تقييمًا فوريًا للتنفّس وبلع الريق وتناول السوائل مؤخرًا. لا تطلب تجربة الشرب.',
 )
 
+const haemAlerts = [
+  alert(
+    'ongoingLoss',
+    { op: 'any', terms: [is('bleedUncontrolled'), is('bleedHeavy')] },
+    'bloodLoss',
+    'Major blood loss can compromise circulation. Involve the emergency team immediately. Clarify the site and timing without waiting for an estimate.',
+    'قد يؤثّر فقد الدم الشديد في الدورة الدموية. أشرك فريق الطوارئ فورًا واستوضح الموضع والتوقيت دون انتظار تقدير الكمية.',
+  ),
+  alert(
+    'deepSwelling',
+    is('bleedDeep'),
+    ['bleedingPatterns', 'bloodLoss'],
+    'A rapidly enlarging painful swelling could conceal bleeding. Seek immediate assessment of the site, movement, sensation and timing.',
+    'قد يخفي التورّم المؤلم الذي يكبر بسرعة نزفًا. اطلب تقييمًا فوريًا للموضع والحركة والإحساس والتوقيت.',
+  ),
+  alert(
+    'bloodCollapse',
+    { op: 'any', terms: [is('haemLoss'), is('haemFaint'), is('haemSkin')] },
+    ['bloodFaint', 'perfusionChanges', 'acuteBleeding'],
+    'These changes may reflect impaired circulation, even without visible bleeding. Seek immediate supervisory assessment of timing, alertness and recovery. Involve the emergency team now for collapse or ongoing distress.',
+    'قد تشير هذه التغيّرات إلى ضعف التروية حتى دون نزف ظاهر. اطلب تقييمًا فوريًا من الطبيب المشرف للتوقيت والوعي والتعافي. أشرك فريق الطوارئ فورًا عند فقد الوعي أو استمرار التدهور.',
+  ),
+  alert(
+    'bleedRisk',
+    {
+      op: 'all',
+      terms: [is('bleedNow'), { op: 'any', terms: [is('antithrombotic'), is('haemDisorder')] }],
+    },
+    ['bleedingPatterns', 'bloodLoss', 'acuteBleeding'],
+    'Current bleeding with this history may be harder to control. Seek immediate supervisory review of the amount, underlying history and most recent medicines.',
+    'قد يصعب إيقاف النزف الحالي مع هذا التاريخ المرضي أو الدوائي. اطلب تقييمًا فوريًا من الطبيب المشرف للكمية والتاريخ المرضي وآخر الأدوية المستخدمة.',
+  ),
+  alert(
+    'bruiseReview',
+    { op: 'any', terms: [is('newBruises'), is('haemTogether'), is('haemSpots')] },
+    ['bruiseHistory', 'bloodChanges', 'bleedingPatterns'],
+    'These changes can occur in serious blood disorders. Discuss promptly with the supervisor and clarify onset, other bleeding, fever and recent infections.',
+    'قد تظهر هذه التغيّرات مع اضطرابات دموية خطيرة. ناقشها دون تأخير مع الطبيب المشرف واستوضح بدايتها وأي نزف آخر وحمّى وعدوى حديثة.',
+    'important',
+  ),
+]
+const procedureAlert = alert(
+  'recentProcedure',
+  is('bleedProcedure'),
+  ['procedureBleeding', 'bleedingPatterns', 'acuteBleeding'],
+  'Bleeding after a procedure can be delayed and severe. Seek immediate supervisory assessment of the procedure, timing, amount and recurrence.',
+  'قد يتأخّر النزف بعد إجراء طبي وقد يكون شديدًا. اطلب تقييمًا فوريًا من الطبيب المشرف لنوع الإجراء وتوقيت النزف وكميته وتكراره.',
+)
+const haemRules = [
+  ...haemAlerts,
+  ...giDangerAlerts,
+  ...surfaceAlerts.filter((r) => r.id === 'surfaceSpots'),
+]
+
 const rayAlerts = [
   alert(
     'digitFlow',
@@ -3189,6 +3246,14 @@ const movementAlert = alert(
 
 // Each alert is indexed only for the pathways with applicable trigger questions.
 export const pathwayAlerts = {
+  easyBruising: haemRules,
+  bleeding: [
+    ...haemRules,
+    procedureAlert,
+    ...expectorationAlerts.filter((r) => r.id === 'possibleVomitBlood'),
+    ...haematemesisAlerts.filter((r) => ['haemStoolChange', 'haemCoughConcern'].includes(r.id)),
+    ...urinaryAlerts.filter((r) => r.id === 'urinaryBlood'),
+  ],
   muscleWeakness: muscleAlerts,
   musclePain: muscleAlerts,
   backPain: backAlerts,
@@ -3280,6 +3345,8 @@ export const pathwayAlerts = {
   other: [],
 }
 export const alerts = [
+  procedureAlert,
+  ...haemAlerts,
   ...muscleAlerts,
   ...backAlerts,
   ...jointAlerts,
@@ -3345,6 +3412,27 @@ export function referenceFor(q: Question, symptom?: Symptom): Source {
     if (symptom === 'jaundice') return 'yellowHistory'
     if (symptom === 'heartburn') return 'burnHistory'
     if (['haematemesis', 'melaena', 'rectalBleeding'].includes(symptom)) return 'giBleeding'
+  }
+  if (haemPaths.includes(symptom)) {
+    if (['otherStart', 'duration'].includes(q.key))
+      return symptom === 'easyBruising' ? 'bruiseHistory' : 'bleedHistory'
+    if (q.key === 'vomitBlood') return 'vomitingBlood'
+    if (q.key === 'newBruises') return 'bruiseHistory'
+    if (q.key === 'haemSkin' || q.key === 'giAlertness') return 'perfusionChanges'
+    if (q.key === 'giBreathing') return 'vomitingBlood'
+    if (q.key === 'giFever') return 'bloodChanges'
+    if (['haemLoss', 'haemFaint'].includes(q.key)) return 'bloodFaint'
+    if (
+      [
+        'antithrombotic',
+        'bloodMedicineTiming',
+        'giNsaid',
+        'giNsaidTiming',
+        'liverDisease',
+        'kidneyDisease',
+      ].includes(q.key)
+    )
+      return 'bleedingPatterns'
   }
   if (symptom === 'raynaud') {
     if (['duration', 'otherStart'].includes(q.key)) return 'rayHistory'

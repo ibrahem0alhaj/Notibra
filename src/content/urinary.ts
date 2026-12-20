@@ -58,6 +58,7 @@ export const urinaryChecks = [
       'possible visible blood in the urine during this episode',
       'رؤية ما يشبه الدم في البول خلال النوبة',
     ),
+    { also: ['bleeding'] },
   ),
   initial(
     'flankPain',

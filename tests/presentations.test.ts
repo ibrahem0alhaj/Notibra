@@ -137,6 +137,8 @@ test('only applicable, explicit facts open each sourced comparison, even on reus
     backPattern: { backEpisode: true },
     skinPattern: { skinEpisode: true },
     oralPattern: { oralEpisode: true },
+    bruisePattern: { bruiseEasy: true },
+    bleedingPattern: { bleedEpisode: true },
     rayPattern: { rayEpisode: true },
     movementPattern: { moveLimited: true },
     jointPattern: { jointAche: true },

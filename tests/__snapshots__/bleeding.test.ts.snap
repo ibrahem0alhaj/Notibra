@@ -1,0 +1,261 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`four bilingual formats link to active revisions and separate history, teaching and missing facts after edits > ar brief 1`] = `
+"shared.age | العمر 41 سنة.
+entry.1+1.bruiseEasy | أُبلغ عن سهولة ظهور الكدمات خلال هذه النوبة.
+1.otherStart | بداية الشكوى حسب الإفادة نحو «⁨2026-03⁩».
+1.newBruises | نُفي وجود كدمات جديدة غير مفسّرة.
+1.bruiseSites | مواضع العلامات بحسب الإفادة «⁨both shins⁩».
+1.bruiseKnock | أُبلغ عن حدوث اصطدام أو إصابة قبل كدمة واحدة على الأقل.
+1.bruiseMinor | نُفي وجود كدمات أكبر من المتوقّع بعد اصطدامات بسيطة.
+entry.2+2.bleedEpisode | أُبلغ عن نزف غير الكدمات خلال هذه النوبة.
+2.bleedNow | أُبلغ عن نزف حالي غير الكدمات.
+2.bleedSites | المواضع المحتملة للنزف بحسب الإفادة «⁨left nostril⁩».
+2.bleedAmount | بحسب المرافق، بلغت الكمية الملحوظة تقديريًا «⁨two tissues⁩».
+2.bleedDuration | أطول مدّة متواصلة للنزف بحسب الإفادة «⁨about ten minutes⁩».
+2.bleedTrend | أثناء النزف، خفّ تدفّق الدم.
+shared.antithrombotic | أُبلغ عن استخدام مضاد للتخثر أو للصفائح حاليًا."
+`;
+
+exports[`four bilingual formats link to active revisions and separate history, teaching and missing facts after edits > ar long 1`] = `
+"shared.age | العمر 41 سنة.
+entry.1+1.bruiseEasy | أُبلغ عن سهولة ظهور الكدمات خلال هذه النوبة.
+1.otherStart | بداية الشكوى حسب الإفادة نحو «⁨2026-03⁩».
+1.newBruises | نُفي وجود كدمات جديدة غير مفسّرة.
+1.bruiseSites | مواضع العلامات بحسب الإفادة «⁨both shins⁩».
+1.bruiseCount | بلغ عدد الكدمات الجديدة الملحوظة اليوم 0.
+1.bruiseInjury | وصف الإصابة والفترة حتى ظهور الكدمة بحسب الإفادة «⁨bumped a chair⁩».
+1.bruiseFrequency | تكرار الكدمات مقارنة بالمعتاد بحسب الإفادة «⁨weekly⁩».
+1.bruiseBaseline | قبل هذه النوبة، بدأت سهولة التكدّم بعد الطفولة.
+1.bruiseKnock | أُبلغ عن حدوث اصطدام أو إصابة قبل كدمة واحدة على الأقل.
+1.bruiseMinor | نُفي وجود كدمات أكبر من المتوقّع بعد اصطدامات بسيطة.
+1.bloodMedicineTiming | وصف توقيت مميّع الدم وأي تغييرات «⁨before onset⁩».
+entry.2+2.bleedEpisode | أُبلغ عن نزف غير الكدمات خلال هذه النوبة.
+2.bleedNow | أُبلغ عن نزف حالي غير الكدمات.
+2.bleedSites | المواضع المحتملة للنزف بحسب الإفادة «⁨left nostril⁩».
+2.bleedAmount | بحسب المرافق، بلغت الكمية الملحوظة تقديريًا «⁨two tissues⁩».
+2.bleedDuration | أطول مدّة متواصلة للنزف بحسب الإفادة «⁨about ten minutes⁩».
+2.bleedTrend | أثناء النزف، خفّ تدفّق الدم.
+2.bleedIntervals | تكرار النزف والفترات الفاصلة بحسب الإفادة «⁨after a short pause⁩».
+2.bleedNoseDetail | وصف الرعاف بحسب الإفادة «⁨at the front⁩».
+2.bleedRestart+2.bleedNose | أُبلغ عن عودة النزف بعد توقّفه تمامًا ورعاف خلال هذه النوبة.
+2.bleedGums | نُفي وجود نزف اللثة خلال هذه النوبة.
+2.bloodMedicineTiming | وصف توقيت مميّع الدم وأي تغييرات «⁨earlier today⁩».
+shared.antithrombotic | أُبلغ عن استخدام مضاد للتخثر أو للصفائح حاليًا.
+shared.haemRelative | تاريخ الحالة لدى القريب بحسب الإفادة «⁨uncle with nosebleeds⁩».
+shared.haemFamily | أُبلغ عن تاريخ عائلي لسهولة التكدّم أو النزف غير المعتاد أو اضطراب نزفي."
+`;
+
+exports[`four bilingual formats link to active revisions and separate history, teaching and missing facts after edits > ar reasoning 1`] = `
+[
+  [
+    "نمط سهولة التكدّم",
+    "قد يشير تكرار الكدمات أو ظهورها بعد إصابة طفيفة إلى زيادة قابلية التكدّم. قارن توزيعها ونمطها السابق وأي نزف آخر. قد يفسّر الاصطدام المذكور علامة واحدة فقط.",
+    "bruiseHistory",
+    [
+      "1.bruiseEasy",
+    ],
+    [
+      "1.newBruises",
+      "1.bruiseMinor",
+    ],
+    [
+      "1.bruiseSites",
+      "1.bruiseBaseline",
+      "1.bruiseFrequency",
+      "1.bruiseKnock",
+      "shared.haemFamily",
+      "shared.antithrombotic",
+      "1.bloodMedicineTiming",
+    ],
+    [
+      "bleedEpisode",
+      "bruiseAppearance",
+    ],
+  ],
+  [
+    "مواضع النزف وتوقيته",
+    "قد يصاحب نزف الأنف أو اللثة اضطرابات الصفائح، وقد يحدث النزف العميق أو المتأخّر بعد الجراحة مع اضطرابات عوامل التخثّر. قارن مواضع النزف وتوقيته دون استنتاج تشخيص.",
+    "bleedingPatterns",
+    [
+      "2.bleedEpisode",
+    ],
+    [],
+    [
+      "2.bleedSites",
+      "2.bleedNose",
+      "2.bleedGums",
+      "2.bleedAmount",
+      "2.bleedDuration",
+      "shared.haemFamily",
+      "shared.antithrombotic",
+      "2.bloodMedicineTiming",
+    ],
+    [
+      "bleedDeep",
+      "bleedProcedure",
+      "haemDisorder",
+      "bleedSpontaneous",
+    ],
+  ],
+]
+`;
+
+exports[`four bilingual formats link to active revisions and separate history, teaching and missing facts after edits > ar standard 1`] = `
+"shared.age | العمر 41 سنة.
+entry.1+1.bruiseEasy | أُبلغ عن سهولة ظهور الكدمات خلال هذه النوبة.
+1.otherStart | بداية الشكوى حسب الإفادة نحو «⁨2026-03⁩».
+1.newBruises | نُفي وجود كدمات جديدة غير مفسّرة.
+1.bruiseSites | مواضع العلامات بحسب الإفادة «⁨both shins⁩».
+1.bruiseCount | بلغ عدد الكدمات الجديدة الملحوظة اليوم 0.
+1.bruiseInjury | وصف الإصابة والفترة حتى ظهور الكدمة بحسب الإفادة «⁨bumped a chair⁩».
+1.bruiseFrequency | تكرار الكدمات مقارنة بالمعتاد بحسب الإفادة «⁨weekly⁩».
+1.bruiseBaseline | قبل هذه النوبة، بدأت سهولة التكدّم بعد الطفولة.
+1.bruiseKnock | أُبلغ عن حدوث اصطدام أو إصابة قبل كدمة واحدة على الأقل.
+1.bruiseMinor | نُفي وجود كدمات أكبر من المتوقّع بعد اصطدامات بسيطة.
+1.bloodMedicineTiming | وصف توقيت مميّع الدم وأي تغييرات «⁨before onset⁩».
+entry.2+2.bleedEpisode | أُبلغ عن نزف غير الكدمات خلال هذه النوبة.
+2.bleedNow | أُبلغ عن نزف حالي غير الكدمات.
+2.bleedSites | المواضع المحتملة للنزف بحسب الإفادة «⁨left nostril⁩».
+2.bleedAmount | بحسب المرافق، بلغت الكمية الملحوظة تقديريًا «⁨two tissues⁩».
+2.bleedDuration | أطول مدّة متواصلة للنزف بحسب الإفادة «⁨about ten minutes⁩».
+2.bleedTrend | أثناء النزف، خفّ تدفّق الدم.
+2.bleedIntervals | تكرار النزف والفترات الفاصلة بحسب الإفادة «⁨after a short pause⁩».
+2.bleedNoseDetail | وصف الرعاف بحسب الإفادة «⁨at the front⁩».
+2.bleedRestart+2.bleedNose | أُبلغ عن عودة النزف بعد توقّفه تمامًا ورعاف خلال هذه النوبة.
+2.bleedGums | نُفي وجود نزف اللثة خلال هذه النوبة.
+2.bloodMedicineTiming | وصف توقيت مميّع الدم وأي تغييرات «⁨earlier today⁩».
+shared.antithrombotic | أُبلغ عن استخدام مضاد للتخثر أو للصفائح حاليًا.
+shared.haemRelative | تاريخ الحالة لدى القريب بحسب الإفادة «⁨uncle with nosebleeds⁩».
+shared.haemFamily | أُبلغ عن تاريخ عائلي لسهولة التكدّم أو النزف غير المعتاد أو اضطراب نزفي."
+`;
+
+exports[`four bilingual formats link to active revisions and separate history, teaching and missing facts after edits > en brief 1`] = `
+"shared.age | The patient is 41 years old.
+entry.1+1.bruiseEasy | The patient reports easy bruising during this episode.
+1.otherStart | Reported onset was approximately «⁨2026-03⁩».
+1.newBruises | The patient denies new unexplained bruising.
+1.bruiseSites | Sites of the marks were described as «⁨both shins⁩».
+1.bruiseKnock | The patient reports a knock or injury before at least one bruise.
+1.bruiseMinor | The patient denies disproportionately large bruises after minor knocks.
+entry.2+2.bleedEpisode | The patient reports bleeding apart from bruising during this episode.
+2.bleedNow | The patient reports active bleeding now apart from bruising.
+2.bleedSites | Possible bleeding sites were described as «⁨left nostril⁩».
+2.bleedAmount | Collateral account — The estimated amount seen was «⁨two tissues⁩».
+2.bleedDuration | The longest continuous bleed was estimated at «⁨about ten minutes⁩».
+2.bleedTrend | During the bleed, the flow decreased.
+shared.antithrombotic | The patient reports current anticoagulant or antiplatelet use."
+`;
+
+exports[`four bilingual formats link to active revisions and separate history, teaching and missing facts after edits > en long 1`] = `
+"shared.age | The patient is 41 years old.
+entry.1+1.bruiseEasy | The patient reports easy bruising during this episode.
+1.otherStart | Reported onset was approximately «⁨2026-03⁩».
+1.newBruises | The patient denies new unexplained bruising.
+1.bruiseSites | Sites of the marks were described as «⁨both shins⁩».
+1.bruiseCount | The reported number of new bruises today was 0.
+1.bruiseInjury | The injury and interval to bruising were described as «⁨bumped a chair⁩».
+1.bruiseFrequency | Bruising frequency compared with baseline was described as «⁨weekly⁩».
+1.bruiseBaseline | Before this episode, easy bruising had first appeared after childhood.
+1.bruiseKnock | The patient reports a knock or injury before at least one bruise.
+1.bruiseMinor | The patient denies disproportionately large bruises after minor knocks.
+1.bloodMedicineTiming | Blood thinner timing and changes were described as «⁨before onset⁩».
+entry.2+2.bleedEpisode | The patient reports bleeding apart from bruising during this episode.
+2.bleedNow | The patient reports active bleeding now apart from bruising.
+2.bleedSites | Possible bleeding sites were described as «⁨left nostril⁩».
+2.bleedAmount | Collateral account — The estimated amount seen was «⁨two tissues⁩».
+2.bleedDuration | The longest continuous bleed was estimated at «⁨about ten minutes⁩».
+2.bleedTrend | During the bleed, the flow decreased.
+2.bleedIntervals | Recurrence and intervals were described as «⁨after a short pause⁩».
+2.bleedNoseDetail | The nosebleed was described as «⁨at the front⁩».
+2.bleedRestart+2.bleedNose | The patient reports bleeding restarting after a complete pause and a nosebleed during this episode.
+2.bleedGums | The patient denies gum bleeding during this episode.
+2.bloodMedicineTiming | Blood thinner timing and changes were described as «⁨earlier today⁩».
+shared.antithrombotic | The patient reports current anticoagulant or antiplatelet use.
+shared.haemRelative | The affected relative’s history was described as «⁨uncle with nosebleeds⁩».
+shared.haemFamily | The patient reports a family history of easy bruising, unusual bleeding or a bleeding disorder."
+`;
+
+exports[`four bilingual formats link to active revisions and separate history, teaching and missing facts after edits > en reasoning 1`] = `
+[
+  [
+    "Pattern of easy bruising",
+    "Frequent bruising or bruising after very little trauma can indicate increased susceptibility. Compare the distribution, previous pattern and any other bleeding. A remembered knock may explain only one mark.",
+    "bruiseHistory",
+    [
+      "1.bruiseEasy",
+    ],
+    [
+      "1.newBruises",
+      "1.bruiseMinor",
+    ],
+    [
+      "1.bruiseSites",
+      "1.bruiseBaseline",
+      "1.bruiseFrequency",
+      "1.bruiseKnock",
+      "shared.haemFamily",
+      "shared.antithrombotic",
+      "1.bloodMedicineTiming",
+    ],
+    [
+      "bleedEpisode",
+      "bruiseAppearance",
+    ],
+  ],
+  [
+    "Sites and timing of bleeding",
+    "Nose or gum bleeding may occur with platelet problems. Deeper bleeding and delayed bleeding after surgery may occur with clotting factor disorders. Compare the sites and timing without inferring a diagnosis.",
+    "bleedingPatterns",
+    [
+      "2.bleedEpisode",
+    ],
+    [],
+    [
+      "2.bleedSites",
+      "2.bleedNose",
+      "2.bleedGums",
+      "2.bleedAmount",
+      "2.bleedDuration",
+      "shared.haemFamily",
+      "shared.antithrombotic",
+      "2.bloodMedicineTiming",
+    ],
+    [
+      "bleedDeep",
+      "bleedProcedure",
+      "haemDisorder",
+      "bleedSpontaneous",
+    ],
+  ],
+]
+`;
+
+exports[`four bilingual formats link to active revisions and separate history, teaching and missing facts after edits > en standard 1`] = `
+"shared.age | The patient is 41 years old.
+entry.1+1.bruiseEasy | The patient reports easy bruising during this episode.
+1.otherStart | Reported onset was approximately «⁨2026-03⁩».
+1.newBruises | The patient denies new unexplained bruising.
+1.bruiseSites | Sites of the marks were described as «⁨both shins⁩».
+1.bruiseCount | The reported number of new bruises today was 0.
+1.bruiseInjury | The injury and interval to bruising were described as «⁨bumped a chair⁩».
+1.bruiseFrequency | Bruising frequency compared with baseline was described as «⁨weekly⁩».
+1.bruiseBaseline | Before this episode, easy bruising had first appeared after childhood.
+1.bruiseKnock | The patient reports a knock or injury before at least one bruise.
+1.bruiseMinor | The patient denies disproportionately large bruises after minor knocks.
+1.bloodMedicineTiming | Blood thinner timing and changes were described as «⁨before onset⁩».
+entry.2+2.bleedEpisode | The patient reports bleeding apart from bruising during this episode.
+2.bleedNow | The patient reports active bleeding now apart from bruising.
+2.bleedSites | Possible bleeding sites were described as «⁨left nostril⁩».
+2.bleedAmount | Collateral account — The estimated amount seen was «⁨two tissues⁩».
+2.bleedDuration | The longest continuous bleed was estimated at «⁨about ten minutes⁩».
+2.bleedTrend | During the bleed, the flow decreased.
+2.bleedIntervals | Recurrence and intervals were described as «⁨after a short pause⁩».
+2.bleedNoseDetail | The nosebleed was described as «⁨at the front⁩».
+2.bleedRestart+2.bleedNose | The patient reports bleeding restarting after a complete pause and a nosebleed during this episode.
+2.bleedGums | The patient denies gum bleeding during this episode.
+2.bloodMedicineTiming | Blood thinner timing and changes were described as «⁨earlier today⁩».
+shared.antithrombotic | The patient reports current anticoagulant or antiplatelet use.
+shared.haemRelative | The affected relative’s history was described as «⁨uncle with nosebleeds⁩».
+shared.haemFamily | The patient reports a family history of easy bruising, unusual bleeding or a bleeding disorder."
+`;
