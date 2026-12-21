@@ -1,3 +1,37 @@
+# M03-10 Substance use and behaviour change
+
+2026-12-21 · Verified the clean Cloud checkout on `work` at `bbe1578`, public repository, HTTPS origin and default branch. Confirmed [M03-10f/g #45](https://github.com/ibrahem0alhaj/Notibra/pull/45) merged with head `50c522ff3c4720ad772865fdd23edfa339ffab19` in the ancestry. Waited for [PR CI](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50698432776) and [main CI](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50698512791) to pass. Rechecked remote HEAD and main, then branched `codex/m03-10-substance-use-behaviour-change` from `aa46b8fb0a938a917bfa9e59576b68c55b412bc1`.
+
+## Fictional histories and evidence
+
+- M03-10h · Content validation caught incomplete routing of `dizzyConfusion` during registration. Added the missing pathway. [Substance use tests](../tests/substanceUse.test.ts) check privacy, last use versus prior pattern and earlier complications, combinations, recent reductions, injection, emergencies and disputed witness evidence. `node_modules/.bin/vitest run tests/{substanceUse,mania,sleepDisturbance,anxiety,mood,perceptions,beliefs,experiencePresentation,moodSleepPresentation,presentations,engine,encounter,sleepHistory}.test.ts --maxWorkers=1` passed 135/135.
+- M03-10i · Added [behaviourChange](../tests/behaviourChange.test.ts) and [useBehaviourPresentation](../tests/useBehaviourPresentation.test.ts) to the focused run. Tested the usual pattern, last usual behaviour, fluctuation, physical changes, function, disagreement and independent safety triggers. The existing test for every conditional branch exceeded its five-second limit while Chromium was running. All other 158 cases passed. Generalised the mental health test helper for nested prerequisites. Reran the 15 files after Chromium finished. All 159 passed with the timeout unchanged.
+- [Eight bilingual snapshots](../tests/__snapshots__/useBehaviourPresentation.test.ts.snap) exercise brief, standard, long and reasoning formats. Checked shared and episode source IDs, independent accounts, disputed and missing answers, warning evidence, exclusions after edits and separation of teaching from documented facts.
+- Supplemental local Node checks covered 80 relevant definitions for substance use and 85 for behaviour change, including targeted shared questions. Checked 786 and 840 states across yes, no, text, unknown, unsure, unasked, declined and not applicable. Checked gaps, long reports in both languages and removal of inactive evidence from reasoning and warnings. Across 290 and 170 changes to parent answers, restoring the parent kept the dependent details stale.
+- Compared all 73 existing histories and the generic fallback with the verified base in a separate local archive. All 296 cases matched for blank, positive, negative and declined histories with numeric and choice endpoints and fictional text. Compared visible prompts, labels, fields, references, priorities, evidence IDs, gaps, queue, conflicts, safety, warning fingerprints, reports and reasoning in both languages, excluding versions.
+
+## Browser and privacy checks
+
+`npm run build` and `npm run test:e2e -- -g 'offline substance' --workers=2` passed 4/4. Refined wording and included newly fluctuating responses as an independent trigger for supervision. Rebuilt and ran `npm run test:e2e -- --workers=2` on the production build. All 164 passed in 8.0 minutes. Playwright flagged the desktop and mobile files as slow.
+
+The [Chromium cases](../tests/workspace.spec.ts) at 1280 × 720 and 360 × 800 exercised English and Arabic with RTL, the private reminder, keyboard input, sources, shared danger, declined intent, baseline and use timing, a separate witness, warning acknowledgement and five reversals. Evidence navigation returned focus to the correct question and episode. Restoring permission kept withdrawn observations empty. Corrections removed stale information and retained the independent baseline.
+
+Four further Chromium 156 runs at 1280 × 800 and 360 × 800 paired English controls with Arabic prompts and output and vice versa. Inspected question cards, keyboard focus, warnings and presentations. No horizontal page overflow. The warning strip can span several lines on mobile. Use the full prompt when compact navigation text is shortened.
+
+Each mixed-language run made 12 local GET requests without bodies at startup. During offline entry, reports and clearing there were no requests, URL changes, console messages or page errors. Cookies, local and session storage, IndexedDB, Cache Storage and service worker registrations stayed empty. Reloading a populated session offline attempted one local root GET and failed with `ERR_INTERNET_DISCONNECTED`. Reconnecting opened an empty workspace.
+
+## M03-10h/i checkpoint
+
+Node 24.22.3 LTS and npm 11.19.1. Reused installed dependencies after `npm ls --depth=0`. Only the package version changed in the lockfile. `npm audit --audit-level=high` found zero vulnerabilities.
+
+`npm run check` passed type checks, lint, content validation (2,019 questions, 1,018 conditional prompts and 298 draft rules), 457/457 tests in 66 files and the production build. All 12 rebuilt files matched the hashes from the browser run.
+
+Prettier found one line wrap in the new browser assertion. Corrected the wrap. The emitted JavaScript differed in whitespace. The parsed nodes and literals matched. Formatting passed for changed TypeScript and TSX files, ESLint passed for the browser file and the four affected browser cases passed again.
+
+During source lookup a Saudi Ministry of Health mental health addiction URL and two CDC overdose response and polysubstance URLs returned 404. They were excluded. Verified the original Saudi Ministry pages and WHO opioid guidance directly. See [checked passages and review gaps](CLINICAL_CONTENT.md#m03-10-substance-use-and-behaviour-change).
+
+No independent clinical, safeguarding, bilingual, cultural, privacy or local protocol approval. Physical devices, assistive technologies, export and installed offline restart remain untested here.
+
 # M03-10 Mania and sleep disturbance
 
 2026-12-20–21 · Started in the clean Cloud checkout on `work` at `fb549fe`. Verified the public repository, HTTPS origin and main as the default branch. [M03-10c–e #44](https://github.com/ibrahem0alhaj/Notibra/pull/44) merged with head `2c01388dd6c4c9c3d30f81c74213f65c4e4a0d98` in the ancestry. Confirmed [PR checks](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50668109153) and waited for [main checks](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50668647944) to pass. Rechecked remote HEAD and main and branched `codex/m03-10-mania-sleep` from `bbe1578e7ba64356546ec462a5cd2f501aad825a`.

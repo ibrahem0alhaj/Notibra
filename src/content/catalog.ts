@@ -29,7 +29,13 @@ const normalize = (s: string) =>
 
 export const perceptionPaths: Symptom[] = ['hallucinations', 'delusions']
 export const moodSleepPaths: Symptom[] = ['mania', 'sleepDisturbance']
-export const experiencePaths: Symptom[] = ['panicAttacks', ...perceptionPaths, ...moodSleepPaths]
+export const experiencePaths: Symptom[] = [
+  'panicAttacks',
+  ...perceptionPaths,
+  ...moodSleepPaths,
+  'substanceUse',
+  'behaviourChange',
+]
 export const mentalPaths: Symptom[] = ['depressiveSymptoms', 'anxiety', ...experiencePaths]
 export const spellPaths: Symptom[] = ['chills', 'rigors']
 export const eventPaths: Symptom[] = [
@@ -451,6 +457,58 @@ export const catalog = {
       'شايل هم',
       'قلقان',
       'أشيل هم',
+    ],
+  },
+  behaviourChange: {
+    id: 'behaviourChange',
+    label: L('Change in behaviour', 'تغيّر السلوك'),
+    aliases: [
+      'behaviour change',
+      'behavior change',
+      'changes in behavior',
+      'change in behavior',
+      'changes in behaviour',
+      'personality change',
+      'acting differently',
+      'not acting like myself',
+      'social withdrawal',
+      'تغير السلوك',
+      'تغير في السلوك',
+      'تغير الشخصية',
+      'تغير في التصرفات',
+      'تغيرت تصرفاتي',
+      'مو على طبيعتي',
+      'مو على عادته',
+      'صار منعزل',
+    ],
+  },
+  substanceUse: {
+    id: 'substanceUse',
+    label: L('Substance use', 'استخدام المواد'),
+    aliases: [
+      'substance use',
+      'substance misuse',
+      'drug use',
+      'alcohol',
+      'alcohol use',
+      'drinking alcohol',
+      'alcohol withdrawal',
+      'withdrawal symptoms',
+      'opioid use',
+      'drug overdose',
+      'overdose',
+      'addiction',
+      'cannabis use',
+      'تعاطي المواد',
+      'استخدام مواد',
+      'تعاطي المخدرات',
+      'تعاطي',
+      'إدمان',
+      'أعراض انسحاب',
+      'كحول',
+      'شرب الكحول',
+      'جرعة زائدة',
+      'استخدام الحشيش',
     ],
   },
   mania: {

@@ -151,6 +151,8 @@ test('only applicable, explicit facts open each sourced comparison, even on reus
     panicComparison: { panicSurge: true },
     perceptionsComparison: { hearVoices: true },
     beliefsComparison: { beliefConcern: true },
+    behaviourComparison: { behaviourEpisode: true },
+    useComparison: { useEpisode: true },
     activityComparison: { energyRise: true },
     sleepPatternComparison: { sleepDifficulty: true },
     chillComparison: { chillEpisode: true },

@@ -1,4 +1,4 @@
-export const version = '0.21.0'
+export const version = '0.22.0'
 export type Lang = 'en' | 'ar'
 export type Label = Record<Lang, string>
 export const L = (en: string, ar: string): Label => ({ en, ar })
@@ -6,6 +6,8 @@ export const sections = {
   profile: L('Patient context', 'بيانات الحالة'),
   urgent: L('Initial assessment', 'التقييم الأولي'),
   personalSafety: L('Personal safety', 'السلامة الشخصية'),
+  behaviour: L('Behaviour and routine', 'السلوك والروتين'),
+  substances: L('Substance use', 'استخدام المواد'),
   sleepPattern: L('Sleep pattern', 'نمط النوم'),
   activity: L('Mood and activity', 'المزاج والنشاط'),
   mood: L('Mood and interest', 'المزاج والاهتمام'),
@@ -83,6 +85,8 @@ export type Answer = Input & {
   stale: boolean
 }
 export type Symptom =
+  | 'behaviourChange'
+  | 'substanceUse'
   | 'sleepDisturbance'
   | 'mania'
   | 'depressiveSymptoms'
@@ -189,6 +193,18 @@ export type Predicate =
   | { op: 'not'; term: Predicate }
   | { op: 'any' | 'all'; terms: Predicate[] }
 export type Source =
+  | 'behaviourSigns'
+  | 'behaviourHistory'
+  | 'suddenConfusion'
+  | 'substanceHistory'
+  | 'substanceGoals'
+  | 'saudiSubstances'
+  | 'poisoningSigns'
+  | 'opioidExposure'
+  | 'injectionExposure'
+  | 'alcoholChange'
+  | 'withdrawalHistory'
+  | 'medicineReduction'
   | 'moodEpisodes'
   | 'activityHistory'
   | 'saudiMood'
