@@ -56,6 +56,8 @@ const icons = {
   profile: UserRound,
   urgent: HeartPulse,
   personalSafety: ShieldAlert,
+  suicidalThoughts: MessagesSquare,
+  harm: MessagesSquare,
   behaviour: MessagesSquare,
   substances: NotebookPen,
   sleepPattern: NotebookPen,

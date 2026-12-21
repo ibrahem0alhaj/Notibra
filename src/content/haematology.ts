@@ -1,6 +1,6 @@
 import { L } from '../domain/model.ts'
 import { free, group } from './builder.ts'
-import { oncologyPaths, nodeSweatPaths, haemPaths, fatiguePallorPaths } from './catalog.ts'
+import { safetyPaths, oncologyPaths, nodeSweatPaths, haemPaths, fatiguePallorPaths } from './catalog.ts'
 import { is, possible } from './sources.ts'
 
 const initial = group('urgent', 'bloodLoss', 'critical', 'easyBruising')
@@ -13,6 +13,7 @@ const detail = { field: free }
 const both = { also: haemPaths.filter((path) => path !== 'easyBruising') }
 
 const extended = { also: [...both.also, ...fatiguePallorPaths, 'recurrentInfections' as const] }
+const severeLoss = { also: [...extended.also, ...safetyPaths] }
 const periodHistory = { relevantTo: [...haemPaths, ...fatiguePallorPaths], ref: 'bleedHistory' as const }
 
 // A direct danger report must remain available even if the presenting concern is uncertain.
@@ -22,7 +23,7 @@ export const haemChecks = [
     L('Bleeding that will not stop', 'نزف لا يتوقّف'),
     L('Is there bleeding you cannot stop right now?', 'فيه نزيف الحين ما قدرت توقفه؟'),
     L('current bleeding that will not stop', 'نزف مستمر حاليًا يتعذّر إيقافه'),
-    extended,
+    severeLoss,
   ),
   initial(
     'bleedHeavy',
@@ -32,7 +33,7 @@ export const haemChecks = [
       'هالمرّة، صار فيه نزيف غزير بأي وقت، حتى لو وقف؟',
     ),
     L('heavy bleeding during this episode', 'نزف غزير خلال هذه النوبة'),
-    extended,
+    severeLoss,
   ),
   initial(
     'bleedDeep',

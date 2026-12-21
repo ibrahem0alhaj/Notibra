@@ -4939,3 +4939,125 @@ for (const lang of ['en', 'ar'] as const) {
     await clear([timing, watched, baseline])
   })
 }
+
+for (const lang of ['en', 'ar'] as const) {
+  test('offline self-harm and suicide evidence in ' + lang, async ({ page, isMobile }) => {
+    const { ar, yes, no, dir, picker, add, fill, clear } = await offlineHistory(
+      page,
+      isMobile,
+      lang,
+      'harmEpisode',
+    )
+    const safety = ar ? 'السلامة الشخصية' : 'Personal safety'
+    const witness = ar ? 'إفادة الشاهد' : 'Witness account'
+    const time = ar ? 'مساء الجمعة' : 'Friday evening'
+    const current = ar ? 'الدعم العاجل مطلوب' : 'requests immediate support'
+    const earlier = ar ? 'قبل أسبوعين' : 'two weeks earlier'
+    const heard = ar ? 'صباح أمس' : 'yesterday morning'
+    const first = await add(ar ? 'أذيت نفسي' : 'self harm', 'selfHarm')
+    await expect(page.locator('#private-harmEpisode')).toContainText(ar ? 'على انفراد' : 'in private')
+    await (await choice(page, 'harmEpisode', yes)).press('Space')
+    await expect(page.locator('.strip')).toBeInViewport()
+    await chooseAnswer(page, 'harmIntentThen', no)
+    await section(page, ar ? 'تاريخ إيذاء النفس' : 'Self-harm history')
+    const event = await question(page, 'harmTime')
+    await expect(event.locator('.prompt')).toHaveAttribute('dir', dir)
+    await event.locator('button.icon').press('Enter')
+    await expect(event).toContainText('harmContext')
+    await event.locator('button.icon').press('Enter')
+    await fill('harmTime', time)
+    await section(page, safety)
+    await chooseAnswer(page, 'actSoon', yes)
+    await fill('urgentSupport', current)
+    await (await question(page, 'suicideIntent')).locator('.state').selectOption('declined')
+    await width(page)
+    const second = await add(ar ? 'أفكار انتحارية' : 'suicidal thoughts', 'suicide', 'earlierIntent')
+    await expect(page.locator('#private-earlierIntent')).toContainText(ar ? 'تجاوز' : 'skip')
+    await chooseAnswer(page, 'earlierIntent', yes)
+    await chooseAnswer(page, 'suicidePreparation', yes)
+    await section(page, ar ? 'تاريخ أفكار الانتحار وأفعاله' : 'Suicide history')
+    await fill('preparationTime', earlier)
+    await section(page, witness)
+    await chooseAnswer(page, 'mentalWitness', yes)
+    await chooseAnswer(page, 'heardSuicide', yes)
+    await fill('heardTiming', heard)
+    await expect(page.locator('.accounts')).toContainText(ar ? 'شاهد مباشر' : 'Direct witness')
+    await section(page, safety)
+    await expect(await choice(page, 'actSoon', yes)).toHaveAttribute('aria-pressed', 'true')
+    await expect((await question(page, 'suicideIntent')).locator('.state')).toHaveValue('declined')
+    await page.locator('.strip').press('Enter')
+    await expect(page.locator('#safety')).toBeFocused()
+    const warnings = page.locator('.safety .warning')
+    await expect(warnings).toHaveCount(5)
+    await expect(page.locator('.safetyQuestions')).toContainText(
+      ar ? 'نيّة الانتحار حاليًا' : 'Current suicidal intent',
+    )
+    const act = ar ? 'خشية من الإقدام على الإيذاء قريبًا' : 'Concern about acting soon'
+    await warnings.filter({ hasText: act }).locator('.option').press('Enter')
+    await expect(warnings).toHaveCount(5)
+    await width(page)
+    const presentation = tab(page, ar ? 'العرض' : 'Presentation')
+    const mode = page.locator('.format select')
+    const report = page.locator('.narrative')
+    await presentation.click()
+    for (const format of ['brief', 'standard', 'long']) {
+      await mode.selectOption(format)
+      await expect(report).toHaveAttribute('dir', dir)
+      for (const value of [time, earlier, heard]) await expect(report).toContainText(value)
+      await expect(report.locator('.statement').filter({ hasText: current })).toHaveCount(1)
+      await expect(report).toContainText(
+        ar ? 'نُفي وجود نيّة للموت وقت' : 'denies intent to die at the time',
+      )
+      await expect(report).toContainText(ar ? 'نيّة سابقة للانتحار' : 'suicidal intent earlier')
+      await expect(report).toContainText(ar ? 'بحسب المرافق' : 'Collateral account')
+      await expect(report).not.toContainText(
+        /suicide attempt|current intent|risk score|low risk|محاولة انتحار|نيّة الانتحار حاليًا|خطورة منخفضة/i,
+      )
+      await width(page)
+    }
+    await report.locator('.statement').filter({ hasText: heard }).press('Enter')
+    await report.locator('.evidence button').filter({ hasText: 'heardTiming · r' }).press('Enter')
+    await expect(picker).toHaveValue(second)
+    await expect(page.locator('#q-heardTiming')).toBeFocused()
+    await chooseAnswer(page, 'mentalWitness', no)
+    await chooseAnswer(page, 'mentalWitness', yes)
+    await expect(await choice(page, 'heardSuicide', yes)).toHaveAttribute('aria-pressed', 'false')
+    await expect(page.locator('#questionIndex option[value=heardTiming]')).toHaveCount(0)
+    await presentation.click()
+    await mode.selectOption('reasoning')
+    const teaching = page.locator('.education')
+    await expect(teaching).toHaveAttribute('dir', dir)
+    await expect(teaching.locator('article')).toHaveCount(2)
+    await expect(report).toHaveCount(0)
+    await width(page)
+    await teaching.locator('button').filter({ hasText: 'harmTime · r' }).press('Enter')
+    await expect(picker).toHaveValue(first)
+    await expect(page.locator('#q-harmTime')).toBeFocused()
+    await presentation.click()
+    for (const [key, label, episode, left] of [
+      ['harmEpisode', ar ? 'إيذاء النفس في هذه الفترة' : 'Self-harm during this episode', first, 3],
+      ['earlierIntent', ar ? 'نيّة الانتحار سابقًا في هذه الفترة' : 'Earlier intent to die', second, 2],
+      [
+        'suicidePreparation',
+        ar ? 'الاستعدادات خلال هذه الفترة' : 'Preparations during this period',
+        second,
+        1,
+      ],
+      // Shared safety evidence opens in the active episode.
+      ['actSoon', act, second, 0],
+    ] as const) {
+      await warnings.locator('.link').filter({ hasText: label }).press('Enter')
+      await expect(picker).toHaveValue(episode)
+      await expect(page.locator('#q-' + key)).toBeFocused()
+      await chooseAnswer(page, key, no)
+      await presentation.click()
+      await expect(warnings).toHaveCount(left)
+    }
+    await expect(page.locator('.strip')).toHaveCount(0)
+    await expect(page.locator('.log')).toBeVisible()
+    await mode.selectOption('long')
+    for (const value of [heard, time, earlier, current]) await expect(report).not.toContainText(value)
+    await width(page)
+    await clear([time, heard, earlier, current])
+  })
+}

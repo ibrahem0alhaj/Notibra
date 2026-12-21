@@ -1,6 +1,6 @@
 import { L, type Label, type Informant, type Lang, type Symptom } from '../domain/model.ts'
 
-export const templateVersion = '35'
+export const templateVersion = '36'
 export const formats = {
   brief: L('Brief Case Presentation', 'عرض موجز للحالة'),
   standard: L('Standard Consultant Presentation', 'عرض الحالة للاستشاري'),
@@ -57,6 +57,8 @@ export const concerns: Partial<Record<Symptom, Label>> = {
   depressiveSymptoms: L('possible changes in mood or interest', 'احتمال تغيّر المزاج أو الاهتمام'),
   anxiety: L('possible anxiety or worry', 'احتمال وجود قلق أو انشغال بالهموم'),
   sleepDisturbance: L('concerns about sleep', 'مخاوف تتعلّق بالنوم'),
+  suicide: L('possible suicidal thoughts or actions', 'احتمال وجود أفكار أو أفعال انتحارية'),
+  selfHarm: L('possible self-harm', 'احتمال إيذاء النفس'),
   behaviourChange: L('possible changes in behaviour', 'احتمال تغيّر السلوك'),
   substanceUse: L('concerns about possible substance use', 'مخاوف بشأن احتمال استخدام مواد'),
   mania: L('possible changes in energy or mood', 'احتمال تغيّر الطاقة أو المزاج'),
@@ -140,6 +142,8 @@ export const presentingFeatures: Partial<Record<Symptom, string>> = {
   depressiveSymptoms: 'lowMood',
   anxiety: 'anxious',
   sleepDisturbance: 'sleepDifficulty',
+  suicide: 'earlierIntent',
+  selfHarm: 'harmEpisode',
   behaviourChange: 'behaviourEpisode',
   substanceUse: 'useEpisode',
   mania: 'energyRise',

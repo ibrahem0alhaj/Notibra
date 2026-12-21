@@ -29,11 +29,13 @@ const normalize = (s: string) =>
 
 export const perceptionPaths: Symptom[] = ['hallucinations', 'delusions']
 export const moodSleepPaths: Symptom[] = ['mania', 'sleepDisturbance']
+export const safetyPaths: Symptom[] = ['selfHarm', 'suicide']
 export const experiencePaths: Symptom[] = [
   'panicAttacks',
   ...perceptionPaths,
   ...moodSleepPaths,
   'substanceUse',
+  ...safetyPaths,
   'behaviourChange',
 ]
 export const mentalPaths: Symptom[] = ['depressiveSymptoms', 'anxiety', ...experiencePaths]
@@ -457,6 +459,54 @@ export const catalog = {
       'شايل هم',
       'قلقان',
       'أشيل هم',
+    ],
+  },
+  suicide: {
+    id: 'suicide',
+    label: L('Suicidal thoughts or actions', 'أفكار أو أفعال انتحارية'),
+    aliases: [
+      'suicide',
+      'suicidal ideation',
+      'suicidal thoughts',
+      'suicidal',
+      'suicide attempt',
+      'attempted suicide',
+      'thoughts of suicide',
+      'wish to die',
+      'want to die',
+      'ending my life',
+      'suicide plan',
+      'suicide risk',
+      'انتحار',
+      'أفكار انتحارية',
+      'محاولة انتحار',
+      'أفكر في الانتحار',
+      'أفكر أنتحر',
+      'أبي أموت',
+      'أبغى أموت',
+      'تمني الموت',
+    ],
+  },
+  selfHarm: {
+    id: 'selfHarm',
+    label: L('Self-harm', 'إيذاء النفس'),
+    aliases: [
+      'self harm',
+      'selfharm',
+      'self injury',
+      'self-injury',
+      'deliberate self harm',
+      'self poisoning',
+      'hurting myself',
+      'hurt myself on purpose',
+      'NSSI',
+      'أذى النفس',
+      'إيذاء الذات',
+      'جرح النفس',
+      'أذيت نفسي',
+      'أؤذي نفسي',
+      'أبي أضر نفسي',
+      'أبغى أجرح نفسي',
     ],
   },
   behaviourChange: {

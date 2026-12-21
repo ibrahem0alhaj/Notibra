@@ -306,6 +306,8 @@ export function assess(e: Encounter, c?: Complaint) {
     ['voicePressure', 'hearVoices'],
     ['observedConfusion', 'dizzyConfusion'],
     ['observedActivity', 'overactivity'],
+    ['heardSuicide', 'spokeOfSuicide'],
+    ['observedInjury', 'injuryConcern'],
     ['observedSudden', 'suddenBehaviour'],
     ['observedSudden', 'behaviourEpisode'],
     ['suddenBehaviour', 'behaviourEpisode'],
