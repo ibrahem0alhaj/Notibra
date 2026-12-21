@@ -1,5 +1,6 @@
 import { L, type Symptom } from '../domain/model.ts'
 import { free, group } from './builder.ts'
+import { safetyPaths } from './catalog.ts'
 import { is, possible } from './sources.ts'
 
 const check = group('urgent', 'poisoningSigns', 'critical', 'substanceUse')
@@ -37,6 +38,7 @@ export const substanceOpening = [
       'concern about a recent harmful exposure or excessive amount',
       'خشية من تعرّض حديث لمادة مؤذية أو تناول كمّية زائدة',
     ),
+    { also: safetyPaths },
   ),
   check(
     'useBreathing',
@@ -49,7 +51,7 @@ export const substanceOpening = [
       'unusually slow or difficult breathing during this episode',
       'بطء غير معتاد أو صعوبة في التنفّس خلال هذه الفترة',
     ),
-    { ref: 'opioidExposure' },
+    { also: safetyPaths, ref: 'opioidExposure' },
   ),
   check(
     'useAwareness',
@@ -59,6 +61,7 @@ export const substanceOpening = [
       'خلال هالفترة، فقدت الوعي ولو للحظات؟',
     ),
     L('loss of consciousness during this episode', 'فقد الوعي خلال هذه الفترة'),
+    { also: safetyPaths },
   ),
   check(
     'alcoholReduction',
@@ -272,6 +275,7 @@ export const substanceHistory = [
     ),
     {
       ref: 'poisoningSigns',
+      also: safetyPaths,
       field: free,
       when: possible('possiblePoison', 'useBreathing', 'useAwareness', 'changeSeizure'),
     },
@@ -392,7 +396,7 @@ export const substanceHistory = [
       'concern about recent poisoning based on direct observation',
       'خشية من تسمّم حديث بناءً على ملاحظة مباشرة',
     ),
-    direct,
+    { ...direct, also: safetyPaths },
   ),
   witness(
     'observedUseBreathing',
@@ -405,7 +409,7 @@ export const substanceHistory = [
       'unusually slow or difficult breathing during this episode',
       'بطء غير معتاد أو صعوبة في التنفّس خلال هذه الفترة',
     ),
-    direct,
+    { ...direct, also: safetyPaths },
   ),
   witness(
     'observedUseTiming',

@@ -20,6 +20,7 @@ import { jointSources } from './jointSources.ts'
 import { endocrineSources } from './endocrineSources.ts'
 import { urinarySources } from './urinarySources.ts'
 import {
+  safetyPaths,
   moodSleepPaths,
   perceptionPaths,
   mentalPaths,
@@ -3951,8 +3952,78 @@ const changeSafety = [
   ...sleepAlerts.filter((r) => r.id === 'sleepEmergency'),
 ]
 
+const suicideAlerts = [
+  alert(
+    'earlierPlanOrIntent',
+    { op: 'any', terms: [is('earlierIntent'), is('earlierPlan')] },
+    ['suicideInquiry', 'selfHarmHistory'],
+    'A previous plan or intent during this period may still matter now. Involve the supervisor immediately. Clarify timing, current intent, access and any actions.',
+    'قد تظلّ الخطّة أو النيّة السابقة في هذه الفترة مهمّة الآن. أشرك المشرف فورًا واستوضح التوقيت والنيّة الحالية وإمكانية الوصول وأي أفعال.',
+  ),
+  alert(
+    'preparationOrAction',
+    { op: 'any', terms: [is('suicidePreparation'), is('suicideAction')] },
+    ['suicideBehaviour', 'selfHarmHistory'],
+    'Preparations or actions may indicate ongoing danger even after an interruption. Involve the supervisor or local emergency team immediately. Check timing, injury, possible poisoning and current access.',
+    'قد تشير الاستعدادات أو الأفعال إلى خطر مستمرّ حتى بعد توقّفها. أشرك المشرف أو فريق الطوارئ المحلي فورًا وتحقّق من التوقيت والإصابات واحتمال التسمّم وإمكانية الوصول حاليًا.',
+  ),
+  alert(
+    'suicideCommunication',
+    { op: 'any', terms: [is('spokeOfSuicide'), is('heardSuicide')] },
+    ['selfHarmHistory', 'privateSafety'],
+    'A statement about suicide may signal danger even when accounts differ. Involve the supervisor now. Clarify the words, timing and immediate safety privately. Seek emergency help immediately for danger.',
+    'قد يشير الحديث عن الانتحار إلى خطر حتى مع اختلاف الإفادات. أشرك المشرف الآن واستوضح على انفراد ما قيل وتوقيته والسلامة الحالية. اطلب مساعدة الطوارئ فورًا عند وجود خطر.',
+  ),
+]
+const harmAlerts = [
+  alert(
+    'harmEventReview',
+    { op: 'any', terms: [is('harmEpisode'), is('harmIntentThen'), is('harmUrges')] },
+    ['harmContext', 'safetyInquiry'],
+    'Reported self-harm, urges or intent at the time need direct assessment. Involve the supervisor now. Clarify timing, physical effects and current intent. Seek emergency help immediately for danger.',
+    'يستدعي الإبلاغ عن إيذاء النفس أو الرغبة فيه أو نيّة الموت وقتها تقييمًا مباشرًا. أشرك المشرف الآن واستوضح التوقيت والآثار الجسدية والنيّة الحالية. اطلب مساعدة الطوارئ فورًا عند وجود خطر.',
+  ),
+  alert(
+    'priorHarmReview',
+    is('priorHarm'),
+    'harmContext',
+    'Earlier self-harm may matter for current safety. Review timing, changes in intent and present needs with the supervisor now. Escalate immediate danger without delay.',
+    'قد يؤثّر إيذاء النفس السابق في السلامة الحالية. راجع التوقيت وتغيّر النيّة والاحتياجات الحالية مع المشرف الآن واطلب المساعدة فورًا عند وجود خطر مباشر.',
+    'important',
+  ),
+]
+const immediateSafety = [
+  {
+    ...alert(
+      'actingSoon',
+      is('actSoon'),
+      ['safetyInquiry', 'harmContext'],
+      'A reported concern about acting soon may indicate immediate danger. Involve the supervisor or local emergency team immediately. Clarify intent, access and immediate needs without waiting for further answers.',
+      'قد تشير الخشية من الإقدام على الإيذاء قريبًا إلى خطر مباشر. أشرك المشرف أو فريق الطوارئ المحلي فورًا واستوضح النيّة وتوفّر الوسيلة والاحتياجات العاجلة دون انتظار إجابات أخرى.',
+    ),
+    scope: 'encounter' as const,
+  },
+  alert(
+    'injuryReview',
+    { op: 'any', terms: [is('injuryConcern'), is('observedInjury')] },
+    ['harmContext', 'bloodLoss'],
+    'An injury may need urgent care whatever the intent. Involve the supervisor or emergency team immediately. Check timing, bleeding and any care already received.',
+    'قد تستدعي الإصابة رعاية عاجلة مهما كانت النيّة. أشرك المشرف أو فريق الطوارئ فورًا وتحقّق من التوقيت والنزف وأي رعاية سابقة.',
+  ),
+]
+const safetyChecks = [
+  ...mentalAlerts,
+  ...safeguarding,
+  ...immediateSafety,
+  ...useAlerts.filter((r) => ['poisoningConcern', 'breathingOrAwareness'].includes(r.id)),
+  ...sleepAlerts.filter((r) => r.id === 'sleepEmergency'),
+  ...haemAlerts.filter((r) => r.id === 'ongoingLoss'),
+]
+
 // Each alert is indexed only for the pathways with applicable trigger questions.
 export const pathwayAlerts = {
+  suicide: [...safetyChecks, ...suicideAlerts],
+  selfHarm: [...safetyChecks, ...harmAlerts],
   behaviourChange: [
     ...changeSafety,
     ...behaviourAlerts,
@@ -4101,6 +4172,9 @@ export const pathwayAlerts = {
   other: [],
 }
 export const alerts = [
+  ...suicideAlerts,
+  ...immediateSafety,
+  ...harmAlerts,
   ...behaviourAlerts,
   ...useAlerts,
   ...sleepPatternAlerts,
@@ -4188,6 +4262,11 @@ export const alerts = [
 export function referenceFor(q: Question, symptom?: Symptom): Source {
   if (!symptom) return q.ref
   // Use the same history references as the episode's specific timing prompts.
+  if (safetyPaths.includes(symptom)) {
+    if (['useBreathing', 'changeSeizure'].includes(q.key)) return 'poisoningSigns'
+    if (['duration', 'otherStart'].includes(q.key))
+      return symptom === 'suicide' ? 'suicideInquiry' : 'harmContext'
+  }
   if (symptom === 'behaviourChange') {
     if (q.key === 'dizzyConfusion') return 'suddenConfusion'
     if (['giFever', 'changeHeadache', 'changeInjury', 'activityPerception'].includes(q.key))

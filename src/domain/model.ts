@@ -1,4 +1,4 @@
-export const version = '0.22.0'
+export const version = '0.23.0'
 export type Lang = 'en' | 'ar'
 export type Label = Record<Lang, string>
 export const L = (en: string, ar: string): Label => ({ en, ar })
@@ -6,6 +6,8 @@ export const sections = {
   profile: L('Patient context', 'بيانات الحالة'),
   urgent: L('Initial assessment', 'التقييم الأولي'),
   personalSafety: L('Personal safety', 'السلامة الشخصية'),
+  suicidalThoughts: L('Suicide history', 'تاريخ أفكار الانتحار وأفعاله'),
+  harm: L('Self-harm history', 'تاريخ إيذاء النفس'),
   behaviour: L('Behaviour and routine', 'السلوك والروتين'),
   substances: L('Substance use', 'استخدام المواد'),
   sleepPattern: L('Sleep pattern', 'نمط النوم'),
@@ -85,6 +87,8 @@ export type Answer = Input & {
   stale: boolean
 }
 export type Symptom =
+  | 'suicide'
+  | 'selfHarm'
   | 'behaviourChange'
   | 'substanceUse'
   | 'sleepDisturbance'
@@ -193,6 +197,10 @@ export type Predicate =
   | { op: 'not'; term: Predicate }
   | { op: 'any' | 'all'; terms: Predicate[] }
 export type Source =
+  | 'suicideInquiry'
+  | 'suicideBehaviour'
+  | 'harmContext'
+  | 'crisisSupport'
   | 'behaviourSigns'
   | 'behaviourHistory'
   | 'suddenConfusion'

@@ -133,6 +133,7 @@ test.each(mentalPaths)(
         item.field.type === 'binary'
       )
         exercise(item.key)
+    if (path === 'suicide') exercise('heardSuicide', 'mentalWitness')
     if (path === 'anxiety') exercise('worryControl', 'worry')
     if (path === 'hallucinations') exercise('sensorySleep', 'hearVoices')
     if (path === 'substanceUse') {

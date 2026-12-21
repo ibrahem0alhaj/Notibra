@@ -28,6 +28,48 @@ const moduleUrl =
   'https://github.com/openstax/osbooks-nursing-external-bundle/blob/128c6c3e0ee66850bd8cbb3aa02be736f10db74e/modules/'
 
 export const mentalSources = {
+  suicideInquiry: {
+    ...handbook,
+    title: 'Internal Medicine Housestaff Handbook, Anxiety/Depression',
+    url: chapter + 'outpatient-medicine/outpatient-medicine-outpatient-anxiety-depression.md',
+    accessed: '2026-12-21',
+    part: 'Evaluation, suicidal ideation, plan, intent and access. Management, persons in crisis and safety planning',
+    rationale: L(
+      'Distinguish wishing to die from thoughts of suicide. Ask about plans, timing, access and intent directly. Check what has changed and involve the supervisor immediately for any urgent concern.',
+      'ميّز بين تمنّي الموت وأفكار الانتحار. اسأل مباشرةً عن الخطّة والتوقيت وإمكانية الوصول والنيّة. استوضح ما تغيّر وأشرك المشرف فورًا عند وجود أي قلق عاجل.',
+    ),
+  },
+  suicideBehaviour: {
+    ...nursing,
+    title: 'Population Health for Nurses, The Mental Health Crisis',
+    url: moduleUrl + 'm00350/index.cnxml',
+    accessed: '2026-12-21',
+    part: 'The Nurse’s Role in Addressing the Mental Health Crisis, SAFE-T box, first contact, reassessment and Conduct Suicide Inquiry',
+    rationale: L(
+      'Clarify behaviour in the person’s own words, including preparation, actions, interruptions and intent. Check the sequence and current danger without assigning a score or labelling an event as an attempt.',
+      'استوضح السلوك بكلام الشخص نفسه، بما فيه الاستعداد والفعل والتوقّف والنيّة. تحقّق من التسلسل والخطر الحالي دون احتساب درجة أو تصنيف الحدث كمحاولة انتحار.',
+    ),
+  },
+  harmContext: {
+    ...psychology,
+    accessed: '2026-12-21',
+    part: 'Self Harm and Risk Factors For Suicide and Self Harm, emotional distress, stigma, previous attempts and immediate help',
+    rationale: L(
+      'Ask without judgement about what happened, its meaning, physical effects and intent at the time. Self-harm can occur with or without intent to die. Check current safety independently and involve the supervisor immediately for concerns.',
+      'اسأل دون إصدار أحكام عمّا حدث ومعناه وآثاره الجسدية والنيّة وقتها. قد يحدث إيذاء النفس مع نيّة الموت أو دونها. تحقّق من السلامة الحالية بشكل مستقل وأشرك المشرف فورًا عند وجود مخاوف.',
+    ),
+  },
+  crisisSupport: {
+    ...nursing,
+    title: 'Population Health for Nurses, The Mental Health Crisis',
+    url: moduleUrl + 'm00350/index.cnxml',
+    accessed: '2026-12-21',
+    part: 'The Nurse’s Role in Addressing the Mental Health Crisis, crisis resolution planning, situational support and coping, suicide inquiry in the SAFE-T box',
+    rationale: L(
+      'Explore what is happening, coping, barriers and available help. Review safety again if circumstances change. An existing support plan cannot establish safety or replace urgent assessment.',
+      'استوضح الظروف وطرق التعامل مع الضيق والعوائق والمساعدة المتاحة. أعد التحقّق من السلامة عند تغيّر الظروف. وجود خطّة دعم لا يضمن السلامة ولا يغني عن التقييم العاجل.',
+    ),
+  },
   behaviourSigns: {
     publisher: 'MSD Manual Consumer Version',
     title: 'Personality and Behavior Changes',

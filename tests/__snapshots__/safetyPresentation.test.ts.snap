@@ -1,0 +1,285 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`four formats distinguish shared safety, self-harm without stated intent to die and an earlier suicide plan > ar brief 1`] = `
+"shared.age | العمر 38 سنة.
+entry.1+1.harmEpisode | أُبلغ عن إيذاء النفس عمدًا في هذه الفترة.
+1.harmIntentThen | نُفي وجود نيّة للموت وقت الحدث المذكور.
+1.harmTime | الحدث وتوقيته بحسب الإفادة «⁨last weekend⁩».
+1.harmEffects | الآثار الجسدية والرعاية والمخاوف المستمرّة بحسب الإفادة «⁨assessed that day⁩».
+1.harmMeaning | معنى الحدث للشخص بحسب الإفادة «⁨wanted the distress to ease⁩».
+1.observedHarmTime | بحسب المرافق، وقت حضوره وما رآه من أحداث ومساعدة «⁨present that evening⁩».
+1.mentalWitness | أُبلغ عن الموافقة على سماع إفادة شاهد متاح.
+entry.2+2.earlierIntent | أُبلغ عن نيّة سابقة للانتحار خلال هذه الفترة.
+2.earlierPlan+2.suicidePreparation | أُبلغ عن خطّة للانتحار في وقت سابق من هذه الفترة واستعدادات للانتحار خلال هذه الفترة.
+2.suicideAction | نُفي وجود خطوات لتنفيذ فكرة الانتحار خلال هذه الفترة.
+2.intentCourse | توقيت المشاعر تجاه الحياة أو الموت وتغيّرها بحسب الإفادة «⁨changed yesterday⁩».
+2.earlierPlanTiming | الخطّة السابقة وتوقيتها وإمكانية الوصول وقتها بحسب الإفادة «⁨two weeks ago⁩».
+2.preparationTime | توقيت الاستعدادات وما بقي منها بحسب الإفادة «⁨previous week⁩».
+2.heardSuicide | يذكر المرافق وجود حديث مباشر من الشخص عن أفكار الانتحار خلال هذه الفترة.
+2.heardTiming | بحسب المرافق، ما سمعه مباشرةً وتوقيته «⁨spoke on Monday⁩».
+2.mentalWitness | أُبلغ عن الموافقة على سماع إفادة شاهد متاح.
+shared.suicideNow | نُفي وجود أفكار انتحارية حاليًا.
+shared.harmNow | نُفي وجود أفكار بإيذاء النفس عمدًا حاليًا.
+shared.actSoon | أُبلغ عن خشية من الإقدام قريبًا على إيذاء النفس أو الانتحار.
+shared.urgentSupport | الاحتياجات العاجلة والمساعدة المطلوبة بحسب الإفادة «⁨asks for help now⁩»."
+`;
+
+exports[`four formats distinguish shared safety, self-harm without stated intent to die and an earlier suicide plan > ar long 1`] = `
+"shared.age | العمر 38 سنة.
+entry.1+1.harmEpisode | أُبلغ عن إيذاء النفس عمدًا في هذه الفترة.
+1.harmIntentThen | نُفي وجود نيّة للموت وقت الحدث المذكور.
+1.harmTime | الحدث وتوقيته بحسب الإفادة «⁨last weekend⁩».
+1.harmEffects | الآثار الجسدية والرعاية والمخاوف المستمرّة بحسب الإفادة «⁨assessed that day⁩».
+1.harmBefore | الظروف والمشاعر قبل الحدث بحسب الإفادة «⁨felt overwhelmed⁩».
+1.harmMeaning | معنى الحدث للشخص بحسب الإفادة «⁨wanted the distress to ease⁩».
+1.observedHarmTime | بحسب المرافق، وقت حضوره وما رآه من أحداث ومساعدة «⁨present that evening⁩».
+1.mentalWitness | أُبلغ عن الموافقة على سماع إفادة شاهد متاح.
+entry.2+2.earlierIntent | أُبلغ عن نيّة سابقة للانتحار خلال هذه الفترة.
+2.earlierPlan+2.suicidePreparation | أُبلغ عن خطّة للانتحار في وقت سابق من هذه الفترة واستعدادات للانتحار خلال هذه الفترة.
+2.suicideAction | نُفي وجود خطوات لتنفيذ فكرة الانتحار خلال هذه الفترة.
+2.intentCourse | توقيت المشاعر تجاه الحياة أو الموت وتغيّرها بحسب الإفادة «⁨changed yesterday⁩».
+2.earlierPlanTiming | الخطّة السابقة وتوقيتها وإمكانية الوصول وقتها بحسب الإفادة «⁨two weeks ago⁩».
+2.preparationTime | توقيت الاستعدادات وما بقي منها بحسب الإفادة «⁨previous week⁩».
+2.reasonsToLive | دوافع الاستمرار في الحياة وعوائق طلب المساعدة بحسب الإفادة «⁨looking forward to graduation⁩».
+2.heardSuicide | يذكر المرافق وجود حديث مباشر من الشخص عن أفكار الانتحار خلال هذه الفترة.
+2.heardTiming | بحسب المرافق، ما سمعه مباشرةً وتوقيته «⁨spoke on Monday⁩».
+2.mentalWitness | أُبلغ عن الموافقة على سماع إفادة شاهد متاح.
+shared.suicideNow | نُفي وجود أفكار انتحارية حاليًا.
+shared.harmNow | نُفي وجود أفكار بإيذاء النفس عمدًا حاليًا.
+shared.supportNow | أُبلغ عن شخص موثوق متاح للدعم حاليًا.
+shared.actSoon | أُبلغ عن خشية من الإقدام قريبًا على إيذاء النفس أو الانتحار.
+shared.urgentSupport | الاحتياجات العاجلة والمساعدة المطلوبة بحسب الإفادة «⁨asks for help now⁩»."
+`;
+
+exports[`four formats distinguish shared safety, self-harm without stated intent to die and an earlier suicide plan > ar reasoning 1`] = `
+[
+  [
+    "الحدث ومعناه",
+    "استوضح كل حدث بكلام الشخص نفسه. اسأل بشكل منفصل عن توقّعاته وأي رغبة أو نيّة للموت وشعوره الآن. قد يستدعي الأذى الجسدي تقييمًا عاجلًا مهما كانت النيّة.",
+    "harmContext",
+    [
+      "1.harmEpisode",
+    ],
+    [],
+    [
+      "1.harmTime",
+      "1.harmBefore",
+      "1.harmMeaning",
+      "1.harmIntentThen",
+      "1.harmEffects",
+      "1.observedHarmTime",
+      "shared.suicideNow",
+      "shared.harmNow",
+      "shared.actSoon",
+    ],
+    [
+      "suicideIntent",
+      "injuryConcern",
+      "possiblePoison",
+      "harmExpectation",
+      "harmUrges",
+      "priorHarm",
+      "harmCoping",
+    ],
+  ],
+  [
+    "الأفكار والخطط والأفعال والنيّة عبر الوقت",
+    "استوضح الأفكار والخطط والأفعال وتوقيت كلّ منها. اسأل كيف تغيّرت النيّة وتحقّق مباشرةً من السلامة الحالية حتى لو توقّف الفعل أو توفّرت المساعدة.",
+    "suicideBehaviour",
+    [
+      "2.earlierIntent",
+      "2.earlierPlan",
+      "2.suicidePreparation",
+      "2.heardSuicide",
+    ],
+    [],
+    [
+      "2.intentCourse",
+      "2.earlierPlanTiming",
+      "2.preparationTime",
+      "2.heardTiming",
+      "shared.actSoon",
+      "2.reasonsToLive",
+    ],
+    [
+      "suicidePlan",
+      "suicideIntent",
+      "harmAccess",
+      "unsafeNow",
+      "pastAttempt",
+      "deathWish",
+      "suicideEarlier",
+      "spokeOfSuicide",
+    ],
+  ],
+]
+`;
+
+exports[`four formats distinguish shared safety, self-harm without stated intent to die and an earlier suicide plan > ar standard 1`] = `
+"shared.age | العمر 38 سنة.
+entry.1+1.harmEpisode | أُبلغ عن إيذاء النفس عمدًا في هذه الفترة.
+1.harmIntentThen | نُفي وجود نيّة للموت وقت الحدث المذكور.
+1.harmTime | الحدث وتوقيته بحسب الإفادة «⁨last weekend⁩».
+1.harmEffects | الآثار الجسدية والرعاية والمخاوف المستمرّة بحسب الإفادة «⁨assessed that day⁩».
+1.harmBefore | الظروف والمشاعر قبل الحدث بحسب الإفادة «⁨felt overwhelmed⁩».
+1.harmMeaning | معنى الحدث للشخص بحسب الإفادة «⁨wanted the distress to ease⁩».
+1.observedHarmTime | بحسب المرافق، وقت حضوره وما رآه من أحداث ومساعدة «⁨present that evening⁩».
+1.mentalWitness | أُبلغ عن الموافقة على سماع إفادة شاهد متاح.
+entry.2+2.earlierIntent | أُبلغ عن نيّة سابقة للانتحار خلال هذه الفترة.
+2.earlierPlan+2.suicidePreparation | أُبلغ عن خطّة للانتحار في وقت سابق من هذه الفترة واستعدادات للانتحار خلال هذه الفترة.
+2.suicideAction | نُفي وجود خطوات لتنفيذ فكرة الانتحار خلال هذه الفترة.
+2.intentCourse | توقيت المشاعر تجاه الحياة أو الموت وتغيّرها بحسب الإفادة «⁨changed yesterday⁩».
+2.earlierPlanTiming | الخطّة السابقة وتوقيتها وإمكانية الوصول وقتها بحسب الإفادة «⁨two weeks ago⁩».
+2.preparationTime | توقيت الاستعدادات وما بقي منها بحسب الإفادة «⁨previous week⁩».
+2.reasonsToLive | دوافع الاستمرار في الحياة وعوائق طلب المساعدة بحسب الإفادة «⁨looking forward to graduation⁩».
+2.heardSuicide | يذكر المرافق وجود حديث مباشر من الشخص عن أفكار الانتحار خلال هذه الفترة.
+2.heardTiming | بحسب المرافق، ما سمعه مباشرةً وتوقيته «⁨spoke on Monday⁩».
+2.mentalWitness | أُبلغ عن الموافقة على سماع إفادة شاهد متاح.
+shared.suicideNow | نُفي وجود أفكار انتحارية حاليًا.
+shared.harmNow | نُفي وجود أفكار بإيذاء النفس عمدًا حاليًا.
+shared.supportNow | أُبلغ عن شخص موثوق متاح للدعم حاليًا.
+shared.actSoon | أُبلغ عن خشية من الإقدام قريبًا على إيذاء النفس أو الانتحار.
+shared.urgentSupport | الاحتياجات العاجلة والمساعدة المطلوبة بحسب الإفادة «⁨asks for help now⁩»."
+`;
+
+exports[`four formats distinguish shared safety, self-harm without stated intent to die and an earlier suicide plan > en brief 1`] = `
+"shared.age | The patient is 38 years old.
+entry.1+1.harmEpisode | The patient reports deliberate self-harm during this period.
+1.harmIntentThen | The patient denies intent to die at the time of the reported event.
+1.harmTime | The event and its timing were described as «⁨last weekend⁩».
+1.harmEffects | Physical effects, care and persisting concerns were described as «⁨assessed that day⁩».
+1.harmMeaning | The meaning of the event was described as «⁨wanted the distress to ease⁩».
+1.observedHarmTime | Collateral account — The time present, observations and help witnessed were described as «⁨present that evening⁩».
+1.mentalWitness | The patient reports agreement to hear from an available witness.
+entry.2+2.earlierIntent | The patient reports suicidal intent earlier during this period.
+2.earlierPlan+2.suicidePreparation | The patient reports a suicide plan earlier in this period and preparations for suicide during this period.
+2.suicideAction | The patient denies starting to act on suicidal thoughts during this period.
+2.intentCourse | Timing and changes in feelings about living or dying were described as «⁨changed yesterday⁩».
+2.earlierPlanTiming | The earlier plan, timing and access at the time were described as «⁨two weeks ago⁩».
+2.preparationTime | Timing of preparations and what remains in place were described as «⁨previous week⁩».
+2.heardSuicide | The informant reports hearing directly from the person about suicidal thoughts during this period.
+2.heardTiming | Collateral account — The words heard directly and their timing were described as «⁨spoke on Monday⁩».
+2.mentalWitness | The patient reports agreement to hear from an available witness.
+shared.suicideNow | The patient denies current thoughts of suicide.
+shared.harmNow | The patient denies current thoughts of deliberate self-harm.
+shared.actSoon | The patient reports concern about acting soon on urges to self-harm or die by suicide.
+shared.urgentSupport | Immediate needs and help requested were described as «⁨asks for help now⁩»."
+`;
+
+exports[`four formats distinguish shared safety, self-harm without stated intent to die and an earlier suicide plan > en long 1`] = `
+"shared.age | The patient is 38 years old.
+entry.1+1.harmEpisode | The patient reports deliberate self-harm during this period.
+1.harmIntentThen | The patient denies intent to die at the time of the reported event.
+1.harmTime | The event and its timing were described as «⁨last weekend⁩».
+1.harmEffects | Physical effects, care and persisting concerns were described as «⁨assessed that day⁩».
+1.harmBefore | Circumstances and feelings beforehand were described as «⁨felt overwhelmed⁩».
+1.harmMeaning | The meaning of the event was described as «⁨wanted the distress to ease⁩».
+1.observedHarmTime | Collateral account — The time present, observations and help witnessed were described as «⁨present that evening⁩».
+1.mentalWitness | The patient reports agreement to hear from an available witness.
+entry.2+2.earlierIntent | The patient reports suicidal intent earlier during this period.
+2.earlierPlan+2.suicidePreparation | The patient reports a suicide plan earlier in this period and preparations for suicide during this period.
+2.suicideAction | The patient denies starting to act on suicidal thoughts during this period.
+2.intentCourse | Timing and changes in feelings about living or dying were described as «⁨changed yesterday⁩».
+2.earlierPlanTiming | The earlier plan, timing and access at the time were described as «⁨two weeks ago⁩».
+2.preparationTime | Timing of preparations and what remains in place were described as «⁨previous week⁩».
+2.reasonsToLive | Reasons for living and barriers to seeking help were described as «⁨looking forward to graduation⁩».
+2.heardSuicide | The informant reports hearing directly from the person about suicidal thoughts during this period.
+2.heardTiming | Collateral account — The words heard directly and their timing were described as «⁨spoke on Monday⁩».
+2.mentalWitness | The patient reports agreement to hear from an available witness.
+shared.suicideNow | The patient denies current thoughts of suicide.
+shared.harmNow | The patient denies current thoughts of deliberate self-harm.
+shared.supportNow | The patient reports a trusted person available for support now.
+shared.actSoon | The patient reports concern about acting soon on urges to self-harm or die by suicide.
+shared.urgentSupport | Immediate needs and help requested were described as «⁨asks for help now⁩»."
+`;
+
+exports[`four formats distinguish shared safety, self-harm without stated intent to die and an earlier suicide plan > en reasoning 1`] = `
+[
+  [
+    "The event and its meaning",
+    "Explore each event in the person’s own words. Ask separately about what they expected, any wish or intent to die and how they feel now. Physical harm can need urgent assessment regardless of intent.",
+    "harmContext",
+    [
+      "1.harmEpisode",
+    ],
+    [],
+    [
+      "1.harmTime",
+      "1.harmBefore",
+      "1.harmMeaning",
+      "1.harmIntentThen",
+      "1.harmEffects",
+      "1.observedHarmTime",
+      "shared.suicideNow",
+      "shared.harmNow",
+      "shared.actSoon",
+    ],
+    [
+      "suicideIntent",
+      "injuryConcern",
+      "possiblePoison",
+      "harmExpectation",
+      "harmUrges",
+      "priorHarm",
+      "harmCoping",
+    ],
+  ],
+  [
+    "Thoughts, plans, actions and intent over time",
+    "Establish what was thought, planned or done and when. Ask how intent has changed. Check present safety directly even if an action was interrupted or help is available.",
+    "suicideBehaviour",
+    [
+      "2.earlierIntent",
+      "2.earlierPlan",
+      "2.suicidePreparation",
+      "2.heardSuicide",
+    ],
+    [],
+    [
+      "2.intentCourse",
+      "2.earlierPlanTiming",
+      "2.preparationTime",
+      "2.heardTiming",
+      "shared.actSoon",
+      "2.reasonsToLive",
+    ],
+    [
+      "suicidePlan",
+      "suicideIntent",
+      "harmAccess",
+      "unsafeNow",
+      "pastAttempt",
+      "deathWish",
+      "suicideEarlier",
+      "spokeOfSuicide",
+    ],
+  ],
+]
+`;
+
+exports[`four formats distinguish shared safety, self-harm without stated intent to die and an earlier suicide plan > en standard 1`] = `
+"shared.age | The patient is 38 years old.
+entry.1+1.harmEpisode | The patient reports deliberate self-harm during this period.
+1.harmIntentThen | The patient denies intent to die at the time of the reported event.
+1.harmTime | The event and its timing were described as «⁨last weekend⁩».
+1.harmEffects | Physical effects, care and persisting concerns were described as «⁨assessed that day⁩».
+1.harmBefore | Circumstances and feelings beforehand were described as «⁨felt overwhelmed⁩».
+1.harmMeaning | The meaning of the event was described as «⁨wanted the distress to ease⁩».
+1.observedHarmTime | Collateral account — The time present, observations and help witnessed were described as «⁨present that evening⁩».
+1.mentalWitness | The patient reports agreement to hear from an available witness.
+entry.2+2.earlierIntent | The patient reports suicidal intent earlier during this period.
+2.earlierPlan+2.suicidePreparation | The patient reports a suicide plan earlier in this period and preparations for suicide during this period.
+2.suicideAction | The patient denies starting to act on suicidal thoughts during this period.
+2.intentCourse | Timing and changes in feelings about living or dying were described as «⁨changed yesterday⁩».
+2.earlierPlanTiming | The earlier plan, timing and access at the time were described as «⁨two weeks ago⁩».
+2.preparationTime | Timing of preparations and what remains in place were described as «⁨previous week⁩».
+2.reasonsToLive | Reasons for living and barriers to seeking help were described as «⁨looking forward to graduation⁩».
+2.heardSuicide | The informant reports hearing directly from the person about suicidal thoughts during this period.
+2.heardTiming | Collateral account — The words heard directly and their timing were described as «⁨spoke on Monday⁩».
+2.mentalWitness | The patient reports agreement to hear from an available witness.
+shared.suicideNow | The patient denies current thoughts of suicide.
+shared.harmNow | The patient denies current thoughts of deliberate self-harm.
+shared.supportNow | The patient reports a trusted person available for support now.
+shared.actSoon | The patient reports concern about acting soon on urges to self-harm or die by suicide.
+shared.urgentSupport | Immediate needs and help requested were described as «⁨asks for help now⁩»."
+`;

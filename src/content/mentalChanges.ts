@@ -1,6 +1,6 @@
 import { L } from '../domain/model.ts'
 import { free, group } from './builder.ts'
-import { moodSleepPaths, perceptionPaths } from './catalog.ts'
+import { safetyPaths, moodSleepPaths, perceptionPaths } from './catalog.ts'
 import { is, possible } from './sources.ts'
 
 // Assess acute changes even when the person is unsure how to describe the experience.
@@ -40,7 +40,7 @@ export const changeChecks = [
       'قريب من هالوقت، صار لك شي حسّيت أنت أو أحد غيرك إنه ممكن يكون نوبة تشنّج؟',
     ),
     L('a possible seizure around this time', 'احتمال حدوث نوبة تشنّج في هذه الفترة'),
-    { also: [...changes.also, 'substanceUse'] },
+    { also: [...changes.also, 'substanceUse', ...safetyPaths] },
   ),
   check(
     'changeHeadache',
