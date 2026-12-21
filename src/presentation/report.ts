@@ -16,6 +16,7 @@ import {
   attribution,
   chestLocation,
   introduction,
+  incompleteRecovery,
   concerns,
   presentingFeatures,
   separateEpisode,
@@ -205,6 +206,7 @@ export function present(
     'effort',
     'rhythm',
     'before',
+    'during',
     'witness',
     'recovery',
     'respiratory',
@@ -365,6 +367,9 @@ export function present(
       if (!a) continue
       if (typeof a.value !== 'boolean') {
         add(section, observation(q, a), [a.id])
+      } else if (q.key === 'eventRecovered' || q.key === 'witnessRecovered') {
+        const recovery = a.value ? phraseFor(q) : incompleteRecovery[lang]
+        add(section, attribution[a.source].positive[lang] + recovery + '.', [a.id])
       } else if (a.source !== 'patient' || section === 'personalSafety') {
         // Keep present safety, earlier concerns and available support independently traceable.
         add(section, finding(a, phraseFor(q)), [a.id])

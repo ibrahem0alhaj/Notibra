@@ -95,6 +95,8 @@ test('only applicable, explicit facts open each sourced comparison, even on reus
     pleuriticEmbolism: { pleuritic: true, breath: true },
     rhythm: { palStart: 'sudden', palCadence: 'regular' },
     seizure: { loss: true, tongueBite: true },
+    eventMovements: { eventWitness: true, eventPermission: true, observedJerks: true },
+    blackoutCircumstances: { loss: true },
     heartFailure: { flat: true },
     effort: { activityBreath: true, activitySwelling: true },
     arterial: { legEffort: true, legWalking: true },

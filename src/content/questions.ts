@@ -80,6 +80,9 @@ import { stoolChecks, stoolHistory } from './stoolBleeding.ts'
 import { haematemesisChecks, haematemesisHistory } from './haematemesis.ts'
 import { emesisChecks, emesisHistory, emesisSafety } from './emesis.ts'
 import { painPathways } from './pain.ts'
+import { eventChecks, eventAccounts } from './neurologicalEvents.ts'
+import { blackoutHistory } from './lossOfConsciousness.ts'
+import { seizureHistory } from './seizure.ts'
 import { cardiac } from './cardiac.ts'
 import { fluidHistory, oedemaInitial } from './fluidHistory.ts'
 import { exertional, limbChecks } from './exertional.ts'
@@ -258,7 +261,11 @@ export const questions: Question[] = [
   ...stoolChecks,
   ...haematemesisChecks,
   ...emesisChecks,
+  ...eventChecks,
   ...cardiac,
+  ...eventAccounts,
+  ...seizureHistory,
+  ...blackoutHistory,
   ...limbChecks,
   ...sleepChecks,
   ...airwayChecks,

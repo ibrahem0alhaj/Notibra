@@ -299,8 +299,31 @@ export function assess(e: Encounter, c?: Complaint) {
     conflicts.add('dizzyCourse')
     conflicts.add('dizzyNow')
   }
+  // Only compare explicit accounts of the same endpoint. Failing to respond
+  // or remember is not proof of loss of consciousness.
+  for (const [reported, observed] of [
+    ['eventRecovered', 'witnessRecovered'],
+    ['blackoutFall', 'observedFall'],
+  ]) {
+    const a = value(reported),
+      b = value(observed)
+    if (typeof a === 'boolean' && typeof b === 'boolean' && a !== b) {
+      conflicts.add(reported)
+      conflicts.add(observed)
+    }
+  }
+  for (const key of ['eventRecovered', 'witnessRecovered']) {
+    if (value(key) !== true) continue
+    for (const current of ['unresponsiveNow', 'convulsingNow']) {
+      if (value(current) === true) {
+        conflicts.add(key)
+        conflicts.add(current)
+      }
+    }
+  }
   // Withhold contradictory statements, but keep direct positive safety signals.
   for (const [positive, denied] of [
+    ['loss', 'awarenessChange'],
     ['voiceSelf', 'hearVoices'],
     ['voiceOthers', 'hearVoices'],
     ['voicePressure', 'hearVoices'],

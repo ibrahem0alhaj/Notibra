@@ -23,7 +23,7 @@ export const starts = new Set([
   'eventStart',
   'otherStart',
 ])
-export const durations = new Set(['duration', 'palDuration', 'eventDuration'])
+export const durations = new Set(['duration', 'spellDuration', 'palDuration', 'eventDuration'])
 export const isTiming = (key: string) => key === 'visitDate' || starts.has(key) || durations.has(key)
 export const approximate = L('Approximate', 'تقريبي')
 export const dateProblems = {

@@ -30,6 +30,10 @@ export default defineConfig({
               name: 'mental-health',
               test: /[/\\]src[/\\]content[/\\](mentalHistory|mentalSources|mood|anxiety|panic|perceptions|mentalChanges|beliefs|mania|sleepDisturbance|substanceUse|substanceSources|behaviourChange|selfHarm|suicide|functionalImpairment)\.ts/,
             },
+            {
+              name: 'neurology',
+              test: /[/\\]src[/\\]content[/\\](dizziness|dizzinessSources|neurologicalEvents|neuroEventSources|seizure|lossOfConsciousness)\.ts/,
+            },
             { name: 'history', test: /[/\\]src[/\\]content[/\\]/ },
           ],
         },

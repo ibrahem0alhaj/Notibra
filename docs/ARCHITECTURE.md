@@ -1,8 +1,8 @@
-# Architecture · M03-10l
+# Architecture · M03-04c/d
 
 [BodyFigure](../src/features/BodyFigure.tsx) draws original local SVG contours, landmarks and markers. It shares 48 view-specific IDs and bilingual labels from [anatomy](../src/content/anatomy.ts) with the native checkbox list. The geometry stays fixed in RTL. The region buttons use one Tab stop and arrow navigation. The view and keyboard position are transient. The active account drives pressed and checked states. The overlay for the other question uses only the active answer from the same episode. Stale or disputed alternatives stay out of the overlay. Regions and optional text share an account revision in the encounter. Clearing the last region and text returns the answer to unasked. Origin and spread have independent evidence IDs. Chest and pleuritic radiation use the existing gated `whereTo` answer, including its stale-answer review. Other mapped episodes use `bodySpread`. All twelve mental health histories omit the body map. The map never infers answers to warning or location predicates. Labels are rendered in the requested language when displayed.
 
-React renders a single static workspace. Vite builds relative assets with Tailwind CSS and local fonts. Vite preloads six local modules covering mental health, haematology, musculoskeletal histories, the six infection event histories, the rest of the question bank and the reference, teaching, format and domain definitions. Interview actions require no additional imports. No runtime backend. The only canonical clinical state is the immutable Encounter held by Workspace. Navigation, language settings, theme, search text and incomplete numeric input are transient UI state. Clearing unmounts the entire workspace and assigns new random IDs. Theme and language can survive clear, never case data.
+React renders a single static workspace. Vite builds relative assets with Tailwind CSS and local fonts. Vite preloads seven local modules covering neurology, mental health, haematology, musculoskeletal histories, the six infection event histories, the rest of the question bank and the reference, teaching, format and domain definitions. Interview actions require no additional imports. No runtime backend. The only canonical clinical state is the immutable Encounter held by Workspace. Navigation, language settings, theme, search text and incomplete numeric input are transient UI state. Clearing unmounts the entire workspace and assigns new random IDs. Theme and language can survive clear, never case data.
 
 ## Focused interview
 
@@ -11,6 +11,12 @@ Chief offers six shortcuts. Browse reads the catalog and search uses the full bi
 Workspace remembers each episode’s last section and the question key within each section. QuestionIndex lists eligible questions with their current answer or review status. Only the focused card mounts. The section progress bar uses documented counts. Step navigation uses the current position and crosses a section boundary at its first or last eligible question. The sidebar omits the focused question from suggestions. Review links focus the safety or clarification heading. Priority filtering only narrows the clarification list. A navigation jump records the prior episode, section, question, tab and scroll position. Return checks eligibility again after edits. A removed question falls back to the first eligible question in that section and a removed section falls back to the initial assessment. Partial numbers belong to the unasked account revision and cannot populate the presentation. Warnings, gaps and formats continue to use the encounter overview across all episodes.
 
 The encounter ID stays internal. For repeated complaints, [episodeLabels](../src/features/episodeLabels.ts) selects a short, distinct location or timing detail from active, undisputed answers. It quotes free text in its original language. If no detail distinguishes an episode, the label uses recording order. Reordering the history leaves that order unchanged. Edits can change a label while navigation, evidence and warning acknowledgement continue to use stable IDs.
+
+## Seizure and loss of consciousness
+
+[Event questions](../src/content/neurologicalEvents.ts) apply to two explicit complaint choices. Each receives its own answers, including when search terms overlap with syncope. Both reuse selected [cardiac prompts](../src/content/cardiac.ts) and the existing observation of responsiveness. The timeline uses `episodeWhen` and `spellDuration`. Time unconscious, observed time without response, movement duration and time to usual function are separate estimates. Only reported loss opens the unconscious interval. Ten targeted background questions, including previous neurological illness and its details, use encounter scope.
+
+Current observer checks remain available regardless of witness permission or reported loss. Availability opens permission, which admits direct collateral evidence. Withdrawing it makes dependent answers stale until reconfirmed. A disagreement about a fall or full recovery requires clarification. So do reported loss with unchanged awareness and complete recovery with continuing convulsions or unresponsiveness. Factual presentation withholds disputed statements and their dependent details. Direct urgent evidence can still trigger a warning. Correcting one account leaves independent triggers active.
 
 ## Mental health histories
 
@@ -208,7 +214,9 @@ Both paths reuse episode definitions for neurological changes, chest pain, heada
 
 The time pattern gates spell length, frequency and intervals. The postural branch explores the delay on rising. A positional spinning question requires affirmative spinning and onset with head movement. Worsening alone cannot open it. A finished single spell with ongoing symptoms, continuous current symptoms with a denial, and severe nausea with nausea denied require clarification. Direct safety signals stay visible. No rule parses a quoted duration or infers that symptoms began together.
 
-## Four presentation formats · template v37
+## Four presentation formats · template v38
+
+[Event examples](../tests/__snapshots__/neuroEventPresentation.test.ts.snap) keep the selected concern separate from reported loss. Incomplete recovery has explicit wording for both informants. The reasoning summary compares observed movements and the circumstances of reported loss using structured evidence. It cannot infer either from the description alone.
 
 [Functional impairment examples](../tests/__snapshots__/functionPresentation.test.ts.snap) distinguish the selected concern from the answer about a lost activity. Grouped findings can share the same ending about timing within an episode. The reasoning comparison requires positive structured evidence. It excludes unresolved conflicts and never infers decline from a narrative or the presence of assistance.
 

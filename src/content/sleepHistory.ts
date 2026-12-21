@@ -1,4 +1,4 @@
-import { sleepPaths, safetyPaths } from './catalog.ts'
+import { neuroEvents, sleepPaths, safetyPaths } from './catalog.ts'
 import { L, type Symptom } from '../domain/model.ts'
 import { choice, free, group } from './builder.ts'
 import { is, possible } from './sources.ts'
@@ -28,7 +28,10 @@ export const sleepChecks = [
       'هل الشخص الآن ما يستجيب للصوت أو اللمس؟',
     ),
     L('current unresponsiveness to voice or touch', 'عدم استجابة للصوت أو اللمس حاليًا'),
-    { also: [...allSleep, 'substanceUse', 'behaviourChange', ...safetyPaths], observerOnly: true },
+    {
+      also: [...allSleep, 'substanceUse', 'behaviourChange', ...safetyPaths, ...neuroEvents],
+      observerOnly: true,
+    },
   ),
   urgent(
     'breathingStoppedNow',
