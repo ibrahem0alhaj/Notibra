@@ -5191,3 +5191,139 @@ for (const lang of ['en', 'ar'] as const) {
     await clear([baseline, care, work, contact, help, witness])
   })
 }
+
+for (const lang of ['en', 'ar'] as const) {
+  test('offline seizure and loss of consciousness evidence in ' + lang, async ({ page, isMobile }) => {
+    const { ar, yes, no, dir, picker, add, fill, clear } = await offlineHistory(
+      page,
+      isMobile,
+      lang,
+      'eventBreathing',
+    )
+    const before = ar ? 'قبل النوبة' : 'Before the event'
+    const during = ar ? 'أثناء النوبة' : 'During the event'
+    const after = ar ? 'التعافي' : 'Recovery'
+    const witness = ar ? 'إفادة الشاهد' : 'Witness account'
+    const medical = ar ? 'التاريخ الطبي' : 'Medical history'
+    const situation = ar ? 'أقرأ كتابًا' : 'reading a book'
+    const recall = ar ? 'سمعت الكلام' : 'heard the conversation'
+    const movement = ar ? 'بدأت باليد اليسرى' : 'left hand first'
+    const response = ar ? 'ردّ بهدوء' : 'answered quietly'
+    const period = ar ? 'عشرون ثانية' : 'twenty seconds'
+    const residual = ar ? 'نعاس مستمر' : 'still drowsy'
+    const prodrome = ar ? 'غشاوة في النظر' : 'dim vision'
+    const waiting = ar ? 'نصف دقيقة' : 'half a minute'
+    const first = await add(ar ? 'نوبة تشنج' : 'seizure', 'seizure')
+    const initial = await question(page, 'eventBreathing')
+    await expect(initial.locator('.accounts')).toContainText(ar ? 'الطالب' : 'Student')
+    await initial.locator('button.icon').press('Enter')
+    await expect(initial).toContainText('seizureEmergency')
+    await initial.locator('button.icon').press('Enter')
+    await (await choice(page, 'convulsingNow', yes)).press('Space')
+    await expect(page.locator('.strip')).toBeInViewport()
+    await chooseAnswer(page, 'loss', no)
+    await (await question(page, 'eventDeficit')).locator('.state').selectOption('declined')
+    await section(page, before)
+    await fill('eventContext', situation)
+    await section(page, during)
+    await fill('eventRecall', recall)
+    await expect(page.locator('.prompt')).toHaveAttribute('dir', dir)
+    await section(page, witness)
+    await chooseAnswer(page, 'eventWitness', yes)
+    await expect(page.locator('#questionIndex option[value=observedJerks]')).toHaveCount(0)
+    await chooseAnswer(page, 'eventPermission', yes)
+    await chooseAnswer(page, 'observedJerks', yes)
+    await fill('movementSequence', movement)
+    await expect(page.locator('.accounts')).toContainText(ar ? 'شاهد مباشر' : 'Direct witness')
+    await fill('observedAfter', response)
+    await section(page, medical)
+    await chooseAnswer(page, 'seizureHistory', no)
+    const second = await add(ar ? 'فقدان الوعي' : 'loss of consciousness', 'lossOfConsciousness')
+    await expect(await choice(page, 'loss', no)).toHaveAttribute('aria-pressed', 'false')
+    await chooseAnswer(page, 'loss', yes)
+    await chooseAnswer(page, 'eventRecovered', no)
+    await section(page, before)
+    await chooseAnswer(page, 'prodrome', yes)
+    await fill('prodromeDetails', prodrome)
+    await section(page, during)
+    await expect((await question(page, 'eventRecall')).locator('input')).toHaveValue('')
+    await section(page, witness)
+    await expect(await choice(page, 'eventWitness', yes)).toHaveAttribute('aria-pressed', 'false')
+    await chooseAnswer(page, 'eventWitness', yes)
+    await chooseAnswer(page, 'eventPermission', yes)
+    await chooseAnswer(page, 'observedResponse', yes)
+    await fill('responseInterval', waiting)
+    await section(page, after)
+    await fill('lossDuration', period)
+    await fill('eventResidual', residual)
+    await section(page, medical)
+    await expect(await choice(page, 'seizureHistory', no)).toHaveAttribute('aria-pressed', 'true')
+    await page.locator('.strip').press('Enter')
+    await expect(page.locator('#safety')).toBeFocused()
+    const warnings = page.locator('.safety .warning')
+    await expect(warnings).toHaveCount(3)
+    const ongoing = ar ? 'استمرار التشنّجات الآن' : 'Convulsions continuing now'
+    await warnings.filter({ hasText: ongoing }).locator('.option').press('Enter')
+    await expect(warnings).toHaveCount(3)
+    await expect(page.locator('.safetyQuestions')).toContainText(
+      ar ? 'ضعف جديد أو تغيّر في الكلام' : 'New weakness or speech change',
+    )
+    await width(page)
+    const presentation = tab(page, ar ? 'العرض' : 'Presentation')
+    await presentation.click()
+    const mode = page.locator('.format select')
+    const report = page.locator('.narrative')
+    for (const format of ['brief', 'standard', 'long']) {
+      await mode.selectOption(format)
+      await expect(report).toHaveAttribute('dir', dir)
+      for (const value of [situation, recall, movement, response, prodrome, waiting, period, residual])
+        await expect(report).toContainText(value)
+      await expect(report).toContainText(ar ? 'استمرار التشنّجات حاليًا' : 'ongoing convulsions')
+      await expect(report).toContainText(ar ? 'بحسب المرافق' : 'Collateral account')
+      await expect(report).not.toContainText(
+        /emergency|supervisor|الطوارئ|المشرف|new weakness|ضعف جديد/i,
+      )
+      await width(page)
+    }
+    await report.locator('.statement').filter({ hasText: period }).press('Enter')
+    await report.locator('.evidence button').filter({ hasText: 'lossDuration · r' }).press('Enter')
+    await expect(picker).toHaveValue(second)
+    await expect(page.locator('#q-lossDuration')).toBeFocused()
+    await presentation.click()
+    await mode.selectOption('reasoning')
+    const teaching = page.locator('.education')
+    await expect(teaching).toHaveAttribute('dir', dir)
+    await expect(teaching.locator('article')).toHaveCount(2)
+    await expect(report).toHaveCount(0)
+    await width(page)
+    await teaching.locator('button').filter({ hasText: 'movementSequence · r' }).press('Enter')
+    await expect(picker).toHaveValue(first)
+    await expect(page.locator('#q-movementSequence')).toBeFocused()
+    await chooseAnswer(page, 'eventPermission', no)
+    await chooseAnswer(page, 'eventPermission', yes)
+    await expect(await choice(page, 'observedJerks', yes)).toHaveAttribute('aria-pressed', 'false')
+    await presentation.click()
+    await expect(warnings).toHaveCount(2)
+    await warnings.locator('.link').filter({ hasText: ongoing }).press('Enter')
+    await expect(picker).toHaveValue(first)
+    await expect(page.locator('#q-convulsingNow')).toBeFocused()
+    await chooseAnswer(page, 'convulsingNow', no)
+    await presentation.click()
+    await expect(warnings).toHaveCount(1)
+    await warnings.locator('.link').press('Enter')
+    await expect(picker).toHaveValue(second)
+    await expect(page.locator('#q-eventRecovered')).toBeFocused()
+    await chooseAnswer(page, 'eventRecovered', yes)
+    await chooseAnswer(page, 'loss', no)
+    await presentation.click()
+    await expect(warnings).toHaveCount(0)
+    await expect(page.locator('.strip')).toHaveCount(0)
+    await expect(page.locator('.log')).toBeVisible()
+    await mode.selectOption('long')
+    for (const value of [movement, response, period, residual])
+      await expect(report).not.toContainText(value)
+    for (const value of [situation, recall, prodrome, waiting]) await expect(report).toContainText(value)
+    await width(page)
+    await clear([situation, recall, movement, response, prodrome, waiting, period, residual])
+  })
+}

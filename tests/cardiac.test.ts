@@ -289,7 +289,13 @@ test('split transfers witness evidence with loss, merge preserves disagreements 
 test('all new definitions have references and invalid shared routes are rejected', () => {
   expect(cardiac.every((q) => q.ref !== 'practice')).toBe(true)
   expect(() =>
-    validate(questions.map((q) => (q.key === 'heartFailure' ? { ...q, relevantTo: ['syncope'] } : q))),
+    validate(
+      questions.map((q) =>
+        q.key === 'heartFailure'
+          ? { ...q, relevantTo: q.relevantTo?.filter((path) => path !== 'palpitations') }
+          : q,
+      ),
+    ),
   ).toThrow('palHistory')
   expect(() =>
     validate(questions.map((q) => (q.key === 'knownRhythm' ? { ...q, relevantTo: ['syncope'] } : q))),

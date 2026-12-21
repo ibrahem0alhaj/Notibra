@@ -1,0 +1,311 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`all four formats distinguish recall, responsiveness, loss and recovery in three accounts > ar brief 1`] = `
+"shared.age | العمر 48 سنة.
+entry.1 | تتعلّق الاستشارة باحتمال حدوث نوبة صرعية.
+1.episodeWhen | وقت بداية النوبة حسب الإفادة «⁨yesterday morning⁩».
+1.eventRecovered | أُبلغ عن التعافي التام من هذه النوبة.
+1.loss | نُفي وجود فقدان الوعي أثناء النوبة.
+1.eventContext | الظروف قبل النوبة مباشرة حسب الإفادة «⁨reading⁩».
+1.eventRecall | ما يتذكّره الشخص قبل النوبة وأثناءها وبعدها هو «⁨heard voices throughout⁩».
+1.observedBefore | بحسب المرافق، وصف النشاط قبل النوبة وأول تغيّر ملحوظ هو «⁨paused while reading⁩».
+1.observedJerks | يذكر المرافق وجود نفضات أثناء النوبة.
+1.movementSequence | بحسب المرافق، توزّع الحركات وتسلسلها «⁨left hand first⁩».
+1.observedLength | بحسب المرافق، مدّة الحركات «⁨ten seconds⁩».
+1.observedAfter | بحسب المرافق، مسار التعافي الملحوظ «⁨answered softly⁩».
+1.eventWitness+1.eventPermission | أُبلغ عن توفّر شاهد مباشر على هذه النوبة والموافقة على سماع الشاهد على انفراد.
+1.backToUsualTime | مدّة العودة للحالة المعتادة بحسب الإفادة «⁨one minute⁩».
+entry.2+2.loss | أُبلغ عن فقدان الوعي أثناء النوبة.
+2.episodeWhen | وقت بداية النوبة حسب الإفادة «⁨this morning⁩».
+2.spellDuration | مدّة النوبة نفسها بحسب الإفادة نحو «⁨two minutes⁩».
+2.eventRecovered | أُبلغ عن عدم اكتمال التعافي من هذه النوبة.
+2.eventPosture | كان وضع الجسم قبل النوبة مباشرة الوقوف.
+2.prodromeDetails | وُصفت الأعراض المنذرة بأنها «⁨felt warm⁩».
+2.prodrome | أُبلغ عن أعراض منذرة قبل النوبة.
+2.observedResponse | يذكر المرافق وجود فترة دون استجابة أثناء النوبة.
+2.responseInterval | بحسب المرافق، مدّة انقطاع الاستجابة وطريقة تقديرها وأول استجابة «⁨about half a minute⁩».
+2.eventWitness+2.eventPermission | أُبلغ عن توفّر شاهد مباشر على هذه النوبة والموافقة على سماع الشاهد على انفراد.
+2.lossDuration | مدة فقدان الوعي التقديرية «⁨twenty seconds⁩».
+2.eventResidual | التغيّرات المستمرّة بحسب الإفادة «⁨still drowsy⁩».
+entry.3 | ومن الشكاوى الأخرى احتمال فقدان الوعي.
+3.witnessed | نُفي وجود شاهد على النوبة.
+shared.heartFailure | بحسب الإفادة، يشمل التاريخ المرضي تاريخ مرضي لقصور القلب."
+`;
+
+exports[`all four formats distinguish recall, responsiveness, loss and recovery in three accounts > ar long 1`] = `
+"shared.age | العمر 48 سنة.
+entry.1 | تتعلّق الاستشارة باحتمال حدوث نوبة صرعية.
+1.episodeWhen | وقت بداية النوبة حسب الإفادة «⁨yesterday morning⁩».
+1.eventRecovered | أُبلغ عن التعافي التام من هذه النوبة.
+1.loss | نُفي وجود فقدان الوعي أثناء النوبة.
+1.eventContext | الظروف قبل النوبة مباشرة حسب الإفادة «⁨reading⁩».
+1.seizureMedicine | نُفي وجود وصفة دوائية للوقاية من النوبات الصرعية وقتها.
+1.eventRecall | ما يتذكّره الشخص قبل النوبة وأثناءها وبعدها هو «⁨heard voices throughout⁩».
+1.observedBefore | بحسب المرافق، وصف النشاط قبل النوبة وأول تغيّر ملحوظ هو «⁨paused while reading⁩».
+1.observedJerks | يذكر المرافق وجود نفضات أثناء النوبة.
+1.movementSequence | بحسب المرافق، توزّع الحركات وتسلسلها «⁨left hand first⁩».
+1.observedLength | بحسب المرافق، مدّة الحركات «⁨ten seconds⁩».
+1.observedAfter | بحسب المرافق، مسار التعافي الملحوظ «⁨answered softly⁩».
+1.eventWitness+1.eventPermission | أُبلغ عن توفّر شاهد مباشر على هذه النوبة والموافقة على سماع الشاهد على انفراد.
+1.backToUsualTime | مدّة العودة للحالة المعتادة بحسب الإفادة «⁨one minute⁩».
+1.spellPattern | تكرار النوبات والمقارنة بما سبق بحسب الإفادة «⁨once last year⁩».
+1.priorSpell | أُبلغ عن نوبات مشابهة سابقة.
+entry.2+2.loss | أُبلغ عن فقدان الوعي أثناء النوبة.
+2.episodeWhen | وقت بداية النوبة حسب الإفادة «⁨this morning⁩».
+2.spellDuration | مدّة النوبة نفسها بحسب الإفادة نحو «⁨two minutes⁩».
+2.eventRecovered | أُبلغ عن عدم اكتمال التعافي من هذه النوبة.
+2.eventPosture | كان وضع الجسم قبل النوبة مباشرة الوقوف.
+2.prodromeDetails | وُصفت الأعراض المنذرة بأنها «⁨felt warm⁩».
+2.priorFrequency | عدد نوبات فقدان الوعي السابقة والفاصل بينها حسب الإفادة «⁨once a month⁩».
+2.prodrome+2.priorLoss | أُبلغ عن أعراض منذرة قبل النوبة وفقدان وعي سابق.
+2.observedResponse | يذكر المرافق وجود فترة دون استجابة أثناء النوبة.
+2.responseInterval | بحسب المرافق، مدّة انقطاع الاستجابة وطريقة تقديرها وأول استجابة «⁨about half a minute⁩».
+2.eventWitness+2.eventPermission | أُبلغ عن توفّر شاهد مباشر على هذه النوبة والموافقة على سماع الشاهد على انفراد.
+2.lossDuration | مدة فقدان الوعي التقديرية «⁨twenty seconds⁩».
+2.eventResidual | التغيّرات المستمرّة بحسب الإفادة «⁨still drowsy⁩».
+entry.3 | ومن الشكاوى الأخرى احتمال فقدان الوعي.
+3.witnessed | نُفي وجود شاهد على النوبة.
+shared.heartFailure | بحسب الإفادة، يشمل التاريخ المرضي تاريخ مرضي لقصور القلب."
+`;
+
+exports[`all four formats distinguish recall, responsiveness, loss and recovery in three accounts > ar reasoning 1`] = `
+[
+  [
+    "الحركة والوعي",
+    "قارن توقيت التيبّس أو النفضات بأي فقدان للوعي وبالتعافي. قد تصاحب الإغماء حركات وجيزة، وقد يصف الشاهد تغيّرات لا يتذكّرها الشخص.",
+    "eventSequence",
+    [
+      "1.observedJerks",
+    ],
+    [],
+    [
+      "1.movementSequence",
+      "1.observedLength",
+      "1.loss",
+      "1.eventRecovered",
+    ],
+    [
+      "1.observedStiff",
+      "1.witnessRecovered",
+      "1.eventConfusion",
+      "1.observedResponse",
+      "1.awarenessChange",
+    ],
+  ],
+  [
+    "ظروف فقدان الوعي",
+    "استوضح الوضعية والنشاط والأعراض المنذرة والتعافي. يثير فقدان الوعي أثناء المجهود أو الاستلقاء القلق من سبب قلبي. لا يكفي وجود محفّز أو سرعة التعافي لتحديد السبب.",
+    "blackoutContext",
+    [
+      "2.loss",
+    ],
+    [],
+    [
+      "2.eventPosture",
+      "2.prodrome",
+      "2.lossDuration",
+      "2.eventRecovered",
+      "2.observedResponse",
+      "2.priorLoss",
+      "shared.heartFailure",
+    ],
+    [
+      "2.episodeExercise",
+      "shared.suddenDeath",
+      "2.wakingCourse",
+      "2.positionShift",
+    ],
+  ],
+]
+`;
+
+exports[`all four formats distinguish recall, responsiveness, loss and recovery in three accounts > ar standard 1`] = `
+"shared.age | العمر 48 سنة.
+entry.1 | تتعلّق الاستشارة باحتمال حدوث نوبة صرعية.
+1.episodeWhen | وقت بداية النوبة حسب الإفادة «⁨yesterday morning⁩».
+1.eventRecovered | أُبلغ عن التعافي التام من هذه النوبة.
+1.loss | نُفي وجود فقدان الوعي أثناء النوبة.
+1.eventContext | الظروف قبل النوبة مباشرة حسب الإفادة «⁨reading⁩».
+1.seizureMedicine | نُفي وجود وصفة دوائية للوقاية من النوبات الصرعية وقتها.
+1.eventRecall | ما يتذكّره الشخص قبل النوبة وأثناءها وبعدها هو «⁨heard voices throughout⁩».
+1.observedBefore | بحسب المرافق، وصف النشاط قبل النوبة وأول تغيّر ملحوظ هو «⁨paused while reading⁩».
+1.observedJerks | يذكر المرافق وجود نفضات أثناء النوبة.
+1.movementSequence | بحسب المرافق، توزّع الحركات وتسلسلها «⁨left hand first⁩».
+1.observedLength | بحسب المرافق، مدّة الحركات «⁨ten seconds⁩».
+1.observedAfter | بحسب المرافق، مسار التعافي الملحوظ «⁨answered softly⁩».
+1.eventWitness+1.eventPermission | أُبلغ عن توفّر شاهد مباشر على هذه النوبة والموافقة على سماع الشاهد على انفراد.
+1.backToUsualTime | مدّة العودة للحالة المعتادة بحسب الإفادة «⁨one minute⁩».
+1.spellPattern | تكرار النوبات والمقارنة بما سبق بحسب الإفادة «⁨once last year⁩».
+1.priorSpell | أُبلغ عن نوبات مشابهة سابقة.
+entry.2+2.loss | أُبلغ عن فقدان الوعي أثناء النوبة.
+2.episodeWhen | وقت بداية النوبة حسب الإفادة «⁨this morning⁩».
+2.spellDuration | مدّة النوبة نفسها بحسب الإفادة نحو «⁨two minutes⁩».
+2.eventRecovered | أُبلغ عن عدم اكتمال التعافي من هذه النوبة.
+2.eventPosture | كان وضع الجسم قبل النوبة مباشرة الوقوف.
+2.prodromeDetails | وُصفت الأعراض المنذرة بأنها «⁨felt warm⁩».
+2.priorFrequency | عدد نوبات فقدان الوعي السابقة والفاصل بينها حسب الإفادة «⁨once a month⁩».
+2.prodrome+2.priorLoss | أُبلغ عن أعراض منذرة قبل النوبة وفقدان وعي سابق.
+2.observedResponse | يذكر المرافق وجود فترة دون استجابة أثناء النوبة.
+2.responseInterval | بحسب المرافق، مدّة انقطاع الاستجابة وطريقة تقديرها وأول استجابة «⁨about half a minute⁩».
+2.eventWitness+2.eventPermission | أُبلغ عن توفّر شاهد مباشر على هذه النوبة والموافقة على سماع الشاهد على انفراد.
+2.lossDuration | مدة فقدان الوعي التقديرية «⁨twenty seconds⁩».
+2.eventResidual | التغيّرات المستمرّة بحسب الإفادة «⁨still drowsy⁩».
+entry.3 | ومن الشكاوى الأخرى احتمال فقدان الوعي.
+3.witnessed | نُفي وجود شاهد على النوبة.
+shared.heartFailure | بحسب الإفادة، يشمل التاريخ المرضي تاريخ مرضي لقصور القلب."
+`;
+
+exports[`all four formats distinguish recall, responsiveness, loss and recovery in three accounts > en brief 1`] = `
+"shared.age | The patient is 48 years old.
+entry.1 | The presenting concern is a possible seizure.
+1.episodeWhen | Reported time of onset was «⁨yesterday morning⁩».
+1.eventRecovered | The patient reports full recovery from this episode.
+1.loss | The patient denies loss of consciousness during the episode.
+1.eventContext | Immediately beforehand the reported circumstances were «⁨reading⁩».
+1.eventRecall | Recall before, during and after the event was described as «⁨heard voices throughout⁩».
+1.observedBefore | Collateral account — The start of the event was described as «⁨paused while reading⁩».
+1.observedJerks | The informant reports jerking during the event.
+1.movementSequence | Collateral account — The distribution and sequence of movements were described as «⁨left hand first⁩».
+1.observedLength | Collateral account — The duration of movements was described as «⁨ten seconds⁩».
+1.observedAfter | Collateral account — The observed course of recovery was «⁨answered softly⁩».
+1.eventWitness+1.eventPermission | The patient reports an available eyewitness to this episode and agreement to hear the eyewitness separately.
+1.backToUsualTime | Time to full recovery was reported as «⁨one minute⁩».
+entry.2+2.loss | The patient reports loss of consciousness during the episode.
+2.episodeWhen | Reported time of onset was «⁨this morning⁩».
+2.spellDuration | The event itself reportedly lasted approximately «⁨two minutes⁩».
+2.eventRecovered | The patient reports incomplete recovery from this episode.
+2.eventPosture | The patient was standing just before the event.
+2.prodromeDetails | Warning symptoms were described as «⁨felt warm⁩».
+2.prodrome | The patient reports warning symptoms before the event.
+2.observedResponse | The informant reports a period without response during the episode.
+2.responseInterval | Collateral account — The interval without response, timing method and first response were described as «⁨about half a minute⁩».
+2.eventWitness+2.eventPermission | The patient reports an available eyewitness to this episode and agreement to hear the eyewitness separately.
+2.lossDuration | The estimated time unconscious was «⁨twenty seconds⁩».
+2.eventResidual | The persisting changes were described as «⁨still drowsy⁩».
+entry.3 | The history also includes possible loss of consciousness.
+3.witnessed | The patient denies a witness to the episode.
+shared.heartFailure | The reported medical history includes a history of heart failure."
+`;
+
+exports[`all four formats distinguish recall, responsiveness, loss and recovery in three accounts > en long 1`] = `
+"shared.age | The patient is 48 years old.
+entry.1 | The presenting concern is a possible seizure.
+1.episodeWhen | Reported time of onset was «⁨yesterday morning⁩».
+1.eventRecovered | The patient reports full recovery from this episode.
+1.loss | The patient denies loss of consciousness during the episode.
+1.eventContext | Immediately beforehand the reported circumstances were «⁨reading⁩».
+1.seizureMedicine | The patient denies a prescription for seizure prevention at the time.
+1.eventRecall | Recall before, during and after the event was described as «⁨heard voices throughout⁩».
+1.observedBefore | Collateral account — The start of the event was described as «⁨paused while reading⁩».
+1.observedJerks | The informant reports jerking during the event.
+1.movementSequence | Collateral account — The distribution and sequence of movements were described as «⁨left hand first⁩».
+1.observedLength | Collateral account — The duration of movements was described as «⁨ten seconds⁩».
+1.observedAfter | Collateral account — The observed course of recovery was «⁨answered softly⁩».
+1.eventWitness+1.eventPermission | The patient reports an available eyewitness to this episode and agreement to hear the eyewitness separately.
+1.backToUsualTime | Time to full recovery was reported as «⁨one minute⁩».
+1.spellPattern | The frequency and comparison with previous events were «⁨once last year⁩».
+1.priorSpell | The patient reports previous similar episodes.
+entry.2+2.loss | The patient reports loss of consciousness during the episode.
+2.episodeWhen | Reported time of onset was «⁨this morning⁩».
+2.spellDuration | The event itself reportedly lasted approximately «⁨two minutes⁩».
+2.eventRecovered | The patient reports incomplete recovery from this episode.
+2.eventPosture | The patient was standing just before the event.
+2.prodromeDetails | Warning symptoms were described as «⁨felt warm⁩».
+2.priorFrequency | The number and spacing of previous blackouts were reported as «⁨once a month⁩».
+2.prodrome+2.priorLoss | The patient reports warning symptoms before the event and previous loss of consciousness.
+2.observedResponse | The informant reports a period without response during the episode.
+2.responseInterval | Collateral account — The interval without response, timing method and first response were described as «⁨about half a minute⁩».
+2.eventWitness+2.eventPermission | The patient reports an available eyewitness to this episode and agreement to hear the eyewitness separately.
+2.lossDuration | The estimated time unconscious was «⁨twenty seconds⁩».
+2.eventResidual | The persisting changes were described as «⁨still drowsy⁩».
+entry.3 | The history also includes possible loss of consciousness.
+3.witnessed | The patient denies a witness to the episode.
+shared.heartFailure | The reported medical history includes a history of heart failure."
+`;
+
+exports[`all four formats distinguish recall, responsiveness, loss and recovery in three accounts > en reasoning 1`] = `
+[
+  [
+    "Movement and awareness",
+    "Compare the order of stiffening or jerks, any loss of consciousness and recovery. Brief movements can accompany fainting. A witness may describe changes the person cannot recall.",
+    "eventSequence",
+    [
+      "1.observedJerks",
+    ],
+    [],
+    [
+      "1.movementSequence",
+      "1.observedLength",
+      "1.loss",
+      "1.eventRecovered",
+    ],
+    [
+      "1.observedStiff",
+      "1.witnessRecovered",
+      "1.eventConfusion",
+      "1.observedResponse",
+      "1.awarenessChange",
+    ],
+  ],
+  [
+    "Circumstances of a blackout",
+    "Check posture, activity, warning symptoms and recovery. A blackout during exertion or while lying down raises concern about a cardiac cause. Neither a trigger nor rapid recovery settles the cause.",
+    "blackoutContext",
+    [
+      "2.loss",
+    ],
+    [],
+    [
+      "2.eventPosture",
+      "2.prodrome",
+      "2.lossDuration",
+      "2.eventRecovered",
+      "2.observedResponse",
+      "2.priorLoss",
+      "shared.heartFailure",
+    ],
+    [
+      "2.episodeExercise",
+      "shared.suddenDeath",
+      "2.wakingCourse",
+      "2.positionShift",
+    ],
+  ],
+]
+`;
+
+exports[`all four formats distinguish recall, responsiveness, loss and recovery in three accounts > en standard 1`] = `
+"shared.age | The patient is 48 years old.
+entry.1 | The presenting concern is a possible seizure.
+1.episodeWhen | Reported time of onset was «⁨yesterday morning⁩».
+1.eventRecovered | The patient reports full recovery from this episode.
+1.loss | The patient denies loss of consciousness during the episode.
+1.eventContext | Immediately beforehand the reported circumstances were «⁨reading⁩».
+1.seizureMedicine | The patient denies a prescription for seizure prevention at the time.
+1.eventRecall | Recall before, during and after the event was described as «⁨heard voices throughout⁩».
+1.observedBefore | Collateral account — The start of the event was described as «⁨paused while reading⁩».
+1.observedJerks | The informant reports jerking during the event.
+1.movementSequence | Collateral account — The distribution and sequence of movements were described as «⁨left hand first⁩».
+1.observedLength | Collateral account — The duration of movements was described as «⁨ten seconds⁩».
+1.observedAfter | Collateral account — The observed course of recovery was «⁨answered softly⁩».
+1.eventWitness+1.eventPermission | The patient reports an available eyewitness to this episode and agreement to hear the eyewitness separately.
+1.backToUsualTime | Time to full recovery was reported as «⁨one minute⁩».
+1.spellPattern | The frequency and comparison with previous events were «⁨once last year⁩».
+1.priorSpell | The patient reports previous similar episodes.
+entry.2+2.loss | The patient reports loss of consciousness during the episode.
+2.episodeWhen | Reported time of onset was «⁨this morning⁩».
+2.spellDuration | The event itself reportedly lasted approximately «⁨two minutes⁩».
+2.eventRecovered | The patient reports incomplete recovery from this episode.
+2.eventPosture | The patient was standing just before the event.
+2.prodromeDetails | Warning symptoms were described as «⁨felt warm⁩».
+2.priorFrequency | The number and spacing of previous blackouts were reported as «⁨once a month⁩».
+2.prodrome+2.priorLoss | The patient reports warning symptoms before the event and previous loss of consciousness.
+2.observedResponse | The informant reports a period without response during the episode.
+2.responseInterval | Collateral account — The interval without response, timing method and first response were described as «⁨about half a minute⁩».
+2.eventWitness+2.eventPermission | The patient reports an available eyewitness to this episode and agreement to hear the eyewitness separately.
+2.lossDuration | The estimated time unconscious was «⁨twenty seconds⁩».
+2.eventResidual | The persisting changes were described as «⁨still drowsy⁩».
+entry.3 | The history also includes possible loss of consciousness.
+3.witnessed | The patient denies a witness to the episode.
+shared.heartFailure | The reported medical history includes a history of heart failure."
+`;

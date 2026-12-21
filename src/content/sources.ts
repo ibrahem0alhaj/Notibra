@@ -8,6 +8,7 @@ import {
   type Rule,
   type Predicate,
 } from '../domain/model.ts'
+import { neuroEventSources } from './neuroEventSources.ts'
 import { substanceSources } from './substanceSources.ts'
 import { mentalSources } from './mentalSources.ts'
 import { preventionSources } from './preventionSources.ts'
@@ -20,6 +21,7 @@ import { jointSources } from './jointSources.ts'
 import { endocrineSources } from './endocrineSources.ts'
 import { urinarySources } from './urinarySources.ts'
 import {
+  neuroEvents,
   safetyPaths,
   moodSleepPaths,
   perceptionPaths,
@@ -51,6 +53,7 @@ const nice = {
   accessed,
 }
 export const sources: Record<Exclude<Source, 'practice'>, Citation> = {
+  ...neuroEventSources,
   ...substanceSources,
   ...mentalSources,
   ...preventionSources,
@@ -3952,6 +3955,84 @@ const changeSafety = [
   ...sleepAlerts.filter((r) => r.id === 'sleepEmergency'),
 ]
 
+const neuroEventAlerts = [
+  alert(
+    'eventImmediate',
+    { op: 'any', terms: [is('unresponsiveNow'), is('eventBreathing'), is('convulsingNow')] },
+    ['seizureEmergency', 'response'],
+    'An ongoing event or impaired breathing or responsiveness may be life-threatening. Involve the supervisor and local emergency team now. Check breathing and responsiveness without waiting for the history.',
+    'قد تهدّد النوبة المستمرّة أو اضطرابات التنفّس أو الاستجابة الحياة. أشرك المشرف وفريق الطوارئ المحلي الآن وتحقّق من التنفّس والاستجابة دون انتظار اكتمال القصة.',
+  ),
+  alert(
+    'eventProlonged',
+    { op: 'any', terms: [is('longConvulsions'), is('repeatWithoutRecovery')] },
+    'seizureEmergency',
+    'Prolonged convulsions or another event before recovery may be an emergency. Seek immediate supervisory and emergency assessment. Clarify duration and recovery without delay.',
+    'قد تكون التشنّجات المطوّلة أو تكرار النوبة قبل التعافي حالة طارئة. اطلب تقييم المشرف وفريق الطوارئ فورًا واستوضح المدّة والتعافي دون تأخير.',
+  ),
+  alert(
+    'eventRecovery',
+    {
+      op: 'any',
+      terms: [is('eventRecovered', false), is('witnessRecovered', false), is('eventDeficit')],
+    },
+    ['seizureEmergency', 'suddenDeficit', 'blackouts'],
+    'Incomplete recovery or sudden focal changes may indicate a neurological emergency. Involve the supervisor and emergency team immediately. Clarify the last usual state and any disagreement.',
+    'قد يدلّ عدم اكتمال التعافي أو التغيّر العصبي البؤري المفاجئ على حالة طارئة. أشرك المشرف وفريق الطوارئ فورًا واستوضح آخر وقت للحالة المعتادة وأي اختلاف بين الإفادات.',
+  ),
+  alert(
+    'eventTrauma',
+    is('eventHurt'),
+    ['seizureFeatures', 'blackouts'],
+    'Injury may precede or complicate the event. Involve the supervisor immediately to check timing, head impact and severity.',
+    'قد تسبق الإصابة النوبة أو تحدث خلالها. أشرك المشرف فورًا للتحقّق من التوقيت واحتمال ارتطام الرأس وشدّة الإصابة.',
+  ),
+  alert(
+    'eventObservations',
+    {
+      op: 'any',
+      terms: [is('observedJerks'), is('observedStiff'), is('eventBite'), is('eventConfusion')],
+    },
+    ['eventSequence', 'blackouts'],
+    'Review the sequence, duration and recovery with a supervisor now. These features may occur with a seizure. Brief jerking can occur with fainting too.',
+    'راجع تسلسل النوبة ومدّتها والتعافي مع المشرف الآن. قد تظهر هذه السمات مع نوبة صرعية، وقد تحدث نفضات وجيزة مع الإغماء أيضًا.',
+    'important',
+  ),
+  alert(
+    'eventCirculation',
+    {
+      op: 'any',
+      terms: [
+        is('episodeExercise', 'during'),
+        is('episodePain'),
+        is('eventPalpitations'),
+        is('newBreath'),
+        is('eventPosture', 'lying'),
+      ],
+    },
+    ['blackoutContext', 'blackouts', 'syncope'],
+    'A serious cardiac cause is possible. Involve the supervisor immediately and clarify the activity, posture, chest and breathing symptoms and any loss of consciousness.',
+    'قد يكون السبب قلبيًا خطيرًا. أشرك المشرف فورًا واستوضح النشاط والوضعية وأعراض الصدر والتنفّس واحتمال فقدان الوعي.',
+  ),
+]
+const neuroEventChecks = [...neuroEventAlerts, ...eventAlerts.filter((r) => r.id === 'blackoutHistory')]
+const blackoutBleeding = alert(
+  'blackoutBleeding',
+  is('blackoutBleeding'),
+  ['bloodLoss', 'blackoutContext'],
+  'Heavy bleeding with collapse or possible loss of consciousness may indicate severe blood loss. Involve the supervisor and local emergency team immediately. Clarify ongoing bleeding.',
+  'قد يشير النزف الغزير المصاحب للسقوط أو لاحتمال فقدان الوعي إلى فقد شديد للدم. أشرك المشرف وفريق الطوارئ المحلي فورًا واستوضح استمرار النزف.',
+)
+const seizureAlerts = [
+  alert(
+    'newSeizureConcern',
+    { op: 'any', terms: [is('firstSuspected'), is('seizureFever')] },
+    ['eventSequence', 'seizureFeatures'],
+    'A first suspected seizure or fever around the event needs prompt assessment for an acute cause. Involve the supervisor immediately and clarify illness and previous episodes.',
+    'يستدعي الاشتباه بنوبة صرعية للمرة الأولى أو الحمّى قرب وقت النوبة تقييمًا عاجلًا لاحتمال وجود سبب حاد. أشرك المشرف فورًا واستوضح المرض والنوبات السابقة.',
+  ),
+]
+
 const functionAlerts = [
   alert(
     'abruptFunctionChange',
@@ -4046,6 +4127,12 @@ const safetyChecks = [
 
 // Each alert is indexed only for the pathways with applicable trigger questions.
 export const pathwayAlerts = {
+  seizure: [...neuroEventChecks, ...seizureAlerts],
+  lossOfConsciousness: [
+    ...neuroEventChecks,
+    blackoutBleeding,
+    ...syncopeAlerts.filter((r) => ['olderWithoutProdrome', 'eventCluster'].includes(r.id)),
+  ],
   functionalImpairment: [
     ...mentalAlerts,
     ...safeguarding,
@@ -4202,6 +4289,9 @@ export const pathwayAlerts = {
   other: [],
 }
 export const alerts = [
+  ...neuroEventAlerts,
+  blackoutBleeding,
+  ...seizureAlerts,
   ...functionAlerts,
   ...suicideAlerts,
   ...immediateSafety,
@@ -4292,6 +4382,12 @@ export const alerts = [
 // Keep the explanation aligned to the current episode when reusing a prompt.
 export function referenceFor(q: Question, symptom?: Symptom): Source {
   if (!symptom) return q.ref
+  if (neuroEvents.includes(symptom)) {
+    if (q.key === 'unresponsiveNow') return 'seizureEmergency'
+    if (['seizureHistory', 'eventMedicines', 'episodeWhen'].includes(q.key)) return 'eventSequence'
+    if (q.key === 'heartFailure') return 'blackouts'
+    if (q.symptom === 'syncope' && q.ref === 'syncope') return 'blackoutContext'
+  }
   // Use the same history references as the episode's specific timing prompts.
   if (symptom === 'functionalImpairment') {
     if (

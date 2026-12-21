@@ -1,4 +1,4 @@
-import { dizzyPaths, sleepPaths } from './catalog.ts'
+import { neuroEvents, dizzyPaths, sleepPaths } from './catalog.ts'
 import { L, type Predicate, type Symptom } from '../domain/model.ts'
 import { group, choice, free } from './builder.ts'
 import { is } from './sources.ts'
@@ -16,6 +16,7 @@ const family = group('family', 'blackouts', 'critical')
 // Reuse wording, never the episode answers. An uncertain blackout still warrants
 // asking about observations. Only explicit loss opens the unconscious interval.
 const also: Symptom[] = ['palpitations']
+const eventPaths = [...also, ...neuroEvents]
 const possibleLoss: Predicate = {
   op: 'any',
   terms: [
@@ -25,7 +26,7 @@ const possibleLoss: Predicate = {
   ],
 }
 const direct = { also, witness: true, when: is('witnessAvailable') }
-const relevantTo: Symptom[] = ['palpitations', 'syncope']
+const relevantTo: Symptom[] = ['palpitations', 'syncope', ...neuroEvents]
 
 export const cardiac = [
   pal(
@@ -65,7 +66,7 @@ export const cardiac = [
     L('Loss of consciousness', 'فقدان الوعي'),
     L('Did you lose consciousness at any point in this episode?', 'فقدت الوعي ولو للحظات خلال هالنوبة؟'),
     L('loss of consciousness during the episode', 'فقدان الوعي أثناء النوبة'),
-    { also: [...also, ...dizzyPaths, 'panicAttacks'] },
+    { also: [...eventPaths, ...dizzyPaths, 'panicAttacks'] },
   ),
   event(
     'recoveryState',
@@ -103,7 +104,7 @@ export const cardiac = [
       'حسّيت بألم بالصدر قبل النوبة مباشرة أو خلالها أو بعدها مباشرة؟',
     ),
     L('chest pain around the episode', 'ألم في الصدر قبل النوبة مباشرة أو خلالها أو بعدها مباشرة'),
-    { also: [...also, 'panicAttacks'], ref: 'syncope' },
+    { also: [...eventPaths, 'panicAttacks'], ref: 'syncope' },
   ),
   event(
     'episodeExercise',
@@ -114,7 +115,7 @@ export const cardiac = [
     ),
     L('The episode began {}.', 'بدأت النوبة {}.'),
     {
-      also,
+      also: eventPaths,
       field: choice({
         during: L('during exercise', 'أثناء المجهود'),
         after: L('just after stopping exercise', 'بعد التوقف عن المجهود مباشرة'),
@@ -127,7 +128,13 @@ export const cardiac = [
     L('Exertion at onset', 'نوع المجهود'),
     L('What activity were you doing and how strenuous was it?', 'وش كنت تسوي وكم كان المجهود شديد؟'),
     L('Activity at onset was described as {}.', 'النشاط عند بداية النوبة حسب الإفادة {}.'),
-    { also, ref: 'syncope', when: is('episodeExercise', 'during'), field: free, priority: 'important' },
+    {
+      also: eventPaths,
+      ref: 'syncope',
+      when: is('episodeExercise', 'during'),
+      field: free,
+      priority: 'important',
+    },
   ),
   event(
     'eventPalpitations',
@@ -137,7 +144,7 @@ export const cardiac = [
       'حسيت بخفقان أو رفرفة أو لخبطة في النبض قبلها مباشرة؟',
     ),
     L('palpitations immediately before the episode', 'خفقان قبل النوبة مباشرة'),
-    { ref: 'syncope' },
+    { also: neuroEvents, ref: 'syncope' },
   ),
   event(
     'newBreath',
@@ -147,13 +154,14 @@ export const cardiac = [
       'صار عندك ضيق نفس جديد أو ما تعرف له سبب؟',
     ),
     L('new or unexplained breathlessness', 'ضيق نفس جديد أو غير مفسّر'),
+    { also: neuroEvents },
   ),
   event(
     'episodeWhen',
     L('Episode timing', 'وقت النوبة'),
     L('Roughly when did this episode start?', 'متى تقريبًا بدأت هالنوبة؟'),
     L('Reported time of onset was {}.', 'وقت بداية النوبة حسب الإفادة {}.'),
-    { also, priority: 'important', field: free, ref: 'syncope' },
+    { also: eventPaths, priority: 'important', field: free, ref: 'syncope' },
   ),
   rhythm(
     'palDuration',
@@ -307,7 +315,7 @@ export const cardiac = [
       'Immediately beforehand the reported circumstances were {}.',
       'الظروف قبل النوبة مباشرة حسب الإفادة {}.',
     ),
-    { ref: 'blackouts', field: free },
+    { also: neuroEvents, ref: 'blackouts', field: free },
   ),
   before(
     'eventPosture',
@@ -318,6 +326,7 @@ export const cardiac = [
     ),
     L('The patient was {} just before the event.', 'كان وضع الجسم قبل النوبة مباشرة {}.'),
     {
+      also: neuroEvents,
       priority: 'critical',
       field: choice({
         lying: L('lying down', 'الاستلقاء'),
@@ -332,14 +341,14 @@ export const cardiac = [
     L('Time standing', 'مدة الوقوف'),
     L('How long had you been standing?', 'كم صار لك واقف وقتها؟'),
     L('Reported time standing was {}.', 'مدة الوقوف حسب الإفادة {}.'),
-    { when: is('eventPosture', 'standing'), field: free },
+    { also: neuroEvents, when: is('eventPosture', 'standing'), field: free },
   ),
   before(
     'prodrome',
     L('Warning symptoms', 'أعراض منذرة'),
     L('Did you notice any warning before the event?', 'حسّيت بأي علامة تنبّهك قبل النوبة؟'),
     L('warning symptoms before the event', 'أعراض منذرة قبل النوبة'),
-    { priority: 'critical', ref: 'blackouts' },
+    { also: neuroEvents, priority: 'critical', ref: 'blackouts' },
   ),
   before(
     'prodromeDetails',
@@ -349,14 +358,14 @@ export const cardiac = [
       'بإيش حسّيت أول شي ووش جاء بعده؟ مثلًا حرارة أو عرق أو غثيان أو سواد بالنظر؟',
     ),
     L('Warning symptoms were described as {}.', 'وُصفت الأعراض المنذرة بأنها {}.'),
-    { field: free, when: is('prodrome') },
+    { also: neuroEvents, field: free, when: is('prodrome') },
   ),
   before(
     'priorLoss',
     L('Previous blackouts', 'فقدان وعي سابق'),
     L('Have you ever lost consciousness before this episode?', 'سبق فقدت الوعي قبل هالنوبة؟'),
     L('previous loss of consciousness', 'فقدان وعي سابق'),
-    { ref: 'blackouts' },
+    { also: ['lossOfConsciousness'], ref: 'blackouts' },
   ),
   before(
     'priorFrequency',
@@ -366,7 +375,7 @@ export const cardiac = [
       'The number and spacing of previous blackouts were reported as {}.',
       'عدد نوبات فقدان الوعي السابقة والفاصل بينها حسب الإفادة {}.',
     ),
-    { ref: 'blackouts', field: free, when: is('priorLoss') },
+    { also: ['lossOfConsciousness'], ref: 'blackouts', field: free, when: is('priorLoss') },
   ),
   before(
     'closeRecurrences',
@@ -376,7 +385,7 @@ export const cardiac = [
       'تكرر فقدان الوعي عدة مرات خلال فترة قصيرة؟',
     ),
     L('several blackouts in a short period', 'تكرر فقدان الوعي عدة مرات خلال فترة قصيرة'),
-    { priority: 'critical', when: is('priorLoss') },
+    { also: ['lossOfConsciousness'], priority: 'critical', when: is('priorLoss') },
   ),
   before(
     'eventMedicines',
@@ -389,14 +398,14 @@ export const cardiac = [
       'Reported medication use at the time and subsequent changes were {}.',
       'الأدوية وقت النوبة وما طرأ عليها من تغييرات حسب الإفادة {}.',
     ),
-    { field: free, ref: 'blackouts' },
+    { also: neuroEvents, field: free, ref: 'blackouts' },
   ),
   history(
     'seizureHistory',
     L('Previous seizure diagnosis', 'تشخيص سابق بنوبات صرعية'),
     L('Has a clinician ever diagnosed a seizure disorder?', 'سبق شخّص لك طبيب اضطراب يسبب نوبات صرعية؟'),
     L('a previous diagnosis of a seizure disorder', 'تشخيص سابق باضطراب يسبب نوبات صرعية'),
-    { ref: 'syncope', relevantTo: ['syncope'] },
+    { ref: 'syncope', relevantTo: ['syncope', ...neuroEvents] },
   ),
   witness(
     'witnessed',
@@ -467,7 +476,7 @@ export const cardiac = [
       'إذا تعرف، كم مرّ من وقت فقدان الوعي إلى الإفاقة تقريبًا؟',
     ),
     L('The estimated time unconscious was {}.', 'مدة فقدان الوعي التقديرية {}.'),
-    { also, when: is('loss'), field: free },
+    { also: eventPaths, when: is('loss'), field: free },
   ),
   recovery(
     'recoveryTime',

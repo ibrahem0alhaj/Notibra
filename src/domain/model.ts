@@ -1,4 +1,4 @@
-export const version = '0.24.0'
+export const version = '0.25.0'
 export type Lang = 'en' | 'ar'
 export type Label = Record<Lang, string>
 export const L = (en: string, ar: string): Label => ({ en, ar })
@@ -38,6 +38,7 @@ export const sections = {
   pain: L('Pain profile', 'خصائص الألم'),
   rhythm: L('Heartbeat pattern', 'نمط الخفقان'),
   before: L('Before the event', 'قبل النوبة'),
+  during: L('During the event', 'أثناء النوبة'),
   witness: L('Witness account', 'إفادة الشاهد'),
   recovery: L('Recovery', 'التعافي'),
   respiratory: L('Breathing history', 'تاريخ التنفس'),
@@ -87,6 +88,8 @@ export type Answer = Input & {
   stale: boolean
 }
 export type Symptom =
+  | 'seizure'
+  | 'lossOfConsciousness'
   | 'functionalImpairment'
   | 'suicide'
   | 'selfHarm'
@@ -198,6 +201,10 @@ export type Predicate =
   | { op: 'not'; term: Predicate }
   | { op: 'any' | 'all'; terms: Predicate[] }
 export type Source =
+  | 'eventSequence'
+  | 'seizureFeatures'
+  | 'seizureEmergency'
+  | 'blackoutContext'
   | 'functionalStatus'
   | 'functionalRoles'
   | 'functionalChange'

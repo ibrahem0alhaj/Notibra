@@ -1,3 +1,4 @@
+import { neuroEvents } from '../content/catalog.ts'
 import { starts, durations } from '../content/timeline.ts'
 import { presentingFeatures, type FactualFormat } from '../content/formats.ts'
 import type { Item, Overview } from '../engine/overview.ts'
@@ -6,6 +7,18 @@ import { dependencies } from '../engine/session.ts'
 // Select before composing sentences. One observation must never pull unrelated
 // findings into a shorter report just because they share a sentence.
 const core = new Set([
+  'lossBasis',
+  'wakingCourse',
+  'eventRecall',
+  'awarenessChange',
+  'observedBefore',
+  'observedAfter',
+  'observedResponse',
+  'responseInterval',
+  'movementSequence',
+  'observedLength',
+  'backToUsualTime',
+  'eventResidual',
   'age',
   'informant',
   'reliability',
@@ -221,6 +234,12 @@ const core = new Set([
 ])
 function relevance({ q, c, view }: Item) {
   if (view.rank(q) === 'critical') return 0
+  if (
+    c &&
+    neuroEvents.includes(c.symptom) &&
+    ['lossDuration', 'prodromeDetails', 'eventContext'].includes(q.key)
+  )
+    return 1
   if (core.has(q.key) || (c && presentingFeatures[c.symptom] === q.key)) return 1
   if (q.priority === 'optional') return 5
   const a = view.read(q.key)

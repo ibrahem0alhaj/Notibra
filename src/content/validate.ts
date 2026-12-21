@@ -6,6 +6,7 @@ import {
   formats,
   guidance,
   introduction,
+  incompleteRecovery,
   presentingFeatures,
   terminology,
 } from './formats.ts'
@@ -139,7 +140,8 @@ export function validate(bank = questions, warnings = alerts) {
   }
   for (const r of warnings) rule(r)
   for (const text of [...Object.values(formats), ...Object.values(guidance)]) label(text, 'format')
-  for (const text of [...Object.values(concerns), ...Object.values(introduction)]) label(text, 'opening')
+  for (const text of [...Object.values(concerns), ...Object.values(introduction), incompleteRecovery])
+    label(text, 'opening')
   for (const role of Object.values(attribution)) {
     label(role.positive, 'positive')
     label(role.negative, 'negative')

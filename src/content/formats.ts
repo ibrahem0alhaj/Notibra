@@ -1,6 +1,6 @@
 import { L, type Label, type Informant, type Lang, type Symptom } from '../domain/model.ts'
 
-export const templateVersion = '37'
+export const templateVersion = '38'
 export const formats = {
   brief: L('Brief Case Presentation', 'عرض موجز للحالة'),
   standard: L('Standard Consultant Presentation', 'عرض الحالة للاستشاري'),
@@ -121,6 +121,8 @@ export const concerns: Partial<Record<Symptom, Label>> = {
   cyanosis: L('a possible colour change', 'احتمال تغيّر اللون'),
   claudication: L('leg symptoms on activity', 'أعراض في الطرف السفلي عند المجهود'),
   exercise: L('a change in activity tolerance', 'تغيّر تحمّل المجهود'),
+  seizure: L('a possible seizure', 'احتمال حدوث نوبة صرعية'),
+  lossOfConsciousness: L('possible loss of consciousness', 'احتمال فقدان الوعي'),
   syncope: L('possible loss of consciousness', 'احتمال فقدان الوعي'),
   orthopnoea: L('breathing when lying down', 'التنفس عند الاستلقاء'),
   oedema: L('possible limb swelling', 'احتمال تورّم الأطراف'),
@@ -172,6 +174,7 @@ export const presentingFeatures: Partial<Record<Symptom, string>> = {
   dysuria: 'voidPain',
   urinaryFrequency: 'voidFrequency',
   urinaryUrgency: 'voidUrgency',
+  lossOfConsciousness: 'loss',
   syncope: 'loss',
   heartburn: 'burnEpisode',
   dysphagia: 'swallowTrouble',
@@ -197,6 +200,11 @@ export const attribution = {
     negative: L('The student records the absence of ', 'وثّق الطالب غياب '),
   },
 }
+
+export const incompleteRecovery = L(
+  'incomplete recovery from this episode',
+  'عدم اكتمال التعافي من هذه النوبة',
+)
 
 export const introduction = {
   history: L('The reported medical history includes ', 'بحسب الإفادة، يشمل التاريخ المرضي '),

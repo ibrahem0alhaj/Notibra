@@ -88,6 +88,7 @@ const icons = {
   pain: NotebookPen,
   rhythm: HeartPulse,
   before: History,
+  during: Activity,
   witness: MessagesSquare,
   recovery: Activity,
   respiratory: Activity,

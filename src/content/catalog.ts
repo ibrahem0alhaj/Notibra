@@ -67,6 +67,7 @@ export const waterPaths: Symptom[] = ['polyuria', 'polydipsia']
 export const metabolicPaths: Symptom[] = [...waterPaths, 'weightLoss', 'urinaryFrequency']
 export const weightPaths: Symptom[] = ['weightLoss', 'weightGain']
 export const urinaryPaths: Symptom[] = ['dysuria', 'urinaryFrequency', 'urinaryUrgency']
+export const neuroEvents: Symptom[] = ['seizure', 'lossOfConsciousness']
 export const dizzyPaths: Symptom[] = ['dizziness', 'vertigo']
 export const swallowPaths: Symptom[] = ['dysphagia', 'odynophagia']
 export const upperPaths: Symptom[] = [...swallowPaths, 'heartburn']
@@ -1583,6 +1584,44 @@ export const catalog = {
       'الغرفة تدور',
       'المكان يدور',
       'الدنيا تلف فيني',
+    ],
+  },
+  seizure: {
+    id: 'seizure',
+    label: L('Possible seizure', 'اشتباه بنوبة صرعية'),
+    aliases: [
+      'seizure',
+      'seizures',
+      'fit',
+      'convulsions',
+      'convulsion',
+      'shaking spell',
+      'staring spell',
+      'نوبة صرعية',
+      'نوبة تشنج',
+      'تشنجات',
+      'جاني تشنج',
+      'نوبة سرحان',
+      'نوبات صرع',
+    ],
+  },
+  lossOfConsciousness: {
+    id: 'lossOfConsciousness',
+    label: L('Loss of consciousness', 'فقدان الوعي'),
+    aliases: [
+      'LOC',
+      'TLoC',
+      'lost consciousness',
+      'blackout',
+      'blackouts',
+      'passed out',
+      'unconscious',
+      'transient loss of consciousness',
+      'فقدت الوعي',
+      'غبت عن الوعي',
+      'غبت عن الدنيا',
+      'فقدان الوعي المؤقت',
+      'ما كنت واعي',
     ],
   },
   headache: {
