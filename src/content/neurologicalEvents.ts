@@ -1,6 +1,6 @@
 import { L } from '../domain/model.ts'
 import { free, group } from './builder.ts'
-import { neuroEvents } from './catalog.ts'
+import { deficitPaths, neuroEvents } from './catalog.ts'
 import { is, possible } from './sources.ts'
 
 const check = group('urgent', 'seizureEmergency', 'critical', 'seizure')
@@ -356,7 +356,7 @@ export const eventAccounts = [
       'a previous serious head injury, stroke or other neurological illness',
       'إصابة سابقة شديدة في الرأس أو سكتة دماغية أو مرض عصبي آخر',
     ),
-    { relevantTo: neuroEvents },
+    { relevantTo: [...neuroEvents, ...deficitPaths] },
   ),
   history(
     'brainHistoryDetail',
@@ -366,6 +366,6 @@ export const eventAccounts = [
       'وش قالوا لك وقتها، ومتى صار هذا، ووش الآثار اللي استمرّت؟',
     ),
     L('The earlier neurological history was described as {}.', 'التاريخ العصبي السابق بحسب الإفادة {}.'),
-    { relevantTo: neuroEvents, field: free, when: possible('brainHistory') },
+    { relevantTo: [...neuroEvents, ...deficitPaths], field: free, when: possible('brainHistory') },
   ),
 ]

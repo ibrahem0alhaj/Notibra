@@ -1,0 +1,331 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`bilingual motor and sensory accounts keep discovery, last usual function and evidence separate in four formats > ar brief 1`] = `
+"shared.age | العمر 52 سنة.
+entry.1+1.muscleLoss | أُبلغ عن نقص قوة العضلات خلال هذه النوبة.
+1.neuroLastUsual | بحسب المرافق، آخر وقت معروف للأداء المعتاد كان نحو «⁨seven in the morning⁩».
+1.neuroNoticed | بحسب المرافق، لوحظ التغيّر أول مرة «⁨at breakfast⁩».
+1.neuroFocal+1.muscleSudden | أُبلغ عن ضعف أو نقص إحساس جديد في جهة واحدة خلال هذه النوبة وفقدان مفاجئ للقوة خلال هذه النوبة.
+1.suddenSpeech | نُفي وجود ثقل مفاجئ في الكلام أو صعوبة مفاجئة في إيجاد الكلمات خلال النوبة.
+1.motorSide | شمل الضعف بحسب الإفادة الجهة اليمنى فقط.
+1.motorSite | مواضع الضعف وامتداده بحسب الإفادة «⁨right arm⁩».
+1.motorTask | التغيّر في القدرة على الحركة بحسب الإفادة «⁨needed help dressing⁩».
+1.neuroBaseline | الأداء المعتاد قبل التغيّر بحسب الإفادة «⁨usually independent⁩».
+1.neuroCourse | وُصف مسار الأعراض بأنه نوبة واحدة تلتها عودة للأداء المعتاد.
+1.neuroRecovery | عادت الحركة والإحساس للحالة المعتادة بحسب الإفادة «⁨before noon⁩».
+entry.2+2.senseLoss | أُبلغ عن نقص الإحساس أو غيابه خلال هذه النوبة.
+2.neuroStart | بداية الأعراض بحسب الإفادة كانت نحو «⁨last winter⁩».
+2.neuroNoticed | لوحظ التغيّر أول مرة «⁨during a walk⁩».
+2.muscleLoss | نُفي وجود نقص قوة العضلات خلال هذه النوبة.
+2.neuroCourse | وُصف مسار الأعراض بأنه استمرار الأعراض.
+2.neuroRemaining | الأداء الحالي مقارنة بالمعتاد بحسب الإفادة «⁨still feels different⁩».
+2.sensorySide | شمل نقص الإحساس بحسب الإفادة جانبي الجسم.
+2.sensorySite | مواضع نقص الإحساس وامتداده بحسب الإفادة «⁨tips of toes⁩».
+2.sensoryExtent | وُصف تغيّر الإحساس بأنه نقص جزئي.
+2.tinglingSite | موضع الوخز وتوقيته بحسب الإفادة «⁨heels at night⁩».
+2.sensoryTingle | أُبلغ عن إحساس بالوخز خلال هذه النوبة.
+entry.3+3.muscleLoss | أُبلغ عن نقص قوة العضلات خلال هذه النوبة."
+`;
+
+exports[`bilingual motor and sensory accounts keep discovery, last usual function and evidence separate in four formats > ar long 1`] = `
+"shared.age | العمر 52 سنة.
+entry.1+1.muscleLoss | أُبلغ عن نقص قوة العضلات خلال هذه النوبة.
+1.neuroLastUsual | بحسب المرافق، آخر وقت معروف للأداء المعتاد كان نحو «⁨seven in the morning⁩».
+1.neuroNoticed | بحسب المرافق، لوحظ التغيّر أول مرة «⁨at breakfast⁩».
+1.neuroFocal+1.muscleSudden | أُبلغ عن ضعف أو نقص إحساس جديد في جهة واحدة خلال هذه النوبة وفقدان مفاجئ للقوة خلال هذه النوبة.
+1.suddenSpeech | نُفي وجود ثقل مفاجئ في الكلام أو صعوبة مفاجئة في إيجاد الكلمات خلال النوبة.
+1.bloodMedicineTiming | وصف توقيت مميّع الدم وأي تغييرات «⁨evening dose⁩».
+1.motorSide | شمل الضعف بحسب الإفادة الجهة اليمنى فقط.
+1.motorSite | مواضع الضعف وامتداده بحسب الإفادة «⁨right arm⁩».
+1.motorTask | التغيّر في القدرة على الحركة بحسب الإفادة «⁨needed help dressing⁩».
+1.neuroBaseline | الأداء المعتاد قبل التغيّر بحسب الإفادة «⁨usually independent⁩».
+1.neuroCourse | وُصف مسار الأعراض بأنه نوبة واحدة تلتها عودة للأداء المعتاد.
+1.neuroRecovery | عادت الحركة والإحساس للحالة المعتادة بحسب الإفادة «⁨before noon⁩».
+entry.2+2.senseLoss | أُبلغ عن نقص الإحساس أو غيابه خلال هذه النوبة.
+2.neuroStart | بداية الأعراض بحسب الإفادة كانت نحو «⁨last winter⁩».
+2.neuroNoticed | لوحظ التغيّر أول مرة «⁨during a walk⁩».
+2.muscleLoss | نُفي وجود نقص قوة العضلات خلال هذه النوبة.
+2.bloodMedicineTiming | وصف توقيت مميّع الدم وأي تغييرات «⁨morning dose⁩».
+2.neuroCourse | وُصف مسار الأعراض بأنه استمرار الأعراض.
+2.neuroRemaining | الأداء الحالي مقارنة بالمعتاد بحسب الإفادة «⁨still feels different⁩».
+2.sensorySide | شمل نقص الإحساس بحسب الإفادة جانبي الجسم.
+2.sensorySite | مواضع نقص الإحساس وامتداده بحسب الإفادة «⁨tips of toes⁩».
+2.sensoryExtent | وُصف تغيّر الإحساس بأنه نقص جزئي.
+2.tinglingSite | موضع الوخز وتوقيته بحسب الإفادة «⁨heels at night⁩».
+2.feetSpread | تطوّر الأعراض بعد تأثّر القدمين بحسب الإفادة «⁨up to the ankles⁩».
+2.sensoryTingle+2.feetFirst | أُبلغ عن إحساس بالوخز خلال هذه النوبة ونقص إحساس لوحظ أولًا في أصابع القدم أو القدم.
+entry.3+3.muscleLoss | أُبلغ عن نقص قوة العضلات خلال هذه النوبة.
+3.weakChair | أُبلغ عن صعوبة القيام من الكرسي بسبب الضعف.
+shared.brainHistory | نُفي وجود إصابة سابقة شديدة في الرأس أو سكتة دماغية أو مرض عصبي آخر.
+shared.antithrombotic | أُبلغ عن استخدام مضاد للتخثر أو للصفائح حاليًا."
+`;
+
+exports[`bilingual motor and sensory accounts keep discovery, last usual function and evidence separate in four formats > ar reasoning 1`] = `
+[
+  [
+    "تغيّر عصبي مفاجئ",
+    "قد تحدث تغيّرات بؤرية مفاجئة مع السكتة الدماغية. قارن الجهة والكلام والرؤية والتوازن والتوقيت. قد يختلف وقت الملاحظة عن البداية ولا تكفي القصة لتحديد السبب.",
+    "neuroTiming",
+    [
+      "1.muscleSudden",
+    ],
+    [],
+    [
+      "1.neuroLastUsual",
+      "1.neuroNoticed",
+      "1.motorSide",
+      "1.motorSite",
+      "1.neuroCourse",
+      "shared.antithrombotic",
+    ],
+    [
+      "1.numbSudden",
+      "1.neuroStart",
+      "1.newUnsteady",
+      "1.visionLoss",
+      "1.suddenFace",
+    ],
+  ],
+  [
+    "توزّع نقص الإحساس",
+    "قد يحدث نقص الإحساس التدريجي الذي يبدأ في القدمين مع اعتلال الأعصاب الطرفية. قارنه بتغيّر موضعي بعد ضغط أو إصابة. لا يكفي أيّ من النمطين لتحديد السبب.",
+    "neuroSensation",
+    [
+      "2.senseLoss",
+    ],
+    [],
+    [
+      "2.sensorySide",
+      "2.sensorySite",
+      "2.sensoryExtent",
+      "2.feetFirst",
+      "2.feetSpread",
+      "2.neuroCourse",
+    ],
+    [
+      "2.sensoryBurn",
+      "2.sensoryPressure",
+      "shared.diabetes",
+    ],
+  ],
+  [
+    "الضعف والمهام اليومية",
+    "تؤثّر بعض الاضطرابات العضلية في الكتفين والوركين على الجانبين. قارن صعوبة القيام ورفع الذراعين بضعف القبضة وأثر الألم في الحركة. لا تثبت الصعوبة المبلّغ عنها وحدها نقص القوة.",
+    "muscleHistory",
+    [
+      "3.muscleLoss",
+      "3.weakChair",
+    ],
+    [],
+    [],
+    [
+      "3.muscleSwallow",
+      "3.muscleAche",
+      "3.weakSites",
+      "3.weakSymmetry",
+      "3.weakReach",
+      "3.weakGrip",
+      "3.muscleLimit",
+      "3.muscleRash",
+    ],
+  ],
+]
+`;
+
+exports[`bilingual motor and sensory accounts keep discovery, last usual function and evidence separate in four formats > ar standard 1`] = `
+"shared.age | العمر 52 سنة.
+entry.1+1.muscleLoss | أُبلغ عن نقص قوة العضلات خلال هذه النوبة.
+1.neuroLastUsual | بحسب المرافق، آخر وقت معروف للأداء المعتاد كان نحو «⁨seven in the morning⁩».
+1.neuroNoticed | بحسب المرافق، لوحظ التغيّر أول مرة «⁨at breakfast⁩».
+1.neuroFocal+1.muscleSudden | أُبلغ عن ضعف أو نقص إحساس جديد في جهة واحدة خلال هذه النوبة وفقدان مفاجئ للقوة خلال هذه النوبة.
+1.suddenSpeech | نُفي وجود ثقل مفاجئ في الكلام أو صعوبة مفاجئة في إيجاد الكلمات خلال النوبة.
+1.bloodMedicineTiming | وصف توقيت مميّع الدم وأي تغييرات «⁨evening dose⁩».
+1.motorSide | شمل الضعف بحسب الإفادة الجهة اليمنى فقط.
+1.motorSite | مواضع الضعف وامتداده بحسب الإفادة «⁨right arm⁩».
+1.motorTask | التغيّر في القدرة على الحركة بحسب الإفادة «⁨needed help dressing⁩».
+1.neuroBaseline | الأداء المعتاد قبل التغيّر بحسب الإفادة «⁨usually independent⁩».
+1.neuroCourse | وُصف مسار الأعراض بأنه نوبة واحدة تلتها عودة للأداء المعتاد.
+1.neuroRecovery | عادت الحركة والإحساس للحالة المعتادة بحسب الإفادة «⁨before noon⁩».
+entry.2+2.senseLoss | أُبلغ عن نقص الإحساس أو غيابه خلال هذه النوبة.
+2.neuroStart | بداية الأعراض بحسب الإفادة كانت نحو «⁨last winter⁩».
+2.neuroNoticed | لوحظ التغيّر أول مرة «⁨during a walk⁩».
+2.muscleLoss | نُفي وجود نقص قوة العضلات خلال هذه النوبة.
+2.bloodMedicineTiming | وصف توقيت مميّع الدم وأي تغييرات «⁨morning dose⁩».
+2.neuroCourse | وُصف مسار الأعراض بأنه استمرار الأعراض.
+2.neuroRemaining | الأداء الحالي مقارنة بالمعتاد بحسب الإفادة «⁨still feels different⁩».
+2.sensorySide | شمل نقص الإحساس بحسب الإفادة جانبي الجسم.
+2.sensorySite | مواضع نقص الإحساس وامتداده بحسب الإفادة «⁨tips of toes⁩».
+2.sensoryExtent | وُصف تغيّر الإحساس بأنه نقص جزئي.
+2.tinglingSite | موضع الوخز وتوقيته بحسب الإفادة «⁨heels at night⁩».
+2.feetSpread | تطوّر الأعراض بعد تأثّر القدمين بحسب الإفادة «⁨up to the ankles⁩».
+2.sensoryTingle+2.feetFirst | أُبلغ عن إحساس بالوخز خلال هذه النوبة ونقص إحساس لوحظ أولًا في أصابع القدم أو القدم.
+entry.3+3.muscleLoss | أُبلغ عن نقص قوة العضلات خلال هذه النوبة.
+3.weakChair | أُبلغ عن صعوبة القيام من الكرسي بسبب الضعف.
+shared.brainHistory | نُفي وجود إصابة سابقة شديدة في الرأس أو سكتة دماغية أو مرض عصبي آخر.
+shared.antithrombotic | أُبلغ عن استخدام مضاد للتخثر أو للصفائح حاليًا."
+`;
+
+exports[`bilingual motor and sensory accounts keep discovery, last usual function and evidence separate in four formats > en brief 1`] = `
+"shared.age | The patient is 52 years old.
+entry.1+1.muscleLoss | The patient reports reduced muscle strength during this episode.
+1.neuroLastUsual | Collateral account — The last known time at usual function was approximately «⁨seven in the morning⁩».
+1.neuroNoticed | Collateral account — The change was first noticed «⁨at breakfast⁩».
+1.neuroFocal+1.muscleSudden | The patient reports new weakness or sensory loss on one side during this episode and sudden loss of strength during this episode.
+1.suddenSpeech | The patient denies sudden slurring or difficulty finding words during the episode.
+1.motorSide | Reported weakness affected the right side only.
+1.motorSite | The distribution and spread of weakness were described as «⁨right arm⁩».
+1.motorTask | The change in ability to move was described as «⁨needed help dressing⁩».
+1.neuroBaseline | Usual function before the change was described as «⁨usually independent⁩».
+1.neuroCourse | The reported course was a single episode with return to usual function.
+1.neuroRecovery | Return to usual movement and sensation was reported «⁨before noon⁩».
+entry.2+2.senseLoss | The patient reports reduced or absent sensation during this episode.
+2.neuroStart | Reported symptom onset was approximately «⁨last winter⁩».
+2.neuroNoticed | The change was first noticed «⁨during a walk⁩».
+2.muscleLoss | The patient denies reduced muscle strength during this episode.
+2.neuroCourse | The reported course was persistent symptoms.
+2.neuroRemaining | Current function compared with baseline was described as «⁨still feels different⁩».
+2.sensorySide | Reported sensory loss affected both sides.
+2.sensorySite | The areas of reduced sensation and spread were described as «⁨tips of toes⁩».
+2.sensoryExtent | The change in sensation was described as partial loss.
+2.tinglingSite | The location and timing of tingling were described as «⁨heels at night⁩».
+2.sensoryTingle | The patient reports tingling during this episode.
+entry.3+3.muscleLoss | The patient reports reduced muscle strength during this episode."
+`;
+
+exports[`bilingual motor and sensory accounts keep discovery, last usual function and evidence separate in four formats > en long 1`] = `
+"shared.age | The patient is 52 years old.
+entry.1+1.muscleLoss | The patient reports reduced muscle strength during this episode.
+1.neuroLastUsual | Collateral account — The last known time at usual function was approximately «⁨seven in the morning⁩».
+1.neuroNoticed | Collateral account — The change was first noticed «⁨at breakfast⁩».
+1.neuroFocal+1.muscleSudden | The patient reports new weakness or sensory loss on one side during this episode and sudden loss of strength during this episode.
+1.suddenSpeech | The patient denies sudden slurring or difficulty finding words during the episode.
+1.bloodMedicineTiming | Blood thinner timing and changes were described as «⁨evening dose⁩».
+1.motorSide | Reported weakness affected the right side only.
+1.motorSite | The distribution and spread of weakness were described as «⁨right arm⁩».
+1.motorTask | The change in ability to move was described as «⁨needed help dressing⁩».
+1.neuroBaseline | Usual function before the change was described as «⁨usually independent⁩».
+1.neuroCourse | The reported course was a single episode with return to usual function.
+1.neuroRecovery | Return to usual movement and sensation was reported «⁨before noon⁩».
+entry.2+2.senseLoss | The patient reports reduced or absent sensation during this episode.
+2.neuroStart | Reported symptom onset was approximately «⁨last winter⁩».
+2.neuroNoticed | The change was first noticed «⁨during a walk⁩».
+2.muscleLoss | The patient denies reduced muscle strength during this episode.
+2.bloodMedicineTiming | Blood thinner timing and changes were described as «⁨morning dose⁩».
+2.neuroCourse | The reported course was persistent symptoms.
+2.neuroRemaining | Current function compared with baseline was described as «⁨still feels different⁩».
+2.sensorySide | Reported sensory loss affected both sides.
+2.sensorySite | The areas of reduced sensation and spread were described as «⁨tips of toes⁩».
+2.sensoryExtent | The change in sensation was described as partial loss.
+2.tinglingSite | The location and timing of tingling were described as «⁨heels at night⁩».
+2.feetSpread | Changes after the feet were affected were described as «⁨up to the ankles⁩».
+2.sensoryTingle+2.feetFirst | The patient reports tingling during this episode and sensory loss first noticed in the toes or feet.
+entry.3+3.muscleLoss | The patient reports reduced muscle strength during this episode.
+3.weakChair | The patient reports difficulty rising from a chair because of weakness.
+shared.brainHistory | The patient denies a previous serious head injury, stroke or other neurological illness.
+shared.antithrombotic | The patient reports current anticoagulant or antiplatelet use."
+`;
+
+exports[`bilingual motor and sensory accounts keep discovery, last usual function and evidence separate in four formats > en reasoning 1`] = `
+[
+  [
+    "Sudden neurological change",
+    "Sudden focal changes can occur with stroke. Compare the side, speech, vision, balance and timing. First discovery need not be the time of onset. History alone cannot establish the cause.",
+    "neuroTiming",
+    [
+      "1.muscleSudden",
+    ],
+    [],
+    [
+      "1.neuroLastUsual",
+      "1.neuroNoticed",
+      "1.motorSide",
+      "1.motorSite",
+      "1.neuroCourse",
+      "shared.antithrombotic",
+    ],
+    [
+      "1.numbSudden",
+      "1.neuroStart",
+      "1.newUnsteady",
+      "1.visionLoss",
+      "1.suddenFace",
+    ],
+  ],
+  [
+    "Distribution of sensory loss",
+    "Gradual sensory loss starting in the feet can occur with peripheral neuropathy. Compare this with a local change after pressure or injury. Neither pattern alone establishes the cause.",
+    "neuroSensation",
+    [
+      "2.senseLoss",
+    ],
+    [],
+    [
+      "2.sensorySide",
+      "2.sensorySite",
+      "2.sensoryExtent",
+      "2.feetFirst",
+      "2.feetSpread",
+      "2.neuroCourse",
+    ],
+    [
+      "2.sensoryBurn",
+      "2.sensoryPressure",
+      "shared.diabetes",
+    ],
+  ],
+  [
+    "Weakness and daily tasks",
+    "Some muscle disorders affect the shoulders and hips on both sides. Compare rising from a chair and reaching overhead with grip and pain-limited activity. Reported difficulty alone cannot establish loss of power.",
+    "muscleHistory",
+    [
+      "3.muscleLoss",
+      "3.weakChair",
+    ],
+    [],
+    [],
+    [
+      "3.muscleSwallow",
+      "3.muscleAche",
+      "3.weakSites",
+      "3.weakSymmetry",
+      "3.weakReach",
+      "3.weakGrip",
+      "3.muscleLimit",
+      "3.muscleRash",
+    ],
+  ],
+]
+`;
+
+exports[`bilingual motor and sensory accounts keep discovery, last usual function and evidence separate in four formats > en standard 1`] = `
+"shared.age | The patient is 52 years old.
+entry.1+1.muscleLoss | The patient reports reduced muscle strength during this episode.
+1.neuroLastUsual | Collateral account — The last known time at usual function was approximately «⁨seven in the morning⁩».
+1.neuroNoticed | Collateral account — The change was first noticed «⁨at breakfast⁩».
+1.neuroFocal+1.muscleSudden | The patient reports new weakness or sensory loss on one side during this episode and sudden loss of strength during this episode.
+1.suddenSpeech | The patient denies sudden slurring or difficulty finding words during the episode.
+1.bloodMedicineTiming | Blood thinner timing and changes were described as «⁨evening dose⁩».
+1.motorSide | Reported weakness affected the right side only.
+1.motorSite | The distribution and spread of weakness were described as «⁨right arm⁩».
+1.motorTask | The change in ability to move was described as «⁨needed help dressing⁩».
+1.neuroBaseline | Usual function before the change was described as «⁨usually independent⁩».
+1.neuroCourse | The reported course was a single episode with return to usual function.
+1.neuroRecovery | Return to usual movement and sensation was reported «⁨before noon⁩».
+entry.2+2.senseLoss | The patient reports reduced or absent sensation during this episode.
+2.neuroStart | Reported symptom onset was approximately «⁨last winter⁩».
+2.neuroNoticed | The change was first noticed «⁨during a walk⁩».
+2.muscleLoss | The patient denies reduced muscle strength during this episode.
+2.bloodMedicineTiming | Blood thinner timing and changes were described as «⁨morning dose⁩».
+2.neuroCourse | The reported course was persistent symptoms.
+2.neuroRemaining | Current function compared with baseline was described as «⁨still feels different⁩».
+2.sensorySide | Reported sensory loss affected both sides.
+2.sensorySite | The areas of reduced sensation and spread were described as «⁨tips of toes⁩».
+2.sensoryExtent | The change in sensation was described as partial loss.
+2.tinglingSite | The location and timing of tingling were described as «⁨heels at night⁩».
+2.feetSpread | Changes after the feet were affected were described as «⁨up to the ankles⁩».
+2.sensoryTingle+2.feetFirst | The patient reports tingling during this episode and sensory loss first noticed in the toes or feet.
+entry.3+3.muscleLoss | The patient reports reduced muscle strength during this episode.
+3.weakChair | The patient reports difficulty rising from a chair because of weakness.
+shared.brainHistory | The patient denies a previous serious head injury, stroke or other neurological illness.
+shared.antithrombotic | The patient reports current anticoagulant or antiplatelet use."
+`;

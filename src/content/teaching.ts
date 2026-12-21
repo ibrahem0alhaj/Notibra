@@ -1,5 +1,6 @@
 import { L, version, type Label, type Predicate, type Source, type Symptom } from '../domain/model.ts'
 import {
+  deficitPaths,
   neuroEvents,
   musclePaths,
   jointPaths,
@@ -135,6 +136,67 @@ export const teaching = [
     ),
     both(is('loss'), any(is('tongueBite'), is('headTurn'), is('confusionAfter'))),
     ['tongueBite', 'headTurn', 'confusionAfter'],
+  ),
+  interviewTopic(
+    'acuteDeficit',
+    deficitPaths,
+    'neuroTiming',
+    L('Sudden neurological change', 'تغيّر عصبي مفاجئ'),
+    L(
+      'Sudden focal changes can occur with stroke. Compare the side, speech, vision, balance and timing. First discovery need not be the time of onset. History alone cannot establish the cause.',
+      'قد تحدث تغيّرات بؤرية مفاجئة مع السكتة الدماغية. قارن الجهة والكلام والرؤية والتوازن والتوقيت. قد يختلف وقت الملاحظة عن البداية ولا تكفي القصة لتحديد السبب.',
+    ),
+    any(is('muscleSudden'), is('numbSudden'), is('suddenSpeech'), is('suddenFace')),
+    [],
+    [
+      'neuroLastUsual',
+      'neuroNoticed',
+      'neuroStart',
+      'motorSide',
+      'motorSite',
+      'sensorySide',
+      'sensorySite',
+      'newUnsteady',
+      'visionLoss',
+      'neuroCourse',
+      'antithrombotic',
+    ],
+  ),
+  interviewTopic(
+    'ascendingChange',
+    deficitPaths,
+    'muscleProgression',
+    L('Progressive limb weakness', 'ضعف الأطراف المتفاقم'),
+    L(
+      'Compare rapid progression, spread from the legs, sensory changes and a preceding illness. Guillain-Barré syndrome may affect breathing even without the usual ascending pattern.',
+      'قارن سرعة التفاقم والامتداد من الساقين وتغيّر الإحساس وأي مرض سابق. قد تؤثر متلازمة غيلان باريه في التنفّس حتى دون النمط الصاعد المعتاد.',
+    ),
+    any(is('muscleRapid'), is('muscleAscending')),
+    [],
+    ['neuroIllness', 'senseLoss', 'motorSite', 'muscleSwallow', 'dyspNow'],
+  ),
+  interviewTopic(
+    'sensoryPattern',
+    ['numbness'],
+    'neuroSensation',
+    L('Distribution of sensory loss', 'توزّع نقص الإحساس'),
+    L(
+      'Gradual sensory loss starting in the feet can occur with peripheral neuropathy. Compare this with a local change after pressure or injury. Neither pattern alone establishes the cause.',
+      'قد يحدث نقص الإحساس التدريجي الذي يبدأ في القدمين مع اعتلال الأعصاب الطرفية. قارنه بتغيّر موضعي بعد ضغط أو إصابة. لا يكفي أيّ من النمطين لتحديد السبب.',
+    ),
+    is('senseLoss'),
+    [],
+    [
+      'sensorySide',
+      'sensorySite',
+      'sensoryExtent',
+      'feetFirst',
+      'feetSpread',
+      'sensoryPressure',
+      'sensoryBurn',
+      'diabetes',
+      'neuroCourse',
+    ],
   ),
   interviewTopic(
     'eventMovements',
@@ -758,7 +820,7 @@ export const teaching = [
   ),
   recentTopic(
     'usePattern',
-    musclePaths,
+    [...musclePaths, 'neurologicalWeakness'],
     'muscleBreathing',
     L('Strength with repeated use', 'القوة مع تكرار الحركة'),
     L(

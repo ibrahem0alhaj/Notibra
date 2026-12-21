@@ -7,6 +7,17 @@ import { dependencies } from '../engine/session.ts'
 // Select before composing sentences. One observation must never pull unrelated
 // findings into a shorter report just because they share a sentence.
 const core = new Set([
+  'sensorySide',
+  'sensorySite',
+  'sensoryExtent',
+  'tinglingSite',
+  'motorSite',
+  'motorSide',
+  'motorTask',
+  'neuroBaseline',
+  'neuroCourse',
+  'neuroRemaining',
+  'neuroRecovery',
   'lossBasis',
   'wakingCourse',
   'eventRecall',

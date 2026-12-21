@@ -321,6 +321,15 @@ export function assess(e: Encounter, c?: Complaint) {
       }
     }
   }
+  // Either loss can explain a combined report. A denial of just one cannot contradict it.
+  if (value('muscleLoss') === false && value('senseLoss') === false) {
+    for (const key of ['neuroWake', 'neuroFocal']) {
+      if (value(key) !== true) continue
+      conflicts.add(key)
+      conflicts.add('muscleLoss')
+      conflicts.add('senseLoss')
+    }
+  }
   // Withhold contradictory statements, but keep direct positive safety signals.
   for (const [positive, denied] of [
     ['loss', 'awarenessChange'],
@@ -341,6 +350,9 @@ export function assess(e: Encounter, c?: Complaint) {
     ['observedSlowing', 'slowerResponses'],
     ['observedUseBreathing', 'useBreathing'],
     ['opioidOverlap', 'useOverlap'],
+    ['numbSudden', 'senseLoss'],
+    ['numbRapid', 'senseLoss'],
+    ['backSaddle', 'senseLoss'],
     ['muscleSudden', 'muscleLoss'],
     ['muscleAscending', 'muscleLoss'],
     ['muscleRapid', 'muscleLoss'],

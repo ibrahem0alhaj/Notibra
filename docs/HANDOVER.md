@@ -1,13 +1,13 @@
-# Notibra handover · §0A workflow update
+# Notibra handover · M03-04e/f
 
-[M03-04c/d #49](https://github.com/ibrahem0alhaj/Notibra/pull/49) merged at `ed96fed42c25411303f2791b22703c3a99eacf6d`, verified as latest main at this checkpoint. [PR CI](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50718244862) on `c7fd7ba` was cancelled. [Main CI](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50718601904) passed on the identical Git tree. The [task register](TASKS.md#milestones-and-evidence) still calls for a passing PR check. See [clinical review gaps](CLINICAL_CONTENT.md#m03-04-seizure-and-loss-of-consciousness).
+[M03-04e/f](TASKS.md#milestones-and-evidence) on `codex/m03-04-neurological-weakness-numbness` from `dc6b1b8` awaits owner review. [Checks and dependencies](TEST_REPORT.md#m03-04-neurological-weakness-and-numbness) include #49’s successful PR rerun and both checks for merged #50. Local focused tests, production browser checks, type checking, lint, validation, build and audit passed. Verify full PR CI on the final head and main CI after merge. [Clinical and bilingual review remains open](CLINICAL_CONTENT.md#m03-04-neurological-weakness-and-numbness).
 
-The [§0A](../Notibra_Master_Prompt_FINAL.txt) docs update on `codex/workflow-checkpoints-ci-handoffs` awaits owner review. [M03-04e/f](TASKS.md#milestones-and-evidence) remains the sole next coding task in [roadmap order](ROADMAP.md#delivery-order).
+Next in [inventory order](ROADMAP.md#required-inventory-beyond-the-slice) after owner merge and passing CI.
 
 ```text
-M03-04e/f · Notibra adult neurological weakness and numbness histories only. Follow AGENTS.md and master §0A.
-Verify the §0A workflow PR merged and its required checks and latest main CI passed. Check the recorded #49 CI gap against the task prerequisite.
+M03-04g/h · Notibra adult tremor and gait disturbance histories only. Follow AGENTS.md and master §0A.
+Verify M03-04e/f merged and its final PR CI and latest main CI passed.
 Read docs/TASKS.md#milestones-and-evidence, docs/ROADMAP.md#required-inventory-beyond-the-slice and master §§4–9, 22–23, 27–30, 34.
-Check original sources. Preserve muscle weakness and existing histories. Verify bilingual onset, last usual function, distribution, associated changes, reversible supervisory warnings, shared and episode evidence, gaps, corrections, four formats and offline privacy on desktop and at 360 px.
+Check original sources. Preserve existing histories. Verify bilingual onset, movement at rest and with activity, walking baseline, falls, associated changes, reversible supervisory warnings, shared and episode evidence, gaps, corrections, four formats and offline privacy on desktop and at 360 px.
 Open one PR for owner review and stop.
 ```

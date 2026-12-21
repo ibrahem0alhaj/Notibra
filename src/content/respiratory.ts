@@ -3,6 +3,7 @@ import {
   nodeSweatPaths,
   fatiguePallorPaths,
   surfacePaths,
+  deficitPaths,
   musclePaths,
   upperPaths,
   sleepPaths,
@@ -48,7 +49,16 @@ export const respiratory = [
     L('Current breathlessness', 'ضيق النفس الحالي'),
     L('Are you short of breath right now?', 'تحس بضيق في التنفّس الحين؟'),
     L('current breathlessness', 'ضيق نفس حاليًا'),
-    { also: [...breathingChecks, 'weightGain', ...musclePaths, ...surfacePaths, ...nodeSweatPaths] },
+    {
+      also: [
+        ...breathingChecks,
+        'weightGain',
+        ...musclePaths,
+        ...deficitPaths,
+        ...surfacePaths,
+        ...nodeSweatPaths,
+      ],
+    },
   ),
   dy(
     'dyspRest',

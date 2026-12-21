@@ -1,6 +1,6 @@
 import { L, type Label, type Informant, type Lang, type Symptom } from '../domain/model.ts'
 
-export const templateVersion = '38'
+export const templateVersion = '39'
 export const formats = {
   brief: L('Brief Case Presentation', 'عرض موجز للحالة'),
   standard: L('Standard Consultant Presentation', 'عرض الحالة للاستشاري'),
@@ -121,6 +121,8 @@ export const concerns: Partial<Record<Symptom, Label>> = {
   cyanosis: L('a possible colour change', 'احتمال تغيّر اللون'),
   claudication: L('leg symptoms on activity', 'أعراض في الطرف السفلي عند المجهود'),
   exercise: L('a change in activity tolerance', 'تغيّر تحمّل المجهود'),
+  numbness: L('possible sensory change', 'احتمال تغيّر الإحساس'),
+  neurologicalWeakness: L('possible loss of strength', 'احتمال نقص القوة'),
   seizure: L('a possible seizure', 'احتمال حدوث نوبة صرعية'),
   lossOfConsciousness: L('possible loss of consciousness', 'احتمال فقدان الوعي'),
   syncope: L('possible loss of consciousness', 'احتمال فقدان الوعي'),
@@ -133,6 +135,8 @@ export const concerns: Partial<Record<Symptom, Label>> = {
 export const presentingFeatures: Partial<Record<Symptom, string>> = {
   polyuria: 'voidDailyAmount',
   polydipsia: 'excessThirst',
+  numbness: 'senseLoss',
+  neurologicalWeakness: 'muscleLoss',
   muscleWeakness: 'muscleLoss',
   musclePain: 'muscleAche',
   backPain: 'backEpisode',

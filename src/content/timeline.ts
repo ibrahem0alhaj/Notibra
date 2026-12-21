@@ -4,6 +4,7 @@ import { L } from '../domain/model.ts'
 // timing, time unconscious or a conditional observation as overall onset.
 export const starts = new Set([
   'onset',
+  'neuroStart',
   'episodeWhen',
   'respOnset',
   'painStart',
@@ -24,7 +25,9 @@ export const starts = new Set([
   'otherStart',
 ])
 export const durations = new Set(['duration', 'spellDuration', 'palDuration', 'eventDuration'])
-export const isTiming = (key: string) => key === 'visitDate' || starts.has(key) || durations.has(key)
+// Last usual function and first observation can be estimates without becoming onset dates.
+export const isTiming = (key: string) =>
+  ['visitDate', 'neuroLastUsual', 'neuroNoticed'].includes(key) || starts.has(key) || durations.has(key)
 export const approximate = L('Approximate', 'تقريبي')
 export const dateProblems = {
   invalid: L('Check the calendar date.', 'تحقّق من صحة التاريخ.'),

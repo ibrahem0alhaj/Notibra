@@ -1,6 +1,6 @@
 import { L, type Question } from '../domain/model.ts'
 import { choice, free, group, number } from './builder.ts'
-import { musclePaths } from './catalog.ts'
+import { deficitPaths, musclePaths } from './catalog.ts'
 import { is, possible } from './sources.ts'
 
 const check = group('urgent', 'muscleProgression', 'critical', 'muscleWeakness')
@@ -16,7 +16,7 @@ const rating = { ...sore, field: number(0, 10, '/ 10', 'من ١٠'), ref: 'joint
 const inBoth = (q: Question): Question =>
   q.scope === 'encounter'
     ? { ...q, relevantTo: musclePaths }
-    : { ...q, also: musclePaths.filter((path) => path !== q.symptom) }
+    : { ...q, also: [...musclePaths.filter((path) => path !== q.symptom), ...(q.also ?? [])] }
 
 // A complaint choice never establishes reduced strength, pain or their coincidence.
 export const muscleChecks = [
@@ -28,7 +28,7 @@ export const muscleChecks = [
       'هالمرّة حسّيت فجأة إن قوتك قلّت في أي جزء من جسمك حتى لو رجعت؟',
     ),
     L('sudden loss of strength during this episode', 'فقدان مفاجئ للقوة خلال هذه النوبة'),
-    { ref: 'suddenDeficit' },
+    { ref: 'suddenDeficit', also: deficitPaths },
   ),
   check(
     'muscleRapid',
@@ -38,6 +38,7 @@ export const muscleChecks = [
       'هالمرّة فيه ضعف قاعد يزيد بسرعة؟',
     ),
     L('rapidly worsening weakness during this episode', 'ضعف سريع التفاقم خلال هذه النوبة'),
+    { also: deficitPaths },
   ),
   check(
     'muscleAscending',
@@ -47,6 +48,7 @@ export const muscleChecks = [
       'هالمرّة بدأ الضعف في رجولك وامتدّ لفوق؟',
     ),
     L('weakness spreading upwards from the legs', 'ضعف يمتدّ من الساقين إلى الأعلى'),
+    { also: deficitPaths },
   ),
   check(
     'muscleSwallow',
@@ -56,7 +58,7 @@ export const muscleChecks = [
       'هالمرّة صارت عندك صعوبة جديدة في بلع الأكل أو السوائل أو الريق؟',
     ),
     L('new difficulty swallowing during this episode', 'صعوبة جديدة في البلع خلال هذه النوبة'),
-    { ref: 'muscleBreathing' },
+    { ref: 'muscleBreathing', also: deficitPaths },
   ),
   check(
     'muscleDark',
@@ -83,7 +85,7 @@ export const muscleChecks = [
       'هالمرّة حسّيت إن قوة عضلاتك أقل من المعتاد، غير التعب أو إن الألم يحدّ من حركتك؟',
     ),
     L('reduced muscle strength during this episode', 'نقص قوة العضلات خلال هذه النوبة'),
-    { ref: 'muscleHistory' },
+    { ref: 'muscleHistory', also: deficitPaths },
   ),
   check(
     'muscleAche',
@@ -165,14 +167,14 @@ export const muscleHistory = [
       'صار أصعب عليك تقوم من الكرسي بسبب الضعف؟ ما يحتاج تجرّب الحين.',
     ),
     L('difficulty rising from a chair because of weakness', 'صعوبة القيام من الكرسي بسبب الضعف'),
-    weak,
+    { ...weak, also: ['neurologicalWeakness'] },
   ),
   strength(
     'weakReach',
     L('Raising the arms', 'رفع الذراعين'),
     L('Has weakness made it hard to reach above your head?', 'الضعف صعّب عليك ترفع يدينك فوق راسك؟'),
     L('difficulty reaching overhead because of weakness', 'صعوبة رفع الذراعين فوق الرأس بسبب الضعف'),
-    weak,
+    { ...weak, also: ['neurologicalWeakness'] },
   ),
   strength(
     'weakGrip',
@@ -182,7 +184,7 @@ export const muscleHistory = [
       'ضعفت قبضة يدك، مثلًا إذا مسكت كوب؟',
     ),
     L('weaker grip', 'ضعف قبضة اليد'),
-    weak,
+    { ...weak, also: ['neurologicalWeakness'] },
   ),
   strength(
     'weakUse',
@@ -190,6 +192,7 @@ export const muscleHistory = [
     L('What happens to your strength when you repeat a movement?', 'وش يصير لقوتك إذا كرّرت نفس الحركة؟'),
     L('With repeated movement, the reported strength {}.', 'عند تكرار الحركة، {}.'),
     {
+      also: ['neurologicalWeakness'],
       ...weak,
       ref: 'muscleBreathing',
       field: choice({
@@ -205,7 +208,7 @@ export const muscleHistory = [
     L('Recovery after activity', 'التعافي بعد النشاط'),
     L('What happens after you rest, and how long does it take?', 'وش يصير إذا ارتحت؟ وكم يأخذ وقت؟'),
     L('The response to rest was described as {}.', 'الاستجابة للراحة بحسب الإفادة {}.'),
-    { ...text, when: is('weakUse', 'falls'), ref: 'muscleBreathing' },
+    { also: ['neurologicalWeakness'], ...text, when: is('weakUse', 'falls'), ref: 'muscleBreathing' },
   ),
   strength(
     'weakSensation',
@@ -235,7 +238,7 @@ export const muscleHistory = [
       'هالمرّة لاحظت إن جفن عينك ينزل، في عين وحدة أو الثنتين؟',
     ),
     L('eyelid drooping during this episode', 'تدلّي الجفن خلال هذه النوبة'),
-    { ref: 'muscleBreathing' },
+    { also: ['neurologicalWeakness'], ref: 'muscleBreathing' },
   ),
   strength(
     'weakVision',
@@ -245,7 +248,7 @@ export const muscleHistory = [
       'كيف يتغيّر نزول الجفن خلال اليوم ومع النشاط؟',
     ),
     L('The course of eye symptoms was described as {}.', 'مسار أعراض العين بحسب الإفادة {}.'),
-    { ...text, when: is('weakLids'), ref: 'muscleBreathing' },
+    { also: ['neurologicalWeakness'], ...text, when: is('weakLids'), ref: 'muscleBreathing' },
   ),
   pain(
     'muscleSites',
@@ -474,7 +477,7 @@ export const weaknessHistory = [
       'غيّر الضعف طريقة مشيك أو قدرتك على المشي؟ ما يحتاج تجرّب الحين.',
     ),
     L('a change in walking ability because of weakness', 'تغيّر القدرة على المشي بسبب الضعف'),
-    { ...weak, ref: 'jointAssessment' },
+    { also: ['neurologicalWeakness'], ...weak, ref: 'jointAssessment' },
   ),
   strength(
     'weakWalkingChange',
@@ -487,7 +490,7 @@ export const weaknessHistory = [
       'Baseline and current walking ability were described as {}.',
       'القدرة على المشي سابقًا وحاليًا بحسب الإفادة {}.',
     ),
-    { ...text, when: is('weakWalking'), ref: 'jointAssessment' },
+    { also: ['neurologicalWeakness'], ...text, when: is('weakWalking'), ref: 'jointAssessment' },
   ),
   strength(
     'weakSpread',
