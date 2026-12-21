@@ -28,6 +28,62 @@ const moduleUrl =
   'https://github.com/openstax/osbooks-nursing-external-bundle/blob/128c6c3e0ee66850bd8cbb3aa02be736f10db74e/modules/'
 
 export const mentalSources = {
+  functionalStatus: {
+    ...handbook,
+    title: 'Internal Medicine Housestaff Handbook, Functional Status',
+    url: chapter + 'geriatrics/geriatrics-functional-status.md',
+    accessed: '2026-12-21',
+    part: 'Background, basic, instrumental and advanced activities table. Evaluation, functional decline',
+    setting: 'Geriatric teaching adapted to adult history across ages. No functional scale applied.',
+    rationale: L(
+      'Compare the same tasks with usual help and equipment. Explore personal care, household tasks and family roles separately. Clarify the course and physical, cognitive and social changes without assuming a cause.',
+      'قارن أداء المهام نفسها مع المساعدة والأدوات المعتادة. اسأل عن العناية بالنفس ومهام المنزل والأدوار العائلية كلًّا على حدة. استوضح المسار والتغيّرات الجسدية والإدراكية والاجتماعية دون افتراض السبب.',
+    ),
+  },
+  functionalChange: {
+    ...handbook,
+    title: 'Internal Medicine Housestaff Handbook, Delirium',
+    url: chapter + 'psychiatry/psychiatry-delirium.md',
+    accessed: '2026-12-21',
+    part: 'Background, attention, acute change and functional decline. Evaluation, causes and Workup, History',
+    rationale: L(
+      'A sudden decline or fluctuating attention can accompany acute illness. Clarify timing, illness and recent changes in medicines or substances with the supervisor immediately. The history alone cannot establish delirium.',
+      'قد يصاحب المرض الحاد تراجع مفاجئ في القدرة أو تقلّب الانتباه. استوضح التوقيت والمرض وأي تغيّر حديث في الأدوية أو المواد مع المشرف فورًا. لا يكفي التاريخ وحده لإثبات الهذيان.',
+    ),
+  },
+  functionalRoles: {
+    ...psychology,
+    accessed: '2026-12-21',
+    part: 'Major Depressive Disorder, usual activities and observations by others. Unspecified Mood Disorder, work, study and relationships',
+    rationale: L(
+      'Ask about participation and how tasks went, even with full attendance. Distinguish a change in social contact from its impact on relationships. These changes do not establish a mood disorder.',
+      'اسأل عن المشاركة وكيفية أداء المهام حتى مع انتظام الحضور. ميّز بين تغيّر التواصل الاجتماعي وأثره على العلاقات. لا تثبت هذه التغيّرات وجود اضطراب مزاجي.',
+    ),
+  },
+  accessBarriers: {
+    ...nursing,
+    title: 'Population Health for Nurses, People with Disabilities',
+    url: moduleUrl + 'm00331/index.cnxml',
+    accessed: '2026-12-21',
+    part: 'Health Barriers Experienced by Individuals with Disabilities. Communication Barriers. Social and Transportation Barriers',
+    rationale: L(
+      'Ask the person directly about their priorities and practical barriers. Ability to participate may depend on surroundings and access to support. Avoid assumptions about quality of life.',
+      'اسأل الشخص مباشرةً عن أولوياته والعوائق العملية. قد تتأثّر القدرة على المشاركة بالبيئة المحيطة وتوفّر المساندة. تجنّب افتراضات عن جودة الحياة.',
+    ),
+  },
+  essentialCare: {
+    ...nursing,
+    title: 'Population Health for Nurses, Family Violence',
+    url: moduleUrl + 'm00490/index.cnxml',
+    accessed: '2026-12-21',
+    part: 'Neglect Versus Abuse. Identifying Abuse in Older Adults',
+    setting:
+      'Basic needs of children and vulnerable adults adapted to an adult interview about personal and dependent care. Local safeguarding policy applies.',
+    rationale: L(
+      'Clarify whose essential needs may be unmet and what help is available now. Ask privately and seek immediate supervision for current concerns. Do not infer neglect, blame or legal responsibility.',
+      'استوضح مَن قد تظلّ احتياجاته الأساسية دون تلبية وما يتوفّر من مساعدة الآن. اسأل على انفراد واطلب الإشراف فورًا عند وجود مخاوف حالية. لا تفترض الإهمال أو اللوم أو المسؤولية القانونية.',
+    ),
+  },
   suicideInquiry: {
     ...handbook,
     title: 'Internal Medicine Housestaff Handbook, Anxiety/Depression',

@@ -1,0 +1,315 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`all four formats separate daily abilities, gaps, safety and witness evidence across periods > ar brief 1`] = `
+"shared.age | العمر 45 سنة.
+entry.1+1.functionLoss | نُفي وجود تعذّر أداء مهمّة يومية رغم المساندة المعتادة خلال هذه الفترة.
+1.otherStart | بداية الشكوى حسب الإفادة «⁨last spring⁩».
+1.functionBaseline | الأنشطة والمساعدة المعتادة بحسب الإفادة «⁨cooked with a seated work surface⁩».
+1.functionCourse | التفاوت اليومي والقدرات الحالية بحسب الإفادة «⁨slower on busy days⁩».
+1.selfCareNeeds | احتياجات العناية بالنفس والمساعدة بحسب الإفادة «⁨help washing⁩».
+1.dailyLimit+1.selfCareChange+1.workImpact | أُبلغ عن صعوبة أداء المسؤوليات المعتادة، وصعوبة العناية بالنفس، وصعوبة متزايدة في الحضور أو إنجاز مهام العمل أو الدراسة خلال هذه الفترة.
+1.supportGap | أُبلغ عن فترات لم تتوفّر فيها المساعدة العملية المطلوبة.
+entry.2+2.functionLoss | أُبلغ عن تعذّر أداء مهمّة يومية رغم المساندة المعتادة خلال نوبة منفصلة.
+2.functionBaseline | الأنشطة والمساعدة المعتادة بحسب الإفادة «⁨prepared meals with help⁩».
+2.lostTask | المهمّة ومحاولات إنجازها بحسب الإفادة «⁨could no longer prepare lunch⁩».
+2.observedDrop | يذكر المرافق وجود تراجع مفاجئ في القدرة على أداء المهام اليومية خلال هذه الفترة.
+2.observedFunction | بحسب المرافق، كان أداء المهمّة والمساعدة الملحوظة في كلّ مرّة على النحو الآتي «⁨saw the change on Friday⁩».
+2.mentalWitness | أُبلغ عن الموافقة على سماع إفادة شاهد متاح.
+shared.unsafeNow | أُبلغ عن خشية من تعذّر الحفاظ على السلامة الآن."
+`;
+
+exports[`all four formats separate daily abilities, gaps, safety and witness evidence across periods > ar long 1`] = `
+"shared.age | العمر 45 سنة.
+entry.1+1.functionLoss | نُفي وجود تعذّر أداء مهمّة يومية رغم المساندة المعتادة خلال هذه الفترة.
+1.otherStart | بداية الشكوى حسب الإفادة «⁨last spring⁩».
+1.functionBaseline | الأنشطة والمساعدة المعتادة بحسب الإفادة «⁨cooked with a seated work surface⁩».
+1.functionCourse | التفاوت اليومي والقدرات الحالية بحسب الإفادة «⁨slower on busy days⁩».
+1.selfCareNeeds | احتياجات العناية بالنفس والمساعدة بحسب الإفادة «⁨help washing⁩».
+1.workDetail | الأداء في العمل أو الدراسة والتعديلات بحسب الإفادة «⁨swapped shifts⁩».
+1.daysMissed | عدد أيام الغياب عن العمل أو الدراسة في أسبوع معتاد بحسب الإفادة 0.
+1.socialImpact | الأثر على العلاقات القريبة بحسب الإفادة «⁨felt less connected⁩».
+1.supportDetail | فترات غياب المساعدة وبدائل الدعم بحسب الإفادة «⁨weekend help unavailable⁩».
+1.dailyLimit+1.selfCareChange+1.socialChange | أُبلغ عن صعوبة أداء المسؤوليات المعتادة، وصعوبة العناية بالنفس، وتغيّر العلاقات أو التواصل الاجتماعي خلال هذه الفترة.
+1.workImpact+1.supportGap | أُبلغ عن صعوبة متزايدة في الحضور أو إنجاز مهام العمل أو الدراسة خلال هذه الفترة وفترات لم تتوفّر فيها المساعدة العملية المطلوبة.
+entry.2+2.functionLoss | أُبلغ عن تعذّر أداء مهمّة يومية رغم المساندة المعتادة خلال نوبة منفصلة.
+2.functionBaseline | الأنشطة والمساعدة المعتادة بحسب الإفادة «⁨prepared meals with help⁩».
+2.lostTask | المهمّة ومحاولات إنجازها بحسب الإفادة «⁨could no longer prepare lunch⁩».
+2.homeTaskDetail | الصعوبات العملية والترتيبات بحسب الإفادة «⁨shopping incomplete⁩».
+2.homeTasks | أُبلغ عن صعوبة تدبير المهام اليومية خلال هذه الفترة.
+2.observedDrop | يذكر المرافق وجود تراجع مفاجئ في القدرة على أداء المهام اليومية خلال هذه الفترة.
+2.observedFunction | بحسب المرافق، كان أداء المهمّة والمساعدة الملحوظة في كلّ مرّة على النحو الآتي «⁨saw the change on Friday⁩».
+2.mentalWitness | أُبلغ عن الموافقة على سماع إفادة شاهد متاح.
+shared.unsafeNow | أُبلغ عن خشية من تعذّر الحفاظ على السلامة الآن.
+shared.supportNow | أُبلغ عن شخص موثوق متاح للدعم حاليًا.
+shared.supportKind | الدعم المتاح بحسب الإفادة «⁨delivery of groceries⁩»."
+`;
+
+exports[`all four formats separate daily abilities, gaps, safety and witness evidence across periods > ar reasoning 1`] = `
+[
+  [
+    "القدرات المعتادة وتغيّر أداء المهام اليومية",
+    "قارن أداء مهمّة محدّدة بروتين الشخص المعتاد والدعم المتوفّر له. ميّز بين زيادة الجهد وتعذّر أداء المهمّة. استوضح التغيّرات الجسدية والإدراكية والاجتماعية والعوائق والسلامة دون افتراض سبب نفسي.",
+    "functionalStatus",
+    [
+      "1.dailyLimit",
+      "1.selfCareChange",
+      "1.workImpact",
+    ],
+    [
+      "1.functionLoss",
+    ],
+    [
+      "1.functionBaseline",
+      "1.functionCourse",
+      "1.selfCareNeeds",
+      "1.workDetail",
+      "1.daysMissed",
+      "1.socialChange",
+      "1.socialImpact",
+      "1.supportGap",
+      "1.supportDetail",
+      "shared.supportNow",
+      "shared.supportKind",
+      "shared.unsafeNow",
+    ],
+    [
+      "shared.suicideNow",
+      "1.dependentNeeds",
+      "1.basicNeeds",
+      "1.dizzyConfusion",
+      "1.activityDrop",
+      "1.dailyTasks",
+      "1.socialDetail",
+      "1.functionHealth",
+      "1.careTasks",
+      "1.homeTasks",
+      "1.participation",
+      "1.functionBarriers",
+      "1.functionGoals",
+    ],
+  ],
+  [
+    "القدرات المعتادة وتغيّر أداء المهام اليومية",
+    "قارن أداء مهمّة محدّدة بروتين الشخص المعتاد والدعم المتوفّر له. ميّز بين زيادة الجهد وتعذّر أداء المهمّة. استوضح التغيّرات الجسدية والإدراكية والاجتماعية والعوائق والسلامة دون افتراض سبب نفسي.",
+    "functionalStatus",
+    [
+      "2.functionLoss",
+      "2.observedDrop",
+      "2.homeTasks",
+    ],
+    [],
+    [
+      "2.functionBaseline",
+      "2.lostTask",
+      "2.homeTaskDetail",
+      "shared.supportNow",
+      "shared.supportKind",
+      "2.observedFunction",
+      "shared.unsafeNow",
+    ],
+    [
+      "2.essentialHelp",
+      "2.observedNeeds",
+      "shared.suicideNow",
+      "2.dependentNeeds",
+      "2.basicNeeds",
+      "2.dizzyConfusion",
+      "2.activityDrop",
+      "2.functionCourse",
+      "2.functionHealth",
+      "2.dailyLimit",
+      "2.selfCareChange",
+      "2.socialChange",
+      "2.careTasks",
+      "2.workImpact",
+      "2.participation",
+      "2.functionBarriers",
+      "2.supportGap",
+      "2.functionGoals",
+    ],
+  ],
+]
+`;
+
+exports[`all four formats separate daily abilities, gaps, safety and witness evidence across periods > ar standard 1`] = `
+"shared.age | العمر 45 سنة.
+entry.1+1.functionLoss | نُفي وجود تعذّر أداء مهمّة يومية رغم المساندة المعتادة خلال هذه الفترة.
+1.otherStart | بداية الشكوى حسب الإفادة «⁨last spring⁩».
+1.functionBaseline | الأنشطة والمساعدة المعتادة بحسب الإفادة «⁨cooked with a seated work surface⁩».
+1.functionCourse | التفاوت اليومي والقدرات الحالية بحسب الإفادة «⁨slower on busy days⁩».
+1.selfCareNeeds | احتياجات العناية بالنفس والمساعدة بحسب الإفادة «⁨help washing⁩».
+1.workDetail | الأداء في العمل أو الدراسة والتعديلات بحسب الإفادة «⁨swapped shifts⁩».
+1.daysMissed | عدد أيام الغياب عن العمل أو الدراسة في أسبوع معتاد بحسب الإفادة 0.
+1.socialImpact | الأثر على العلاقات القريبة بحسب الإفادة «⁨felt less connected⁩».
+1.supportDetail | فترات غياب المساعدة وبدائل الدعم بحسب الإفادة «⁨weekend help unavailable⁩».
+1.dailyLimit+1.selfCareChange+1.socialChange | أُبلغ عن صعوبة أداء المسؤوليات المعتادة، وصعوبة العناية بالنفس، وتغيّر العلاقات أو التواصل الاجتماعي خلال هذه الفترة.
+1.workImpact+1.supportGap | أُبلغ عن صعوبة متزايدة في الحضور أو إنجاز مهام العمل أو الدراسة خلال هذه الفترة وفترات لم تتوفّر فيها المساعدة العملية المطلوبة.
+entry.2+2.functionLoss | أُبلغ عن تعذّر أداء مهمّة يومية رغم المساندة المعتادة خلال نوبة منفصلة.
+2.functionBaseline | الأنشطة والمساعدة المعتادة بحسب الإفادة «⁨prepared meals with help⁩».
+2.lostTask | المهمّة ومحاولات إنجازها بحسب الإفادة «⁨could no longer prepare lunch⁩».
+2.homeTaskDetail | الصعوبات العملية والترتيبات بحسب الإفادة «⁨shopping incomplete⁩».
+2.homeTasks | أُبلغ عن صعوبة تدبير المهام اليومية خلال هذه الفترة.
+2.observedDrop | يذكر المرافق وجود تراجع مفاجئ في القدرة على أداء المهام اليومية خلال هذه الفترة.
+2.observedFunction | بحسب المرافق، كان أداء المهمّة والمساعدة الملحوظة في كلّ مرّة على النحو الآتي «⁨saw the change on Friday⁩».
+2.mentalWitness | أُبلغ عن الموافقة على سماع إفادة شاهد متاح.
+shared.unsafeNow | أُبلغ عن خشية من تعذّر الحفاظ على السلامة الآن.
+shared.supportNow | أُبلغ عن شخص موثوق متاح للدعم حاليًا.
+shared.supportKind | الدعم المتاح بحسب الإفادة «⁨delivery of groceries⁩»."
+`;
+
+exports[`all four formats separate daily abilities, gaps, safety and witness evidence across periods > en brief 1`] = `
+"shared.age | The patient is 45 years old.
+entry.1+1.functionLoss | The patient denies a new inability to complete a daily task with usual support during this period.
+1.otherStart | Reported onset was «⁨last spring⁩».
+1.functionBaseline | Usual activities and assistance were described as «⁨cooked with a seated work surface⁩».
+1.functionCourse | Day-to-day variation and current abilities were described as «⁨slower on busy days⁩».
+1.selfCareNeeds | Personal care needs and help were described as «⁨help washing⁩».
+1.dailyLimit+1.selfCareChange+1.workImpact | The patient reports difficulty with usual responsibilities, difficulty with personal care and greater difficulty attending or keeping up with work or study during this period.
+1.supportGap | The patient reports periods without needed practical help.
+entry.2+2.functionLoss | The patient reports a new inability to complete a daily task with usual support during a separate episode.
+2.functionBaseline | Usual activities and assistance were described as «⁨prepared meals with help⁩».
+2.lostTask | The task and attempts to complete it were described as «⁨could no longer prepare lunch⁩».
+2.observedDrop | The informant reports a sudden decline in daily function during this period.
+2.observedFunction | Collateral account — Observed performance and assistance over time were described as «⁨saw the change on Friday⁩».
+2.mentalWitness | The patient reports agreement to hear from an available witness.
+shared.unsafeNow | The patient reports concern about being unable to stay safe now."
+`;
+
+exports[`all four formats separate daily abilities, gaps, safety and witness evidence across periods > en long 1`] = `
+"shared.age | The patient is 45 years old.
+entry.1+1.functionLoss | The patient denies a new inability to complete a daily task with usual support during this period.
+1.otherStart | Reported onset was «⁨last spring⁩».
+1.functionBaseline | Usual activities and assistance were described as «⁨cooked with a seated work surface⁩».
+1.functionCourse | Day-to-day variation and current abilities were described as «⁨slower on busy days⁩».
+1.selfCareNeeds | Personal care needs and help were described as «⁨help washing⁩».
+1.workDetail | Work or study performance and adjustments were described as «⁨swapped shifts⁩».
+1.daysMissed | The reported number of work or study days missed in a typical week was 0.
+1.socialImpact | The effect on close relationships was described as «⁨felt less connected⁩».
+1.supportDetail | Gaps in help and alternative support were described as «⁨weekend help unavailable⁩».
+1.dailyLimit+1.selfCareChange+1.socialChange | The patient reports difficulty with usual responsibilities, difficulty with personal care and a change in relationships or social contact during this period.
+1.workImpact+1.supportGap | The patient reports greater difficulty attending or keeping up with work or study during this period and periods without needed practical help.
+entry.2+2.functionLoss | The patient reports a new inability to complete a daily task with usual support during a separate episode.
+2.functionBaseline | Usual activities and assistance were described as «⁨prepared meals with help⁩».
+2.lostTask | The task and attempts to complete it were described as «⁨could no longer prepare lunch⁩».
+2.homeTaskDetail | Practical difficulties and arrangements were described as «⁨shopping incomplete⁩».
+2.homeTasks | The patient reports difficulty managing practical tasks during this period.
+2.observedDrop | The informant reports a sudden decline in daily function during this period.
+2.observedFunction | Collateral account — Observed performance and assistance over time were described as «⁨saw the change on Friday⁩».
+2.mentalWitness | The patient reports agreement to hear from an available witness.
+shared.unsafeNow | The patient reports concern about being unable to stay safe now.
+shared.supportNow | The patient reports a trusted person available for support now.
+shared.supportKind | Available support was described as «⁨delivery of groceries⁩»."
+`;
+
+exports[`all four formats separate daily abilities, gaps, safety and witness evidence across periods > en reasoning 1`] = `
+[
+  [
+    "Usual abilities and changes in daily tasks",
+    "Compare a specific task with the person’s usual routine and support. Separate increased effort from loss of the task. Explore physical, cognitive and social changes, barriers and safety without assuming a psychiatric cause.",
+    "functionalStatus",
+    [
+      "1.dailyLimit",
+      "1.selfCareChange",
+      "1.workImpact",
+    ],
+    [
+      "1.functionLoss",
+    ],
+    [
+      "1.functionBaseline",
+      "1.functionCourse",
+      "1.selfCareNeeds",
+      "1.workDetail",
+      "1.daysMissed",
+      "1.socialChange",
+      "1.socialImpact",
+      "1.supportGap",
+      "1.supportDetail",
+      "shared.supportNow",
+      "shared.supportKind",
+      "shared.unsafeNow",
+    ],
+    [
+      "shared.suicideNow",
+      "1.dependentNeeds",
+      "1.basicNeeds",
+      "1.dizzyConfusion",
+      "1.activityDrop",
+      "1.dailyTasks",
+      "1.socialDetail",
+      "1.functionHealth",
+      "1.careTasks",
+      "1.homeTasks",
+      "1.participation",
+      "1.functionBarriers",
+      "1.functionGoals",
+    ],
+  ],
+  [
+    "Usual abilities and changes in daily tasks",
+    "Compare a specific task with the person’s usual routine and support. Separate increased effort from loss of the task. Explore physical, cognitive and social changes, barriers and safety without assuming a psychiatric cause.",
+    "functionalStatus",
+    [
+      "2.functionLoss",
+      "2.observedDrop",
+      "2.homeTasks",
+    ],
+    [],
+    [
+      "2.functionBaseline",
+      "2.lostTask",
+      "2.homeTaskDetail",
+      "shared.supportNow",
+      "shared.supportKind",
+      "2.observedFunction",
+      "shared.unsafeNow",
+    ],
+    [
+      "2.essentialHelp",
+      "2.observedNeeds",
+      "shared.suicideNow",
+      "2.dependentNeeds",
+      "2.basicNeeds",
+      "2.dizzyConfusion",
+      "2.activityDrop",
+      "2.functionCourse",
+      "2.functionHealth",
+      "2.dailyLimit",
+      "2.selfCareChange",
+      "2.socialChange",
+      "2.careTasks",
+      "2.workImpact",
+      "2.participation",
+      "2.functionBarriers",
+      "2.supportGap",
+      "2.functionGoals",
+    ],
+  ],
+]
+`;
+
+exports[`all four formats separate daily abilities, gaps, safety and witness evidence across periods > en standard 1`] = `
+"shared.age | The patient is 45 years old.
+entry.1+1.functionLoss | The patient denies a new inability to complete a daily task with usual support during this period.
+1.otherStart | Reported onset was «⁨last spring⁩».
+1.functionBaseline | Usual activities and assistance were described as «⁨cooked with a seated work surface⁩».
+1.functionCourse | Day-to-day variation and current abilities were described as «⁨slower on busy days⁩».
+1.selfCareNeeds | Personal care needs and help were described as «⁨help washing⁩».
+1.workDetail | Work or study performance and adjustments were described as «⁨swapped shifts⁩».
+1.daysMissed | The reported number of work or study days missed in a typical week was 0.
+1.socialImpact | The effect on close relationships was described as «⁨felt less connected⁩».
+1.supportDetail | Gaps in help and alternative support were described as «⁨weekend help unavailable⁩».
+1.dailyLimit+1.selfCareChange+1.socialChange | The patient reports difficulty with usual responsibilities, difficulty with personal care and a change in relationships or social contact during this period.
+1.workImpact+1.supportGap | The patient reports greater difficulty attending or keeping up with work or study during this period and periods without needed practical help.
+entry.2+2.functionLoss | The patient reports a new inability to complete a daily task with usual support during a separate episode.
+2.functionBaseline | Usual activities and assistance were described as «⁨prepared meals with help⁩».
+2.lostTask | The task and attempts to complete it were described as «⁨could no longer prepare lunch⁩».
+2.homeTaskDetail | Practical difficulties and arrangements were described as «⁨shopping incomplete⁩».
+2.homeTasks | The patient reports difficulty managing practical tasks during this period.
+2.observedDrop | The informant reports a sudden decline in daily function during this period.
+2.observedFunction | Collateral account — Observed performance and assistance over time were described as «⁨saw the change on Friday⁩».
+2.mentalWitness | The patient reports agreement to hear from an available witness.
+shared.unsafeNow | The patient reports concern about being unable to stay safe now.
+shared.supportNow | The patient reports a trusted person available for support now.
+shared.supportKind | Available support was described as «⁨delivery of groceries⁩»."
+`;

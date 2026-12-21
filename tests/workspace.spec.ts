@@ -5061,3 +5061,133 @@ for (const lang of ['en', 'ar'] as const) {
     await clear([time, heard, earlier, current])
   })
 }
+
+for (const lang of ['en', 'ar'] as const) {
+  test('offline functional impairment evidence in ' + lang, async ({ page, isMobile }) => {
+    const { ar, yes, no, dir, picker, add, fill, clear } = await offlineHistory(
+      page,
+      isMobile,
+      lang,
+      'functionLoss',
+    )
+    const daily = ar ? 'القدرة على النشاط اليومي' : 'Daily function'
+    const safety = ar ? 'السلامة الشخصية' : 'Personal safety'
+    const baseline = ar ? 'أجهّز الفطور بنفسي' : 'usually makes breakfast'
+    const care = ar ? 'مساعدة في اللبس' : 'help getting dressed'
+    const work = ar ? 'مهام أقصر' : 'shorter assignments'
+    const contact = ar ? 'زيارات أقلّ' : 'fewer visits'
+    const help = ar ? 'توصيل الوجبات' : 'meal delivery'
+    const witness = ar ? 'لاحظت صعوبة تجهيز العشاء' : 'saw difficulty preparing dinner'
+    const concern = ar ? 'تراجع مفاجئ لاحظه الشاهد' : 'Abrupt decline observed'
+    const first = await add(ar ? 'صعوبة العناية بالنفس' : 'functional decline', 'functionalImpairment')
+    await expect(page.locator('#private-functionLoss')).toContainText(ar ? 'على انفراد' : 'in private')
+    await (await choice(page, 'functionLoss', no)).press('Space')
+    await chooseAnswer(page, 'basicNeeds', yes)
+    await expect(page.locator('.strip')).toBeInViewport()
+    await section(page, daily)
+    const usual = await question(page, 'functionBaseline')
+    await expect(usual.locator('.prompt')).toHaveAttribute('dir', dir)
+    await usual.locator('button.icon').press('Enter')
+    await expect(usual).toContainText('functionalStatus')
+    await usual.locator('button.icon').press('Enter')
+    await fill('functionBaseline', baseline)
+    await chooseAnswer(page, 'selfCareChange', yes)
+    await fill('selfCareNeeds', care)
+    await chooseAnswer(page, 'workImpact', yes)
+    await fill('workDetail', work)
+    await fill('daysMissed', '0')
+    await chooseAnswer(page, 'socialChange', yes)
+    await fill('socialDetail', contact)
+    await section(page, safety)
+    await chooseAnswer(page, 'supportNow', yes)
+    await fill('supportKind', help)
+    await (await question(page, 'suicideIntent')).locator('.state').selectOption('declined')
+    await chooseAnswer(page, 'unsafeNow', yes)
+    const second = await add(ar ? 'صعوبة أداء الأنشطة اليومية' : 'ADLs', 'functionalImpairment')
+    await chooseAnswer(page, 'functionLoss', yes)
+    await section(page, daily)
+    await expect((await question(page, 'functionBaseline')).locator('input')).toHaveValue('')
+    await expect(await choice(page, 'workImpact', yes)).toHaveAttribute('aria-pressed', 'false')
+    await section(page, ar ? 'إفادة الشاهد' : 'Witness account')
+    await chooseAnswer(page, 'mentalWitness', yes)
+    await chooseAnswer(page, 'observedDrop', yes)
+    await fill('observedFunction', witness)
+    await expect(page.locator('.accounts')).toContainText(ar ? 'شاهد مباشر' : 'Direct witness')
+    await section(page, safety)
+    await expect((await question(page, 'supportKind')).locator('input')).toHaveValue(help)
+    await expect((await question(page, 'suicideIntent')).locator('.state')).toHaveValue('declined')
+    await page.locator('.strip').press('Enter')
+    await expect(page.locator('#safety')).toBeFocused()
+    const warnings = page.locator('.safety .warning')
+    await expect(warnings).toHaveCount(3)
+    await expect(page.locator('.safetyQuestions')).toContainText(
+      ar ? 'نيّة الانتحار حاليًا' : 'Current suicidal intent',
+    )
+    await warnings.filter({ hasText: concern }).locator('.option').press('Enter')
+    await expect(warnings).toHaveCount(3)
+    await width(page)
+    const presentation = tab(page, ar ? 'العرض' : 'Presentation')
+    const mode = page.locator('.format select')
+    const report = page.locator('.narrative')
+    await presentation.click()
+    for (const format of ['brief', 'standard', 'long']) {
+      await mode.selectOption(format)
+      await expect(report).toHaveAttribute('dir', dir)
+      for (const value of [baseline, care, witness]) await expect(report).toContainText(value)
+      await expect(report).toContainText(ar ? 'بحسب المرافق' : 'Collateral account')
+      await expect(report).not.toContainText(
+        /current intent|risk score|neglect|نيّة الانتحار حاليًا|إهمال/i,
+      )
+      if (format !== 'brief') {
+        for (const value of [work, contact, '0']) await expect(report).toContainText(value)
+        await expect(report.locator('.statement').filter({ hasText: help })).toHaveCount(1)
+      }
+      await width(page)
+    }
+    await report.locator('.statement').filter({ hasText: work }).press('Enter')
+    await report.locator('.evidence button').filter({ hasText: 'workDetail · r' }).press('Enter')
+    await expect(picker).toHaveValue(first)
+    await expect(page.locator('#q-workDetail')).toBeFocused()
+    await chooseAnswer(page, 'workImpact', no)
+    await chooseAnswer(page, 'workImpact', yes)
+    await expect((await question(page, 'daysMissed')).locator('input')).toHaveValue('')
+    await presentation.click()
+    await mode.selectOption('reasoning')
+    const teaching = page.locator('.education')
+    await expect(teaching).toHaveAttribute('dir', dir)
+    await expect(teaching.locator('article')).toHaveCount(2)
+    await expect(report).toHaveCount(0)
+    await width(page)
+    await teaching.locator('button').filter({ hasText: 'observedFunction · r' }).press('Enter')
+    await expect(picker).toHaveValue(second)
+    await expect(page.locator('#q-observedFunction')).toBeFocused()
+    await chooseAnswer(page, 'mentalWitness', no)
+    await chooseAnswer(page, 'mentalWitness', yes)
+    await expect(await choice(page, 'observedDrop', yes)).toHaveAttribute('aria-pressed', 'false')
+    await presentation.click()
+    await expect(warnings).toHaveCount(2)
+    for (const [key, label, episode, left] of [
+      ['unsafeNow', ar ? 'خشية على السلامة الآن' : 'Concern about staying safe', second, 1],
+      [
+        'basicNeeds',
+        ar ? 'تعذّر تلبية الاحتياجات الأساسية الآن' : 'Unable to meet basic needs now',
+        first,
+        0,
+      ],
+    ] as const) {
+      await warnings.locator('.link').filter({ hasText: label }).press('Enter')
+      await expect(picker).toHaveValue(episode)
+      await expect(page.locator('#q-' + key)).toBeFocused()
+      await chooseAnswer(page, key, no)
+      await presentation.click()
+      await expect(warnings).toHaveCount(left)
+    }
+    await expect(page.locator('.strip')).toHaveCount(0)
+    await expect(page.locator('.log')).toBeVisible()
+    await mode.selectOption('long')
+    for (const value of [work, witness]) await expect(report).not.toContainText(value)
+    for (const value of [baseline, care, contact, help]) await expect(report).toContainText(value)
+    await width(page)
+    await clear([baseline, care, work, contact, help, witness])
+  })
+}

@@ -11,6 +11,8 @@ const perceptionOnly = { also: perceptionPaths.filter((p) => p !== 'hallucinatio
 const changes = { also: [...perceptionOnly.also, 'behaviourChange' as const] }
 const intake = { also: [...changes.also, ...moodSleepPaths] }
 const acrossChanges = { also: [...intake.also, 'substanceUse' as const] }
+const attention = { also: [...acrossChanges.also, 'functionalImpairment' as const] }
+const intakeHistory = { also: [...intake.also, 'functionalImpairment' as const] }
 export const changeChecks = [
   check(
     'attentionChange',
@@ -20,7 +22,7 @@ export const changeChecks = [
       'خلال ساعات أو أيام حول هالتغيّر، صرت أحيانًا تقدر تتابع الكلام وأحيانًا يصعب عليك على غير عادتك؟',
     ),
     L('new fluctuations in attention over hours or days', 'تقلّب حديث في الانتباه خلال ساعات أو أيام'),
-    { ...acrossChanges, ref: 'acuteConfusion' },
+    { ...attention, ref: 'acuteConfusion' },
   ),
   check(
     'changeInjury',
@@ -130,7 +132,7 @@ export const changeHistory = [
       'a change in medicine, alcohol or other substance use around this time',
       'تغيّر استخدام الأدوية أو الكحول أو مواد أخرى في هذه الفترة',
     ),
-    intake,
+    intakeHistory,
   ),
   ask(
     'changeIntakeTiming',
@@ -140,7 +142,7 @@ export const changeHistory = [
       'وش تغيّر ومتى كان آخر استخدام بالنسبة لبداية هالتجربة؟',
     ),
     L('The change in use and timing were {}.', 'تغيّر الاستخدام وتوقيته بحسب الإفادة {}.'),
-    { ...intake, field: free, when: possible('changeIntake') },
+    { ...intakeHistory, field: free, when: possible('changeIntake') },
   ),
   ask(
     'changeMood',
@@ -187,6 +189,6 @@ export const changeHistory = [
       'لاحظت بنفسك إن الشخص صار عنده تشوّش مفاجئ بالتفكير هالمرّة حتى لو راح؟',
     ),
     L('sudden confusion during this episode', 'تشوّش مفاجئ خلال النوبة'),
-    { ...acrossChanges, witness: true, when: is('mentalWitness') },
+    { ...attention, witness: true, when: is('mentalWitness') },
   ),
 ]

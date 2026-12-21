@@ -37,6 +37,7 @@ export const experiencePaths: Symptom[] = [
   'substanceUse',
   ...safetyPaths,
   'behaviourChange',
+  'functionalImpairment',
 ]
 export const mentalPaths: Symptom[] = ['depressiveSymptoms', 'anxiety', ...experiencePaths]
 export const spellPaths: Symptom[] = ['chills', 'rigors']
@@ -459,6 +460,26 @@ export const catalog = {
       'شايل هم',
       'قلقان',
       'أشيل هم',
+    ],
+  },
+  functionalImpairment: {
+    id: 'functionalImpairment',
+    label: L('Functional impairment', 'صعوبة أداء الأنشطة اليومية'),
+    aliases: [
+      'functional decline',
+      'daily function',
+      'loss of independence',
+      'difficulty with daily tasks',
+      'difficulty with self care',
+      'activities of daily living',
+      'ADLs',
+      'IADLs',
+      'تراجع القدرة الوظيفية',
+      'ضعف الأداء الوظيفي',
+      'صعوبة العناية بالنفس',
+      'صعوبة في المهام اليومية',
+      'ما أقدر أعتني بنفسي',
+      'ما صرت أقدر أخلص شغلي',
     ],
   },
   suicide: {

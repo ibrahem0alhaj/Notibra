@@ -107,9 +107,11 @@ test.each(mentalPaths)(
         const value =
           child.field.type === 'binary'
             ? true
-            : child.field.type === 'choice'
-              ? Object.keys(child.field.options)[0]
-              : 'fictional detail'
+            : child.field.type === 'number'
+              ? child.field.min
+              : child.field.type === 'choice'
+                ? Object.keys(child.field.options)[0]
+                : 'fictional detail'
         covered.add(child.key)
         set(child.key, value)
         const id = view().read(child.key)!.id

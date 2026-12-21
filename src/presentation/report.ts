@@ -393,15 +393,15 @@ export function present(
       for (let i = 0; i < list.length; i += 3) {
         const chunk = list.slice(i, i + 3)
         const phrases = chunk.map(phraseFor)
-        // These three authored phrases share the same episode qualifier.
-        if (
-          chunk.length > 1 &&
-          chunk.every((q) => ['jointAche', 'jointSwell', 'jointMorning'].includes(q.key))
-        ) {
-          const suffix = ar ? ' خلال هذه النوبة' : ' during this episode'
-          if (phrases.every((p) => p.endsWith(suffix))) {
-            for (let j = 0; j < phrases.length - 1; j++) phrases[j] = phrases[j].slice(0, -suffix.length)
-          }
+        // Share a time qualifier only across matching authored findings in the same episode.
+        const suffix =
+          c?.symptom === 'functionalImpairment' && section === 'function'
+            ? L(' during this period', ' خلال هذه الفترة')[lang]
+            : chunk.every((q) => ['jointAche', 'jointSwell', 'jointMorning'].includes(q.key))
+              ? L(' during this episode', ' خلال هذه النوبة')[lang]
+              : undefined
+        if (suffix && chunk.length > 1 && phrases.every((p) => p.endsWith(suffix))) {
+          for (let j = 0; j < phrases.length - 1; j++) phrases[j] = phrases[j].slice(0, -suffix.length)
         }
         const phrase = join(phrases, lang)
         add(
