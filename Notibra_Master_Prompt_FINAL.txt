@@ -38,30 +38,33 @@ These standing rules govern every task and supersede older execution instruction
 ## Start once per task
 
 1. Start with `AGENTS.md` and the current `docs/HANDOVER.md`. Read only the relevant master sections, task and roadmap entries, other docs, code and tests. Expand if the handover is stale, sources disagree or a dependency requires it. Do not replay old chats or PR history by default.
-2. Use the existing private Codex Cloud checkout. Verify the working tree and base once per task. Check the root, edits, local branch and HEAD, origin, public `ibrahem0alhaj/Notibra`, default branch, remote HEAD and latest main. Check the required checkpoint is included. Reuse owner-confirmed merges and recorded results for the commit they cover, including PR and main CI. Look up checks only if required evidence is missing, stale or conflicting. A VM snapshot alone cannot establish the current base.
-3. Preserve local changes and commits. Resume unfinished work in its original task when needed. For new work, branch once from verified latest main. If a prerequisite is missing, record it, finish safe independent work and leave a recoverable checkpoint. Do not recreate the project or repeat completed work.
-4. Follow the owner's selected Cloud settings (GPT-6.3 Astra, Extra High, Standard unless changed by the owner). Report unavailable or unverifiable settings without investigating them. Do not switch models, effort or speed, buy credits, use paid inference, change plans or billing, or assume available usage. If usage blocks progress, record completed work, saved state and exactly where to resume, including any unfinished checks. Resume there without restarting.
+2. Use the existing private Codex Cloud checkout. Verify the working tree and base once per task. Check the root, edits, local branch and HEAD, origin, public `ibrahem0alhaj/Notibra`, default branch, remote HEAD and latest main. Check the required checkpoint is included. Reuse owner-confirmed merges and verified results only for the exact commit they cover. Verify prerequisite PR and latest main CI separately. Look up only missing, stale or conflicting evidence. A VM snapshot alone cannot establish the current base.
+3. Preserve local changes and commits. When resuming, inspect the saved checkpoint and existing diff in the original task before repeating work. Continue from the recorded next action. If a required check is pending, report it and stop without polling. For other blockers, record the missing prerequisite, finish safe independent work and leave a recoverable checkpoint. Branch once from verified latest main for new work.
+4. Follow the owner's selected Cloud settings (GPT-6.3 Astra, Extra High, Standard unless changed by the owner). Report unavailable or unverifiable settings without investigating them. Do not switch models, effort or speed, buy credits, use paid inference, change plans or billing, or assume remaining usage.
 
 ## Work and verification
 
 - Develop only in Codex Cloud. If unavailable, report the blocker. No personal installation is required. Keep the VM and any previews private. Use the managed GitHub connection with least privilege. Treat commits, PRs and CI logs as public. Use only fictional data in development, fixtures, screenshots, logs and chats. Keep credentials, patient material and private preview URLs out of public files. No external processing of encounter data.
 - Implement the agreed scope in working increments. Use one agent by default. Up to two subagents may help if available for independent work with clear ownership and a shared schema. Integrate and check their changes. Do not invent activity, sources, approvals or results.
+- After the first working increment of an implementation task, write a short checkpoint in the task checkout's `docs/HANDOVER.md`. Update it after focused tests. Record the branch, changed files or commit, checks passed, failed, pending or not run, and the exact next action. Do not wait for the final response to save progress.
 - Reuse valid installed dependencies on Node 24 LTS with the npm lockfile. Run `npm ci --prefer-offline` when dependencies are missing, invalid, changed or a clean install is required. See [Cloud operations](docs/CLOUD.md) for setup, private previews and recovery. Keep reproducible scripts and lightweight CI for PRs and main covering installation, type checks, lint, content validation, tests, build and browser checks. Avoid paid services, AI review, unnecessary secrets and deployment.
-- Run checks for new changes and all mandatory gates. Use focused tests while editing. At an implementation checkpoint cover `npm run check`, `npm run test:e2e` against the production build and `npm audit --audit-level=high`. Reuse passing evidence for identical code and applicable inputs. Rerun affected checks after changes. A new chat alone never requires an unchanged full suite. Retain the regression suite and all required clinical, safety, privacy and accessibility checks.
+- Keep all implementation gates, including `npm run check`, `npm run test:e2e` against the production build, `npm audit --audit-level=high` and main CI. Run any required check outside CI coverage locally or report it as blocked. Rerun affected checks after changes. Do not delete tests or weaken any acceptance criteria, including clinical, safety, privacy and accessibility checks.
+- For routine clinical batches, run focused unit tests and targeted browser checks in Codex. Use passing GitHub PR CI on the exact final PR head for the full unit, build and browser gates it covers. Do not repeat those full suites locally by default.
+- Compare broadly across existing histories when changing shared questions, routing, rules, report behavior or other cross-cutting logic. Otherwise compare the new and directly affected histories.
 - Inspect changed flows in English and Arabic on desktop and mobile, including RTL, keyboard access, evidence and privacy as applicable. Use the Cloud browser, private preview or Playwright. Report only verified previews and actual observations. Record failures, unrun checks and blocked tools or hosts. Software tests do not confer clinical approval.
 - For prose-only changes review consistency, references and the diff, run `git diff --check` and confirm the file scope. Skip installs and local app tests when behavior and test inputs are unchanged.
 
 ## Preserve the checkpoint
 
-Review the staged diff and exclude secrets, caches, dependencies, logs and unrelated files. Commit coherent changes, push only the task branch and open one PR to main for owner review. Verify the pushed SHA, PR head and applicable CI separately. Distinguish pending, failed and passed checks from local results. If blocked, preserve the work and give the precise recovery action. Never claim unverified remote persistence or mark failed checks merge-ready. No direct main pushes, force pushes, unrelated branch deletion, merges, visibility changes or deployment. The owner reviews and merges.
+Review the staged diff and exclude secrets, caches, dependencies, logs and unrelated files. Commit coherent changes, push only the task branch and open one PR to main for owner review. Verify the pushed SHA, PR head and applicable CI separately. Never claim unverified remote persistence or call a PR merge-ready before all required checks pass. No direct main pushes, force pushes, unrelated branch deletion, merges, visibility changes or deployment. The owner reviews and merges.
 
-Report the repository, base and branch, actual commit, push, PR link and known CI state in the final handoff. Summarize results and gaps briefly. Include a verified private preview only when available and appropriate.
+Keep the handoff short. Report the repository, base, branch, actual commit, push and PR link. Separate local results from CI, name pending checks and report failures, cancellations, gaps and the precise recovery action if blocked. Stop without polling. Include a verified private preview only when available and appropriate.
 
 ## M03 batch workflow
 
 - Aim for 2–3 related batches, roughly 3–6 pathways, per Cloud task within the agreed M03 scope. Continue between them without routine confirmation. Smaller groups are appropriate for high-risk presentations or complex dependencies. Never add filler, skip source checks or cross into another milestone to hit a count.
-- Give each batch a stable task ID. Check original passages and record reference metadata, adaptations and review gaps. Run focused tests for each batch. Verify bilingual questions, source attribution, shared versus episode-specific evidence, conflicts, stale answers, warning activation and reversal, completeness and report inclusions and exclusions. Update the task register and remaining inventory as you go.
-- Apply the checkpoint checks above on Node 24 LTS with the lockfile. For changed clinical flows inspect desktop and 360 px mobile, RTL, evidence navigation, network, storage and clearing while offline. Record failures and untested areas.
+- Give each batch a stable task ID. Check original passages and record reference metadata, adaptations and review gaps. Verify bilingual questions, source attribution, shared versus episode-specific evidence, conflicts, stale answers, warning activation and reversal, completeness and report inclusions and exclusions. Update the task register and remaining inventory as you go.
+- Run focused tests after each batch. In Codex, check changed flows in English and Arabic on desktop and 360 px mobile, including RTL, keyboard access, evidence navigation, network, storage and clearing while offline. Record failures and untested areas.
 - Keep the group together in one PR. If the group stops early, identify the outstanding acceptance criteria and precise resume point.
 
 ## One continuation for every task
@@ -70,14 +73,14 @@ After each milestone, update the affected records in §26. Preserve historical e
 
 Consult the [delivery order](docs/ROADMAP.md#delivery-order) and [task register](docs/TASKS.md#milestones-and-evidence). Check prerequisites, recorded evidence and work in progress. Pick the next eligible item without interrupting active work. Flag dependency conflicts explicitly before changing clinical order. If blocked, name the prerequisite to verify or resolve first. Keep later items in the register and out of the active prompt.
 
-Replace the previous prompt in [HANDOVER](docs/HANDOVER.md) with one short copy-ready continuation. Return that same continuation in the final response. Link to the task entry for detail. Include the task ID, prerequisite, relevant sections, acceptance checks and PR stop point.
+Replace the previous prompt in [HANDOVER](docs/HANDOVER.md) with one short copy-ready continuation. Return it verbatim in the final response. Link to the task entry for detail and point to §0A for standing rules. Keep the prompt specific to the next task.
 
 ```text
 [Task ID and scope]. Follow AGENTS.md and §0A.
 [Prerequisite and verification needed].
 Read [exact relevant sections or files].
 Verify [task-specific acceptance checks].
-Open one PR for owner review and stop. Do not merge or deploy.
+Open one PR for owner review and stop.
 ```
 
 ## M01 reference — original foundation and chest-pain acceptance criteria
