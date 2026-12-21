@@ -12,6 +12,7 @@ import { changeChecks, changeHistory } from './mentalChanges.ts'
 import { perceptionsOpening, perceptionsHistory } from './perceptions.ts'
 import { beliefsOpening, beliefsHistory } from './beliefs.ts'
 import { sleepPatternOpening, sleepPatternHistory } from './sleepDisturbance.ts'
+import { functionOpening, functionBaseline, functionHistory } from './functionalImpairment.ts'
 import { suicideOpening, suicideHistory } from './suicide.ts'
 import { harmOpening, harmHistory, safetySupport } from './selfHarm.ts'
 import { behaviourOpening, behaviourHistory } from './behaviourChange.ts'
@@ -214,6 +215,7 @@ export const questions: Question[] = [
   ...perceptionsOpening,
   ...beliefsOpening,
   ...sleepPatternOpening,
+  ...functionOpening,
   ...suicideOpening,
   ...harmOpening,
   ...behaviourOpening,
@@ -660,8 +662,10 @@ export const questions: Question[] = [
   ...panicHistory,
   ...perceptionsHistory,
   ...beliefsHistory,
+  ...functionBaseline,
   ...mentalHistory,
   ...mentalWitness,
+  ...functionHistory,
   ...sleepPatternHistory,
   ...maniaHistory,
   ...changeHistory,

@@ -80,7 +80,13 @@ export const dizzyChecks = [
     L('sudden confusion during this episode', 'تشوّش مفاجئ خلال النوبة'),
     {
       ref: 'suddenNeuro',
-      also: [...perceptionPaths, ...moodSleepPaths, 'substanceUse', 'behaviourChange'],
+      also: [
+        ...perceptionPaths,
+        ...moodSleepPaths,
+        'substanceUse',
+        'behaviourChange',
+        'functionalImpairment',
+      ],
     },
   ),
   urgent(

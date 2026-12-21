@@ -21,6 +21,7 @@ const legTrigger = { when: is('legEffort') }
 const severity = number(0, 10, '/ 10', 'من ١٠')
 const text = { field: free }
 const both = { also, ...text }
+const activityChanges: Symptom[] = [...also, 'functionalImpairment']
 const exertionalChest: Symptom[] = [...also, 'heartburn']
 
 export const limbChecks = [
@@ -125,7 +126,7 @@ export const exertional = [
       'an abrupt reduction in ability to perform daily activities',
       'تراجع مفاجئ في القدرة على أداء الأعمال اليومية',
     ),
-    { also, ref: 'dyspnoea' },
+    { also: activityChanges, ref: 'dyspnoea' },
   ),
   initial(
     'dropDetails',
@@ -138,7 +139,7 @@ export const exertional = [
       'The last usual activity and first change were described as {}.',
       'وصف آخر نشاط بالمستوى المعتاد وأول تغيّر {}.',
     ),
-    { ...both, when: is('activityDrop'), ref: 'dyspnoea' },
+    { ...text, also: activityChanges, when: is('activityDrop'), ref: 'dyspnoea' },
   ),
   initial(
     'effortChest',

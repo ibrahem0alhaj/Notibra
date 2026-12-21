@@ -3952,6 +3952,30 @@ const changeSafety = [
   ...sleepAlerts.filter((r) => r.id === 'sleepEmergency'),
 ]
 
+const functionAlerts = [
+  alert(
+    'abruptFunctionChange',
+    { op: 'any', terms: [is('activityDrop'), is('observedDrop')] },
+    ['functionalStatus', 'functionalChange'],
+    'An abrupt loss of function may reflect acute illness. Involve the supervisor immediately. Check the last usual activity, attention and physical changes. Seek emergency help now for immediate danger.',
+    'قد يشير التراجع المفاجئ في القدرة على أداء المهام إلى مرض حاد. أشرك المشرف فورًا وتحقّق من آخر نشاط بالمستوى المعتاد والانتباه والتغيّرات الجسدية. اطلب المساعدة الطارئة الآن عند وجود خطر مباشر.',
+  ),
+  alert(
+    'essentialCareConcern',
+    { op: 'any', terms: [is('basicNeeds'), is('observedNeeds'), is('dependentNeeds')] },
+    ['essentialCare', 'privateSafety'],
+    'Essential care may be missing now. Involve the supervisor immediately and follow local safeguarding procedures. Clarify who needs help and what support is present. Seek emergency help for immediate danger.',
+    'قد تكون الرعاية الضرورية غير متوفّرة الآن. أشرك المشرف فورًا واتّبع إجراءات الحماية المحلية. استوضح من يحتاج المساعدة وما يتوفّر من دعم واطلب المساعدة الطارئة عند وجود خطر مباشر.',
+  ),
+  alert(
+    'functionDanger',
+    { op: 'any', terms: [is('activityDanger'), is('exploitationConcern')] },
+    ['activityHistory', 'privateSafety'],
+    'There may be immediate danger or exploitation. Involve the supervisor now. Check safety privately and follow local safeguarding procedures. Seek emergency help immediately for danger.',
+    'قد يكون هناك خطر مباشر أو استغلال. أشرك المشرف الآن. تحقّق من السلامة على انفراد واتّبع إجراءات الحماية المحلية. اطلب مساعدة طارئة فورًا عند وجود خطر مباشر.',
+  ),
+]
+
 const suicideAlerts = [
   alert(
     'earlierPlanOrIntent',
@@ -4022,6 +4046,12 @@ const safetyChecks = [
 
 // Each alert is indexed only for the pathways with applicable trigger questions.
 export const pathwayAlerts = {
+  functionalImpairment: [
+    ...mentalAlerts,
+    ...safeguarding,
+    ...changeAlerts.filter((r) => r.id === 'attentionConcern'),
+    ...functionAlerts,
+  ],
   suicide: [...safetyChecks, ...suicideAlerts],
   selfHarm: [...safetyChecks, ...harmAlerts],
   behaviourChange: [
@@ -4172,6 +4202,7 @@ export const pathwayAlerts = {
   other: [],
 }
 export const alerts = [
+  ...functionAlerts,
   ...suicideAlerts,
   ...immediateSafety,
   ...harmAlerts,
@@ -4262,6 +4293,24 @@ export const alerts = [
 export function referenceFor(q: Question, symptom?: Symptom): Source {
   if (!symptom) return q.ref
   // Use the same history references as the episode's specific timing prompts.
+  if (symptom === 'functionalImpairment') {
+    if (
+      [
+        'activityDrop',
+        'dropDetails',
+        'attentionChange',
+        'dizzyConfusion',
+        'observedConfusion',
+        'changeIntake',
+        'changeIntakeTiming',
+      ].includes(q.key)
+    )
+      return 'functionalChange'
+    if (q.key === 'basicNeeds') return 'essentialCare'
+    if (['socialChange', 'socialDetail'].includes(q.key)) return 'functionalRoles'
+    if (q.ref === 'mentalFunction' || ['duration', 'otherStart'].includes(q.key))
+      return 'functionalStatus'
+  }
   if (safetyPaths.includes(symptom)) {
     if (['useBreathing', 'changeSeizure'].includes(q.key)) return 'poisoningSigns'
     if (['duration', 'otherStart'].includes(q.key))

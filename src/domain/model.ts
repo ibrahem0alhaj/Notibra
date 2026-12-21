@@ -1,4 +1,4 @@
-export const version = '0.23.0'
+export const version = '0.24.0'
 export type Lang = 'en' | 'ar'
 export type Label = Record<Lang, string>
 export const L = (en: string, ar: string): Label => ({ en, ar })
@@ -87,6 +87,7 @@ export type Answer = Input & {
   stale: boolean
 }
 export type Symptom =
+  | 'functionalImpairment'
   | 'suicide'
   | 'selfHarm'
   | 'behaviourChange'
@@ -197,6 +198,11 @@ export type Predicate =
   | { op: 'not'; term: Predicate }
   | { op: 'any' | 'all'; terms: Predicate[] }
 export type Source =
+  | 'functionalStatus'
+  | 'functionalRoles'
+  | 'functionalChange'
+  | 'accessBarriers'
+  | 'essentialCare'
   | 'suicideInquiry'
   | 'suicideBehaviour'
   | 'harmContext'

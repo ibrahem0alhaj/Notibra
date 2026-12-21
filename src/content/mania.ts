@@ -93,7 +93,7 @@ export const maniaOpening = [
       'possible immediate danger from a current or imminent action',
       'احتمال خطر فوري من تصرّف حالي أو وشيك',
     ),
-    { also: ['behaviourChange'] },
+    { also: ['behaviourChange', 'functionalImpairment'] },
   ),
   check(
     'basicNeeds',
@@ -103,7 +103,7 @@ export const maniaOpening = [
       'الحين، هل فيه احتياجات أساسية ما تقدر تلبّيها مثل الأكل أو شرب الماء بكمية كافية؟',
     ),
     L('current inability to meet basic needs', 'تعذّر تلبية الاحتياجات الأساسية حاليًا'),
-    { also: ['behaviourChange'] },
+    { also: ['behaviourChange', 'functionalImpairment'] },
   ),
   check(
     'exploitationConcern',
@@ -113,7 +113,7 @@ export const maniaOpening = [
       'إذا يناسبك نتكلّم على انفراد، هل تخشى إن أحد يستغلّك ماديًا أو جنسيًا الحين؟',
     ),
     L('concern about current financial or sexual exploitation', 'خشية من استغلال مالي أو جنسي حالي'),
-    { also: ['behaviourChange'] },
+    { also: ['behaviourChange', 'functionalImpairment'] },
   ),
   check(
     'activityPerception',
