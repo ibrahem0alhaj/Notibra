@@ -4691,3 +4691,126 @@ for (const lang of ['en', 'ar'] as const) {
     await clear([peak, response, observation, context])
   })
 }
+
+for (const lang of ['en', 'ar'] as const) {
+  test('offline mania and sleep evidence in ' + lang, async ({ page, isMobile }) => {
+    const { ar, yes, no, dir, picker, add, fill, clear } = await offlineHistory(
+      page,
+      isMobile,
+      lang,
+      'energyRise',
+    )
+    const initial = ar ? 'التقييم الأولي' : 'Initial assessment'
+    const safety = ar ? 'السلامة الشخصية' : 'Personal safety'
+    const activity = ar ? 'المزاج والنشاط' : 'Mood and activity'
+    const sleep = ar ? 'نمط النوم' : 'Sleep pattern'
+    const witness = ar ? 'إفادة الشاهد' : 'Witness account'
+    const timing = ar ? 'عاد النشاط للمعتاد' : 'activity back to usual'
+    const awakenings = ar ? 'صحوت مرتين' : 'awake twice'
+    const watched = ar ? 'مستيقظ عند الفجر' : 'awake at dawn'
+    const first = await add(ar ? 'نوبة هوس' : 'mania', 'mania')
+    await expect(page.locator('#private-energyRise')).toContainText(ar ? 'على انفراد' : 'in private')
+    await (await choice(page, 'energyRise', yes)).press('Space')
+    await chooseAnswer(page, 'sleepDifficulty', no)
+    await expect(page.locator('.strip')).toHaveCount(0)
+    await chooseAnswer(page, 'sleepNeed', yes)
+    await expect(page.locator('.strip')).toBeInViewport()
+    await section(page, activity)
+    await fill('activityCourse', timing)
+    await section(page, safety)
+    await chooseAnswer(page, 'dangerNow', yes)
+    await (await question(page, 'suicideIntent')).locator('.state').selectOption('declined')
+    await width(page)
+
+    const second = await add(ar ? 'نومي متقطع' : 'insomnia', 'sleepDisturbance', 'sleepHazardNow')
+    await expect(page.locator('#private-sleepHazardNow')).toContainText(ar ? 'على انفراد' : 'in private')
+    await chooseAnswer(page, 'sleepHazardNow', yes)
+    await expect(await choice(page, 'sleepNeed', yes)).toHaveAttribute('aria-pressed', 'false')
+    await chooseAnswer(page, 'sleepNeed', no)
+    await chooseAnswer(page, 'sleepDifficulty', yes)
+    await section(page, sleep)
+    const interrupted = await question(page, 'sleepInterrupted')
+    await expect(interrupted.locator('.prompt')).toHaveAttribute('dir', dir)
+    await interrupted.locator('button.icon').press('Enter')
+    await expect(interrupted).toContainText('insomniaSymptoms')
+    await interrupted.locator('button.icon').press('Enter')
+    await chooseAnswer(page, 'sleepInterrupted', yes)
+    await fill('sleepContinuity', awakenings)
+    await section(page, witness)
+    await chooseAnswer(page, 'mentalWitness', yes)
+    await fill('observedNights', watched)
+    await expect(page.locator('.accounts')).toContainText(ar ? 'شاهد مباشر' : 'Direct witness')
+    await chooseAnswer(page, 'observedBreathingChange', yes)
+    await section(page, safety)
+    await expect(await choice(page, 'dangerNow', yes)).toHaveAttribute('aria-pressed', 'true')
+    await expect((await question(page, 'suicideIntent')).locator('.state')).toHaveValue('declined')
+    await page.locator('.strip').press('Enter')
+    await expect(page.locator('#safety')).toBeFocused()
+    const warnings = page.locator('.safety .warning')
+    await expect(warnings).toHaveCount(4)
+    await expect(page.locator('.safetyQuestions')).toContainText(
+      ar ? 'نيّة الانتحار حاليًا' : 'Current suicidal intent',
+    )
+    const hazard = ar ? 'خطر فوري بسبب النعاس' : 'Immediate danger from sleepiness'
+    await warnings.filter({ hasText: hazard }).locator('.option').press('Enter')
+    await expect(warnings).toHaveCount(4)
+    await width(page)
+    const presentation = tab(page, ar ? 'العرض' : 'Presentation')
+    const mode = page.locator('.format select')
+    const report = page.locator('.narrative')
+    await presentation.click()
+    for (const format of ['brief', 'standard', 'long']) {
+      await mode.selectOption(format)
+      await expect(report).toHaveAttribute('dir', dir)
+      for (const value of [timing, awakenings]) await expect(report).toContainText(value)
+      await expect(
+        report.locator('.statement').filter({
+          hasText: ar ? 'خشية من أذى فوري من شخص آخر' : 'immediate harm from another person',
+        }),
+      ).toHaveCount(1)
+      await expect(report).not.toContainText(
+        /bipolar|mania|insomnia|risk score|suicidal intent|ثنائي القطب|هوس|أرق|نيّة الانتحار/i,
+      )
+      await width(page)
+    }
+    await report.locator('.statement').filter({ hasText: watched }).press('Enter')
+    await report.locator('.evidence button').filter({ hasText: 'observedNights · r' }).press('Enter')
+    await expect(picker).toHaveValue(second)
+    await expect(page.locator('#q-observedNights')).toBeFocused()
+    await chooseAnswer(page, 'mentalWitness', no)
+    await chooseAnswer(page, 'mentalWitness', yes)
+    await expect((await question(page, 'observedNights')).locator('input')).toHaveValue('')
+    await presentation.click()
+    await mode.selectOption('reasoning')
+    const teaching = page.locator('.education')
+    await expect(teaching).toHaveAttribute('dir', dir)
+    await expect(teaching.locator('article')).toHaveCount(2)
+    await expect(report).toHaveCount(0)
+    await width(page)
+    await teaching.locator('button').filter({ hasText: 'sleepContinuity · r' }).press('Enter')
+    await expect(picker).toHaveValue(second)
+    await expect(page.locator('#q-sleepContinuity')).toBeFocused()
+    await section(page, initial)
+    await chooseAnswer(page, 'sleepDifficulty', no)
+    await presentation.click()
+    for (const [key, label, episode, left] of [
+      ['sleepHazardNow', hazard, second, 2],
+      ['sleepNeed', ar ? 'الشعور بالراحة مع نوم أقلّ' : 'Feeling rested on less sleep', first, 1],
+      ['dangerNow', ar ? 'خطر فوري من الآخرين' : 'Immediate danger from others', first, 0],
+    ] as const) {
+      await warnings.locator('.link').filter({ hasText: label }).press('Enter')
+      await expect(picker).toHaveValue(episode)
+      await expect(page.locator('#q-' + key)).toBeFocused()
+      await chooseAnswer(page, key, no)
+      await presentation.click()
+      await expect(warnings).toHaveCount(left)
+    }
+    await expect(page.locator('.strip')).toHaveCount(0)
+    await expect(page.locator('.log')).toBeVisible()
+    await mode.selectOption('long')
+    await expect(report).toContainText(timing)
+    for (const value of [watched, awakenings]) await expect(report).not.toContainText(value)
+    await width(page)
+    await clear([timing, watched, awakenings])
+  })
+}

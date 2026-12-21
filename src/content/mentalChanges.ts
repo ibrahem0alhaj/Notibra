@@ -1,6 +1,6 @@
 import { L } from '../domain/model.ts'
 import { free, group } from './builder.ts'
-import { perceptionPaths } from './catalog.ts'
+import { moodSleepPaths, perceptionPaths } from './catalog.ts'
 import { is, possible } from './sources.ts'
 
 // Assess acute changes even when the person is unsure how to describe the experience.
@@ -8,6 +8,7 @@ const check = group('urgent', 'psychosisHistory', 'critical', 'hallucinations')
 const ask = group('associated', 'thoughtChanges', 'important', 'hallucinations')
 const witness = group('witness', 'acuteConfusion', 'critical', 'hallucinations')
 const both = { also: perceptionPaths.filter((p) => p !== 'hallucinations') }
+const acrossChanges = { also: [...both.also, ...moodSleepPaths] }
 export const changeChecks = [
   check(
     'attentionChange',
@@ -17,7 +18,7 @@ export const changeChecks = [
       'خلال ساعات أو أيام حول هالتغيّر، صرت أحيانًا تقدر تتابع الكلام وأحيانًا يصعب عليك على غير عادتك؟',
     ),
     L('new fluctuations in attention over hours or days', 'تقلّب حديث في الانتباه خلال ساعات أو أيام'),
-    { ...both, ref: 'acuteConfusion' },
+    { ...acrossChanges, ref: 'acuteConfusion' },
   ),
   check(
     'changeInjury',
@@ -70,7 +71,7 @@ export const changeChecks = [
       'severe agitation or extreme restlessness during this period',
       'هياج أو تململ شديد خلال هذه الفترة',
     ),
-    { ...both, ref: 'sensoryChanges' },
+    { ...acrossChanges, ref: 'sensoryChanges' },
   ),
 ]
 export const changeHistory = [
@@ -127,7 +128,7 @@ export const changeHistory = [
       'a change in medicine, alcohol or other substance use around this time',
       'تغيّر استخدام الأدوية أو الكحول أو مواد أخرى في هذه الفترة',
     ),
-    both,
+    acrossChanges,
   ),
   ask(
     'changeIntakeTiming',
@@ -137,7 +138,7 @@ export const changeHistory = [
       'وش تغيّر ومتى كان آخر استخدام بالنسبة لبداية هالتجربة؟',
     ),
     L('The change in use and timing were {}.', 'تغيّر الاستخدام وتوقيته بحسب الإفادة {}.'),
-    { ...both, field: free, when: possible('changeIntake') },
+    { ...acrossChanges, field: free, when: possible('changeIntake') },
   ),
   ask(
     'changeMood',
@@ -184,6 +185,6 @@ export const changeHistory = [
       'لاحظت بنفسك إن الشخص صار عنده تشوّش مفاجئ بالتفكير هالمرّة حتى لو راح؟',
     ),
     L('sudden confusion during this episode', 'تشوّش مفاجئ خلال النوبة'),
-    { ...both, witness: true, when: is('mentalWitness') },
+    { ...acrossChanges, witness: true, when: is('mentalWitness') },
   ),
 ]

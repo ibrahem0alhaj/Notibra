@@ -11,6 +11,8 @@ import { panicOpening, panicHistory } from './panic.ts'
 import { changeChecks, changeHistory } from './mentalChanges.ts'
 import { perceptionsOpening, perceptionsHistory } from './perceptions.ts'
 import { beliefsOpening, beliefsHistory } from './beliefs.ts'
+import { sleepPatternOpening, sleepPatternHistory } from './sleepDisturbance.ts'
+import { maniaOpening, maniaHistory } from './mania.ts'
 import { moodOpening, moodHistory } from './mood.ts'
 import { rigorChecks, rigorHistory } from './rigors.ts'
 import { chillChecks, chillHistory } from './chills.ts'
@@ -207,6 +209,8 @@ export const questions: Question[] = [
   ...panicOpening,
   ...perceptionsOpening,
   ...beliefsOpening,
+  ...sleepPatternOpening,
+  ...maniaOpening,
   ...changeChecks,
   ...personalSafety,
   ...weightChecks,
@@ -649,6 +653,8 @@ export const questions: Question[] = [
   ...beliefsHistory,
   ...mentalHistory,
   ...mentalWitness,
+  ...sleepPatternHistory,
+  ...maniaHistory,
   ...changeHistory,
   ...weightHistory,
   ...oncologyHistory,

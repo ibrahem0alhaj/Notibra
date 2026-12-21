@@ -28,6 +28,126 @@ const moduleUrl =
   'https://github.com/openstax/osbooks-nursing-external-bundle/blob/128c6c3e0ee66850bd8cbb3aa02be736f10db74e/modules/'
 
 export const mentalSources = {
+  moodEpisodes: {
+    publisher: 'National Institute of Mental Health',
+    title: 'Bipolar Disorder',
+    date: 'revised 2025',
+    accessed,
+    url: 'https://www.nimh.nih.gov/health/publications/bipolar-disorder',
+    part: 'What are the symptoms of bipolar disorder? Manic and depressive episodes table. How is bipolar disorder diagnosed?',
+    setting:
+      'US public information adapted for adult symptom histories. No diagnostic criteria applied.',
+    rationale: L(
+      'Compare energy, activity, speech and mood with the usual pattern. Needing less sleep and having trouble sleeping are different experiences. Ask about both and clarify whether changes happened together.',
+      'قارن الطاقة والنشاط والكلام والمزاج بالمعتاد. تختلف قلّة الحاجة إلى النوم عن صعوبة النوم. اسأل عن كلّ منهما واستوضح إن كانت التغيّرات متزامنة.',
+    ),
+  },
+  activityHistory: {
+    publisher: 'NICE',
+    title: 'Bipolar disorder: assessment and management (CG185)',
+    date: '2025-09-02',
+    accessed,
+    url: 'https://www.nice.org.uk/guidance/cg185/chapter/Recommendations',
+    part: '1.2.1–3, 1.3.2–3, 1.3.5 and 1.4.2, recognition, assessment, risks and crisis',
+    setting: 'Adult primary and secondary care. Student prompts for supervision only.',
+    rationale: L(
+      'Clarify episodes, intervals, effects on choices and possible medical or substance contributors. Invite a separate account with permission. Suspected mania or immediate danger needs urgent clinical assessment.',
+      'استوضح النوبات والفترات الفاصلة وأثرها على القرارات وأي عوامل صحية أو مواد قد تسهم فيها. اطلب الإذن لسماع إفادة منفصلة. يستدعي الاشتباه بالهوس أو الخطر المباشر تقييمًا طبيًا عاجلًا.',
+    ),
+  },
+  saudiMood: {
+    publisher: 'Saudi Ministry of Health',
+    title: 'Bipolar Disorder (الاضطراب ثنائي القطب)',
+    date: '2023-08-31 (article update)',
+    accessed,
+    url: 'https://www.moh.gov.sa/en/HealthAwareness/EducationalContent/Diseases/Mental/Pages/007.aspx',
+    part: 'Symptoms during depressive and manic phases, mixed symptoms and When to see a doctor',
+    setting: 'Saudi public information. Adult symptom descriptions only.',
+    rationale: L(
+      'Explore rapid speech, unusually ambitious plans, changes in perception and simultaneous low mood. Clarify the timing and discuss these changes with the supervisor.',
+      'استوضح سرعة الكلام والخطط الطموحة على غير العادة وتغيّر الإدراك وتزامن ذلك مع انخفاض المزاج. حدّد التوقيت وناقش التغيّرات مع المشرف.',
+    ),
+  },
+  afterBirth: {
+    publisher: 'NHS',
+    title: 'Postpartum psychosis',
+    date: '2023-10-18',
+    accessed,
+    url: 'https://www.nhs.uk/mental-health/conditions/post-partum-psychosis/',
+    part: 'Symptoms of postpartum psychosis and When to get medical help',
+    setting: 'Postnatal presentations. Ask only when relevant, without assumptions from demographics.',
+    rationale: L(
+      'Sudden overactivity or altered perception soon after birth can signal an emergency. Seek immediate help and check the safety of the person and baby.',
+      'قد يشير فرط النشاط المفاجئ أو تغيّر الإدراك بعد الولادة بفترة قصيرة إلى حالة طارئة. اطلب المساعدة فورًا وتحقّق من سلامة الشخص والمولود.',
+    ),
+  },
+  sleepOpportunity: {
+    publisher: 'NHLBI',
+    title: 'Insomnia',
+    date: '2022-03-24',
+    accessed,
+    url: 'https://www.nhlbi.nih.gov/health/insomnia',
+    part: 'What Is Insomnia? Sleep opportunity, environment, schedule and daytime effects',
+    setting: 'Public sleep information adapted to adult interviews.',
+    rationale: L(
+      'Establish whether there was time and a suitable place for sleep. Ask about schedule and environment before interpreting shorter sleep.',
+      'تحقّق من توفّر الوقت والمكان المناسبين للنوم. اسأل عن المواعيد وظروف النوم قبل تفسير قصر مدّته.',
+    ),
+  },
+  sleepInterview: {
+    publisher: 'NHLBI',
+    title: 'Insomnia Diagnosis',
+    date: '2022-03-24',
+    accessed,
+    url: 'https://www.nhlbi.nih.gov/health/insomnia/diagnosis',
+    part: 'Sleep diary, Medical history and physical exam, Diagnostic tests',
+    setting:
+      'History and self-reported timing in adults. No threshold or measured sleep duration inferred.',
+    rationale: L(
+      'Compare workdays and days off, time awake, naps and daytime effects. Explore health changes, medicines, caffeine and other substances in relation to sleep.',
+      'قارن أيام العمل والإجازة ومدّة اليقظة والقيلولة والأثر خلال النهار. استوضح التغيّرات الصحية والأدوية والكافيين والمواد الأخرى وتوقيتها بالنسبة للنوم.',
+    ),
+  },
+  insomniaSymptoms: {
+    publisher: 'NHLBI',
+    title: 'Insomnia Symptoms',
+    date: '2022-03-24',
+    accessed,
+    url: 'https://www.nhlbi.nih.gov/health/insomnia/symptoms',
+    part: 'Symptoms, early waking and daytime effects',
+    setting: 'Public information adapted for adult interviews. No duration or frequency cut-off.',
+    rationale: L(
+      'Separate time to fall asleep, waking during sleep, waking earlier than intended and feeling unrested. Check how these vary and affect the day.',
+      'ميّز بين الوقت اللازم للنوم والاستيقاظ أثناء النوم والاستيقاظ المبكّر والشعور بعدم الراحة. استوضح التفاوت والأثر خلال النهار.',
+    ),
+  },
+  saudiSleep: {
+    publisher: 'Saudi Ministry of Health',
+    title: 'Sleep Apnea',
+    date: '2023-12-05 (article update)',
+    accessed,
+    url: 'https://www.moh.gov.sa/en/HealthAwareness/EducationalContent/Diseases/Mental/Pages/Sleep-Apnea.aspx',
+    part: 'Sleep apnea and symptoms, gasping, interrupted breathing and daytime sleepiness',
+    setting: 'Saudi public information. Adult history only.',
+    rationale: L(
+      'Clarify observed breathing interruptions or gasping, recovery and daytime effects. A witness may notice events the person cannot recall. A report cannot establish sleep apnoea.',
+      'استوضح توقّفات التنفّس أو اللهاث الملحوظ والتعافي والأثر نهارًا. قد يلاحظ الشاهد ما لا يتذكّره الشخص. الإفادة وحدها لا تثبت انقطاع النفس النومي.',
+    ),
+  },
+  drowsyDriving: {
+    publisher: 'National Highway Traffic Safety Administration',
+    title: 'Drowsy Driving',
+    date: 'No publication date shown',
+    accessed,
+    url: 'https://www.nhtsa.gov/risky-driving/drowsy-driving',
+    part: 'Overview and Crash Factors, impaired performance and workplace accidents',
+    setting:
+      'US road safety information adapted to immediate hazards in adult interviews. No driving clearance or legal advice.',
+    rationale: L(
+      'Sleepiness can impair alertness while driving or working. Ask directly about hazards even after a general denial of daytime sleepiness. Involve the supervisor immediately for current danger.',
+      'قد يضعف النعاس الانتباه أثناء القيادة أو العمل. اسأل عن الخطر مباشرةً حتى عند نفي النعاس نهارًا. أشرك المشرف فورًا عند وجود خطر حالي.',
+    ),
+  },
   sensoryChanges: {
     publisher: 'NHS',
     title: 'Hallucinations and hearing voices',

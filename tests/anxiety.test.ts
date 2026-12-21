@@ -98,11 +98,11 @@ test.each(mentalPaths)(
   'all conditional mental health details in %s require fresh evidence after a correction',
   (path) => {
     const covered = new Set<string>()
-    const exercise = (parent: string, prerequisite?: string) => {
+    const exercise = (parent: string, prerequisite?: string, positive = true) => {
       // Denials from an earlier case can conflict with a later independent safety answer.
       const { set, view, all, write, lines } = history(path)
       if (prerequisite) set(prerequisite, true)
-      set(parent, true)
+      set(parent, positive)
       for (const child of view().visible.filter((q) => q.gate && !covered.has(q.key))) {
         const value =
           child.field.type === 'binary'
@@ -121,7 +121,7 @@ test.each(mentalPaths)(
           for (const card of reasoning(all(), lang).flatMap((r) => r.comparisons))
             expect([...card.support, ...card.differences, ...card.context]).not.toContain(id)
         }
-        set(parent, true)
+        set(parent, positive)
         expect(view().stale).toContain(child)
         expect(view().gaps).toContain(child)
       }
@@ -135,6 +135,12 @@ test.each(mentalPaths)(
         exercise(item.key)
     if (path === 'anxiety') exercise('worryControl', 'worry')
     if (path === 'hallucinations') exercise('sensorySleep', 'hearVoices')
+    if (path === 'sleepDisturbance') {
+      exercise('sleepOpportunity', undefined, false)
+      exercise('sleepInitiation', 'sleepDifficulty')
+      exercise('sleepInterrupted', 'sleepDifficulty')
+      exercise('observedBreathingChange', 'mentalWitness')
+    }
     const expected = [...byKey.values()].filter(
       (q) => q.gate && (q.symptom === path || q.also?.includes(path) || q.relevantTo?.includes(path)),
     )

@@ -68,7 +68,7 @@ test('fictional constipation separates effort, zero in the last week, last passa
     const line = lines(lang).find((l) => l.sources.includes(view().read('aidResponse')!.id))!
     expect(line.text).toContain(lang === 'ar' ? 'بحسب المرافق' : 'Collateral account')
     expect(line.complaintId).toBe(view().read('aidResponse')!.scope)
-    expect(line.templateVersion).toBe('33')
+    expect(line.templateVersion).toBe('34')
     expect(
       lines(lang)
         .flatMap((l) => l.sources)

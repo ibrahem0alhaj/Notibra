@@ -1,3 +1,33 @@
+# M03-10 Mania and sleep disturbance
+
+2026-12-20–21 · Started in the clean Cloud checkout on `work` at `fb549fe`. Verified the public repository, HTTPS origin and main as the default branch. [M03-10c–e #44](https://github.com/ibrahem0alhaj/Notibra/pull/44) merged with head `2c01388dd6c4c9c3d30f81c74213f65c4e4a0d98` in the ancestry. Confirmed [PR checks](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50668109153) and waited for [main checks](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50668647944) to pass. Rechecked remote HEAD and main and branched `codex/m03-10-mania-sleep` from `bbe1578e7ba64356546ec462a5cd2f501aad825a`.
+
+## Fictional histories and evidence
+
+- M03-10f · Fixed two definition name collisions during validation. Two [mania tests](../tests/mania.test.ts) identified missing safety gaps for spending and disinhibition. Prioritised these questions for review. `node_modules/.bin/vitest run tests/{mania,mood,anxiety,perceptions,beliefs,mentalPresentation,experiencePresentation,presentations,engine,encounter,sleepHistory}.test.ts --maxWorkers=1` passed 103/103. Checked disagreement, urgent direct observations, withdrawn permission and corrections to episode and lifetime answers.
+- M03-10g · Added [sleep disturbance](../tests/sleepDisturbance.test.ts), [combined reports](../tests/moodSleepPresentation.test.ts) and breathingSymptoms to the focused run above. The full-bank branch test exceeded five seconds at reduced CPU priority alongside Chromium. At normal priority all 126 passed with the same timeout. Verified zero hours, limited opportunity, wanting sleep, feeling rested, longer sleep, interruptions, early waking, sleepiness, separate fatigue and direct safety questions. Checked the independence of mental health and respiratory witnesses, shared sleep study evidence and clearance of stale details.
+- [Eight English and Arabic snapshots](../tests/__snapshots__/moodSleepPresentation.test.ts.snap) cover brief, standard, long and reasoning outputs. Six warnings reversed. Verified active source IDs, agreement across languages, inclusion of warning evidence, exclusion of unsupported statements, stale edits and separate educational evidence and gaps.
+- Supplemental local Node checks over 75 applicable mania definitions and 102 sleep definitions, including relevant shared items, covered 501 and 675 answer states. Checked binary values, numeric limits, text, unknown, unsure, declined, unasked and not applicable, active evidence and gaps in both languages. In 370 and 430 changes to unavailable parent answers, dependent evidence stayed inactive after restoration.
+- Compared all 71 previous histories against the verified base in a separate local archive. All 284 comparisons matched across blank, positive, negative and declined cases with numeric and choice endpoints and fictional text. Compared visible prompts, source keys, priority, active answer IDs, gaps, queue, conflicts, safety, warning fingerprints, factual outputs and reasoning in both languages, excluding versions.
+
+## Browser and privacy checks
+
+`npm run test:e2e -- -g 'offline mania' --workers=2` initially found a diagnostic term in the complaint heading in all four cases. Changed both labels to describe mood or activity while retaining the search aliases. Rebuilt and passed 4/4. The [browser cases](../tests/workspace.spec.ts) at 1280 × 720 and 360 × 800 exercised private prompts, keyboard selection, Arabic RTL, evidence links, a declined safety gap, direct witness attribution, acknowledgement and four independent warning reversals. A witness answer remained empty after permission was restored. Corrections removed the affected details and preserved unrelated facts.
+
+Four additional Chromium 156 runs at 1280 × 800 and 360 × 800 combined English controls with Arabic questions and output and vice versa. Inspected focus, warnings, evidence, question cards and presentation layout. No horizontal page overflow. The warning strip can occupy several lines and compact labels can shorten. Full prompts were readable.
+
+Each mixed-language run made 12 local GET requests without bodies at startup. No requests, console messages, page errors or URL changes during offline entry, presentation or clearing. Local and session storage, cookies, IndexedDB, Cache Storage and service worker registrations stayed empty. Reloading a populated session offline attempted one local root GET and failed with `ERR_INTERNET_DISCONNECTED`. Reconnecting started empty.
+
+## M03-10f/g checkpoint
+
+Node 24.22.3 LTS and npm 11.19.1. Reused the installed dependencies after checking `npm ls --depth=0` and confirming that only the package version changed in the lockfile. `npm audit --audit-level=high` found zero vulnerabilities.
+
+`npm run build` and `npm run test:e2e -- --workers=2` passed 160/160 cases in 7.4 minutes without retries. Playwright flagged both workspace projects as slow. Prettier flagged one wrap in the new browser case. Corrected it and checked that the parsed TypeScript tree, including literals, was identical. Plain text and emitted whitespace differed. Formatting passed for changed TypeScript and TSX files.
+
+The first `npm run check` stopped at a test reading a value before checking the answer status. Updated the assertion to check status, value and collateral source together. The completed run passed type checks, lint, content validation (1,963 questions, 985 conditional prompts and 288 warning rules), 415/415 tests in 63 files and the production build. The rebuilt HTML and all JavaScript hashes matched the browser run.
+
+No independent clinical, bilingual, safeguarding, privacy or local protocol approval. Physical devices, assistive technologies, export and installed offline restart remain outside these checks. See [sources and gaps](CLINICAL_CONTENT.md#m03-10-mania-and-sleep-disturbance).
+
 # M03-10 Panic attacks, hallucinations and delusions
 
 2026-12-20 · Verified a clean Cloud checkout on `work` at `fb549fe`, HTTPS origin, public `ibrahem0alhaj/Notibra`, default branch, remote HEAD and latest main. Fetched main and verified that [M03-10a/b #43](https://github.com/ibrahem0alhaj/Notibra/pull/43) merged with head `d800f3196791af8923a91dd5d86572996d15cb8d` in its ancestry. Confirmed the [PR checks](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50664605965) passed and waited for the [main checks](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50665346890) to pass. Rechecked the remote refs and branched `codex/m03-10-panic-hallucinations-delusions` from `67c67d03df4fc09a50f2e3981c4127393c5ffa4e`.

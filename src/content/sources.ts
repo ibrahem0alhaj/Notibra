@@ -19,6 +19,7 @@ import { jointSources } from './jointSources.ts'
 import { endocrineSources } from './endocrineSources.ts'
 import { urinarySources } from './urinarySources.ts'
 import {
+  moodSleepPaths,
   perceptionPaths,
   mentalPaths,
   eventPaths,
@@ -3781,8 +3782,93 @@ const beliefAlerts = [
   ),
 ]
 
+const moodChangeAlerts = [
+  alert(
+    'activityReview',
+    {
+      op: 'any',
+      terms: [
+        is('overactivity'),
+        is('observedActivity'),
+        {
+          op: 'all',
+          terms: [
+            is('energyRise'),
+            { op: 'any', terms: [is('sleepNeed'), is('elevatedMood'), is('irritable')] },
+          ],
+        },
+      ],
+    },
+    ['activityHistory', 'moodEpisodes'],
+    'Marked overactivity or increased energy with a change in mood or sleep need can affect judgement. Involve the supervisor urgently. Check timing, current safety and separate accounts without waiting for a full history.',
+    'قد تؤثّر الزيادة الكبيرة في النشاط أو زيادة الطاقة مع تغيّر المزاج أو الحاجة للنوم في تقدير الأمور. أشرك المشرف على وجه السرعة وتحقّق من التوقيت والسلامة الحالية والإفادات المنفصلة دون انتظار اكتمال القصة.',
+  ),
+  alert(
+    'perceptionWithChange',
+    is('activityPerception'),
+    ['saudiMood', 'sensoryChanges'],
+    'An unusual experience while awake needs prompt assessment. Involve the supervisor now. Ask about distress, commands and immediate safety. Seek emergency help for any immediate danger.',
+    'تستدعي التجربة الحسّية غير المعتادة أثناء اليقظة تقييمًا عاجلًا. أشرك المشرف الآن واسأل عن الضيق والأوامر والسلامة واطلب المساعدة الطارئة عند أي خطر مباشر.',
+  ),
+  alert(
+    'postnatalActivityReview',
+    is('postnatalActivity'),
+    ['afterBirth', 'postnatalChange'],
+    'A sudden change in activity or perception soon after birth may be an emergency. Involve the supervisor or local emergency team immediately. Check timing and safety for the person and baby.',
+    'قد يكون التغيّر المفاجئ في النشاط أو الإدراك بعد الولادة حالة طارئة. أشرك المشرف أو فريق الطوارئ المحلي فورًا وتحقّق من التوقيت وسلامة الشخص والمولود.',
+  ),
+]
+const activitySafety = [
+  ...mentalAlerts,
+  ...safeguarding,
+  ...moodChangeAlerts,
+  ...changeAlerts.filter((r) => ['attentionConcern', 'agitationConcern'].includes(r.id)),
+]
+const decisionAlerts = [
+  alert(
+    'immediateNeeds',
+    { op: 'any', terms: [is('basicNeeds'), is('activityDanger'), is('exploitationConcern')] },
+    ['activityHistory', 'privateSafety'],
+    'There may be immediate harm or unmet basic needs. Involve the supervisor or local emergency team now. Clarify current danger and support privately and follow safeguarding procedures.',
+    'قد يوجد خطر فوري أو احتياج أساسي غير ملبّى. أشرك المشرف أو فريق الطوارئ المحلي الآن. استوضح الخطر الحالي والدعم على انفراد واتّبع إجراءات الحماية.',
+  ),
+  alert(
+    'decisionsReview',
+    { op: 'any', terms: [is('disinhibition'), is('unusualSpending')] },
+    'activityHistory',
+    'Changes in spending or usual limits may have serious consequences. Review ongoing commitments, pressure and personal safety privately with the supervisor now.',
+    'قد تترتّب على تغيّر الإنفاق أو تجاوز الحدود المعتادة آثار جسيمة. راجع الالتزامات القائمة وأي ضغوط والسلامة الشخصية على انفراد مع المشرف الآن.',
+    'important',
+  ),
+]
+
+const sleepPatternAlerts = [
+  alert(
+    'currentSleepHazard',
+    is('sleepHazardNow'),
+    ['drowsyDriving', 'sleepDriving'],
+    'Difficulty staying awake can put people in immediate danger. Involve the supervisor or local emergency team now. Clarify the current task and anyone at risk without delaying help.',
+    'قد تعرّض صعوبة البقاء يقظًا الأشخاص لخطر فوري. أشرك المشرف أو فريق الطوارئ المحلي الآن. تحقّق من المهمة الحالية ومن قد يتعرّض للخطر دون تأخير المساعدة.',
+  ),
+  alert(
+    'sleepBreathingReview',
+    { op: 'any', terms: [is('pauseReport'), is('observedBreathingChange')] },
+    ['saudiSleep', 'sleepHistory', 'sleepNhs'],
+    'A report of pauses or gasping during sleep needs clinical review. Check breathing and responsiveness now, who noticed the event and how it ended. Involve the supervisor promptly and seek emergency help for current danger.',
+    'تستدعي الإفادة عن توقّفات التنفّس أو اللهاث أثناء النوم مراجعة سريرية. تحقّق من التنفّس والاستجابة الآن ومن لاحظ الحدث وكيف انتهى. أشرك المشرف سريعًا واطلب مساعدة طارئة عند وجود خطر حالي.',
+    'important',
+  ),
+]
+
 // Each alert is indexed only for the pathways with applicable trigger questions.
 export const pathwayAlerts = {
+  sleepDisturbance: [
+    ...activitySafety,
+    ...sleepAlerts.filter((r) => ['sleepSafety', 'sleepEmergency'].includes(r.id)),
+    ...nightAlerts.filter((r) => r.id === 'wakingChoke'),
+    ...sleepPatternAlerts,
+  ],
+  mania: [...activitySafety, ...decisionAlerts],
   depressiveSymptoms: mentalAlerts,
   anxiety: anxietyAlerts,
   delusions: [...mentalAlerts, ...safeguarding, ...changeAlerts, ...beliefAlerts],
@@ -3914,6 +4000,9 @@ export const pathwayAlerts = {
   other: [],
 }
 export const alerts = [
+  ...sleepPatternAlerts,
+  ...moodChangeAlerts,
+  ...decisionAlerts,
   ...safeguarding,
   ...panicAlerts,
   ...changeAlerts,
@@ -3996,6 +4085,26 @@ export const alerts = [
 export function referenceFor(q: Question, symptom?: Symptom): Source {
   if (!symptom) return q.ref
   // Use the same history references as the episode's specific timing prompts.
+  if (moodSleepPaths.includes(symptom)) {
+    if (
+      symptom === 'sleepDisturbance' &&
+      ['unrefreshed', 'dayFatigue', 'sleepyDay', 'daySleepPattern'].includes(q.key)
+    )
+      return 'insomniaSymptoms'
+    if (q.key === 'dizzyConfusion') return 'acuteConfusion'
+    if (
+      [
+        'duration',
+        'otherStart',
+        'changeIntake',
+        'changeIntakeTiming',
+        'mentalCare',
+        'mentalCareDetail',
+      ].includes(q.key) ||
+      q.ref === 'mentalFunction'
+    )
+      return symptom === 'sleepDisturbance' ? 'sleepInterview' : 'activityHistory'
+  }
   if (perceptionPaths.includes(symptom)) {
     if (q.key === 'dizzyConfusion') return 'acuteConfusion'
     if (['giFever', 'duration', 'otherStart'].includes(q.key)) return 'psychosisHistory'
