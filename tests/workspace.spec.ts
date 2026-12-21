@@ -5463,3 +5463,140 @@ for (const lang of ['en', 'ar'] as const) {
     await clear([usual, noticed, site, task, baseline, earlier, region, spread, tingling, historyDetail])
   })
 }
+
+for (const lang of ['en', 'ar'] as const) {
+  test('offline tremor, gait and fall evidence in ' + lang, async ({ page, isMobile }) => {
+    const { ar, yes, no, dir, picker, add, fill, clear } = await offlineHistory(
+      page,
+      isMobile,
+      lang,
+      'tremorSudden',
+    )
+    const during = ar ? 'أثناء النوبة' : 'During the event'
+    const daily = ar ? 'القدرة على النشاط اليومي' : 'Daily function'
+    const medical = ar ? 'التاريخ الطبي' : 'Medical history'
+    const usual = ar ? 'وقت السحور' : 'before dawn'
+    const noticed = ar ? 'عند الفطور' : 'at breakfast'
+    const rest = ar ? 'تخفّ مع الحركة' : 'eases on moving'
+    const task = ar ? 'صبّ القهوة' : 'pouring coffee'
+    const prior = ar ? 'إصابة قديمة بالرأس' : 'old head injury'
+    const onset = ar ? 'الشهر الماضي' : 'last month'
+    const baseline = ar ? 'أمشي إلى السوق' : 'walk to the market'
+    const current = ar ? 'أحتاج مساعدة' : 'help from a friend'
+    const steps = ar ? 'خطوات قصيرة' : 'shorter steps'
+    const fall = ar ? 'أمس على الدرج' : 'yesterday on stairs'
+    const first = await add(ar ? 'يدي ترجف' : 'shaky hands', 'tremor')
+    await (await choice(page, 'tremorSudden', yes)).press('Space')
+    await expect(page.locator('.strip')).toBeInViewport()
+    await fill('neuroLastUsual', usual)
+    await (await choice(page, 'neuroLastUsual', ar ? 'تقريبي' : 'Approximate')).press('Space')
+    await fill('neuroNoticed', noticed)
+    await (await question(page, 'neuroStart')).locator('.state').selectOption('unknown')
+    await chooseAnswer(page, 'tremorEpisode', yes)
+    await section(page, during)
+    const atRest = await question(page, 'tremorRest')
+    await expect(atRest.locator('.prompt')).toHaveAttribute('dir', dir)
+    await atRest.locator('button.icon').press('Enter')
+    await expect(atRest).toContainText('movementTypes')
+    await atRest.locator('button.icon').press('Enter')
+    await chooseAnswer(page, 'tremorRest', yes)
+    await fill('tremorRestDetail', rest)
+    await chooseAnswer(page, 'tremorPosture', no)
+    await chooseAnswer(page, 'tremorAction', yes)
+    await fill('tremorTask', task)
+    await chooseAnswer(page, 'tremorTarget', yes)
+    await width(page)
+    await section(page, medical)
+    await chooseAnswer(page, 'brainHistory', yes)
+    await fill('brainHistoryDetail', prior)
+    const second = await add(ar ? 'تغيرت مشيتي' : 'unsteady gait', 'gaitDisturbance', 'gaitSudden')
+    await expect(await choice(page, 'tremorEpisode', yes)).toHaveAttribute('aria-pressed', 'false')
+    await expect((await question(page, 'neuroLastUsual')).locator('input')).toHaveValue('')
+    await fill('neuroStart', onset)
+    await chooseAnswer(page, 'gaitChange', yes)
+    await chooseAnswer(page, 'gaitFallHead', yes)
+    await section(page, during)
+    await fill('gaitBaseline', baseline)
+    await fill('gaitCurrent', current)
+    await fill('gaitSteps', steps)
+    await section(page, daily)
+    await fill('gaitFallCount', '2')
+    await fill('gaitFallWhen', fall)
+    await expect(page.locator('#questionIndex option[value=gaitFallPattern]')).toHaveCount(1)
+    await section(page, medical)
+    await expect((await question(page, 'brainHistoryDetail')).locator('input')).toHaveValue(prior)
+    await page.locator('.strip').press('Enter')
+    await expect(page.locator('#safety')).toBeFocused()
+    const warnings = page.locator('.safety .warning')
+    await expect(warnings).toHaveCount(3)
+    await expect(page.locator('.safetyQuestions')).toContainText(
+      ar ? 'وقت البداية إن عُرف' : 'Onset if known',
+    )
+    const sudden = ar ? 'رجفة مفاجئة' : 'Sudden shaking'
+    const head = ar ? 'ارتطام الرأس في سقوط حديث' : 'Recent fall with head impact'
+    await warnings.filter({ hasText: sudden }).locator('.option').press('Enter')
+    await expect(warnings).toHaveCount(3)
+    await width(page)
+    const presentation = tab(page, ar ? 'العرض' : 'Presentation')
+    await presentation.click()
+    const mode = page.locator('.format select')
+    const report = page.locator('.narrative')
+    for (const format of ['brief', 'standard', 'long']) {
+      await mode.selectOption(format)
+      await expect(report).toHaveAttribute('dir', dir)
+      for (const value of [usual, noticed, rest, task, onset, baseline, current, steps, fall])
+        await expect(report).toContainText(value)
+      await expect(report).not.toContainText(/Parkinson|باركنسون|supervisor|المشرف|fracture|كسر/i)
+      await width(page)
+    }
+    await expect(report).toContainText(prior)
+    await report.locator('.statement').filter({ hasText: task }).press('Enter')
+    await report.locator('.evidence button').filter({ hasText: 'tremorTask · r' }).press('Enter')
+    await expect(picker).toHaveValue(first)
+    await expect(page.locator('#q-tremorTask')).toBeFocused()
+    await chooseAnswer(page, 'tremorAction', no)
+    await expect(page.locator('#questionIndex option[value=tremorTask]')).toHaveCount(0)
+    await chooseAnswer(page, 'tremorAction', yes)
+    await expect((await question(page, 'tremorTask')).locator('input')).toHaveValue('')
+    await presentation.click()
+    await mode.selectOption('reasoning')
+    const teaching = page.locator('.education')
+    await expect(teaching).toHaveAttribute('dir', dir)
+    await expect(teaching.locator('article')).toHaveCount(3)
+    await expect(report).toHaveCount(0)
+    await expect(teaching).not.toContainText(task)
+    await teaching.locator('summary').filter({ hasText: 'fallHistory' }).press('Enter')
+    await expect(teaching).toContainText('Vanderbilt University Medical Center')
+    await width(page)
+    await teaching.locator('button').filter({ hasText: 'gaitFallWhen · r' }).press('Enter')
+    await expect(picker).toHaveValue(second)
+    await expect(page.locator('#q-gaitFallWhen')).toBeFocused()
+    await presentation.click()
+    for (const [label, key, entry, count] of [
+      [sudden, 'tremorSudden', first, 2],
+      [head, 'gaitFallHead', second, 1],
+    ] as const) {
+      await warnings.locator('.link').filter({ hasText: label }).press('Enter')
+      await expect(picker).toHaveValue(entry)
+      await expect(page.locator('#q-' + key)).toBeFocused()
+      await chooseAnswer(page, key, no)
+      await presentation.click()
+      await expect(warnings).toHaveCount(count)
+    }
+    await warnings.locator('.link').press('Enter')
+    await expect(page.locator('#q-gaitFallCount')).toBeFocused()
+    await fill('gaitFallCount', '0')
+    await expect(page.locator('#questionIndex option[value=gaitFallWhen]')).toHaveCount(0)
+    await presentation.click()
+    await expect(warnings).toHaveCount(0)
+    await expect(page.locator('.strip')).toHaveCount(0)
+    await expect(page.locator('.log')).toBeVisible()
+    await expect(teaching.locator('article')).toHaveCount(2)
+    await mode.selectOption('long')
+    for (const value of [task, fall]) await expect(report).not.toContainText(value)
+    for (const value of [prior, rest, noticed, usual, onset, baseline, current, steps])
+      await expect(report).toContainText(value)
+    await width(page)
+    await clear([prior, rest, task, noticed, usual, onset, baseline, current, steps, fall])
+  })
+}

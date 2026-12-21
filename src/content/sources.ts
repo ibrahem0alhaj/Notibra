@@ -21,6 +21,7 @@ import { jointSources } from './jointSources.ts'
 import { endocrineSources } from './endocrineSources.ts'
 import { urinarySources } from './urinarySources.ts'
 import {
+  movementPaths,
   deficitPaths,
   neuroEvents,
   safetyPaths,
@@ -3956,6 +3957,90 @@ const changeSafety = [
   ...sleepAlerts.filter((r) => r.id === 'sleepEmergency'),
 ]
 
+const movementAcute = alert(
+  'movementAcute',
+  {
+    op: 'any',
+    terms: [
+      'muscleSudden',
+      'numbSudden',
+      'neuroFocal',
+      'suddenFace',
+      'suddenSpeech',
+      'dizzyConfusion',
+      'doubleVision',
+      'visionLoss',
+    ].map((key) => is(key)),
+  },
+  ['neuroTiming', 'acuteConfusion'],
+  'A new neurological change may be time-sensitive even after recovery. Involve the supervisor and emergency team immediately. Clarify the last usual state and first observation without delaying help.',
+  'قد يستدعي التغيّر العصبي الجديد تدخّلًا عاجلًا حتى بعد التحسّن. أشرك المشرف وفريق الطوارئ فورًا واستوضح آخر وقت للحالة المعتادة وأول ملاحظة للتغيّر دون تأخير المساعدة.',
+)
+const tremorAlerts = [
+  alert(
+    'shakingChange',
+    { op: 'any', terms: [is('tremorSudden'), is('tremorRapid'), is('newUnsteady')] },
+    ['movementTypes', 'neuroTiming', 'tremorGlucose'],
+    'Sudden or rapidly worsening shaking or a new walking problem needs immediate supervisory assessment. Check timing, awareness and other neurological changes without asking for a demonstration.',
+    'تستدعي الرجفة المفاجئة أو المتفاقمة بسرعة أو صعوبة المشي الجديدة تقييم المشرف فورًا. استوضح التوقيت والوعي والتغيّرات العصبية الأخرى دون طلب أداء الحركات.',
+  ),
+  alert(
+    'shakingAwareness',
+    is('tremorAwareness'),
+    ['eventSequence', 'seizureEmergency'],
+    'Loss of awareness or responsiveness may indicate an emergency. Involve the supervisor and emergency team immediately. Check breathing, recovery and any witness account.',
+    'قد يدلّ فقدان الوعي أو توقّف الاستجابة على حالة طارئة. أشرك المشرف وفريق الطوارئ فورًا وتحقّق من التنفّس والتعافي وإفادة الشاهد إن وُجد.',
+  ),
+  alert(
+    'glucoseNow',
+    is('tremorLow'),
+    'tremorGlucose',
+    'Low glucose can impair consciousness. Involve the supervisor or emergency team immediately. Check alertness and the reported reading without waiting for further answers.',
+    'قد يؤثّر انخفاض السكر في الوعي. أشرك المشرف أو فريق الطوارئ فورًا وتحقّق من الوعي والقراءة المذكورة دون انتظار بقية الإجابات.',
+  ),
+  alert(
+    'shakingAfterReduction',
+    is('tremorAfterReduction'),
+    ['tremorWithdrawal', 'alcoholChange'],
+    'Shaking after cutting down may signal withdrawal. Involve the supervisor or emergency team immediately. Clarify the timing and check for confusion or seizures in private.',
+    'قد تشير الرجفة بعد تقليل تناول الكحول إلى انسحاب. أشرك المشرف أو فريق الطوارئ فورًا واستوضح التوقيت واحتمال التشوّش أو التشنّجات على انفراد.',
+  ),
+]
+export const reportedFall: Predicate = {
+  op: 'any',
+  terms: [{ op: 'gt', key: 'gaitFallCount', value: 0 }, is('gaitFallRecall')],
+}
+const gaitAlerts = [
+  alert(
+    'walkingChange',
+    { op: 'any', terms: [is('gaitSudden'), is('gaitUnable'), is('gaitRapid')] },
+    ['neuroTiming', 'muscleProgression', 'fallHistory'],
+    'A sudden or rapidly worsening gait change or a new inability to stand or walk can signal a neurological emergency. Involve the supervisor and emergency team now, even after improvement. Do not ask the person to walk.',
+    'قد ينذر التغيّر المفاجئ أو السريع في المشي أو العجز الجديد عن الوقوف أو المشي بحالة عصبية طارئة. أشرك المشرف وفريق الطوارئ فورًا حتى بعد التحسّن ولا تطلب من الشخص المشي.',
+  ),
+  alert(
+    'fallInjury',
+    { op: 'any', terms: [is('gaitFallHead'), is('gaitFallInjury')] },
+    ['fallTrauma', 'fallHistory'],
+    'Recent head impact or possible serious injury needs immediate assessment. Involve the supervisor or emergency team now. Clarify timing, consciousness and medicines without asking the person to move.',
+    'يحتاج ارتطام الرأس مؤخرًا أو احتمال إصابة خطيرة إلى تقييم فوري. أشرك المشرف أو فريق الطوارئ الآن واستوضح التوقيت والوعي والأدوية دون طلب الحركة.',
+  ),
+  alert(
+    'fallBlackout',
+    is('gaitFallBlackout'),
+    'fallAwareness',
+    'A blackout around a recent fall can have serious causes or consequences. Involve the supervisor and emergency team immediately. Clarify the order of events and recovery.',
+    'قد يكون لفقد الوعي قرب وقت سقوط حديث أسباب أو عواقب خطيرة. أشرك المشرف وفريق الطوارئ فورًا واستوضح ترتيب الأحداث والتعافي.',
+  ),
+  alert(
+    'fallReview',
+    reportedFall,
+    'fallHistory',
+    'Review prior falls with the supervisor. Clarify injury, baseline mobility, medicines and support. Check for immediate danger independently of the number of falls.',
+    'راجع السقوط السابق مع المشرف واستوضح الإصابات والتنقّل المعتاد والأدوية والمساعدة المتاحة. تحقّق من الخطر الفوري بغضّ النظر عن عدد مرات السقوط.',
+    'important',
+  ),
+]
 const deficitAlerts = [
   alert(
     'deficitAcute',
@@ -4169,6 +4254,12 @@ const safetyChecks = [
 
 // Each alert is indexed only for the pathways with applicable trigger questions.
 export const pathwayAlerts = {
+  tremor: [movementAcute, ...tremorAlerts],
+  gaitDisturbance: [
+    movementAcute,
+    ...gaitAlerts,
+    ...deficitChecks.filter((r) => ['deficitProgression', 'backSphincter'].includes(r.id)),
+  ],
   numbness: deficitChecks,
   neurologicalWeakness: deficitChecks,
   seizure: [...neuroEventChecks, ...seizureAlerts],
@@ -4333,6 +4424,9 @@ export const pathwayAlerts = {
   other: [],
 }
 export const alerts = [
+  movementAcute,
+  ...gaitAlerts,
+  ...tremorAlerts,
   ...deficitAlerts,
   ...neuroEventAlerts,
   blackoutBleeding,
@@ -4427,7 +4521,8 @@ export const alerts = [
 // Keep the explanation aligned to the current episode when reusing a prompt.
 export function referenceFor(q: Question, symptom?: Symptom): Source {
   if (!symptom) return q.ref
-  if (deficitPaths.includes(symptom)) {
+  if (movementPaths.includes(symptom) && q.key === 'dizzyConfusion') return 'acuteConfusion'
+  if (deficitPaths.includes(symptom) || movementPaths.includes(symptom)) {
     if (q.key === 'dyspNow') return 'muscleBreathing'
     if (
       [

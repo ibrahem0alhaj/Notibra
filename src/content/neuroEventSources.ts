@@ -12,6 +12,113 @@ const book =
   'https://github.com/vanderbilt-internal-medicine/vanderbilt-internal-medicine.github.io/blob/d0f0108757c7cef37db2203c373495316b8652ee/docs/'
 
 export const neuroEventSources = {
+  movementTypes: {
+    ...handbook,
+    title: 'The Neurologic Exam',
+    url: book + 'neurology/The%20Neurologic%20Exam.md',
+    part: 'Motor, Coordination and Gait (rest, action, sustained posture, symmetry, stride, balance and arm swing)',
+    rationale: L(
+      'Separate shaking at rest, while holding a position and during movement. Ask about changes in steps and balance from experience. A history cannot substitute for an examination. Do not ask for a demonstration.',
+      'ميّز بين الرجفة وقت الراحة وعند تثبيت وضعية وأثناء الحركة. اسأل عن تغيّر الخطوات والتوازن من واقع التجربة. القصة لا تغني عن الفحص ولا تطلب أداء الحركات.',
+    ),
+  },
+  movementFunction: {
+    ...handbook,
+    title: 'Parkinson’s Disease',
+    url: book + 'neurology/neurology-parkinson.md',
+    part: 'Presentation (resting tremor, asymmetry, handwriting, speech, starting and turning)',
+    rationale: L(
+      'Clarify the side affected, changes in handwriting, starting to walk and turning. These features can occur together or separately. They do not establish Parkinson’s disease.',
+      'استوضح الجهة المتأثّرة وتغيّر الخط وبدء المشي والالتفاف. قد تظهر هذه السمات مجتمعة أو منفردة ولا تثبت داء باركنسون.',
+    ),
+  },
+  movementHistory: {
+    publisher: 'OpenStax, Rice University, Pharmacology for Nurses',
+    title: 'Introduction to Parkinson’s Disease and Anticholinergic/Anti-Parkinson Drugs',
+    url: 'https://github.com/openstax/osbooks-nursing-external-bundle/blob/128c6c3e0ee66850bd8cbb3aa02be736f10db74e/modules/m00260/index.cnxml',
+    date: 'repository revision 2026-05-05',
+    accessed,
+    part: 'Etiology and Clinical Manifestations (medicines, tremor, rigidity, bradykinesia and postural instability)',
+    setting:
+      'Adult symptom history adapted from nursing education. No examination or diagnostic classification.',
+    rationale: L(
+      'Ask about the first area affected, stiffness, slowing, dexterity, steps and balance. Compare symptom timing with medicines. These reports cannot establish a cause.',
+      'اسأل عن أول موضع تأثّر والتيبّس وبطء الحركة والمهارة اليدوية والخطوات والتوازن. قارن توقيت الأعراض بالأدوية. لا تحدّد هذه الإفادات السبب.',
+    ),
+  },
+  tremorAssociated: {
+    ...handbook,
+    title: 'Hyperthyroidism',
+    url: book + 'endocrinology/endocrinology-hyperthyroidism.md',
+    part: 'Background and Presentation (heat intolerance, tremor, palpitations and weight loss)',
+    rationale: L(
+      'Ask about heat intolerance, palpitations and weight changes around the time of shaking. The combination may occur with thyroid disease but is nonspecific.',
+      'اسأل عن عدم تحمّل الحرّ والخفقان وتغيّر الوزن في فترة الرجفة. قد تجتمع هذه الأعراض في اضطرابات الغدة الدرقية ولها أسباب أخرى.',
+    ),
+  },
+  tremorGlucose: {
+    ...handbook,
+    title: 'Hypoglycemia',
+    url: book + 'endocrinology/endocrinology-hypoglycemia.md',
+    part: 'Background (causes, tremor, palpitations and altered awareness)',
+    rationale: L(
+      'Shaking can accompany low glucose. Ask about meals, diabetes medicines and any reading already available. A report of low glucose now needs immediate assessment without waiting for a number.',
+      'قد تصاحب الرجفة انخفاض السكر. اسأل عن الوجبات وأدوية السكري وأي قراءة متوفّرة. يستدعي الإبلاغ عن انخفاض السكر الآن تقييمًا فوريًا دون انتظار رقم.',
+    ),
+  },
+  tremorWithdrawal: {
+    ...handbook,
+    title: 'Alcohol Use Disorder',
+    url: book + 'psychiatry/psychiatry-alcohol-use-disorder.md',
+    part: 'Background and Presentation (withdrawal, tremor, seizures and delirium)',
+    rationale: L(
+      'Ask privately about shaking after a reduction in regular drinking. Withdrawal may progress to seizures or confusion. Seek immediate supervision without assuming a cause.',
+      'اسأل على انفراد عن الرجفة بعد تقليل تناول الكحول المنتظم. قد يتطوّر الانسحاب إلى تشنّجات أو تشوّش. اطلب إشرافًا فوريًا دون افتراض السبب.',
+    ),
+  },
+  fallHistory: {
+    ...handbook,
+    title: 'Falls',
+    url: book + 'geriatrics/geriatrics-falls.md',
+    part: 'Background (past year, injury and medicines) and Management (vision, hearing and environment)',
+    setting: 'Geriatric teaching extended to adults. No mobility test, prediction or fall score.',
+    rationale: L(
+      'Clarify usual mobility, support, falls, injury and surroundings. Even one prior fall matters for review. Ask about what happened without asking the person to stand or walk.',
+      'استوضح التنقّل المعتاد والمساعدة والسقوط والإصابات والمحيط. حتى السقوط مرّة واحدة يستحقّ المراجعة. اسأل عمّا حدث دون طلب الوقوف أو المشي.',
+    ),
+  },
+  fallTrauma: {
+    ...handbook,
+    title: 'Basic Non-Contrast Head CT Interpretation',
+    url: book + 'radiology/Basic%20Non-Contrast%20Head%20CT%20Interpretation.md',
+    part: 'Introduction and Blood (traumatic epidural, subdural and intraparenchymal bleeding)',
+    setting:
+      'Adult radiology teaching adapted for supervisory review of head impact. No imaging decision.',
+    rationale: L(
+      'Head trauma can be associated with bleeding. Seek immediate assessment of a recent head impact. Clarify timing, consciousness and medicines without waiting for visible injury.',
+      'قد يصاحب إصابة الرأس نزف. اطلب تقييمًا فوريًا لارتطام الرأس مؤخرًا. استوضح التوقيت والوعي والأدوية دون انتظار ظهور إصابة واضحة.',
+    ),
+  },
+  fallAwareness: {
+    ...handbook,
+    title: 'Syncope',
+    url: book + 'cardiology/cardiology-syncope.md',
+    part: 'Background, Classification, Differential diagnosis and Evaluation (presyncope, posture, warning symptoms and trauma)',
+    rationale: L(
+      'Clarify posture and symptoms before a fall, any loss of consciousness and recovery. A fall alone does not establish fainting. A blackout around a recent fall needs urgent review.',
+      'استوضح الوضعية والأعراض قبل السقوط وأي فقد للوعي وكيف كان التعافي. السقوط وحده لا يثبت الإغماء. يستدعي فقد الوعي قرب وقت سقوط حديث مراجعة عاجلة.',
+    ),
+  },
+  walkingBalance: {
+    ...handbook,
+    title: 'Vertigo',
+    url: book + 'neurology/neurology-vertigo.md',
+    part: 'Background (spinning, lightheadedness, presyncope and disequilibrium)',
+    rationale: L(
+      'Distinguish imbalance while walking from spinning or feeling faint. Ask about triggers and timing. These experiences can overlap.',
+      'ميّز بين اختلال التوازن أثناء المشي والإحساس بالدوران أو قرب الإغماء. اسأل عن المحفّزات والتوقيت فقد تتداخل هذه الأعراض.',
+    ),
+  },
   neuroTiming: {
     ...handbook,
     title: 'Stroke',

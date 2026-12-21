@@ -183,6 +183,10 @@ describe('chest history and report', () => {
           set(p.key, field.type === 'choice' ? Object.keys(field.options)[0] : 'fictional')
           return
         }
+        if (p.op === 'state' && (p.value === 'unknown' || p.value === 'unsure')) {
+          answer(p.key, { status: p.value })
+          return
+        }
         if (p.op === 'gt') {
           const parent = byKey.get(p.key)!
           if (parent.gate) activate(parent.gate.when)

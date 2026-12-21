@@ -48,6 +48,7 @@ import {
   urgencyHistory,
 } from './urinary.ts'
 import {
+  movementPaths,
   deficitPaths,
   mentalPaths,
   spellPaths,
@@ -81,6 +82,8 @@ import { stoolChecks, stoolHistory } from './stoolBleeding.ts'
 import { haematemesisChecks, haematemesisHistory } from './haematemesis.ts'
 import { emesisChecks, emesisHistory, emesisSafety } from './emesis.ts'
 import { painPathways } from './pain.ts'
+import { gaitChecks, gaitHistory } from './gait.ts'
+import { tremorChecks, tremorHistory, movementAssociations } from './tremor.ts'
 import {
   deficitOpening,
   deficitTiming,
@@ -250,6 +253,8 @@ export const questions: Question[] = [
   ...fatigueChecks,
   ...haemChecks,
   ...bleedingSafety,
+  ...gaitChecks,
+  ...tremorChecks,
   ...deficitOpening,
   ...muscleChecks,
   ...deficitTiming,
@@ -277,6 +282,9 @@ export const questions: Question[] = [
   ...seizureHistory,
   ...blackoutHistory,
   ...deficitHistory,
+  ...tremorHistory,
+  ...gaitHistory,
+  ...movementAssociations,
   ...motorHistory,
   ...sensoryHistory,
   ...limbChecks,
@@ -1017,6 +1025,7 @@ export const questions: Question[] = [
         'fever',
         'headache',
         ...deficitPaths,
+        ...movementPaths,
         ...mentalPaths,
         ...haemPaths,
         'recurrentInfections',

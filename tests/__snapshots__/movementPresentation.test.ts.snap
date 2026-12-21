@@ -1,0 +1,357 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`four bilingual formats distinguish shaking, walking and falls with shared background > ar brief 1`] = `
+"shared.age | العمر 61 سنة.
+entry.1+1.tremorEpisode | أُبلغ عن رجفة لا إرادية خلال هذه النوبة.
+1.neuroLastUsual | بحسب المرافق، آخر وقت معروف للأداء المعتاد كان نحو «⁨around dawn⁩».
+1.neuroNoticed | لوحظ التغيّر أول مرة «⁨at breakfast⁩».
+1.tremorSudden | أُبلغ عن بداية مفاجئة للرجفة هذه المرّة.
+1.tremorSite | مواضع الرجفة وانتشارها بحسب الإفادة «⁨left hand⁩».
+1.tremorSide | وُصفت الرجفة بأنها أوضح في الجهة اليسرى.
+1.tremorRestDetail | تغيّر الرجفة عند بدء الحركة بحسب الإفادة «⁨eases briefly⁩».
+1.tremorTask | الأنشطة المصاحبة للرجفة بحسب الإفادة «⁨carrying a cup⁩».
+1.tremorRest+1.tremorAction | أُبلغ عن رجفة وقت الراحة مع إسناد الجزء المصاب ورجفة أثناء الحركة المقصودة.
+1.tremorPosture | نُفي وجود رجفة عند الحفاظ على وضعية عكس الجاذبية.
+entry.2+2.gaitChange | أُبلغ عن تغيّر المشي أو التوازن عن المعتاد.
+2.neuroStart | بداية الأعراض بحسب الإفادة كانت نحو «⁨last month⁩».
+2.gaitFallHead | أُبلغ عن ارتطام الرأس في سقوط حديث.
+2.gaitSudden | نُفي وجود تغيّر مفاجئ في المشي أو التوازن.
+2.gaitFallCount | عدد مرات السقوط المذكور خلال آخر ١٢ شهرًا 2.
+2.gaitFallWhen | توقيت آخر سقوط وظروفه بحسب الإفادة «⁨last Friday⁩».
+2.gaitFallAfter | الإصابة والتعافي والرعاية بعد آخر سقوط بحسب الإفادة «⁨help to get up⁩».
+2.gaitBaseline | التنقّل المعتاد قبل هذه النوبة بحسب الإفادة «⁨independent indoors⁩».
+2.gaitSupportDetail | المساعدة المعتادة للتنقّل بحسب الإفادة «⁨stick outside⁩».
+2.gaitCurrent | التنقّل والمساعدة حاليًا بحسب الإفادة «⁨help from another person⁩».
+2.gaitSteps | بحسب المرافق، وُصف نمط الخطوات وحركة الذراعين كالتالي «⁨shorter steps⁩».
+2.gaitSupport+2.gaitStartStop | أُبلغ عن الاستعانة عادةً بوسيلة للتنقّل أو بشخص آخر وصعوبة بدء المشي أو الشعور بثبات القدمين فجأة أثناءه."
+`;
+
+exports[`four bilingual formats distinguish shaking, walking and falls with shared background > ar long 1`] = `
+"shared.age | العمر 61 سنة.
+entry.1+1.tremorEpisode | أُبلغ عن رجفة لا إرادية خلال هذه النوبة.
+1.neuroLastUsual | بحسب المرافق، آخر وقت معروف للأداء المعتاد كان نحو «⁨around dawn⁩».
+1.neuroNoticed | لوحظ التغيّر أول مرة «⁨at breakfast⁩».
+1.tremorSudden | أُبلغ عن بداية مفاجئة للرجفة هذه المرّة.
+1.bloodMedicineTiming | وصف توقيت مميّع الدم وأي تغييرات «⁨usual dose at breakfast⁩».
+1.tremorSite | مواضع الرجفة وانتشارها بحسب الإفادة «⁨left hand⁩».
+1.tremorSide | وُصفت الرجفة بأنها أوضح في الجهة اليسرى.
+1.tremorRestDetail | تغيّر الرجفة عند بدء الحركة بحسب الإفادة «⁨eases briefly⁩».
+1.tremorTask | الأنشطة المصاحبة للرجفة بحسب الإفادة «⁨carrying a cup⁩».
+1.tremorRest+1.tremorAction | أُبلغ عن رجفة وقت الراحة مع إسناد الجزء المصاب ورجفة أثناء الحركة المقصودة.
+1.tremorPosture | نُفي وجود رجفة عند الحفاظ على وضعية عكس الجاذبية.
+1.movementSlow | نُفي وجود بطء الحركات اليومية بمعزل عن الألم.
+entry.2+2.gaitChange | أُبلغ عن تغيّر المشي أو التوازن عن المعتاد.
+2.neuroStart | بداية الأعراض بحسب الإفادة كانت نحو «⁨last month⁩».
+2.gaitFallHead | أُبلغ عن ارتطام الرأس في سقوط حديث.
+2.gaitSudden | نُفي وجود تغيّر مفاجئ في المشي أو التوازن.
+2.bloodMedicineTiming | وصف توقيت مميّع الدم وأي تغييرات «⁨evening dose⁩».
+2.gaitFallCount | عدد مرات السقوط المذكور خلال آخر ١٢ شهرًا 2.
+2.gaitFallWhen | توقيت آخر سقوط وظروفه بحسب الإفادة «⁨last Friday⁩».
+2.gaitFallAfter | الإصابة والتعافي والرعاية بعد آخر سقوط بحسب الإفادة «⁨help to get up⁩».
+2.gaitNear | نُفي وجود مواقف كاد يحدث فيها سقوط.
+2.gaitBaseline | التنقّل المعتاد قبل هذه النوبة بحسب الإفادة «⁨independent indoors⁩».
+2.gaitSupportDetail | المساعدة المعتادة للتنقّل بحسب الإفادة «⁨stick outside⁩».
+2.gaitCurrent | التنقّل والمساعدة حاليًا بحسب الإفادة «⁨help from another person⁩».
+2.gaitSteps | بحسب المرافق، وُصف نمط الخطوات وحركة الذراعين كالتالي «⁨shorter steps⁩».
+2.gaitStartDetail | صعوبة بدء المشي أو مواصلته بحسب الإفادة «⁨at doorways⁩».
+2.gaitSupport+2.gaitStartStop | أُبلغ عن الاستعانة عادةً بوسيلة للتنقّل أو بشخص آخر وصعوبة بدء المشي أو الشعور بثبات القدمين فجأة أثناءه.
+2.movementSlow | أُبلغ عن بطء الحركات اليومية بمعزل عن الألم.
+shared.brainHistoryDetail | التاريخ العصبي السابق بحسب الإفادة «⁨earlier head injury⁩».
+shared.brainHistory | بحسب الإفادة، يشمل التاريخ المرضي إصابة سابقة شديدة في الرأس أو سكتة دماغية أو مرض عصبي آخر.
+shared.antithrombotic | أُبلغ عن استخدام مضاد للتخثر أو للصفائح حاليًا."
+`;
+
+exports[`four bilingual formats distinguish shaking, walking and falls with shared background > ar reasoning 1`] = `
+[
+  [
+    "الرجفة أثناء الراحة والنشاط",
+    "قارن الرجفة وقت الراحة مع الإسناد وعند تثبيت وضعية وأثناء الحركة المقصودة. قد يجتمع أكثر من نمط. استوضح الجهة والمهام والتوقيت دون استنتاج تشخيص من النمط.",
+    "movementTypes",
+    [
+      "1.tremorEpisode",
+      "1.tremorRest",
+      "1.tremorAction",
+    ],
+    [
+      "1.tremorPosture",
+    ],
+    [
+      "1.tremorSite",
+      "1.tremorSide",
+      "1.tremorRestDetail",
+      "1.tremorTask",
+      "1.movementSlow",
+    ],
+    [
+      "1.neuroStart",
+      "1.tremorTarget",
+      "1.neuroCourse",
+      "1.movementStiff",
+      "1.movementMedicine",
+    ],
+  ],
+  [
+    "المشي مقارنة بالقدرة المعتادة",
+    "قارن المساعدة المعتادة بالقدرة الحالية على التنقّل. استوضح بدء المشي والالتفاف والتيبّس والبطء مع الإحساس والتوازن. لا يحدّد نمط المشي وحده السبب.",
+    "movementHistory",
+    [
+      "2.gaitChange",
+    ],
+    [],
+    [
+      "2.neuroStart",
+      "2.gaitBaseline",
+      "2.gaitSupport",
+      "2.gaitSupportDetail",
+      "2.gaitCurrent",
+      "2.gaitSteps",
+      "2.gaitStartStop",
+      "2.movementSlow",
+    ],
+    [
+      "2.tremorEpisode",
+      "2.muscleLoss",
+      "2.senseLoss",
+      "2.gaitTurn",
+      "2.neuroCourse",
+      "2.movementStiff",
+    ],
+  ],
+  [
+    "ظروف السقوط وعواقبه",
+    "ميّز بين السقوط الفعلي والمواقف التي كاد يحدث فيها سقوط. قارن المحيط والأعراض السابقة والإصابة والتعافي. لا يثبت السقوط فقدان الوعي أو سببًا معيّنًا.",
+    "fallHistory",
+    [
+      "2.gaitFallCount",
+    ],
+    [],
+    [
+      "2.gaitFallWhen",
+      "2.gaitFallAfter",
+      "2.gaitFallHead",
+      "2.gaitNear",
+      "shared.antithrombotic",
+    ],
+    [
+      "2.gaitFallInjury",
+      "2.gaitFallBlackout",
+      "2.gaitFallBefore",
+      "2.gaitFallPattern",
+      "2.movementMedicine",
+    ],
+  ],
+]
+`;
+
+exports[`four bilingual formats distinguish shaking, walking and falls with shared background > ar standard 1`] = `
+"shared.age | العمر 61 سنة.
+entry.1+1.tremorEpisode | أُبلغ عن رجفة لا إرادية خلال هذه النوبة.
+1.neuroLastUsual | بحسب المرافق، آخر وقت معروف للأداء المعتاد كان نحو «⁨around dawn⁩».
+1.neuroNoticed | لوحظ التغيّر أول مرة «⁨at breakfast⁩».
+1.tremorSudden | أُبلغ عن بداية مفاجئة للرجفة هذه المرّة.
+1.bloodMedicineTiming | وصف توقيت مميّع الدم وأي تغييرات «⁨usual dose at breakfast⁩».
+1.tremorSite | مواضع الرجفة وانتشارها بحسب الإفادة «⁨left hand⁩».
+1.tremorSide | وُصفت الرجفة بأنها أوضح في الجهة اليسرى.
+1.tremorRestDetail | تغيّر الرجفة عند بدء الحركة بحسب الإفادة «⁨eases briefly⁩».
+1.tremorTask | الأنشطة المصاحبة للرجفة بحسب الإفادة «⁨carrying a cup⁩».
+1.tremorRest+1.tremorAction | أُبلغ عن رجفة وقت الراحة مع إسناد الجزء المصاب ورجفة أثناء الحركة المقصودة.
+1.tremorPosture | نُفي وجود رجفة عند الحفاظ على وضعية عكس الجاذبية.
+1.movementSlow | نُفي وجود بطء الحركات اليومية بمعزل عن الألم.
+entry.2+2.gaitChange | أُبلغ عن تغيّر المشي أو التوازن عن المعتاد.
+2.neuroStart | بداية الأعراض بحسب الإفادة كانت نحو «⁨last month⁩».
+2.gaitFallHead | أُبلغ عن ارتطام الرأس في سقوط حديث.
+2.gaitSudden | نُفي وجود تغيّر مفاجئ في المشي أو التوازن.
+2.bloodMedicineTiming | وصف توقيت مميّع الدم وأي تغييرات «⁨evening dose⁩».
+2.gaitFallCount | عدد مرات السقوط المذكور خلال آخر ١٢ شهرًا 2.
+2.gaitFallWhen | توقيت آخر سقوط وظروفه بحسب الإفادة «⁨last Friday⁩».
+2.gaitFallAfter | الإصابة والتعافي والرعاية بعد آخر سقوط بحسب الإفادة «⁨help to get up⁩».
+2.gaitNear | نُفي وجود مواقف كاد يحدث فيها سقوط.
+2.gaitBaseline | التنقّل المعتاد قبل هذه النوبة بحسب الإفادة «⁨independent indoors⁩».
+2.gaitSupportDetail | المساعدة المعتادة للتنقّل بحسب الإفادة «⁨stick outside⁩».
+2.gaitCurrent | التنقّل والمساعدة حاليًا بحسب الإفادة «⁨help from another person⁩».
+2.gaitSteps | بحسب المرافق، وُصف نمط الخطوات وحركة الذراعين كالتالي «⁨shorter steps⁩».
+2.gaitStartDetail | صعوبة بدء المشي أو مواصلته بحسب الإفادة «⁨at doorways⁩».
+2.gaitSupport+2.gaitStartStop | أُبلغ عن الاستعانة عادةً بوسيلة للتنقّل أو بشخص آخر وصعوبة بدء المشي أو الشعور بثبات القدمين فجأة أثناءه.
+2.movementSlow | أُبلغ عن بطء الحركات اليومية بمعزل عن الألم.
+shared.brainHistoryDetail | التاريخ العصبي السابق بحسب الإفادة «⁨earlier head injury⁩».
+shared.brainHistory | بحسب الإفادة، يشمل التاريخ المرضي إصابة سابقة شديدة في الرأس أو سكتة دماغية أو مرض عصبي آخر.
+shared.antithrombotic | أُبلغ عن استخدام مضاد للتخثر أو للصفائح حاليًا."
+`;
+
+exports[`four bilingual formats distinguish shaking, walking and falls with shared background > en brief 1`] = `
+"shared.age | The patient is 61 years old.
+entry.1+1.tremorEpisode | The patient reports involuntary shaking during this episode.
+1.neuroLastUsual | Collateral account — The last known time at usual function was approximately «⁨around dawn⁩».
+1.neuroNoticed | The change was first noticed «⁨at breakfast⁩».
+1.tremorSudden | The patient reports a sudden onset of shaking this time.
+1.tremorSite | The sites and spread of shaking were described as «⁨left hand⁩».
+1.tremorSide | The shaking was described as more noticeable on the left.
+1.tremorRestDetail | The change in shaking on starting to move was described as «⁨eases briefly⁩».
+1.tremorTask | Activities associated with shaking were described as «⁨carrying a cup⁩».
+1.tremorRest+1.tremorAction | The patient reports shaking at rest with the affected area supported and shaking during purposeful movement.
+1.tremorPosture | The patient denies shaking while maintaining a posture against gravity.
+entry.2+2.gaitChange | The patient reports a change from usual walking or balance.
+2.neuroStart | Reported symptom onset was approximately «⁨last month⁩».
+2.gaitFallHead | The patient reports hitting the head in a recent fall.
+2.gaitSudden | The patient denies a sudden change in walking or balance.
+2.gaitFallCount | The reported number of falls in the past 12 months was 2.
+2.gaitFallWhen | The timing and setting of the last fall were described as «⁨last Friday⁩».
+2.gaitFallAfter | Injury, recovery and care after the last fall were described as «⁨help to get up⁩».
+2.gaitBaseline | Usual mobility before this episode was described as «⁨independent indoors⁩».
+2.gaitSupportDetail | Usual mobility support was described as «⁨stick outside⁩».
+2.gaitCurrent | Current mobility and support were described as «⁨help from another person⁩».
+2.gaitSteps | Collateral account — Step pattern and arm movement were described as «⁨shorter steps⁩».
+2.gaitSupport+2.gaitStartStop | The patient reports usual use of a mobility aid or help from another person and difficulty starting to walk or feet seeming to stick while walking."
+`;
+
+exports[`four bilingual formats distinguish shaking, walking and falls with shared background > en long 1`] = `
+"shared.age | The patient is 61 years old.
+entry.1+1.tremorEpisode | The patient reports involuntary shaking during this episode.
+1.neuroLastUsual | Collateral account — The last known time at usual function was approximately «⁨around dawn⁩».
+1.neuroNoticed | The change was first noticed «⁨at breakfast⁩».
+1.tremorSudden | The patient reports a sudden onset of shaking this time.
+1.bloodMedicineTiming | Blood thinner timing and changes were described as «⁨usual dose at breakfast⁩».
+1.tremorSite | The sites and spread of shaking were described as «⁨left hand⁩».
+1.tremorSide | The shaking was described as more noticeable on the left.
+1.tremorRestDetail | The change in shaking on starting to move was described as «⁨eases briefly⁩».
+1.tremorTask | Activities associated with shaking were described as «⁨carrying a cup⁩».
+1.tremorRest+1.tremorAction | The patient reports shaking at rest with the affected area supported and shaking during purposeful movement.
+1.tremorPosture | The patient denies shaking while maintaining a posture against gravity.
+1.movementSlow | The patient denies slowing of everyday movements apart from pain.
+entry.2+2.gaitChange | The patient reports a change from usual walking or balance.
+2.neuroStart | Reported symptom onset was approximately «⁨last month⁩».
+2.gaitFallHead | The patient reports hitting the head in a recent fall.
+2.gaitSudden | The patient denies a sudden change in walking or balance.
+2.bloodMedicineTiming | Blood thinner timing and changes were described as «⁨evening dose⁩».
+2.gaitFallCount | The reported number of falls in the past 12 months was 2.
+2.gaitFallWhen | The timing and setting of the last fall were described as «⁨last Friday⁩».
+2.gaitFallAfter | Injury, recovery and care after the last fall were described as «⁨help to get up⁩».
+2.gaitNear | The patient denies near falls.
+2.gaitBaseline | Usual mobility before this episode was described as «⁨independent indoors⁩».
+2.gaitSupportDetail | Usual mobility support was described as «⁨stick outside⁩».
+2.gaitCurrent | Current mobility and support were described as «⁨help from another person⁩».
+2.gaitSteps | Collateral account — Step pattern and arm movement were described as «⁨shorter steps⁩».
+2.gaitStartDetail | Difficulty starting or continuing to walk was described as «⁨at doorways⁩».
+2.gaitSupport+2.gaitStartStop | The patient reports usual use of a mobility aid or help from another person and difficulty starting to walk or feet seeming to stick while walking.
+2.movementSlow | The patient reports slowing of everyday movements apart from pain.
+shared.brainHistoryDetail | The earlier neurological history was described as «⁨earlier head injury⁩».
+shared.brainHistory | The reported medical history includes a previous serious head injury, stroke or other neurological illness.
+shared.antithrombotic | The patient reports current anticoagulant or antiplatelet use."
+`;
+
+exports[`four bilingual formats distinguish shaking, walking and falls with shared background > en reasoning 1`] = `
+[
+  [
+    "Shaking at rest and with activity",
+    "Compare supported rest, holding a position and purposeful movement. More than one pattern may occur. Clarify the side, tasks and timing without inferring a diagnosis from the pattern.",
+    "movementTypes",
+    [
+      "1.tremorEpisode",
+      "1.tremorRest",
+      "1.tremorAction",
+    ],
+    [
+      "1.tremorPosture",
+    ],
+    [
+      "1.tremorSite",
+      "1.tremorSide",
+      "1.tremorRestDetail",
+      "1.tremorTask",
+      "1.movementSlow",
+    ],
+    [
+      "1.neuroStart",
+      "1.tremorTarget",
+      "1.neuroCourse",
+      "1.movementStiff",
+      "1.movementMedicine",
+    ],
+  ],
+  [
+    "Walking compared with usual function",
+    "Compare previous support with current mobility. Explore starting, turning, stiffness and slowing alongside sensation and balance. A walking pattern alone does not establish its cause.",
+    "movementHistory",
+    [
+      "2.gaitChange",
+    ],
+    [],
+    [
+      "2.neuroStart",
+      "2.gaitBaseline",
+      "2.gaitSupport",
+      "2.gaitSupportDetail",
+      "2.gaitCurrent",
+      "2.gaitSteps",
+      "2.gaitStartStop",
+      "2.movementSlow",
+    ],
+    [
+      "2.tremorEpisode",
+      "2.muscleLoss",
+      "2.senseLoss",
+      "2.gaitTurn",
+      "2.neuroCourse",
+      "2.movementStiff",
+    ],
+  ],
+  [
+    "Circumstances and consequences of falls",
+    "Separate actual falls from near falls. Compare surroundings, symptoms beforehand, injury and recovery. A fall does not prove a blackout or a particular cause.",
+    "fallHistory",
+    [
+      "2.gaitFallCount",
+    ],
+    [],
+    [
+      "2.gaitFallWhen",
+      "2.gaitFallAfter",
+      "2.gaitFallHead",
+      "2.gaitNear",
+      "shared.antithrombotic",
+    ],
+    [
+      "2.gaitFallInjury",
+      "2.gaitFallBlackout",
+      "2.gaitFallBefore",
+      "2.gaitFallPattern",
+      "2.movementMedicine",
+    ],
+  ],
+]
+`;
+
+exports[`four bilingual formats distinguish shaking, walking and falls with shared background > en standard 1`] = `
+"shared.age | The patient is 61 years old.
+entry.1+1.tremorEpisode | The patient reports involuntary shaking during this episode.
+1.neuroLastUsual | Collateral account — The last known time at usual function was approximately «⁨around dawn⁩».
+1.neuroNoticed | The change was first noticed «⁨at breakfast⁩».
+1.tremorSudden | The patient reports a sudden onset of shaking this time.
+1.bloodMedicineTiming | Blood thinner timing and changes were described as «⁨usual dose at breakfast⁩».
+1.tremorSite | The sites and spread of shaking were described as «⁨left hand⁩».
+1.tremorSide | The shaking was described as more noticeable on the left.
+1.tremorRestDetail | The change in shaking on starting to move was described as «⁨eases briefly⁩».
+1.tremorTask | Activities associated with shaking were described as «⁨carrying a cup⁩».
+1.tremorRest+1.tremorAction | The patient reports shaking at rest with the affected area supported and shaking during purposeful movement.
+1.tremorPosture | The patient denies shaking while maintaining a posture against gravity.
+1.movementSlow | The patient denies slowing of everyday movements apart from pain.
+entry.2+2.gaitChange | The patient reports a change from usual walking or balance.
+2.neuroStart | Reported symptom onset was approximately «⁨last month⁩».
+2.gaitFallHead | The patient reports hitting the head in a recent fall.
+2.gaitSudden | The patient denies a sudden change in walking or balance.
+2.bloodMedicineTiming | Blood thinner timing and changes were described as «⁨evening dose⁩».
+2.gaitFallCount | The reported number of falls in the past 12 months was 2.
+2.gaitFallWhen | The timing and setting of the last fall were described as «⁨last Friday⁩».
+2.gaitFallAfter | Injury, recovery and care after the last fall were described as «⁨help to get up⁩».
+2.gaitNear | The patient denies near falls.
+2.gaitBaseline | Usual mobility before this episode was described as «⁨independent indoors⁩».
+2.gaitSupportDetail | Usual mobility support was described as «⁨stick outside⁩».
+2.gaitCurrent | Current mobility and support were described as «⁨help from another person⁩».
+2.gaitSteps | Collateral account — Step pattern and arm movement were described as «⁨shorter steps⁩».
+2.gaitStartDetail | Difficulty starting or continuing to walk was described as «⁨at doorways⁩».
+2.gaitSupport+2.gaitStartStop | The patient reports usual use of a mobility aid or help from another person and difficulty starting to walk or feet seeming to stick while walking.
+2.movementSlow | The patient reports slowing of everyday movements apart from pain.
+shared.brainHistoryDetail | The earlier neurological history was described as «⁨earlier head injury⁩».
+shared.brainHistory | The reported medical history includes a previous serious head injury, stroke or other neurological illness.
+shared.antithrombotic | The patient reports current anticoagulant or antiplatelet use."
+`;
