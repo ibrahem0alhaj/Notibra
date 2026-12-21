@@ -67,6 +67,7 @@ export const waterPaths: Symptom[] = ['polyuria', 'polydipsia']
 export const metabolicPaths: Symptom[] = [...waterPaths, 'weightLoss', 'urinaryFrequency']
 export const weightPaths: Symptom[] = ['weightLoss', 'weightGain']
 export const urinaryPaths: Symptom[] = ['dysuria', 'urinaryFrequency', 'urinaryUrgency']
+export const movementPaths: Symptom[] = ['tremor', 'gaitDisturbance']
 export const deficitPaths: Symptom[] = ['neurologicalWeakness', 'numbness']
 export const neuroEvents: Symptom[] = ['seizure', 'lossOfConsciousness']
 export const dizzyPaths: Symptom[] = ['dizziness', 'vertigo']
@@ -1607,6 +1608,53 @@ export const catalog = {
       'نوبات صرع',
     ],
   },
+  tremor: {
+    id: 'tremor',
+    label: L('Tremor', 'الرعاش'),
+    aliases: [
+      'tremors',
+      'hand tremor',
+      'shaky hands',
+      'shaking hands',
+      'hand shaking',
+      'resting tremor',
+      'action tremor',
+      'رعشة',
+      'رعاش',
+      'رجفة اليد',
+      'رعشة اليد',
+      'رعشة باليدين',
+      'يدي ترجف',
+      'رجفة باليد',
+      'رعاش أثناء الحركة',
+    ],
+  },
+  gaitDisturbance: {
+    id: 'gaitDisturbance',
+    label: L('Gait disturbance', 'اضطراب المشي'),
+    aliases: [
+      'gait',
+      'gait change',
+      'gait problems',
+      'gait disturbances',
+      'walking difficulty',
+      'difficulty walking',
+      'unsteady gait',
+      'unsteady walking',
+      'trouble walking',
+      'shuffling gait',
+      'balance when walking',
+      'صعوبة المشي',
+      'صعوبة في المشي',
+      'عدم اتزان المشي',
+      'اختلال التوازن أثناء المشي',
+      'تغير المشي',
+      'تغيرت مشيتي',
+      'أترنح بالمشي',
+      'مشي غير متزن',
+      'أتعثر وأنا أمشي',
+    ],
+  },
   neurologicalWeakness: {
     id: 'neurologicalWeakness',
     label: L('Neurological weakness', 'ضعف الحركة'),
@@ -1716,6 +1764,8 @@ export function suggestsChest(input: string) {
 // Keep the presenting history immediately after initial assessment when
 // reusing questions from other sections (such as nausea or exposures).
 const focusedSection: Partial<Record<Symptom, Section>> = {
+  tremor: 'during',
+  gaitDisturbance: 'during',
   abdomen: 'pain',
   jaundice: 'colour',
   nightSweats: 'associated',

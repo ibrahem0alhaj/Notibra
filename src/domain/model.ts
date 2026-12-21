@@ -1,4 +1,4 @@
-export const version = '0.26.0'
+export const version = '0.27.0'
 export type Lang = 'en' | 'ar'
 export type Label = Record<Lang, string>
 export const L = (en: string, ar: string): Label => ({ en, ar })
@@ -88,6 +88,8 @@ export type Answer = Input & {
   stale: boolean
 }
 export type Symptom =
+  | 'gaitDisturbance'
+  | 'tremor'
   | 'numbness'
   | 'neurologicalWeakness'
   | 'seizure'
@@ -203,6 +205,16 @@ export type Predicate =
   | { op: 'not'; term: Predicate }
   | { op: 'any' | 'all'; terms: Predicate[] }
 export type Source =
+  | 'fallHistory'
+  | 'fallTrauma'
+  | 'fallAwareness'
+  | 'walkingBalance'
+  | 'movementTypes'
+  | 'movementFunction'
+  | 'tremorAssociated'
+  | 'tremorGlucose'
+  | 'tremorWithdrawal'
+  | 'movementHistory'
   | 'neuroTiming'
   | 'neuroSensation'
   | 'sensoryChanges'

@@ -14,7 +14,7 @@ import {
   habitPaths,
   emesisPaths,
 } from './catalog.ts'
-import { is, fluidRouteKeys, animalRoutes, sensoryKeys } from './sources.ts'
+import { is, fluidRouteKeys, animalRoutes, reportedFall, sensoryKeys } from './sources.ts'
 
 // An entry opens a comparison for teaching. No weighting or diagnostic classification.
 // Only explicitly listed binary features can be compared as present or denied.
@@ -136,6 +136,83 @@ export const teaching = [
     ),
     both(is('loss'), any(is('tongueBite'), is('headTurn'), is('confusionAfter'))),
     ['tongueBite', 'headTurn', 'confusionAfter'],
+  ),
+  interviewTopic(
+    'tremorPatternReview',
+    ['tremor'],
+    'movementTypes',
+    L('Shaking at rest and with activity', 'الرجفة أثناء الراحة والنشاط'),
+    L(
+      'Compare supported rest, holding a position and purposeful movement. More than one pattern may occur. Clarify the side, tasks and timing without inferring a diagnosis from the pattern.',
+      'قارن الرجفة وقت الراحة مع الإسناد وعند تثبيت وضعية وأثناء الحركة المقصودة. قد يجتمع أكثر من نمط. استوضح الجهة والمهام والتوقيت دون استنتاج تشخيص من النمط.',
+    ),
+    is('tremorEpisode'),
+    ['tremorRest', 'tremorPosture', 'tremorAction'],
+    [
+      'neuroStart',
+      'neuroCourse',
+      'tremorSite',
+      'tremorSide',
+      'tremorRestDetail',
+      'tremorPostureDetail',
+      'tremorTask',
+      'tremorTarget',
+      'movementSlow',
+      'movementStiff',
+      'movementMedicine',
+    ],
+  ),
+  interviewTopic(
+    'walkingPattern',
+    ['gaitDisturbance'],
+    'movementHistory',
+    L('Walking compared with usual function', 'المشي مقارنة بالقدرة المعتادة'),
+    L(
+      'Compare previous support with current mobility. Explore starting, turning, stiffness and slowing alongside sensation and balance. A walking pattern alone does not establish its cause.',
+      'قارن المساعدة المعتادة بالقدرة الحالية على التنقّل. استوضح بدء المشي والالتفاف والتيبّس والبطء مع الإحساس والتوازن. لا يحدّد نمط المشي وحده السبب.',
+    ),
+    is('gaitChange'),
+    [],
+    [
+      'neuroStart',
+      'neuroCourse',
+      'gaitBaseline',
+      'gaitSupport',
+      'gaitSupportDetail',
+      'gaitCurrent',
+      'gaitSteps',
+      'gaitStartStop',
+      'gaitTurn',
+      'movementSlow',
+      'movementStiff',
+      'senseLoss',
+      'muscleLoss',
+      'tremorEpisode',
+    ],
+  ),
+  interviewTopic(
+    'fallContext',
+    ['gaitDisturbance'],
+    'fallHistory',
+    L('Circumstances and consequences of falls', 'ظروف السقوط وعواقبه'),
+    L(
+      'Separate actual falls from near falls. Compare surroundings, symptoms beforehand, injury and recovery. A fall does not prove a blackout or a particular cause.',
+      'ميّز بين السقوط الفعلي والمواقف التي كاد يحدث فيها سقوط. قارن المحيط والأعراض السابقة والإصابة والتعافي. لا يثبت السقوط فقدان الوعي أو سببًا معيّنًا.',
+    ),
+    reportedFall,
+    [],
+    [
+      'gaitFallWhen',
+      'gaitFallBefore',
+      'gaitFallAfter',
+      'gaitFallPattern',
+      'gaitFallHead',
+      'gaitFallInjury',
+      'gaitFallBlackout',
+      'gaitNear',
+      'movementMedicine',
+      'antithrombotic',
+    ],
   ),
   interviewTopic(
     'acuteDeficit',

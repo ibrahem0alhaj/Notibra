@@ -1,6 +1,6 @@
 import { L } from '../domain/model.ts'
 import { choice, free, group } from './builder.ts'
-import { deficitPaths } from './catalog.ts'
+import { movementPaths, deficitPaths } from './catalog.ts'
 import { is } from './sources.ts'
 
 const urgent = group('urgent', 'neuroTiming', 'critical', 'neurologicalWeakness')
@@ -8,6 +8,8 @@ const during = group('during', 'neuroTiming', 'important', 'neurologicalWeakness
 const motor = group('function', 'muscleHistory', 'important', 'neurologicalWeakness')
 const both = { also: deficitPaths.filter((path) => path !== 'neurologicalWeakness') }
 const detail = { ...both, field: free }
+const movement = { also: [...both.also, ...movementPaths] }
+const movementDetail = { ...movement, field: free }
 const side = choice({
   left: L('the left side only', 'الجهة اليسرى فقط'),
   right: L('the right side only', 'الجهة اليمنى فقط'),
@@ -28,7 +30,7 @@ export const deficitOpening = [
       'new weakness or sensory loss on one side during this episode',
       'ضعف أو نقص إحساس جديد في جهة واحدة خلال هذه النوبة',
     ),
-    both,
+    movement,
   ),
   urgent(
     'numbSudden',
@@ -41,7 +43,7 @@ export const deficitOpening = [
       'sudden loss or reduction of sensation during this episode',
       'فقدان الإحساس أو نقصه فجأة خلال هذه النوبة',
     ),
-    both,
+    movement,
   ),
   urgent(
     'neuroWake',
@@ -64,7 +66,7 @@ export const deficitTiming = [
       'متى آخر مرّة كنت تتحرّك وتحسّ بالأشياء مثل عادتك قبل هالتغيّر؟',
     ),
     L('The last known time at usual function was {}.', 'آخر وقت معروف للأداء المعتاد كان {}.'),
-    detail,
+    movementDetail,
   ),
   urgent(
     'neuroNoticed',
@@ -74,7 +76,7 @@ export const deficitTiming = [
       'متى لاحظت أنت أو أحد معك أول تغيّر؟',
     ),
     L('The change was first noticed {}.', 'لوحظ التغيّر أول مرة {}.'),
-    detail,
+    movementDetail,
   ),
   urgent(
     'neuroStart',
@@ -84,7 +86,7 @@ export const deficitTiming = [
       'إذا تعرف، متى بدأ التغيّر فعلًا؟ ممكن يكون قبل ما أحد ينتبه له.',
     ),
     L('Reported symptom onset was {}.', 'بداية الأعراض بحسب الإفادة كانت {}.'),
-    detail,
+    movementDetail,
   ),
   urgent(
     'numbRapid',
@@ -97,7 +99,7 @@ export const deficitTiming = [
       'rapidly worsening or spreading numbness during this episode',
       'خدر يتفاقم أو ينتشر بسرعة خلال هذه النوبة',
     ),
-    { ...both, ref: 'muscleProgression' },
+    { also: [...both.also, 'gaitDisturbance'], ref: 'muscleProgression' },
   ),
   urgent(
     'senseLoss',
@@ -107,7 +109,7 @@ export const deficitTiming = [
       'هالمرّة حسّيت إن الإحساس في أي منطقة من جسمك خفّ عن المعتاد أو اختفى تمامًا؟',
     ),
     L('reduced or absent sensation during this episode', 'نقص الإحساس أو غيابه خلال هذه النوبة'),
-    { ...both, ref: 'neuroSensation' },
+    { ...movement, ref: 'neuroSensation' },
   ),
 ]
 
@@ -123,7 +125,7 @@ export const deficitHistory = [
       'Usual function before the change was described as {}.',
       'الأداء المعتاد قبل التغيّر بحسب الإفادة {}.',
     ),
-    detail,
+    { field: free, also: [...both.also, 'tremor'] },
   ),
   during(
     'neuroCircumstances',
@@ -136,7 +138,7 @@ export const deficitHistory = [
       'The first change, circumstances and progression were described as {}.',
       'وُصفت البداية وظروفها وتطوّر الأعراض كالتالي {}.',
     ),
-    detail,
+    movementDetail,
   ),
   during(
     'neuroCourse',
@@ -144,7 +146,7 @@ export const deficitHistory = [
     L('How have these changes been since they began?', 'كيف كانت هالتغيّرات من يوم بدت؟'),
     L('The reported course was {}.', 'وُصف مسار الأعراض بأنه {}.'),
     {
-      ...both,
+      ...movement,
       field: choice({
         resolved: L(
           'a single episode with return to usual function',
@@ -163,7 +165,7 @@ export const deficitHistory = [
       'Return to usual movement and sensation was reported {}.',
       'عادت الحركة والإحساس للحالة المعتادة بحسب الإفادة {}.',
     ),
-    { ...detail, when: is('neuroCourse', 'resolved') },
+    { ...movementDetail, when: is('neuroCourse', 'resolved') },
   ),
   during(
     'neuroSpells',
@@ -173,7 +175,7 @@ export const deficitHistory = [
       'كم مرّة تكرّرت وكم استمرّت كل مرّة؟ وش كان يختلف بين النوبات؟',
     ),
     L('The pattern of episodes was described as {}.', 'نمط النوبات بحسب الإفادة {}.'),
-    { ...detail, when: is('neuroCourse', 'spells') },
+    { ...movementDetail, when: is('neuroCourse', 'spells') },
   ),
   during(
     'neuroRemaining',
@@ -187,7 +189,7 @@ export const deficitHistory = [
       'الأداء الحالي مقارنة بالمعتاد بحسب الإفادة {}.',
     ),
     {
-      ...detail,
+      ...movementDetail,
       when: { op: 'any', terms: [is('neuroCourse', 'ongoing'), is('neuroCourse', 'spells')] },
     },
   ),
@@ -199,7 +201,7 @@ export const deficitHistory = [
       'قبل هالمرّة سبق وصار لك شي مشابه؟',
     ),
     L('a similar change before this episode', 'تغيّر مماثل قبل هذه النوبة'),
-    both,
+    movement,
   ),
   during(
     'neuroPriorDetail',
@@ -212,7 +214,7 @@ export const deficitHistory = [
       'The earlier episode and any assessment were described as {}.',
       'النوبة السابقة وأي تقييم لها بحسب الإفادة {}.',
     ),
-    { ...detail, when: is('neuroPrior') },
+    { ...movementDetail, when: is('neuroPrior') },
   ),
   during(
     'neuroIllness',
