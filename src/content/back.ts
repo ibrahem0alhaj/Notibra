@@ -1,4 +1,4 @@
-import { oncologyPaths } from './catalog.ts'
+import { deficitPaths, oncologyPaths } from './catalog.ts'
 import { L } from '../domain/model.ts'
 import { choice, free, group, number } from './builder.ts'
 import { is, possible } from './sources.ts'
@@ -22,6 +22,7 @@ export const backChecks = [
       'new numbness in the saddle area during this episode',
       'خدر جديد في منطقة العجان أو حولها خلال هذه النوبة',
     ),
+    { also: deficitPaths },
   ),
   check(
     'backEmpty',
@@ -34,7 +35,7 @@ export const backChecks = [
       'new difficulty starting urination or emptying the bladder',
       'صعوبة جديدة في بدء التبوّل أو إفراغ المثانة',
     ),
-    { ref: 'spinalBladder' },
+    { ref: 'spinalBladder', also: deficitPaths },
   ),
   check(
     'backUrge',
@@ -47,7 +48,7 @@ export const backChecks = [
       'a change in awareness of the need to urinate during this episode',
       'تغيّر الإحساس بالحاجة إلى التبوّل خلال هذه النوبة',
     ),
-    { ref: 'spinalBladder' },
+    { ref: 'spinalBladder', also: deficitPaths },
   ),
   check(
     'backUrineLeak',
@@ -57,6 +58,7 @@ export const backChecks = [
       'هالمرّة صار البول ينزل غصب عنك وهذا شي جديد عليك؟',
     ),
     L('new loss of bladder control', 'فقدان حديث للتحكم بالبول'),
+    { also: deficitPaths },
   ),
   check(
     'backBowel',
@@ -66,6 +68,7 @@ export const backChecks = [
       'إذا يناسبك نتكلم على انفراد، هالمرّة صار البراز يطلع غصب عنك وهذا شي جديد عليك؟',
     ),
     L('new loss of bowel control', 'فقدان حديث للتحكم بالبراز'),
+    { also: deficitPaths },
   ),
   check(
     'backLegPower',

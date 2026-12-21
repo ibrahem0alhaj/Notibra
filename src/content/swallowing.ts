@@ -4,6 +4,7 @@ import {
   acuteInfectionPaths,
   nodeSweatPaths,
   surfacePaths,
+  deficitPaths,
   musclePaths,
   dizzyPaths,
   swallowPaths,
@@ -18,6 +19,7 @@ const background = group('history', 'pillHistory')
 const intake = group('intake', 'swallowReview', 'important', 'dysphagia')
 const both = { also: ['odynophagia'] as Symptom[] }
 const neurological = { also: [...both.also, ...dizzyPaths, ...musclePaths] }
+const focalChange = { also: [...neurological.also, ...deficitPaths], ref: 'suddenNeuro' as const }
 const upper = { also: ['odynophagia', 'heartburn'] as Symptom[] }
 const immunePaths: Symptom[] = [
   ...swallowPaths,
@@ -80,7 +82,7 @@ export const swallowChecks = [
       'sudden drooping on one side of the face during the episode',
       'ارتخاء مفاجئ في جانب من الوجه خلال النوبة',
     ),
-    { ...neurological, ref: 'suddenNeuro' },
+    focalChange,
   ),
   check(
     'suddenSide',
@@ -106,7 +108,7 @@ export const swallowChecks = [
       'sudden slurring or difficulty finding words during the episode',
       'ثقل مفاجئ في الكلام أو صعوبة مفاجئة في إيجاد الكلمات خلال النوبة',
     ),
-    { ...neurological, ref: 'suddenNeuro' },
+    focalChange,
   ),
   check(
     'neuroTiming',

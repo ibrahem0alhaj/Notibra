@@ -12,6 +12,39 @@ const book =
   'https://github.com/vanderbilt-internal-medicine/vanderbilt-internal-medicine.github.io/blob/d0f0108757c7cef37db2203c373495316b8652ee/docs/'
 
 export const neuroEventSources = {
+  neuroTiming: {
+    ...handbook,
+    title: 'Stroke',
+    url: book + 'neurology/neurology-stroke-0.md',
+    part: 'Background and Evaluation (focal deficits, last known normal, first observation and medication history)',
+    rationale: L(
+      'Distinguish actual onset, first observation and last usual function. Sudden weakness or sensory loss, speech, vision or balance changes may signal an emergency. Clarify timing even when symptoms improve, without delaying help.',
+      'ميّز بين البداية الفعلية وأول ملاحظة وآخر وقت للأداء المعتاد. قد ينذر الضعف المفاجئ أو فقد الإحساس أو تغيّر الكلام أو الرؤية أو التوازن بحالة طارئة. استوضح التوقيت حتى مع التحسّن دون تأخير طلب المساعدة.',
+    ),
+  },
+  neuroSensation: {
+    ...handbook,
+    title: 'Neuropathy',
+    url: book + 'neurology/Neuropathy.md',
+    part: 'Background, Evaluation and Management (rapid progression)',
+    rationale: L(
+      'Compare local sensory loss after pressure or injury with gradual changes starting in the feet. Ask about burning, altered temperature awareness, balance and diabetes. Distribution alone cannot establish the cause.',
+      'قارن نقص الإحساس الموضعي بعد الضغط أو الإصابة بالتغيّرات التدريجية التي تبدأ في القدمين. اسأل عن الحرقة وتغيّر الإحساس بالحرارة والتوازن والسكري. لا يكفي التوزّع وحده لتحديد السبب.',
+    ),
+  },
+  sensoryChanges: {
+    publisher: 'OpenStax, Pharmacology for Nurses',
+    title: 'Introduction to Multiple Sclerosis and Neuromuscular/Antispasmodic Drugs',
+    url: 'https://github.com/openstax/osbooks-nursing-external-bundle/blob/128c6c3e0ee66850bd8cbb3aa02be736f10db74e/modules/m00262/index.cnxml',
+    date: 'repository revision 2026-05-05',
+    accessed,
+    part: 'Clinical Manifestations (sensory deficits and visual changes)',
+    setting: 'Nursing education. Symptom vocabulary adapted for adults without presuming a cause.',
+    rationale: L(
+      'Ask about tingling separately from loss of sensation. Both can affect the face or limbs. Clarify which sensations changed and where without assuming they occurred together.',
+      'اسأل عن الوخز بمعزل عن نقص الإحساس. قد يتأثّر الوجه أو الأطراف بأيّ منهما. استوضح نوع التغيّر وموضعه دون افتراض تزامنهما.',
+    ),
+  },
   eventSequence: {
     ...handbook,
     title: 'Seizure without Status Epilepticus',

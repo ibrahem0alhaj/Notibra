@@ -164,9 +164,10 @@ describe('chest history and report', () => {
       }
     }
   })
-  test('every authored branch activates, retains evidence, and then requires confirmation', () => {
+  const branchOwners = [...new Set(questions.filter((q) => q.gate).map((q) => q.symptom))]
+  test.each(branchOwners)('%s branches activate, retain evidence and require confirmation', (owner) => {
     for (const q of questions) {
-      if (!q.gate) continue
+      if (!q.gate || q.symptom !== owner) continue
       const { view, set, answer } = setup(
         q.symptom === 'shared' ? (q.relevantTo?.[0] ?? 'chest') : q.symptom,
       )

@@ -1,3 +1,30 @@
+# M03-04 Neurological weakness and numbness
+
+2026-12-21 · M03-04e/f. Clean Cloud checkout on `work` at `c6887d9`. Verified public `ibrahem0alhaj/Notibra`, HTTPS origin, default branch and matching remote HEAD and main. Created `codex/m03-04-neurological-weakness-numbness` from `dc6b1b8` after these checks.
+
+- [#49](https://github.com/ibrahem0alhaj/Notibra/pull/49) merged at `ed96fed`. [Main passed](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50718601904) on the same tree as `c7fd7ba`. The [original PR job](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50718244862/job/156504258479) was cancelled. Retried that job and stopped while queued. On resumption verified [the successful PR retry on c7fd7ba](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50718244862/job/156512761086), satisfying the separate prerequisite.
+- [§0A update #50](https://github.com/ibrahem0alhaj/Notibra/pull/50) merged at `dc6b1b8`. The verify job passed on [PR head 63d775d](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50719793749) and [main dc6b1b8](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50719928269).
+
+## Local history checks
+
+- M03-04e · 78 tests passed across ten files including [neurological weakness](../tests/neurologicalWeakness.test.ts), muscle, back, dizziness, swallowing, seizure, loss of consciousness, presentations, timeline and encounter. Corrected a readonly array type error in the reused facial and speech prompts.
+- M03-04f · [Numbness](../tests/numbness.test.ts), expectoration and engine brought the focused run to 99 passing tests with one worker. The existing all-branches case exceeded five seconds under two workers and again on later single-worker and isolated runs. Split [the same assertions](../tests/engine.test.ts) into 83 cases grouped by history or shared scope. All 1,109 gated questions remain covered with the default timeout. The test count reflects this split.
+- Final focused command `node_modules/.bin/vitest run tests/{neurologicalWeakness,numbness,deficitPresentation,muscle,back,dizziness,swallowing,seizure,lossOfConsciousness,presentations,timeline,encounter,expectoration,engine,anatomy,neuroEventPresentation,arabic,bowelHabit,heartburn,haematemesis,sleepHistory}.test.ts --maxWorkers=2` passed 218 tests. [Eight bilingual snapshots](../tests/__snapshots__/deficitPresentation.test.ts.snap) exercise the three factual formats and separate teaching. Reviewed uncertainty, source links, edits, warnings, Arabic side and course wording and the [exclusion of inactive details](../tests/deficitPresentation.test.ts). Initial unit and browser exclusions matched the word “stroke” in the documented shared prior-history question. The revised checks distinguish that history from unsupported episode claims.
+- A supplemental Node exercise activated each question’s prerequisites and checked 405 weakness and 389 numbness answer states, including the three targeted shared questions. Verified status, gaps and inclusion or exclusion by answer ID in English and Arabic long reports.
+- Compared the previous 80 histories and fallback with `git archive dc6b1b8 src package.json`. All 567 comparisons matched across blank, positive, negative, unknown, unsure, declined and not applicable scenarios. Checked visible prompts, priority, references, gaps, queue, conflicts, safety, warning evidence and all four outputs in both languages. These samples do not exhaust combinations.
+
+## Desktop and 360 px
+
+After `npm run build`, `npm run test:e2e -- --workers=2 -g 'offline neurological weakness|offline back and muscle|offline seizure'` passed 12 tests covering both new histories and the back, muscle, seizure and loss of consciousness regressions.
+
+The [production Chromium cases](../tests/workspace.spec.ts) passed in English and Arabic at 1280 × 720 and 360 × 800. They exercise keyboard selection and focus, RTL, onset uncertainty, approximate last usual function, first observation, distribution, independent episodes, shared history, warning acknowledgement and reversal, safety gaps and all four formats. They also check navigation from warning, factual and teaching evidence. Checked horizontal fit and stale answer exclusion after corrections. The page loaded locally before going offline. There were no external requests, requests while offline, browser console events or page errors. Local and session storage, IndexedDB, Cache Storage, service workers and cookies were empty before and after clearing. The URL stayed unchanged.
+
+Four supplemental offline Playwright runs at 1280 × 800 and 360 × 800 paired Arabic controls with English prompts and presentations and vice versa. Checked ambiguous weakness choices, presentation direction and width, and inspected desktop and mobile captures. Installed offline reload, physical devices, native screen reader output and a private owner preview were not verified.
+
+## Verification boundary
+
+Node 24.22.3 and npm 11.19.1. `npm ls --depth=0` passed. Reused installed dependencies, with only version metadata changed in the lockfile. Local type checking, lint, content validation and production build passed. `npm audit --audit-level=high` reported zero vulnerabilities. Per §0A the full `npm run check` and `npm run test:e2e` require passing PR CI on the final head. Verify main CI separately after owner merge. [Clinical and language review](CLINICAL_CONTENT.md#m03-04-neurological-weakness-and-numbness) remains open.
+
 # M03-04 Seizure and loss of consciousness
 
 2026-12-21 · M03-04c/d. Verified a clean Cloud checkout on `work` at `c6887d9`, public `ibrahem0alhaj/Notibra`, HTTPS origin and default branch. [M03-10l #48](https://github.com/ibrahem0alhaj/Notibra/pull/48) merged at `2263c59611caf0dca29984c2a58e63cdbdd6854f` with head `ea6e40224176280f3f5bcd34db169a5793331ea5` in the ancestry. [PR CI](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50714838554) and [main CI](https://github.com/ibrahem0alhaj/Notibra/actions/runs/50715791613) passed. Remote HEAD and latest main matched that merge. Branched `codex/m03-04-seizure-loss-of-consciousness` there.

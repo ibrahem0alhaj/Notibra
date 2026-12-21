@@ -5327,3 +5327,139 @@ for (const lang of ['en', 'ar'] as const) {
     await clear([situation, recall, movement, response, prodrome, waiting, period, residual])
   })
 }
+
+for (const lang of ['en', 'ar'] as const) {
+  test('offline neurological weakness and numbness evidence in ' + lang, async ({ page, isMobile }) => {
+    const { ar, yes, no, dir, picker, add, fill, clear } = await offlineHistory(
+      page,
+      isMobile,
+      lang,
+      'neuroFocal',
+    )
+    const during = ar ? 'أثناء النوبة' : 'During the event'
+    const daily = ar ? 'القدرة على النشاط اليومي' : 'Daily function'
+    const medical = ar ? 'التاريخ الطبي' : 'Medical history'
+    const usual = ar ? 'بعد العشاء' : 'after dinner'
+    const noticed = ar ? 'وقت الفطور' : 'at breakfast'
+    const site = ar ? 'الذراع اليسرى' : 'left arm'
+    const task = ar ? 'احتجت مساعدة باللبس' : 'needed help dressing'
+    const earlier = ar ? 'من الشتاء الماضي' : 'last winter'
+    const region = ar ? 'أطراف أصابع القدم' : 'tips of toes'
+    const spread = ar ? 'وصل للكاحلين' : 'reached both ankles'
+    const tingling = ar ? 'الكعب آخر الليل' : 'heel late at night'
+    const baseline = ar ? 'ألبس بنفسي' : 'dressing independently'
+    const historyDetail = ar ? 'إصابة قديمة بالرأس' : 'old head injury'
+    const first = await add(ar ? 'ضعف' : 'weakness', 'neurologicalWeakness')
+    const initial = await question(page, 'neuroFocal')
+    await expect(initial.locator('.prompt')).toHaveAttribute('dir', dir)
+    await initial.locator('button.icon').press('Enter')
+    await expect(initial).toContainText('neuroTiming')
+    await initial.locator('button.icon').press('Enter')
+    await (await choice(page, 'muscleSudden', yes)).press('Space')
+    await expect(page.locator('.strip')).toBeInViewport()
+    await chooseAnswer(page, 'muscleLoss', yes)
+    await chooseAnswer(page, 'suddenSpeech', no)
+    await fill('neuroLastUsual', usual)
+    await (await choice(page, 'neuroLastUsual', ar ? 'تقريبي' : 'Approximate')).press('Space')
+    await fill('neuroNoticed', noticed)
+    await (await question(page, 'neuroStart')).locator('.state').selectOption('unknown')
+    await section(page, daily)
+    await chooseAnswer(page, 'motorSide', ar ? 'الجهة اليسرى فقط' : 'the left side only')
+    await fill('motorSite', site)
+    await fill('motorTask', task)
+    await section(page, during)
+    await fill('neuroBaseline', baseline)
+    await section(page, medical)
+    await chooseAnswer(page, 'brainHistory', yes)
+    await fill('brainHistoryDetail', historyDetail)
+    const second = await add(ar ? 'تنميل' : 'pins and needles', 'numbness')
+    await expect(await choice(page, 'muscleLoss', yes)).toHaveAttribute('aria-pressed', 'false')
+    await expect((await question(page, 'neuroLastUsual')).locator('input')).toHaveValue('')
+    await fill('neuroStart', earlier)
+    await chooseAnswer(page, 'senseLoss', yes)
+    await chooseAnswer(page, 'numbRapid', yes)
+    await section(page, during)
+    await chooseAnswer(page, 'sensorySide', ar ? 'جانبي الجسم' : 'both sides')
+    await fill('sensorySite', region)
+    await chooseAnswer(page, 'feetFirst', yes)
+    await fill('feetSpread', spread)
+    await chooseAnswer(page, 'sensoryTingle', yes)
+    await fill('tinglingSite', tingling)
+    await section(page, medical)
+    await expect((await question(page, 'brainHistoryDetail')).locator('input')).toHaveValue(
+      historyDetail,
+    )
+    await page.locator('.strip').press('Enter')
+    await expect(page.locator('#safety')).toBeFocused()
+    const warnings = page.locator('.safety .warning')
+    await expect(warnings).toHaveCount(2)
+    await expect(page.locator('.safetyQuestions')).toContainText(
+      ar ? 'وقت البداية إن عُرف' : 'Onset if known',
+    )
+    const sudden = ar ? 'ضعف مفاجئ' : 'Sudden loss of strength'
+    await warnings.filter({ hasText: sudden }).locator('.option').press('Enter')
+    await expect(warnings).toHaveCount(2)
+    await width(page)
+    const presentation = tab(page, ar ? 'العرض' : 'Presentation')
+    await presentation.click()
+    const mode = page.locator('.format select')
+    const report = page.locator('.narrative')
+    for (const format of ['brief', 'standard', 'long']) {
+      await mode.selectOption(format)
+      await expect(report).toHaveAttribute('dir', dir)
+      for (const value of [usual, noticed, site, task, baseline, earlier, region, tingling])
+        await expect(report).toContainText(value)
+      await expect(report).toContainText(ar ? 'نحو' : 'approximately')
+      // The shared history explicitly lists stroke as one of several prior conditions.
+      const historyPhrase = ar
+        ? 'إصابة سابقة شديدة في الرأس أو سكتة دماغية أو مرض عصبي آخر'
+        : 'a previous serious head injury, stroke or other neurological illness'
+      const rendered = await report.innerText()
+      expect(rendered.replace(historyPhrase, '')).not.toMatch(
+        /supervisor|stroke|neuropathy|المشرف|سكتة|اعتلال الأعصاب/i,
+      )
+      await width(page)
+    }
+    await expect(report).toContainText(historyDetail)
+    await report.locator('.statement').filter({ hasText: spread }).press('Enter')
+    await report.locator('.evidence button').filter({ hasText: 'feetSpread · r' }).press('Enter')
+    await expect(picker).toHaveValue(second)
+    await expect(page.locator('#q-feetSpread')).toBeFocused()
+    await chooseAnswer(page, 'feetFirst', no)
+    await chooseAnswer(page, 'feetFirst', yes)
+    await expect((await question(page, 'feetSpread')).locator('input')).toHaveValue('')
+    await presentation.click()
+    await mode.selectOption('reasoning')
+    const teaching = page.locator('.education')
+    await expect(teaching).toHaveAttribute('dir', dir)
+    await expect(teaching.locator('article')).toHaveCount(2)
+    await expect(report).toHaveCount(0)
+    await expect(teaching).not.toContainText(spread)
+    await width(page)
+    await teaching.locator('button').filter({ hasText: 'motorSite · r' }).press('Enter')
+    await expect(picker).toHaveValue(first)
+    await expect(page.locator('#q-motorSite')).toBeFocused()
+    await presentation.click()
+    await warnings.locator('.link').filter({ hasText: sudden }).press('Enter')
+    await expect(picker).toHaveValue(first)
+    await expect(page.locator('#q-muscleSudden')).toBeFocused()
+    await chooseAnswer(page, 'muscleSudden', no)
+    await chooseAnswer(page, 'muscleLoss', no)
+    await presentation.click()
+    await expect(warnings).toHaveCount(1)
+    await warnings.locator('.link').press('Enter')
+    await expect(picker).toHaveValue(second)
+    await expect(page.locator('#q-numbRapid')).toBeFocused()
+    await chooseAnswer(page, 'numbRapid', no)
+    await presentation.click()
+    await expect(warnings).toHaveCount(0)
+    await expect(page.locator('.strip')).toHaveCount(0)
+    await expect(page.locator('.log')).toBeVisible()
+    await mode.selectOption('long')
+    for (const value of [site, task, spread]) await expect(report).not.toContainText(value)
+    for (const value of [usual, noticed, baseline, earlier, region, tingling, historyDetail])
+      await expect(report).toContainText(value)
+    await width(page)
+    await clear([usual, noticed, site, task, baseline, earlier, region, spread, tingling, historyDetail])
+  })
+}

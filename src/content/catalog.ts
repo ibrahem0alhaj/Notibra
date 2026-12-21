@@ -67,6 +67,7 @@ export const waterPaths: Symptom[] = ['polyuria', 'polydipsia']
 export const metabolicPaths: Symptom[] = [...waterPaths, 'weightLoss', 'urinaryFrequency']
 export const weightPaths: Symptom[] = ['weightLoss', 'weightGain']
 export const urinaryPaths: Symptom[] = ['dysuria', 'urinaryFrequency', 'urinaryUrgency']
+export const deficitPaths: Symptom[] = ['neurologicalWeakness', 'numbness']
 export const neuroEvents: Symptom[] = ['seizure', 'lossOfConsciousness']
 export const dizzyPaths: Symptom[] = ['dizziness', 'vertigo']
 export const swallowPaths: Symptom[] = ['dysphagia', 'odynophagia']
@@ -1119,6 +1120,7 @@ export const catalog = {
       'weak muscles',
       'loss of strength',
       'muscular weakness',
+      'ضعف',
       'weakness',
       'my muscles feel weak',
       'ضعف عضلي',
@@ -1603,6 +1605,52 @@ export const catalog = {
       'جاني تشنج',
       'نوبة سرحان',
       'نوبات صرع',
+    ],
+  },
+  neurologicalWeakness: {
+    id: 'neurologicalWeakness',
+    label: L('Neurological weakness', 'ضعف الحركة'),
+    aliases: [
+      'weakness',
+      'loss of strength',
+      'limb weakness',
+      'one-sided weakness',
+      'weak arm',
+      'weak leg',
+      'weak hand',
+      'hemiparesis',
+      'ضعف',
+      'ضعف عصبي',
+      'ضعف الأطراف',
+      'ضعف في جهة واحدة',
+      'ضعف بجهة وحدة',
+      'يدي ضعفت',
+      'رجلي ضعفت',
+      'ما أقدر أحرك يدي',
+    ],
+  },
+  numbness: {
+    id: 'numbness',
+    label: L('Numbness', 'الخدر والتنميل'),
+    aliases: [
+      'numb',
+      'numb hand',
+      'numb feet',
+      'loss of feeling',
+      'sensory loss',
+      'pins and needles',
+      'tingling',
+      'paraesthesia',
+      'paresthesia',
+      'خدر',
+      'تنميل',
+      'خدران',
+      'تنمّل',
+      'وخز',
+      'يدي تنمل',
+      'رجلي مخدرة',
+      'فقدان الإحساس',
+      'ما أحس بيدي',
     ],
   },
   lossOfConsciousness: {

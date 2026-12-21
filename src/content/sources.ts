@@ -21,6 +21,7 @@ import { jointSources } from './jointSources.ts'
 import { endocrineSources } from './endocrineSources.ts'
 import { urinarySources } from './urinarySources.ts'
 import {
+  deficitPaths,
   neuroEvents,
   safetyPaths,
   moodSleepPaths,
@@ -3955,6 +3956,47 @@ const changeSafety = [
   ...sleepAlerts.filter((r) => r.id === 'sleepEmergency'),
 ]
 
+const deficitAlerts = [
+  alert(
+    'deficitAcute',
+    {
+      op: 'any',
+      terms: [
+        is('muscleSudden'),
+        is('numbSudden'),
+        is('neuroFocal'),
+        is('neuroWake'),
+        is('suddenFace'),
+        is('suddenSpeech'),
+        is('newUnsteady'),
+        is('doubleVision'),
+        is('visionLoss'),
+      ],
+    },
+    'neuroTiming',
+    'A neurological emergency is possible even if symptoms stopped or onset is uncertain. Involve the supervisor and emergency team now. Clarify last usual function and first observation without delaying help.',
+    'قد تكون هناك حالة عصبية طارئة حتى لو زالت الأعراض أو لم تتّضح بدايتها. أشرك المشرف وفريق الطوارئ الآن. استوضح آخر وقت للأداء المعتاد وأول ملاحظة للتغيّر دون تأخير طلب المساعدة.',
+  ),
+  alert(
+    'deficitProgression',
+    { op: 'any', terms: [is('muscleRapid'), is('muscleAscending'), is('numbRapid')] },
+    ['muscleProgression', 'neuroSensation'],
+    'Rapid or ascending changes can accompany a nerve disorder that affects breathing. Seek immediate supervisory assessment. Check breathing, swallowing and how the changes spread.',
+    'قد تصاحب التغيّرات السريعة أو الصاعدة اضطرابًا عصبيًا يؤثّر في التنفّس. اطلب تقييم المشرف فورًا. تحقّق من التنفّس والبلع وكيفية امتداد التغيّرات.',
+  ),
+  alert(
+    'deficitBack',
+    { op: 'all', terms: [is('neuroBack'), { op: 'any', terms: [is('muscleLoss'), is('senseLoss')] }] },
+    ['spinalCompression', 'backHistory'],
+    'New back pain with loss of strength or sensation may reflect spinal cord or nerve compression. Involve the supervisor immediately. Clarify progression, walking and bladder or bowel changes.',
+    'قد يشير ألم الظهر الجديد مع نقص القوة أو الإحساس إلى انضغاط الحبل الشوكي أو الأعصاب. أشرك المشرف فورًا واستوضح تطوّر الأعراض والمشي وتغيّرات التبوّل أو التبرّز.',
+  ),
+]
+const deficitChecks = [
+  ...deficitAlerts,
+  ...muscleAlerts.filter((r) => r.id === 'muscleRespiration'),
+  ...backAlerts.filter((r) => r.id === 'backSphincter'),
+]
 const neuroEventAlerts = [
   alert(
     'eventImmediate',
@@ -4127,6 +4169,8 @@ const safetyChecks = [
 
 // Each alert is indexed only for the pathways with applicable trigger questions.
 export const pathwayAlerts = {
+  numbness: deficitChecks,
+  neurologicalWeakness: deficitChecks,
   seizure: [...neuroEventChecks, ...seizureAlerts],
   lossOfConsciousness: [
     ...neuroEventChecks,
@@ -4289,6 +4333,7 @@ export const pathwayAlerts = {
   other: [],
 }
 export const alerts = [
+  ...deficitAlerts,
   ...neuroEventAlerts,
   blackoutBleeding,
   ...seizureAlerts,
@@ -4382,6 +4427,25 @@ export const alerts = [
 // Keep the explanation aligned to the current episode when reusing a prompt.
 export function referenceFor(q: Question, symptom?: Symptom): Source {
   if (!symptom) return q.ref
+  if (deficitPaths.includes(symptom)) {
+    if (q.key === 'dyspNow') return 'muscleBreathing'
+    if (
+      [
+        'duration',
+        'bodyOrigin',
+        'bodySpread',
+        'weakWalking',
+        'weakWalkingChange',
+        'suddenFace',
+        'suddenSpeech',
+        'newUnsteady',
+        'doubleVision',
+        'visionLoss',
+        'bloodMedicineTiming',
+      ].includes(q.key)
+    )
+      return 'neuroTiming'
+  }
   if (neuroEvents.includes(symptom)) {
     if (q.key === 'unresponsiveNow') return 'seizureEmergency'
     if (['seizureHistory', 'eventMedicines', 'episodeWhen'].includes(q.key)) return 'eventSequence'

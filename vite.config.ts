@@ -32,7 +32,7 @@ export default defineConfig({
             },
             {
               name: 'neurology',
-              test: /[/\\]src[/\\]content[/\\](dizziness|dizzinessSources|neurologicalEvents|neuroEventSources|seizure|lossOfConsciousness)\.ts/,
+              test: /[/\\]src[/\\]content[/\\](dizziness|dizzinessSources|neurologicalEvents|neuroEventSources|neurologicalDeficits|seizure|lossOfConsciousness)\.ts/,
             },
             { name: 'history', test: /[/\\]src[/\\]content[/\\]/ },
           ],

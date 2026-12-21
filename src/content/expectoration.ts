@@ -1,4 +1,5 @@
 import {
+  deficitPaths,
   nodeSweatPaths,
   fatiguePallorPaths,
   haemPaths,
@@ -619,7 +620,16 @@ export const expectoration = [
       'تستخدم مميّع للدم، بما فيه أي دواء يمنع تجمع الصفائح؟',
     ),
     L('current anticoagulant or antiplatelet use', 'استخدام مضاد للتخثر أو للصفائح حاليًا'),
-    { relevantTo: [...both, 'haematemesis', ...stoolPaths, ...haemPaths, ...fatiguePallorPaths] },
+    {
+      relevantTo: [
+        ...both,
+        'haematemesis',
+        ...stoolPaths,
+        ...haemPaths,
+        ...fatiguePallorPaths,
+        ...deficitPaths,
+      ],
+    },
   ),
   exposure(
     'bloodMedicineTiming',
@@ -630,7 +640,14 @@ export const expectoration = [
     ),
     L('Blood thinner timing and changes were described as {}.', 'وصف توقيت مميّع الدم وأي تغييرات {}.'),
     {
-      also: [...also, 'haematemesis', ...stoolPaths, ...haemPaths, ...fatiguePallorPaths],
+      also: [
+        ...also,
+        'haematemesis',
+        ...stoolPaths,
+        ...haemPaths,
+        ...fatiguePallorPaths,
+        ...deficitPaths,
+      ],
       ...text,
       when: is('antithrombotic'),
     },
