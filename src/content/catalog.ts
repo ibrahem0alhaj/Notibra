@@ -28,7 +28,8 @@ const normalize = (s: string) =>
     .trim()
 
 export const perceptionPaths: Symptom[] = ['hallucinations', 'delusions']
-export const experiencePaths: Symptom[] = ['panicAttacks', ...perceptionPaths]
+export const moodSleepPaths: Symptom[] = ['mania', 'sleepDisturbance']
+export const experiencePaths: Symptom[] = ['panicAttacks', ...perceptionPaths, ...moodSleepPaths]
 export const mentalPaths: Symptom[] = ['depressiveSymptoms', 'anxiety', ...experiencePaths]
 export const spellPaths: Symptom[] = ['chills', 'rigors']
 export const eventPaths: Symptom[] = [
@@ -450,6 +451,58 @@ export const catalog = {
       'شايل هم',
       'قلقان',
       'أشيل هم',
+    ],
+  },
+  mania: {
+    id: 'mania',
+    label: L('Unusually high mood or activity', 'ارتفاع المزاج أو زيادة النشاط على غير العادة'),
+    aliases: [
+      'mania',
+      'manic episode',
+      'hypomania',
+      'high mood',
+      'overactivity',
+      'racing thoughts',
+      'unusual energy',
+      'too much energy',
+      'reduced need for sleep',
+      'هوس',
+      'الهوس',
+      'نوبة هوس',
+      'هوس خفيف',
+      'نشاط زائد',
+      'طاقة زايدة',
+      'أفكاري تتسابق',
+      'أنام قليل وما أتعب',
+    ],
+  },
+  sleepDisturbance: {
+    id: 'sleepDisturbance',
+    label: L('Sleep disturbance', 'اضطراب النوم'),
+    aliases: [
+      'sleep disturbances',
+      'insomnia',
+      'difficulty sleeping',
+      'trouble sleeping',
+      'cannot sleep',
+      "can't sleep",
+      'poor sleep',
+      'waking early',
+      'broken sleep',
+      'sleeping too much',
+      'daytime sleepiness',
+      'hypersomnia',
+      'reduced need for sleep',
+      'أرق',
+      'الأرق',
+      'اضطرابات النوم',
+      'ما أقدر أنام',
+      'ما يجيني نوم',
+      'نومي متقطع',
+      'أصحى بدري',
+      'أنام كثير',
+      'نعاس بالنهار',
+      'أنام قليل وما أتعب',
     ],
   },
   panicAttacks: {

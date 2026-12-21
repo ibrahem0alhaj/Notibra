@@ -1,0 +1,319 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`episode sleep need and difficulty, a witness and shared safety across four bilingual formats > ar brief 1`] = `
+"shared.age | العمر 31 سنة.
+entry.1+1.energyRise | أُبلغ عن زيادة ملحوظة في الطاقة خلال هذه الفترة.
+1.otherStart | بداية الشكوى حسب الإفادة «⁨early spring⁩».
+1.sleepNeed+1.elevatedMood | أُبلغ عن الشعور بالراحة مع قلّة الحاجة للنوم خلال هذه الفترة وارتفاع المزاج على غير العادة خلال هذه الفترة.
+1.sleepDifficulty | نُفي وجود صعوبة بدء النوم أو مواصلته رغم الرغبة فيه.
+1.activityCourse | مسار التغيّر والحالة الحالية مقارنة بالمعتاد بحسب الإفادة «⁨started last week⁩».
+1.sampleSleep | بلغ عدد ساعات النوم المقدّر خلال يوم وليلة بما فيه القيلولة 3.
+1.unusualSpending | أُبلغ عن إنفاق أو التزامات مالية أكبر من المعتاد.
+entry.2+2.sleepDifficulty | أُبلغ عن صعوبة بدء النوم أو مواصلته رغم الرغبة فيه.
+2.sleepHazardNow+2.sleepNeed | نُفي وجود صعوبة حاليّة في البقاء يقظًا في وضع قد يسبّب أذى والشعور بالراحة مع قلّة الحاجة للنوم خلال هذه الفترة.
+2.harmEarlier | أُبلغ عن أفكار بإيذاء النفس عمدًا في وقت سابق من هذه الفترة.
+2.sleepContinuity | مرّات الاستيقاظ والعودة للنوم بحسب الإفادة «⁨three awakenings⁩».
+2.sleepOpportunity+2.sleepInterrupted | أُبلغ عن توفّر وقت كافٍ ومكان مناسب للنوم عادةً وتكرار الاستيقاظ أثناء النوم.
+2.sampleSleep | بلغ عدد ساعات النوم المقدّر خلال يوم وليلة بما فيه القيلولة 5.
+2.unsafeSleepiness | أُبلغ عن صعوبة في البقاء يقظًا أثناء القيادة أو مهمة تتطلب الانتباه للسلامة.
+2.observedBreathingChange | يذكر المرافق وجود ملاحظة مباشرة لتوقّف التنفّس لحظات أو اللهاث أثناء النوم.
+2.mentalWitness | أُبلغ عن الموافقة على سماع إفادة شاهد متاح.
+shared.suicideNow | نُفي وجود أفكار انتحارية حاليًا.
+shared.dangerNow | أُبلغ عن خشية من أذى فوري من شخص آخر."
+`;
+
+exports[`episode sleep need and difficulty, a witness and shared safety across four bilingual formats > ar long 1`] = `
+"shared.age | العمر 31 سنة.
+entry.1+1.energyRise | أُبلغ عن زيادة ملحوظة في الطاقة خلال هذه الفترة.
+1.otherStart | بداية الشكوى حسب الإفادة «⁨early spring⁩».
+1.sleepNeed+1.elevatedMood | أُبلغ عن الشعور بالراحة مع قلّة الحاجة للنوم خلال هذه الفترة وارتفاع المزاج على غير العادة خلال هذه الفترة.
+1.sleepDifficulty | نُفي وجود صعوبة بدء النوم أو مواصلته رغم الرغبة فيه.
+1.activityCourse | مسار التغيّر والحالة الحالية مقارنة بالمعتاد بحسب الإفادة «⁨started last week⁩».
+1.sampleSleep | بلغ عدد ساعات النوم المقدّر خلال يوم وليلة بما فيه القيلولة 3.
+1.restedCourse | مدّة قلّة الحاجة للنوم والحالة نهارًا بحسب الإفادة «⁨several days⁩».
+1.choicesImpact | آثار القرارات والمخاوف المستمرّة بحسب الإفادة «⁨cancelled a purchase⁩».
+1.rapidSpeech+1.unusualSpending | أُبلغ عن زيادة واضحة في سرعة الكلام وإنفاق أو التزامات مالية أكبر من المعتاد.
+entry.2+2.sleepDifficulty | أُبلغ عن صعوبة بدء النوم أو مواصلته رغم الرغبة فيه.
+2.sleepHazardNow+2.sleepNeed | نُفي وجود صعوبة حاليّة في البقاء يقظًا في وضع قد يسبّب أذى والشعور بالراحة مع قلّة الحاجة للنوم خلال هذه الفترة.
+2.harmEarlier | أُبلغ عن أفكار بإيذاء النفس عمدًا في وقت سابق من هذه الفترة.
+2.sleepContinuity | مرّات الاستيقاظ والعودة للنوم بحسب الإفادة «⁨three awakenings⁩».
+2.sleepOpportunity+2.sleepInterrupted | أُبلغ عن توفّر وقت كافٍ ومكان مناسب للنوم عادةً وتكرار الاستيقاظ أثناء النوم.
+2.sampleSleep | بلغ عدد ساعات النوم المقدّر خلال يوم وليلة بما فيه القيلولة 5.
+2.unsafeSleepiness | أُبلغ عن صعوبة في البقاء يقظًا أثناء القيادة أو مهمة تتطلب الانتباه للسلامة.
+2.sleepyDay | نُفي وجود صعوبة في البقاء يقظًا نهارًا.
+2.observedBreathingChange | يذكر المرافق وجود ملاحظة مباشرة لتوقّف التنفّس لحظات أو اللهاث أثناء النوم.
+2.observedNights | بحسب المرافق، فترة الملاحظة والنوم واليوم التالي بحسب الإفادة «⁨awake near midnight⁩».
+2.mentalWitness | أُبلغ عن الموافقة على سماع إفادة شاهد متاح.
+shared.suicideNow | نُفي وجود أفكار انتحارية حاليًا.
+shared.dangerNow | أُبلغ عن خشية من أذى فوري من شخص آخر."
+`;
+
+exports[`episode sleep need and difficulty, a witness and shared safety across four bilingual formats > ar reasoning 1`] = `
+[
+  [
+    "الطاقة والمزاج والحاجة للنوم",
+    "قارن تغيّر الطاقة والمزاج والنشاط بالمعتاد. اسأل إن كان النوم القليل كافيًا أو إن كان النوم صعبًا رغم الرغبة فيه. راجع التوقيت والقرارات والإفادات الأخرى مع المشرف. قصر النوم وحده لا يحدّد السبب.",
+    "moodEpisodes",
+    [
+      "1.energyRise",
+      "1.elevatedMood",
+      "1.sleepNeed",
+      "1.rapidSpeech",
+    ],
+    [],
+    [
+      "1.otherStart",
+      "1.activityCourse",
+      "1.sampleSleep",
+      "1.sleepDifficulty",
+      "1.restedCourse",
+      "1.unusualSpending",
+      "shared.suicideNow",
+    ],
+    [
+      "harmNow",
+      "overactivity",
+      "irritable",
+      "activityDanger",
+      "basicNeeds",
+      "activityPerception",
+      "disinhibition",
+      "sleepComparison",
+      "dailyLimit",
+      "activityLow",
+      "racingThoughts",
+      "newPlans",
+      "activityContext",
+      "changeIntake",
+      "duration",
+    ],
+  ],
+  [
+    "فرصة النوم واليقظة نهارًا",
+    "قارن الوقت المتاح للنوم بالنوم الفعلي ومدى الشعور بالراحة. استوضح صعوبة النوم وقلّة الحاجة إليه وطول النوم وتغيّر التنفّس والغفوة دون قصد كلًّا على حدة. تحقّق من الخطر حتى عند نفي النعاس نهارًا.",
+    "sleepInterview",
+    [
+      "2.sleepDifficulty",
+      "2.sleepInterrupted",
+    ],
+    [],
+    [
+      "2.sampleSleep",
+      "2.sleepContinuity",
+      "2.observedNights",
+      "2.observedBreathingChange",
+      "2.sleepHazardNow",
+      "2.unsafeSleepiness",
+      "shared.suicideNow",
+    ],
+    [
+      "harmNow",
+      "energyRise",
+      "pauseReport",
+      "wakingChoke",
+      "drivingIncident",
+      "sleepInitiation",
+      "sleepComparison",
+      "unrefreshed",
+      "dayFatigue",
+      "dozing",
+      "dailyLimit",
+      "sleepSchedule",
+      "sleepTiming",
+      "earlyWaking",
+      "sleepLonger",
+      "sleepRoutine",
+      "sleepHealth",
+      "activityLow",
+      "changeIntake",
+      "duration",
+      "otherStart",
+    ],
+  ],
+]
+`;
+
+exports[`episode sleep need and difficulty, a witness and shared safety across four bilingual formats > ar standard 1`] = `
+"shared.age | العمر 31 سنة.
+entry.1+1.energyRise | أُبلغ عن زيادة ملحوظة في الطاقة خلال هذه الفترة.
+1.otherStart | بداية الشكوى حسب الإفادة «⁨early spring⁩».
+1.sleepNeed+1.elevatedMood | أُبلغ عن الشعور بالراحة مع قلّة الحاجة للنوم خلال هذه الفترة وارتفاع المزاج على غير العادة خلال هذه الفترة.
+1.sleepDifficulty | نُفي وجود صعوبة بدء النوم أو مواصلته رغم الرغبة فيه.
+1.activityCourse | مسار التغيّر والحالة الحالية مقارنة بالمعتاد بحسب الإفادة «⁨started last week⁩».
+1.sampleSleep | بلغ عدد ساعات النوم المقدّر خلال يوم وليلة بما فيه القيلولة 3.
+1.restedCourse | مدّة قلّة الحاجة للنوم والحالة نهارًا بحسب الإفادة «⁨several days⁩».
+1.choicesImpact | آثار القرارات والمخاوف المستمرّة بحسب الإفادة «⁨cancelled a purchase⁩».
+1.rapidSpeech+1.unusualSpending | أُبلغ عن زيادة واضحة في سرعة الكلام وإنفاق أو التزامات مالية أكبر من المعتاد.
+entry.2+2.sleepDifficulty | أُبلغ عن صعوبة بدء النوم أو مواصلته رغم الرغبة فيه.
+2.sleepHazardNow+2.sleepNeed | نُفي وجود صعوبة حاليّة في البقاء يقظًا في وضع قد يسبّب أذى والشعور بالراحة مع قلّة الحاجة للنوم خلال هذه الفترة.
+2.harmEarlier | أُبلغ عن أفكار بإيذاء النفس عمدًا في وقت سابق من هذه الفترة.
+2.sleepContinuity | مرّات الاستيقاظ والعودة للنوم بحسب الإفادة «⁨three awakenings⁩».
+2.sleepOpportunity+2.sleepInterrupted | أُبلغ عن توفّر وقت كافٍ ومكان مناسب للنوم عادةً وتكرار الاستيقاظ أثناء النوم.
+2.sampleSleep | بلغ عدد ساعات النوم المقدّر خلال يوم وليلة بما فيه القيلولة 5.
+2.unsafeSleepiness | أُبلغ عن صعوبة في البقاء يقظًا أثناء القيادة أو مهمة تتطلب الانتباه للسلامة.
+2.sleepyDay | نُفي وجود صعوبة في البقاء يقظًا نهارًا.
+2.observedBreathingChange | يذكر المرافق وجود ملاحظة مباشرة لتوقّف التنفّس لحظات أو اللهاث أثناء النوم.
+2.observedNights | بحسب المرافق، فترة الملاحظة والنوم واليوم التالي بحسب الإفادة «⁨awake near midnight⁩».
+2.mentalWitness | أُبلغ عن الموافقة على سماع إفادة شاهد متاح.
+shared.suicideNow | نُفي وجود أفكار انتحارية حاليًا.
+shared.dangerNow | أُبلغ عن خشية من أذى فوري من شخص آخر."
+`;
+
+exports[`episode sleep need and difficulty, a witness and shared safety across four bilingual formats > en brief 1`] = `
+"shared.age | The patient is 31 years old.
+entry.1+1.energyRise | The patient reports unusually high energy during this period.
+1.otherStart | Reported onset was «⁨early spring⁩».
+1.sleepNeed+1.elevatedMood | The patient reports feeling rested with much less need for sleep during this period and an unusually elevated mood during this period.
+1.sleepDifficulty | The patient denies difficulty falling or staying asleep despite wanting to sleep.
+1.activityCourse | The course and current state compared with usual were described as «⁨started last week⁩».
+1.sampleSleep | The estimated number of hours asleep in a typical day and night, including naps, was 3.
+1.unusualSpending | The patient reports unusually high spending or financial commitments.
+entry.2+2.sleepDifficulty | The patient reports difficulty falling or staying asleep despite wanting to sleep.
+2.sleepHazardNow+2.sleepNeed | The patient denies current difficulty staying awake in a potentially dangerous situation and feeling rested with much less need for sleep during this period.
+2.harmEarlier | The patient reports thoughts of deliberate self-harm earlier in this period.
+2.sleepContinuity | Awakenings and return to sleep were described as «⁨three awakenings⁩».
+2.sleepOpportunity+2.sleepInterrupted | The patient reports usually having enough time and a suitable place to sleep and repeated waking during sleep.
+2.sampleSleep | The estimated number of hours asleep in a typical day and night, including naps, was 5.
+2.unsafeSleepiness | The patient reports difficulty staying awake during driving or another safety-sensitive task.
+2.observedBreathingChange | The informant reports direct observation of a breathing pause or gasping during sleep.
+2.mentalWitness | The patient reports agreement to hear from an available witness.
+shared.suicideNow | The patient denies current thoughts of suicide.
+shared.dangerNow | The patient reports concern about immediate harm from another person."
+`;
+
+exports[`episode sleep need and difficulty, a witness and shared safety across four bilingual formats > en long 1`] = `
+"shared.age | The patient is 31 years old.
+entry.1+1.energyRise | The patient reports unusually high energy during this period.
+1.otherStart | Reported onset was «⁨early spring⁩».
+1.sleepNeed+1.elevatedMood | The patient reports feeling rested with much less need for sleep during this period and an unusually elevated mood during this period.
+1.sleepDifficulty | The patient denies difficulty falling or staying asleep despite wanting to sleep.
+1.activityCourse | The course and current state compared with usual were described as «⁨started last week⁩».
+1.sampleSleep | The estimated number of hours asleep in a typical day and night, including naps, was 3.
+1.restedCourse | Duration and daytime experience on less sleep were described as «⁨several days⁩».
+1.choicesImpact | Effects of decisions and ongoing concerns were described as «⁨cancelled a purchase⁩».
+1.rapidSpeech+1.unusualSpending | The patient reports speaking much faster than usual and unusually high spending or financial commitments.
+entry.2+2.sleepDifficulty | The patient reports difficulty falling or staying asleep despite wanting to sleep.
+2.sleepHazardNow+2.sleepNeed | The patient denies current difficulty staying awake in a potentially dangerous situation and feeling rested with much less need for sleep during this period.
+2.harmEarlier | The patient reports thoughts of deliberate self-harm earlier in this period.
+2.sleepContinuity | Awakenings and return to sleep were described as «⁨three awakenings⁩».
+2.sleepOpportunity+2.sleepInterrupted | The patient reports usually having enough time and a suitable place to sleep and repeated waking during sleep.
+2.sampleSleep | The estimated number of hours asleep in a typical day and night, including naps, was 5.
+2.unsafeSleepiness | The patient reports difficulty staying awake during driving or another safety-sensitive task.
+2.sleepyDay | The patient denies difficulty staying awake during the day.
+2.observedBreathingChange | The informant reports direct observation of a breathing pause or gasping during sleep.
+2.observedNights | Collateral account — The observation window, sleep and next day were described as «⁨awake near midnight⁩».
+2.mentalWitness | The patient reports agreement to hear from an available witness.
+shared.suicideNow | The patient denies current thoughts of suicide.
+shared.dangerNow | The patient reports concern about immediate harm from another person."
+`;
+
+exports[`episode sleep need and difficulty, a witness and shared safety across four bilingual formats > en reasoning 1`] = `
+[
+  [
+    "Energy, mood and sleep need",
+    "Compare changes in energy, mood and activity with the usual pattern. Ask whether less sleep felt sufficient or sleep was difficult despite wanting it. Check timing, decisions and other accounts with the supervisor. A short night alone cannot establish the cause.",
+    "moodEpisodes",
+    [
+      "1.energyRise",
+      "1.elevatedMood",
+      "1.sleepNeed",
+      "1.rapidSpeech",
+    ],
+    [],
+    [
+      "1.otherStart",
+      "1.activityCourse",
+      "1.sampleSleep",
+      "1.sleepDifficulty",
+      "1.restedCourse",
+      "1.unusualSpending",
+      "shared.suicideNow",
+    ],
+    [
+      "harmNow",
+      "overactivity",
+      "irritable",
+      "activityDanger",
+      "basicNeeds",
+      "activityPerception",
+      "disinhibition",
+      "sleepComparison",
+      "dailyLimit",
+      "activityLow",
+      "racingThoughts",
+      "newPlans",
+      "activityContext",
+      "changeIntake",
+      "duration",
+    ],
+  ],
+  [
+    "Sleep opportunity and daytime alertness",
+    "Compare available sleep time with actual sleep and how rested the person feels. Explore difficulty sleeping, reduced need, longer sleep, breathing changes and unintended dozing separately. Check for hazards even if daytime sleepiness is denied.",
+    "sleepInterview",
+    [
+      "2.sleepDifficulty",
+      "2.sleepInterrupted",
+    ],
+    [],
+    [
+      "2.sampleSleep",
+      "2.sleepContinuity",
+      "2.observedNights",
+      "2.observedBreathingChange",
+      "2.sleepHazardNow",
+      "2.unsafeSleepiness",
+      "shared.suicideNow",
+    ],
+    [
+      "harmNow",
+      "energyRise",
+      "pauseReport",
+      "wakingChoke",
+      "drivingIncident",
+      "sleepInitiation",
+      "sleepComparison",
+      "unrefreshed",
+      "dayFatigue",
+      "dozing",
+      "dailyLimit",
+      "sleepSchedule",
+      "sleepTiming",
+      "earlyWaking",
+      "sleepLonger",
+      "sleepRoutine",
+      "sleepHealth",
+      "activityLow",
+      "changeIntake",
+      "duration",
+      "otherStart",
+    ],
+  ],
+]
+`;
+
+exports[`episode sleep need and difficulty, a witness and shared safety across four bilingual formats > en standard 1`] = `
+"shared.age | The patient is 31 years old.
+entry.1+1.energyRise | The patient reports unusually high energy during this period.
+1.otherStart | Reported onset was «⁨early spring⁩».
+1.sleepNeed+1.elevatedMood | The patient reports feeling rested with much less need for sleep during this period and an unusually elevated mood during this period.
+1.sleepDifficulty | The patient denies difficulty falling or staying asleep despite wanting to sleep.
+1.activityCourse | The course and current state compared with usual were described as «⁨started last week⁩».
+1.sampleSleep | The estimated number of hours asleep in a typical day and night, including naps, was 3.
+1.restedCourse | Duration and daytime experience on less sleep were described as «⁨several days⁩».
+1.choicesImpact | Effects of decisions and ongoing concerns were described as «⁨cancelled a purchase⁩».
+1.rapidSpeech+1.unusualSpending | The patient reports speaking much faster than usual and unusually high spending or financial commitments.
+entry.2+2.sleepDifficulty | The patient reports difficulty falling or staying asleep despite wanting to sleep.
+2.sleepHazardNow+2.sleepNeed | The patient denies current difficulty staying awake in a potentially dangerous situation and feeling rested with much less need for sleep during this period.
+2.harmEarlier | The patient reports thoughts of deliberate self-harm earlier in this period.
+2.sleepContinuity | Awakenings and return to sleep were described as «⁨three awakenings⁩».
+2.sleepOpportunity+2.sleepInterrupted | The patient reports usually having enough time and a suitable place to sleep and repeated waking during sleep.
+2.sampleSleep | The estimated number of hours asleep in a typical day and night, including naps, was 5.
+2.unsafeSleepiness | The patient reports difficulty staying awake during driving or another safety-sensitive task.
+2.sleepyDay | The patient denies difficulty staying awake during the day.
+2.observedBreathingChange | The informant reports direct observation of a breathing pause or gasping during sleep.
+2.observedNights | Collateral account — The observation window, sleep and next day were described as «⁨awake near midnight⁩».
+2.mentalWitness | The patient reports agreement to hear from an available witness.
+shared.suicideNow | The patient denies current thoughts of suicide.
+shared.dangerNow | The patient reports concern about immediate harm from another person."
+`;

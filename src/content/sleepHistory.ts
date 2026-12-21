@@ -5,6 +5,8 @@ import { is, possible } from './sources.ts'
 
 const relevantTo = sleepPaths
 const also: Symptom[] = ['sleepBreathing']
+const allSleep: Symptom[] = [...also, 'sleepDisturbance']
+const sharedSleep: Symptom[] = [...sleepPaths, 'sleepDisturbance']
 const urgent = group('urgent', 'response', 'critical', 'snoring')
 const sleep = group('sleep', 'sleepHistory', 'important', 'snoring')
 const sound = group('sleep', 'snoringHistory', 'important', 'snoring')
@@ -26,14 +28,14 @@ export const sleepChecks = [
       'هل الشخص الآن ما يستجيب للصوت أو اللمس؟',
     ),
     L('current unresponsiveness to voice or touch', 'عدم استجابة للصوت أو اللمس حاليًا'),
-    { also, observerOnly: true },
+    { also: allSleep, observerOnly: true },
   ),
   urgent(
     'breathingStoppedNow',
     L('Breathing stopped now', 'توقّف التنفس الآن'),
     L('Does the person appear to have stopped breathing right now?', 'هل يبدو أن التنفس متوقف الآن؟'),
     L('an apparent stop in breathing right now', 'توقّف ظاهر للتنفس حاليًا'),
-    { also, observerOnly: true },
+    { also: allSleep, observerOnly: true },
   ),
 ]
 
@@ -113,7 +115,7 @@ export const sleepHistory = [
     L('Reported snoring', 'الشخير حسب الإفادة'),
     L('Has the sound during sleep been described as snoring?', 'هل أحد وصف صوت النوم بأنه شخير؟'),
     L('a sleep-related sound described as snoring', 'صوت وُصف بالشخير أثناء النوم'),
-    { also },
+    { also: allSleep },
   ),
   sound(
     'snoreSound',
@@ -220,7 +222,7 @@ export const sleepHistory = [
       'having been told of apparent pauses in breathing during sleep',
       'إفادة من آخرين عن توقّفات ظاهرية للتنفس أثناء النوم',
     ),
-    { also, ref: 'sleepSymptoms' },
+    { also: allSleep, ref: 'sleepSymptoms' },
   ),
   sleep(
     'pauseDescription',
@@ -230,7 +232,7 @@ export const sleepHistory = [
       'وش قالوا لك بالضبط؟ وهل فيه شيء غير مؤكد؟',
     ),
     L('The relayed breathing account was {}.', 'الوصف المنقول للتنفس {}.'),
-    { ...text, when: possible('pauseReport') },
+    { field: free, also: allSleep, when: possible('pauseReport') },
   ),
   sleep(
     'pausePattern',
@@ -336,7 +338,7 @@ export const sleepHistory = [
     L('Waking with a choking sensation', 'الاستيقاظ مع إحساس بالاختناق'),
     L('Have you woken with the feeling of choking?', 'صحيت وأنت تحس باختناق؟'),
     L('waking with a choking sensation', 'استيقاظ مع إحساس بالاختناق'),
-    { priority: 'critical' },
+    { also: ['sleepDisturbance'], priority: 'critical' },
   ),
   breathing(
     'chokeCourse',
@@ -349,7 +351,7 @@ export const sleepHistory = [
       'The course after waking with a choking sensation was {}.',
       'المسار بعد الاستيقاظ مع إحساس بالاختناق {}.',
     ),
-    { field: free, when: is('wakingChoke') },
+    { also: ['sleepDisturbance'], field: free, when: is('wakingChoke') },
   ),
   breathing(
     'nightChest',
@@ -414,14 +416,14 @@ export const sleepHistory = [
     L('Unrefreshing sleep', 'نوم غير مريح'),
     L('Do you still feel unrested when you wake up?', 'تصحى من النوم وأنت ما ارتحت؟'),
     L('unrefreshing sleep', 'نوم غير مريح'),
-    { also: [...also, 'fatigue'] },
+    { also: [...allSleep, 'fatigue'] },
   ),
   day(
     'sleepyDay',
     L('Daytime sleepiness', 'النعاس نهارًا'),
     L('Do you struggle to stay awake during the day?', 'يصعب عليك البقاء صاحي في النهار؟'),
     L('difficulty staying awake during the day', 'صعوبة في البقاء يقظًا نهارًا'),
-    { also: [...also, 'fatigue'] },
+    { also: [...allSleep, 'fatigue'] },
   ),
   day(
     'daySleepPattern',
@@ -434,7 +436,7 @@ export const sleepHistory = [
       'Daytime alertness compared with usual was described as {}.',
       'اليقظة نهارًا مقارنة بالمعتاد حسب الإفادة {}.',
     ),
-    { ...text, also: [...also, 'fatigue'], when: is('sleepyDay') },
+    { ...text, also: [...allSleep, 'fatigue'], when: is('sleepyDay') },
   ),
   day(
     'dayFatigue',
@@ -444,7 +446,7 @@ export const sleepHistory = [
       'تحس بتعب أو قلة طاقة خلال اليوم حتى لو ما فيك نعاس؟',
     ),
     L('daytime fatigue', 'تعب نهاري'),
-    { also },
+    { also: allSleep },
   ),
   day(
     'dozing',
@@ -454,7 +456,7 @@ export const sleepHistory = [
       'غفيت من غير قصد خلال أنشطتك اليومية؟',
     ),
     L('unintended sleep during everyday activities', 'غفوة دون قصد خلال الأنشطة اليومية'),
-    { also, ref: 'sleepDriving' },
+    { also: allSleep, ref: 'sleepDriving' },
   ),
   day(
     'dozePattern',
@@ -464,7 +466,7 @@ export const sleepHistory = [
       'وش كنت تسوي وكم تتكرر ومتى آخر مرة؟',
     ),
     L('Unintended sleep episodes were described as {}.', 'وصف نوبات الغفوة غير المقصودة {}.'),
-    { ...text, when: is('dozing'), ref: 'sleepDriving' },
+    { field: free, also: allSleep, when: is('dozing'), ref: 'sleepDriving' },
   ),
   day(
     'dayFocus',
@@ -504,7 +506,7 @@ export const sleepHistory = [
       'difficulty staying awake during driving or another safety-sensitive task',
       'صعوبة في البقاء يقظًا أثناء القيادة أو مهمة تتطلب الانتباه للسلامة',
     ),
-    { also, ref: 'sleepDriving' },
+    { also: allSleep, ref: 'sleepDriving' },
   ),
   day(
     'unsafeTask',
@@ -514,7 +516,7 @@ export const sleepHistory = [
       'وش كنت تسوي ومتى صار هذا ومتى بتقوم بنفس المهمة مرة ثانية؟',
     ),
     L('The task and timing were described as {}.', 'تفاصيل المهمة وتوقيتها حسب الإفادة {}.'),
-    { ...text, when: is('unsafeSleepiness'), ref: 'sleepDriving' },
+    { field: free, also: allSleep, when: is('unsafeSleepiness'), ref: 'sleepDriving' },
   ),
   day(
     'drivingIncident',
@@ -527,7 +529,7 @@ export const sleepHistory = [
       'a recent driving incident or near miss possibly involving sleepiness, fatigue or inattention',
       'حادث أو شبه حادث أثناء القيادة مؤخرًا ربما ارتبط بالنعاس أو التعب أو تشتت الانتباه',
     ),
-    { also, ref: 'sleepDriving' },
+    { also: allSleep, ref: 'sleepDriving' },
   ),
   day(
     'incidentHistory',
@@ -537,7 +539,7 @@ export const sleepHistory = [
       'متى صار ووش حصل قبله وبعده؟ بدون تفاصيل تكشف الهوية.',
     ),
     L('The driving incident was described as {}.', 'وصف حادثة القيادة {}.'),
-    { ...text, when: is('drivingIncident'), ref: 'sleepDriving' },
+    { field: free, also: allSleep, when: is('drivingIncident'), ref: 'sleepDriving' },
   ),
   group('social', 'sleepHistory')(
     'vigilanceWork',
@@ -550,7 +552,7 @@ export const sleepHistory = [
       'work involving professional driving or safety-critical vigilance',
       'عمل يتضمن القيادة كمهنة أو يتطلب يقظة مستمرة للسلامة',
     ),
-    { relevantTo },
+    { relevantTo: sharedSleep },
   ),
   group('medicines', 'snoringHistory')(
     'sleepSedative',
@@ -590,13 +592,13 @@ export const sleepHistory = [
       'سبق سويت دراسة للنوم في البيت أو في مركز نوم؟',
     ),
     L('a previous sleep study', 'دراسة نوم سابقة'),
-    { relevantTo },
+    { relevantTo: sharedSleep },
   ),
   group('history', 'sleepNhs')(
     'studyAccount',
     L('Reported sleep study history', 'إفادة عن دراسة النوم'),
     L('When was the study and what were you told about it?', 'متى كانت الدراسة ووش قالوا لك عنها؟'),
     L('The recollection of the sleep study was {}.', 'ما ذُكر عن دراسة النوم {}.'),
-    { relevantTo, field: free, when: is('sleepStudy') },
+    { relevantTo: sharedSleep, field: free, when: is('sleepStudy') },
   ),
 ]

@@ -28,7 +28,7 @@ export default defineConfig({
             },
             {
               name: 'mental-health',
-              test: /[/\\]src[/\\]content[/\\](mentalHistory|mentalSources|mood|anxiety|panic|perceptions|mentalChanges|beliefs)\.ts/,
+              test: /[/\\]src[/\\]content[/\\](mentalHistory|mentalSources|mood|anxiety|panic|perceptions|mentalChanges|beliefs|mania|sleepDisturbance)\.ts/,
             },
             { name: 'history', test: /[/\\]src[/\\]content[/\\]/ },
           ],
