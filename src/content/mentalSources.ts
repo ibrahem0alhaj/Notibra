@@ -28,6 +28,45 @@ const moduleUrl =
   'https://github.com/openstax/osbooks-nursing-external-bundle/blob/128c6c3e0ee66850bd8cbb3aa02be736f10db74e/modules/'
 
 export const mentalSources = {
+  behaviourSigns: {
+    publisher: 'MSD Manual Consumer Version',
+    title: 'Personality and Behavior Changes',
+    date: 'updated January 2026',
+    accessed: '2026-12-21',
+    url: 'https://www.msdmanuals.com/home/mental-health-disorders/overview-of-mental-health-care/personality-and-behavior-changes',
+    part: 'Confusion or delirium, Disorganized speech and behavior, Evaluation, Warning signs and When to see a doctor',
+    setting: 'Public information adapted for supervised adult interviews.',
+    rationale: L(
+      'Compare behaviour and communication with what is usual for this person. Sudden change, threats, confusion, fever, headache, neurological symptoms or recent head injury warrant prompt clinical assessment.',
+      'قارن السلوك والتواصل بالمعتاد لدى هذا الشخص. يستدعي التغيّر المفاجئ أو التهديد أو التشوّش أو الحمّى أو الصداع أو الأعراض العصبية أو إصابة الرأس الحديثة تقييمًا طبيًا عاجلًا.',
+    ),
+  },
+  behaviourHistory: {
+    publisher: 'MSD Manual Professional Edition',
+    title: 'Medical Assessment of the Patient With Psychiatric Symptoms',
+    date: 'updated November 2026',
+    accessed: '2026-12-21',
+    url: 'https://www.msdmanuals.com/professional/psychiatric-disorders/approach-to-the-patient-with-psychiatric-symptoms/medical-assessment-of-the-patient-with-psychiatric-symptoms',
+    part: 'Evaluation, History and Interpretation of findings',
+    setting: 'Adult history of new or changing symptoms. No examination findings inferred.',
+    rationale: L(
+      'Establish the previous pattern, speed of change, illness, medicines and substance timing. Ask about earlier episodes. Even without reported confusion, a medical cause remains possible.',
+      'حدّد النمط السابق وسرعة التغيّر وتوقيت المرض والأدوية واستخدام المواد. اسأل عن النوبات السابقة. يبقى السبب الجسدي ممكنًا حتى دون الإبلاغ عن تشوّش.',
+    ),
+  },
+  suddenConfusion: {
+    publisher: 'NHS',
+    title: 'Sudden confusion (delirium)',
+    date: '2024-05-28',
+    accessed: '2026-12-21',
+    url: 'https://www.nhs.uk/symptoms/confusion/',
+    part: 'How to tell if someone is confused, Immediate action required and Causes of sudden confusion',
+    setting: 'Public emergency advice adapted to local supervision.',
+    rationale: L(
+      'Sudden confusion needs immediate medical help. Check attention and recent illness, injury, medicines or substance changes without delaying escalation for further questions.',
+      'يستدعي التشوّش المفاجئ مساعدة طبية فورية. تحقّق من الانتباه والمرض أو الإصابة الحديثة وتغيّر الأدوية أو المواد دون تأخير طلب المساعدة لاستكمال الأسئلة.',
+    ),
+  },
   moodEpisodes: {
     publisher: 'National Institute of Mental Health',
     title: 'Bipolar Disorder',

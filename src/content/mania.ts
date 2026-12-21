@@ -7,6 +7,7 @@ const check = group('urgent', 'activityHistory', 'critical', 'mania')
 const ask = group('activity', 'moodEpisodes', 'important', 'mania')
 const witness = group('witness', 'activityHistory', 'critical', 'mania')
 const both = { also: moodSleepPaths.filter((p) => p !== 'mania') }
+const withBehaviour = { also: [...both.also, 'behaviourChange' as const] }
 const detail = { field: free, ref: 'activityHistory' } as const
 
 // These are separate reports within one period. Neither the lifetime history nor
@@ -92,6 +93,7 @@ export const maniaOpening = [
       'possible immediate danger from a current or imminent action',
       'احتمال خطر فوري من تصرّف حالي أو وشيك',
     ),
+    { also: ['behaviourChange'] },
   ),
   check(
     'basicNeeds',
@@ -101,6 +103,7 @@ export const maniaOpening = [
       'الحين، هل فيه احتياجات أساسية ما تقدر تلبّيها مثل الأكل أو شرب الماء بكمية كافية؟',
     ),
     L('current inability to meet basic needs', 'تعذّر تلبية الاحتياجات الأساسية حاليًا'),
+    { also: ['behaviourChange'] },
   ),
   check(
     'exploitationConcern',
@@ -110,6 +113,7 @@ export const maniaOpening = [
       'إذا يناسبك نتكلّم على انفراد، هل تخشى إن أحد يستغلّك ماديًا أو جنسيًا الحين؟',
     ),
     L('concern about current financial or sexual exploitation', 'خشية من استغلال مالي أو جنسي حالي'),
+    { also: ['behaviourChange'] },
   ),
   check(
     'activityPerception',
@@ -122,7 +126,7 @@ export const maniaOpening = [
       'perceptions while fully awake apparently unshared by others',
       'تجارب حسّية أثناء اليقظة التامة لم يبدُ أن الآخرين لاحظوها',
     ),
-    { ...both, ref: 'saudiMood' },
+    { ...withBehaviour, ref: 'saudiMood' },
   ),
   check(
     'postnatalActivity',
@@ -135,7 +139,7 @@ export const maniaOpening = [
       'a sudden increase in activity or change in perception soon after giving birth',
       'زيادة مفاجئة في النشاط أو تغيّر مفاجئ في الإدراك بعد الولادة بفترة قصيرة',
     ),
-    { ...both, ref: 'afterBirth' },
+    { ...withBehaviour, ref: 'afterBirth' },
   ),
 ]
 

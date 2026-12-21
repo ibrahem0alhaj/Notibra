@@ -98,10 +98,10 @@ test.each(mentalPaths)(
   'all conditional mental health details in %s require fresh evidence after a correction',
   (path) => {
     const covered = new Set<string>()
-    const exercise = (parent: string, prerequisite?: string, positive = true) => {
+    const exercise = (parent: string, prerequisites: string | string[] = [], positive = true) => {
       // Denials from an earlier case can conflict with a later independent safety answer.
       const { set, view, all, write, lines } = history(path)
-      if (prerequisite) set(prerequisite, true)
+      for (const key of [prerequisites].flat()) set(key, true)
       set(parent, positive)
       for (const child of view().visible.filter((q) => q.gate && !covered.has(q.key))) {
         const value =
@@ -135,6 +135,12 @@ test.each(mentalPaths)(
         exercise(item.key)
     if (path === 'anxiety') exercise('worryControl', 'worry')
     if (path === 'hallucinations') exercise('sensorySleep', 'hearVoices')
+    if (path === 'substanceUse') {
+      exercise('useShift', 'useEpisode')
+      exercise('useOverlap', 'useEpisode')
+      exercise('injectedUse', 'useEpisode')
+      exercise('sharedKit', ['useEpisode', 'injectedUse'])
+    }
     if (path === 'sleepDisturbance') {
       exercise('sleepOpportunity', undefined, false)
       exercise('sleepInitiation', 'sleepDifficulty')

@@ -1,0 +1,381 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`shared safety and two independent adult histories in all four formats > ar brief 1`] = `
+"shared.age | العمر 42 سنة.
+entry.1+1.useEpisode | أُبلغ عن تناول الكحول أو استخدام دواء بغير الطريقة الموصوفة أو مادة أخرى لتأثيرها في هذه الفترة.
+1.possiblePoison | أُبلغ عن خشية من تعرّض حديث لمادة مؤذية أو تناول كمّية زائدة.
+1.useAgent | وصف المواد أو المستحضرات بحسب الإفادة «⁨a sleeping tablet⁩».
+1.lastUse | آخر استخدام وتوقيته بالنسبة للأعراض بحسب الإفادة «⁨yesterday evening⁩».
+1.useAmount | الكميّات والتركيزات في آخر استخدام بحسب الإفادة «⁨one tablet, strength uncertain⁩».
+1.useRoute | طرق الاستخدام بحسب الإفادة «⁨by mouth⁩».
+1.usePattern | الكميّات والتكرار والمدّة قبل هذه الفترة بحسب الإفادة «⁨none previously⁩».
+1.useShiftTiming | تغيّر الاستخدام ومساره بحسب الإفادة «⁨first time yesterday⁩».
+1.useShift | أُبلغ عن تغيّر عن نمط الاستخدام السابق.
+entry.2+2.behaviourEpisode | أُبلغ عن تغيّر السلوك عن المعتاد خلال هذه الفترة.
+2.attentionChange | نُفي وجود تقلّب حديث في الانتباه خلال ساعات أو أيام.
+2.behaviourBaseline | الروتين المعتاد والتواصل واتّخاذ القرارات بحسب الإفادة «⁨usually active⁩».
+2.lastUsual | آخر وقت على الحال المعتادة والظروف حينها بحسب الإفادة «⁨early this week⁩».
+2.behaviourExample | أوّل اختلاف بحسب الإفادة «⁨left a meeting⁩».
+2.behaviourCourse | المسار والحالة الحالية مقارنة بالمعتاد بحسب الإفادة «⁨gradual change⁩».
+2.variationDetail | التوقيت والمدّة والفترات الفاصلة بحسب الإفادة «⁨quieter in the evening⁩».
+2.behaviourVaries | أُبلغ عن تقلّب حديث في السلوك أو الاستجابة خلال اليوم.
+2.dailyTasks | التغيّر في الأنشطة المعتادة بحسب الإفادة «⁨missed work⁩».
+2.dailyLimit | أُبلغ عن صعوبة أداء المسؤوليات المعتادة خلال هذه الفترة.
+2.observedSlowing | يذكر المرافق وجود بطء واضح في الاستجابة ظهر خلال ساعات أو أيام.
+2.observedBaseline | بحسب المرافق، مدى معرفة السلوك المعتاد وآخر مشاهدة له بحسب الإفادة «⁨spoke daily before this⁩».
+2.mentalWitness | أُبلغ عن الموافقة على سماع إفادة شاهد متاح.
+shared.suicideNow | نُفي وجود أفكار انتحارية حاليًا.
+shared.dangerNow | أُبلغ عن خشية من أذى فوري من شخص آخر."
+`;
+
+exports[`shared safety and two independent adult histories in all four formats > ar long 1`] = `
+"shared.age | العمر 42 سنة.
+entry.1+1.useEpisode | أُبلغ عن تناول الكحول أو استخدام دواء بغير الطريقة الموصوفة أو مادة أخرى لتأثيرها في هذه الفترة.
+1.possiblePoison | أُبلغ عن خشية من تعرّض حديث لمادة مؤذية أو تناول كمّية زائدة.
+1.useAgent | وصف المواد أو المستحضرات بحسب الإفادة «⁨a sleeping tablet⁩».
+1.lastUse | آخر استخدام وتوقيته بالنسبة للأعراض بحسب الإفادة «⁨yesterday evening⁩».
+1.useAmount | الكميّات والتركيزات في آخر استخدام بحسب الإفادة «⁨one tablet, strength uncertain⁩».
+1.useRoute | طرق الاستخدام بحسب الإفادة «⁨by mouth⁩».
+1.usePattern | الكميّات والتكرار والمدّة قبل هذه الفترة بحسب الإفادة «⁨none previously⁩».
+1.useShiftTiming | تغيّر الاستخدام ومساره بحسب الإفادة «⁨first time yesterday⁩».
+1.useShift | أُبلغ عن تغيّر عن نمط الاستخدام السابق.
+1.useOverlap+1.useControl | نُفي وجود استخدام أكثر من مادة في أوقات متقاربة وصعوبة الالتزام بالكمّية أو التكرار المقصود.
+1.observedUseTiming | بحسب المرافق، المشاهدة المباشرة للاستخدام المحتمل وتوقيته بحسب الإفادة «⁨tablet after dinner⁩».
+1.mentalWitness | أُبلغ عن الموافقة على سماع إفادة شاهد متاح.
+entry.2+2.behaviourEpisode | أُبلغ عن تغيّر السلوك عن المعتاد خلال هذه الفترة.
+2.attentionChange | نُفي وجود تقلّب حديث في الانتباه خلال ساعات أو أيام.
+2.behaviourBaseline | الروتين المعتاد والتواصل واتّخاذ القرارات بحسب الإفادة «⁨usually active⁩».
+2.lastUsual | آخر وقت على الحال المعتادة والظروف حينها بحسب الإفادة «⁨early this week⁩».
+2.behaviourExample | أوّل اختلاف بحسب الإفادة «⁨left a meeting⁩».
+2.behaviourCourse | المسار والحالة الحالية مقارنة بالمعتاد بحسب الإفادة «⁨gradual change⁩».
+2.variationDetail | التوقيت والمدّة والفترات الفاصلة بحسب الإفادة «⁨quieter in the evening⁩».
+2.behaviourVaries | أُبلغ عن تقلّب حديث في السلوك أو الاستجابة خلال اليوم.
+2.dailyTasks | التغيّر في الأنشطة المعتادة بحسب الإفادة «⁨missed work⁩».
+2.dailyLimit | أُبلغ عن صعوبة أداء المسؤوليات المعتادة خلال هذه الفترة.
+2.observedSlowing | يذكر المرافق وجود بطء واضح في الاستجابة ظهر خلال ساعات أو أيام.
+2.observedBaseline | بحسب المرافق، مدى معرفة السلوك المعتاد وآخر مشاهدة له بحسب الإفادة «⁨spoke daily before this⁩».
+2.mentalWitness | أُبلغ عن الموافقة على سماع إفادة شاهد متاح.
+2.changeIntakeTiming | تغيّر الاستخدام وتوقيته بحسب الإفادة «⁨a week later⁩».
+2.changeIntake | أُبلغ عن تغيّر استخدام الأدوية أو الكحول أو مواد أخرى في هذه الفترة.
+shared.suicideNow | نُفي وجود أفكار انتحارية حاليًا.
+shared.dangerNow | أُبلغ عن خشية من أذى فوري من شخص آخر.
+shared.substancePattern | نمط الاستخدام بحسب الإفادة «⁨occasional use⁩».
+shared.mentalSubstances | بحسب الإفادة، يشمل التاريخ المرضي استخدام الكحول أو مواد أخرى قد تؤثّر في المزاج.
+shared.priorOverdose | نُفي وجود خشية سابقة من احتمال تناول جرعة زائدة."
+`;
+
+exports[`shared safety and two independent adult histories in all four formats > ar reasoning 1`] = `
+[
+  [
+    "الاستخدام والتغيّرات وتوقيت الأعراض",
+    "قارن النمط المعتاد بآخر كمّية وطريقة استخدام لكل مادة. استوضح التزامن والتقليل وما حدث قبل الأعراض وبعدها. راجع الإفادات المنفصلة بإذن الشخص. التسلسل لا يثبت السبب.",
+    "substanceHistory",
+    [
+      "1.useEpisode",
+      "1.possiblePoison",
+      "1.useShift",
+    ],
+    [
+      "1.useOverlap",
+      "1.useControl",
+    ],
+    [
+      "1.useAgent",
+      "1.lastUse",
+      "1.useRoute",
+      "1.useAmount",
+      "1.usePattern",
+      "1.useShiftTiming",
+      "1.observedUseTiming",
+      "shared.suicideNow",
+    ],
+    [
+      "opioidReturn",
+      "opioidOverlap",
+      "observedPoison",
+      "harmNow",
+      "useBreathing",
+      "useAwareness",
+      "alcoholReduction",
+      "medicineSymptoms",
+      "observedCourse",
+      "exposureCourse",
+      "useImpact",
+      "dailyLimit",
+      "duration",
+      "otherStart",
+      "priorWithdrawal",
+    ],
+  ],
+  [
+    "الحالة المعتادة وتسلسل التغيّر",
+    "قارن الأمثلة المحدّدة بالسلوك المعتاد للشخص وبإفادة منفصلة لشاهد مباشر. استوضح سرعة التغيّر والتفاوت والمرض وتوقيت الأدوية أو المواد. يبقى السبب الجسدي ممكنًا حتى دون الإبلاغ عن تشوّش.",
+    "behaviourHistory",
+    [
+      "2.behaviourEpisode",
+      "2.observedSlowing",
+      "2.behaviourVaries",
+    ],
+    [
+      "2.attentionChange",
+    ],
+    [
+      "2.behaviourBaseline",
+      "2.lastUsual",
+      "2.behaviourExample",
+      "2.behaviourCourse",
+      "2.variationDetail",
+      "2.observedBaseline",
+      "2.changeIntake",
+      "2.changeIntakeTiming",
+      "2.dailyLimit",
+      "shared.suicideNow",
+    ],
+    [
+      "observedSudden",
+      "harmNow",
+      "suddenBehaviour",
+      "slowerResponses",
+      "quietChange",
+      "behaviourNeuro",
+      "behaviourThreat",
+      "changeInjury",
+      "dizzyConfusion",
+      "giFever",
+      "observedCourse",
+      "changeSleep",
+      "changeMood",
+      "changePrior",
+      "behaviourHealth",
+      "duration",
+      "otherStart",
+    ],
+  ],
+]
+`;
+
+exports[`shared safety and two independent adult histories in all four formats > ar standard 1`] = `
+"shared.age | العمر 42 سنة.
+entry.1+1.useEpisode | أُبلغ عن تناول الكحول أو استخدام دواء بغير الطريقة الموصوفة أو مادة أخرى لتأثيرها في هذه الفترة.
+1.possiblePoison | أُبلغ عن خشية من تعرّض حديث لمادة مؤذية أو تناول كمّية زائدة.
+1.useAgent | وصف المواد أو المستحضرات بحسب الإفادة «⁨a sleeping tablet⁩».
+1.lastUse | آخر استخدام وتوقيته بالنسبة للأعراض بحسب الإفادة «⁨yesterday evening⁩».
+1.useAmount | الكميّات والتركيزات في آخر استخدام بحسب الإفادة «⁨one tablet, strength uncertain⁩».
+1.useRoute | طرق الاستخدام بحسب الإفادة «⁨by mouth⁩».
+1.usePattern | الكميّات والتكرار والمدّة قبل هذه الفترة بحسب الإفادة «⁨none previously⁩».
+1.useShiftTiming | تغيّر الاستخدام ومساره بحسب الإفادة «⁨first time yesterday⁩».
+1.useShift | أُبلغ عن تغيّر عن نمط الاستخدام السابق.
+1.useOverlap+1.useControl | نُفي وجود استخدام أكثر من مادة في أوقات متقاربة وصعوبة الالتزام بالكمّية أو التكرار المقصود.
+1.observedUseTiming | بحسب المرافق، المشاهدة المباشرة للاستخدام المحتمل وتوقيته بحسب الإفادة «⁨tablet after dinner⁩».
+1.mentalWitness | أُبلغ عن الموافقة على سماع إفادة شاهد متاح.
+entry.2+2.behaviourEpisode | أُبلغ عن تغيّر السلوك عن المعتاد خلال هذه الفترة.
+2.attentionChange | نُفي وجود تقلّب حديث في الانتباه خلال ساعات أو أيام.
+2.behaviourBaseline | الروتين المعتاد والتواصل واتّخاذ القرارات بحسب الإفادة «⁨usually active⁩».
+2.lastUsual | آخر وقت على الحال المعتادة والظروف حينها بحسب الإفادة «⁨early this week⁩».
+2.behaviourExample | أوّل اختلاف بحسب الإفادة «⁨left a meeting⁩».
+2.behaviourCourse | المسار والحالة الحالية مقارنة بالمعتاد بحسب الإفادة «⁨gradual change⁩».
+2.variationDetail | التوقيت والمدّة والفترات الفاصلة بحسب الإفادة «⁨quieter in the evening⁩».
+2.behaviourVaries | أُبلغ عن تقلّب حديث في السلوك أو الاستجابة خلال اليوم.
+2.dailyTasks | التغيّر في الأنشطة المعتادة بحسب الإفادة «⁨missed work⁩».
+2.dailyLimit | أُبلغ عن صعوبة أداء المسؤوليات المعتادة خلال هذه الفترة.
+2.observedSlowing | يذكر المرافق وجود بطء واضح في الاستجابة ظهر خلال ساعات أو أيام.
+2.observedBaseline | بحسب المرافق، مدى معرفة السلوك المعتاد وآخر مشاهدة له بحسب الإفادة «⁨spoke daily before this⁩».
+2.mentalWitness | أُبلغ عن الموافقة على سماع إفادة شاهد متاح.
+2.changeIntakeTiming | تغيّر الاستخدام وتوقيته بحسب الإفادة «⁨a week later⁩».
+2.changeIntake | أُبلغ عن تغيّر استخدام الأدوية أو الكحول أو مواد أخرى في هذه الفترة.
+shared.suicideNow | نُفي وجود أفكار انتحارية حاليًا.
+shared.dangerNow | أُبلغ عن خشية من أذى فوري من شخص آخر.
+shared.substancePattern | نمط الاستخدام بحسب الإفادة «⁨occasional use⁩».
+shared.mentalSubstances | بحسب الإفادة، يشمل التاريخ المرضي استخدام الكحول أو مواد أخرى قد تؤثّر في المزاج.
+shared.priorOverdose | نُفي وجود خشية سابقة من احتمال تناول جرعة زائدة."
+`;
+
+exports[`shared safety and two independent adult histories in all four formats > en brief 1`] = `
+"shared.age | The patient is 42 years old.
+entry.1+1.useEpisode | The patient reports use of alcohol, a medicine other than as prescribed, or another substance for its effects around this time.
+1.possiblePoison | The patient reports concern about a recent harmful exposure or excessive amount.
+1.useAgent | The substances or products were described as «⁨a sleeping tablet⁩».
+1.lastUse | Last use and timing relative to symptoms were described as «⁨yesterday evening⁩».
+1.useAmount | The last amounts and strengths were described as «⁨one tablet, strength uncertain⁩».
+1.useRoute | Routes of use were described as «⁨by mouth⁩».
+1.usePattern | The previous amounts, frequency and duration were described as «⁨none previously⁩».
+1.useShiftTiming | The change in use and its course were described as «⁨first time yesterday⁩».
+1.useShift | The patient reports a change from the previous pattern of use.
+entry.2+2.behaviourEpisode | The patient reports a change from usual behaviour during this period.
+2.attentionChange | The patient denies new fluctuations in attention over hours or days.
+2.behaviourBaseline | Usual routines, communication and decisions were described as «⁨usually active⁩».
+2.lastUsual | The last time as usual and circumstances were described as «⁨early this week⁩».
+2.behaviourExample | The first difference was described as «⁨left a meeting⁩».
+2.behaviourCourse | The course and current comparison with usual were described as «⁨gradual change⁩».
+2.variationDetail | The timing, duration and intervals were described as «⁨quieter in the evening⁩».
+2.behaviourVaries | The patient reports new fluctuations in behaviour or responses within a day.
+2.dailyTasks | The change in usual activities was described as «⁨missed work⁩».
+2.dailyLimit | The patient reports difficulty with usual responsibilities during this period.
+2.observedSlowing | The informant reports marked slowing of responses over hours or days.
+2.observedBaseline | Collateral account — Familiarity with usual behaviour and the last observation at baseline were described as «⁨spoke daily before this⁩».
+2.mentalWitness | The patient reports agreement to hear from an available witness.
+shared.suicideNow | The patient denies current thoughts of suicide.
+shared.dangerNow | The patient reports concern about immediate harm from another person."
+`;
+
+exports[`shared safety and two independent adult histories in all four formats > en long 1`] = `
+"shared.age | The patient is 42 years old.
+entry.1+1.useEpisode | The patient reports use of alcohol, a medicine other than as prescribed, or another substance for its effects around this time.
+1.possiblePoison | The patient reports concern about a recent harmful exposure or excessive amount.
+1.useAgent | The substances or products were described as «⁨a sleeping tablet⁩».
+1.lastUse | Last use and timing relative to symptoms were described as «⁨yesterday evening⁩».
+1.useAmount | The last amounts and strengths were described as «⁨one tablet, strength uncertain⁩».
+1.useRoute | Routes of use were described as «⁨by mouth⁩».
+1.usePattern | The previous amounts, frequency and duration were described as «⁨none previously⁩».
+1.useShiftTiming | The change in use and its course were described as «⁨first time yesterday⁩».
+1.useShift | The patient reports a change from the previous pattern of use.
+1.useOverlap+1.useControl | The patient denies use of more than one substance close together and difficulty keeping to the intended amount or frequency.
+1.observedUseTiming | Collateral account — The direct account of possible use and timing was «⁨tablet after dinner⁩».
+1.mentalWitness | The patient reports agreement to hear from an available witness.
+entry.2+2.behaviourEpisode | The patient reports a change from usual behaviour during this period.
+2.attentionChange | The patient denies new fluctuations in attention over hours or days.
+2.behaviourBaseline | Usual routines, communication and decisions were described as «⁨usually active⁩».
+2.lastUsual | The last time as usual and circumstances were described as «⁨early this week⁩».
+2.behaviourExample | The first difference was described as «⁨left a meeting⁩».
+2.behaviourCourse | The course and current comparison with usual were described as «⁨gradual change⁩».
+2.variationDetail | The timing, duration and intervals were described as «⁨quieter in the evening⁩».
+2.behaviourVaries | The patient reports new fluctuations in behaviour or responses within a day.
+2.dailyTasks | The change in usual activities was described as «⁨missed work⁩».
+2.dailyLimit | The patient reports difficulty with usual responsibilities during this period.
+2.observedSlowing | The informant reports marked slowing of responses over hours or days.
+2.observedBaseline | Collateral account — Familiarity with usual behaviour and the last observation at baseline were described as «⁨spoke daily before this⁩».
+2.mentalWitness | The patient reports agreement to hear from an available witness.
+2.changeIntakeTiming | The change in use and timing were «⁨a week later⁩».
+2.changeIntake | The patient reports a change in medicine, alcohol or other substance use around this time.
+shared.suicideNow | The patient denies current thoughts of suicide.
+shared.dangerNow | The patient reports concern about immediate harm from another person.
+shared.substancePattern | The reported pattern of use was «⁨occasional use⁩».
+shared.mentalSubstances | The reported medical history includes use of alcohol or other substances that could affect mood.
+shared.priorOverdose | The patient denies a previous concern about a possible overdose."
+`;
+
+exports[`shared safety and two independent adult histories in all four formats > en reasoning 1`] = `
+[
+  [
+    "Use, changes and symptom timing",
+    "Compare the usual pattern with the last amount and route of each substance. Check overlap, reductions and what happened before or after symptoms. Review separate accounts with permission. The sequence cannot establish a cause.",
+    "substanceHistory",
+    [
+      "1.useEpisode",
+      "1.possiblePoison",
+      "1.useShift",
+    ],
+    [
+      "1.useOverlap",
+      "1.useControl",
+    ],
+    [
+      "1.useAgent",
+      "1.lastUse",
+      "1.useRoute",
+      "1.useAmount",
+      "1.usePattern",
+      "1.useShiftTiming",
+      "1.observedUseTiming",
+      "shared.suicideNow",
+    ],
+    [
+      "opioidReturn",
+      "opioidOverlap",
+      "observedPoison",
+      "harmNow",
+      "useBreathing",
+      "useAwareness",
+      "alcoholReduction",
+      "medicineSymptoms",
+      "observedCourse",
+      "exposureCourse",
+      "useImpact",
+      "dailyLimit",
+      "duration",
+      "otherStart",
+      "priorWithdrawal",
+    ],
+  ],
+  [
+    "Baseline and the sequence of change",
+    "Compare specific examples with the person’s usual behaviour and a separate first-hand account. Explore how quickly things changed, variation, illness and the timing of medicines or substances. A medical cause remains possible even without reported confusion.",
+    "behaviourHistory",
+    [
+      "2.behaviourEpisode",
+      "2.observedSlowing",
+      "2.behaviourVaries",
+    ],
+    [
+      "2.attentionChange",
+    ],
+    [
+      "2.behaviourBaseline",
+      "2.lastUsual",
+      "2.behaviourExample",
+      "2.behaviourCourse",
+      "2.variationDetail",
+      "2.observedBaseline",
+      "2.changeIntake",
+      "2.changeIntakeTiming",
+      "2.dailyLimit",
+      "shared.suicideNow",
+    ],
+    [
+      "observedSudden",
+      "harmNow",
+      "suddenBehaviour",
+      "slowerResponses",
+      "quietChange",
+      "behaviourNeuro",
+      "behaviourThreat",
+      "changeInjury",
+      "dizzyConfusion",
+      "giFever",
+      "observedCourse",
+      "changeSleep",
+      "changeMood",
+      "changePrior",
+      "behaviourHealth",
+      "duration",
+      "otherStart",
+    ],
+  ],
+]
+`;
+
+exports[`shared safety and two independent adult histories in all four formats > en standard 1`] = `
+"shared.age | The patient is 42 years old.
+entry.1+1.useEpisode | The patient reports use of alcohol, a medicine other than as prescribed, or another substance for its effects around this time.
+1.possiblePoison | The patient reports concern about a recent harmful exposure or excessive amount.
+1.useAgent | The substances or products were described as «⁨a sleeping tablet⁩».
+1.lastUse | Last use and timing relative to symptoms were described as «⁨yesterday evening⁩».
+1.useAmount | The last amounts and strengths were described as «⁨one tablet, strength uncertain⁩».
+1.useRoute | Routes of use were described as «⁨by mouth⁩».
+1.usePattern | The previous amounts, frequency and duration were described as «⁨none previously⁩».
+1.useShiftTiming | The change in use and its course were described as «⁨first time yesterday⁩».
+1.useShift | The patient reports a change from the previous pattern of use.
+1.useOverlap+1.useControl | The patient denies use of more than one substance close together and difficulty keeping to the intended amount or frequency.
+1.observedUseTiming | Collateral account — The direct account of possible use and timing was «⁨tablet after dinner⁩».
+1.mentalWitness | The patient reports agreement to hear from an available witness.
+entry.2+2.behaviourEpisode | The patient reports a change from usual behaviour during this period.
+2.attentionChange | The patient denies new fluctuations in attention over hours or days.
+2.behaviourBaseline | Usual routines, communication and decisions were described as «⁨usually active⁩».
+2.lastUsual | The last time as usual and circumstances were described as «⁨early this week⁩».
+2.behaviourExample | The first difference was described as «⁨left a meeting⁩».
+2.behaviourCourse | The course and current comparison with usual were described as «⁨gradual change⁩».
+2.variationDetail | The timing, duration and intervals were described as «⁨quieter in the evening⁩».
+2.behaviourVaries | The patient reports new fluctuations in behaviour or responses within a day.
+2.dailyTasks | The change in usual activities was described as «⁨missed work⁩».
+2.dailyLimit | The patient reports difficulty with usual responsibilities during this period.
+2.observedSlowing | The informant reports marked slowing of responses over hours or days.
+2.observedBaseline | Collateral account — Familiarity with usual behaviour and the last observation at baseline were described as «⁨spoke daily before this⁩».
+2.mentalWitness | The patient reports agreement to hear from an available witness.
+2.changeIntakeTiming | The change in use and timing were «⁨a week later⁩».
+2.changeIntake | The patient reports a change in medicine, alcohol or other substance use around this time.
+shared.suicideNow | The patient denies current thoughts of suicide.
+shared.dangerNow | The patient reports concern about immediate harm from another person.
+shared.substancePattern | The reported pattern of use was «⁨occasional use⁩».
+shared.mentalSubstances | The reported medical history includes use of alcohol or other substances that could affect mood.
+shared.priorOverdose | The patient denies a previous concern about a possible overdose."
+`;

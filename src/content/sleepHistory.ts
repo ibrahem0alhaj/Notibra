@@ -28,14 +28,14 @@ export const sleepChecks = [
       'هل الشخص الآن ما يستجيب للصوت أو اللمس؟',
     ),
     L('current unresponsiveness to voice or touch', 'عدم استجابة للصوت أو اللمس حاليًا'),
-    { also: allSleep, observerOnly: true },
+    { also: [...allSleep, 'substanceUse', 'behaviourChange'], observerOnly: true },
   ),
   urgent(
     'breathingStoppedNow',
     L('Breathing stopped now', 'توقّف التنفس الآن'),
     L('Does the person appear to have stopped breathing right now?', 'هل يبدو أن التنفس متوقف الآن؟'),
     L('an apparent stop in breathing right now', 'توقّف ظاهر للتنفس حاليًا'),
-    { also: allSleep, observerOnly: true },
+    { also: [...allSleep, 'substanceUse', 'behaviourChange'], observerOnly: true },
   ),
 ]
 

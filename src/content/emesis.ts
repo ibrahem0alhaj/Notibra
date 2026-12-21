@@ -610,6 +610,7 @@ export const emesisHistory = [
         ...spellPaths,
         ...nodeSweatPaths,
         ...perceptionPaths,
+        'behaviourChange',
         'weightLoss',
       ],
       ref: 'emesisHistory',

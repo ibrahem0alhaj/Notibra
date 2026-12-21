@@ -84,7 +84,7 @@ test('direct and relayed accounts stay separate and correction retracts only dep
   for (const lang of ['en', 'ar'] as const) {
     const line = lines(lang).find((l) => l.sources.includes(witness.id))!
     expect(line.text).toContain(lang === 'ar' ? 'يذكر المرافق' : 'The informant reports')
-    expect(line.templateVersion).toBe('34')
+    expect(line.templateVersion).toBe('35')
     expect(line.sources).toEqual([witness.id])
     expect(text(lang)).toContain('Fictional brief silence')
   }

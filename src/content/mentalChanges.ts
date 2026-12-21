@@ -7,8 +7,10 @@ import { is, possible } from './sources.ts'
 const check = group('urgent', 'psychosisHistory', 'critical', 'hallucinations')
 const ask = group('associated', 'thoughtChanges', 'important', 'hallucinations')
 const witness = group('witness', 'acuteConfusion', 'critical', 'hallucinations')
-const both = { also: perceptionPaths.filter((p) => p !== 'hallucinations') }
-const acrossChanges = { also: [...both.also, ...moodSleepPaths] }
+const perceptionOnly = { also: perceptionPaths.filter((p) => p !== 'hallucinations') }
+const changes = { also: [...perceptionOnly.also, 'behaviourChange' as const] }
+const intake = { also: [...changes.also, ...moodSleepPaths] }
+const acrossChanges = { also: [...intake.also, 'substanceUse' as const] }
 export const changeChecks = [
   check(
     'attentionChange',
@@ -28,7 +30,7 @@ export const changeChecks = [
       'قريب من هالوقت، تعرّضت لإصابة بالرأس؟',
     ),
     L('a recent head injury around this time', 'إصابة حديثة بالرأس في هذه الفترة'),
-    both,
+    changes,
   ),
   check(
     'changeSeizure',
@@ -38,7 +40,7 @@ export const changeChecks = [
       'قريب من هالوقت، صار لك شي حسّيت أنت أو أحد غيرك إنه ممكن يكون نوبة تشنّج؟',
     ),
     L('a possible seizure around this time', 'احتمال حدوث نوبة تشنّج في هذه الفترة'),
-    both,
+    { also: [...changes.also, 'substanceUse'] },
   ),
   check(
     'changeHeadache',
@@ -48,7 +50,7 @@ export const changeChecks = [
       'مع هالتغيّر جاك صداع جديد أو زاد الصداع اللي عندك؟',
     ),
     L('a new or worsening headache with this change', 'صداع جديد أو متفاقم مع هذا التغيّر'),
-    both,
+    changes,
   ),
   check(
     'postnatalOnset',
@@ -58,7 +60,7 @@ export const changeChecks = [
       'إذا السؤال يخصّك ويناسبك تجاوبين، هل بدأ هالتغيّر فجأة بعد ولادتك بفترة قصيرة؟',
     ),
     L('a sudden change soon after giving birth', 'تغيّر مفاجئ بعد الولادة بفترة قصيرة'),
-    { ...both, ref: 'postnatalChange' },
+    { ...perceptionOnly, ref: 'postnatalChange' },
   ),
   check(
     'severeAgitation',
@@ -87,7 +89,7 @@ export const changeHistory = [
       'التغيّرات الجسدية والتقييم بحسب الإفادة {}.',
     ),
     {
-      ...both,
+      ...changes,
       ref: 'psychosisHistory',
       field: free,
       when: possible(
@@ -105,7 +107,7 @@ export const changeHistory = [
     L('Recent sleep loss', 'نقص النوم مؤخرًا'),
     L('Have you slept less than usual around this time?', 'قريب من هالوقت، صار نومك أقل من عادتك؟'),
     L('less sleep than usual around this time', 'نوم أقل من المعتاد في هذه الفترة'),
-    both,
+    changes,
   ),
   ask(
     'changeSleepTiming',
@@ -115,7 +117,7 @@ export const changeHistory = [
       'كم ساعة صرت تنام ومتى تغيّر نومك بالنسبة للي صار؟',
     ),
     L('Sleep and timing were described as {}.', 'النوم وتوقيته بحسب الإفادة {}.'),
-    { ...both, field: free, when: is('changeSleep') },
+    { ...changes, field: free, when: is('changeSleep') },
   ),
   ask(
     'changeIntake',
@@ -128,7 +130,7 @@ export const changeHistory = [
       'a change in medicine, alcohol or other substance use around this time',
       'تغيّر استخدام الأدوية أو الكحول أو مواد أخرى في هذه الفترة',
     ),
-    acrossChanges,
+    intake,
   ),
   ask(
     'changeIntakeTiming',
@@ -138,7 +140,7 @@ export const changeHistory = [
       'وش تغيّر ومتى كان آخر استخدام بالنسبة لبداية هالتجربة؟',
     ),
     L('The change in use and timing were {}.', 'تغيّر الاستخدام وتوقيته بحسب الإفادة {}.'),
-    { ...acrossChanges, field: free, when: possible('changeIntake') },
+    { ...intake, field: free, when: possible('changeIntake') },
   ),
   ask(
     'changeMood',
@@ -148,7 +150,7 @@ export const changeHistory = [
       'خلال هالفترة، تغيّر مزاجك عن المعتاد؟',
     ),
     L('a change in mood during this period', 'تغيّر المزاج في هذه الفترة'),
-    both,
+    changes,
   ),
   ask(
     'changeMoodTiming',
@@ -158,14 +160,14 @@ export const changeHistory = [
       'كيف تغيّر مزاجك؟ ووش من هالتجارب صار لك حتى لما كان مزاجك كالمعتاد؟',
     ),
     L('Mood and sequence were described as {}.', 'المزاج وتسلسل التغيّرات بحسب الإفادة {}.'),
-    { ...both, field: free, when: is('changeMood') },
+    { ...changes, field: free, when: is('changeMood') },
   ),
   ask(
     'changePrior',
     L('Similar experience before', 'تجربة مشابهة سابقة'),
     L('Has anything like this happened on another occasion?', 'سبق وصار لك شي مشابه بوقت ثاني؟'),
     L('a similar experience on a previous occasion', 'تجربة مشابهة في وقت سابق'),
-    { ...both, ref: 'psychosisHistory' },
+    { ...changes, ref: 'psychosisHistory' },
   ),
   ask(
     'changePriorCourse',
@@ -175,7 +177,7 @@ export const changeHistory = [
       'وش الفرق عن هالمرّة، وكيف كنت بين المرّتين؟',
     ),
     L('The comparison and interval were described as {}.', 'المقارنة والفترة الفاصلة بحسب الإفادة {}.'),
-    { ...both, ref: 'psychosisHistory', field: free, when: is('changePrior') },
+    { ...changes, ref: 'psychosisHistory', field: free, when: is('changePrior') },
   ),
   witness(
     'observedConfusion',

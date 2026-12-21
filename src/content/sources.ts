@@ -8,6 +8,7 @@ import {
   type Rule,
   type Predicate,
 } from '../domain/model.ts'
+import { substanceSources } from './substanceSources.ts'
 import { mentalSources } from './mentalSources.ts'
 import { preventionSources } from './preventionSources.ts'
 import { eventSources } from './eventSources.ts'
@@ -49,6 +50,7 @@ const nice = {
   accessed,
 }
 export const sources: Record<Exclude<Source, 'practice'>, Citation> = {
+  ...substanceSources,
   ...mentalSources,
   ...preventionSources,
   ...eventSources,
@@ -3860,8 +3862,107 @@ const sleepPatternAlerts = [
   ),
 ]
 
+const behaviourAlerts = [
+  alert(
+    'suddenBehaviourReview',
+    { op: 'any', terms: [is('suddenBehaviour'), is('observedSudden'), is('behaviourNeuro')] },
+    ['behaviourSigns', 'behaviourHistory'],
+    'A sudden change or new neurological difficulty can reflect acute illness. Involve the supervisor or emergency team immediately. Clarify the last time as usual and any persisting symptoms.',
+    'قد يشير التغيّر المفاجئ أو ظهور صعوبة عصبية إلى مرض حاد. أشرك المشرف أو فريق الطوارئ فورًا واستوضح آخر وقت على الحال المعتادة وأي أعراض مستمرّة.',
+  ),
+  alert(
+    'quietChangeReview',
+    {
+      op: 'any',
+      terms: [is('slowerResponses'), is('observedSlowing'), is('quietChange'), is('behaviourVaries')],
+    },
+    ['acuteConfusion', 'suddenConfusion'],
+    'New slowing, withdrawal or fluctuating responses may be easily missed signs of acute illness. Involve the supervisor immediately. Check alertness, fluctuation and the usual pattern with a witness if available.',
+    'قد تكون الاستجابة البطيئة أو الانعزال أو التقلّب الحديث علامات لمرض حاد يسهل إغفالها. أشرك المشرف فورًا وتحقّق من اليقظة والتقلّب والحالة المعتادة مع شاهد إن توفّر.',
+  ),
+  alert(
+    'behaviourHarm',
+    is('behaviourThreat'),
+    ['behaviourSigns', 'privateSafety'],
+    'A threat or attempt may indicate ongoing danger. Involve the supervisor or local emergency team immediately. Check injuries, timing and who needs protection under local procedures.',
+    'قد يشير التهديد أو محاولة الإيذاء إلى خطر مستمر. أشرك المشرف أو فريق الطوارئ المحلي فورًا وتحقّق من الإصابات والتوقيت ومن يحتاج للحماية وفق الإجراءات المحلية.',
+  ),
+]
+const useAlerts = [
+  alert(
+    'poisoningConcern',
+    { op: 'any', terms: [is('possiblePoison'), is('observedPoison')] },
+    'poisoningSigns',
+    'Possible poisoning can be serious even before symptoms appear. Involve the local emergency team immediately. Clarify the substance, amount and timing without delaying help.',
+    'قد يكون التسمّم خطيرًا حتى قبل ظهور الأعراض. أشرك فريق الطوارئ المحلي فورًا واستوضح المادة والكمّية والتوقيت دون تأخير المساعدة.',
+  ),
+  alert(
+    'breathingOrAwareness',
+    {
+      op: 'any',
+      terms: [is('useBreathing'), is('observedUseBreathing'), is('useAwareness'), is('changeSeizure')],
+    },
+    ['poisoningSigns', 'opioidExposure'],
+    'Abnormal breathing, loss of consciousness or a possible seizure can be life-threatening. Involve the emergency team now. Check breathing and responsiveness without assuming a cause.',
+    'قد يهدّد اضطراب التنفّس أو فقد الوعي أو احتمال حدوث تشنّج الحياة. أشرك فريق الطوارئ الآن وتحقّق من التنفّس والاستجابة دون افتراض السبب.',
+  ),
+  alert(
+    'alcoholReview',
+    is('alcoholReduction'),
+    ['alcoholChange', 'withdrawalHistory'],
+    'A reduction in regular drinking may be followed by withdrawal. Review the timing, previous complications and current symptoms with the supervisor now. Seek immediate help for severe symptoms.',
+    'قد تظهر أعراض انسحاب بعد تقليل تناول الكحول المنتظم. راجع التوقيت والمضاعفات السابقة والأعراض الحالية مع المشرف الآن. اطلب المساعدة فورًا عند ظهور أعراض شديدة.',
+    'important',
+  ),
+  alert(
+    'urgentWithdrawal',
+    is('withdrawalSigns'),
+    ['alcoholChange', 'withdrawalHistory'],
+    'These symptoms after a possible reduction in alcohol may signal severe withdrawal. Involve the emergency team immediately. Clarify when drinking changed and check for confusion or seizures.',
+    'قد تشير هذه الأعراض بعد احتمال تقليل الكحول إلى انسحاب شديد. أشرك فريق الطوارئ فورًا واستوضح توقيت التغيّر وتحقّق من التشوّش أو التشنّجات.',
+  ),
+  alert(
+    'medicineReview',
+    is('medicineSymptoms'),
+    'medicineReduction',
+    'New symptoms after a medicine change need clinical review. Discuss timing and current symptoms with the supervisor now. Seek emergency help for immediate danger.',
+    'تستدعي الأعراض الجديدة بعد تغيير الدواء تقييمًا طبيًا. ناقش التوقيت والأعراض الحالية مع المشرف الآن واطلب المساعدة الطارئة عند وجود خطر فوري.',
+    'important',
+  ),
+  alert(
+    'opioidReview',
+    { op: 'any', terms: [is('opioidReturn'), is('opioidOverlap')] },
+    'opioidExposure',
+    'Opioid use after a break or with sedatives or alcohol can increase the danger of overdose. Involve the supervisor immediately. Check timing, breathing and responsiveness. Seek emergency help now for suspected overdose.',
+    'قد يزداد خطر الجرعة الزائدة عند استخدام الأفيونيات بعد انقطاع أو مع مهدّئات أو كحول. أشرك المشرف فورًا وتحقّق من التوقيت والتنفّس والاستجابة. اطلب مساعدة طارئة الآن عند الاشتباه بجرعة زائدة.',
+  ),
+  alert(
+    'equipmentReview',
+    is('sharedKit'),
+    'injectionExposure',
+    'Shared injection equipment may carry blood-borne infection. Involve the supervisor now. Clarify the last exposure immediately as assessment may be time-sensitive.',
+    'قد تنتقل عدوى بالدم عند مشاركة أدوات الحقن. أشرك المشرف الآن واستوضح وقت آخر تعرّض فورًا فقد يستدعي الأمر تقييمًا عاجلًا.',
+  ),
+]
+const changeSafety = [
+  ...mentalAlerts,
+  ...safeguarding,
+  ...changeAlerts.filter((r) => ['attentionConcern', 'agitationConcern'].includes(r.id)),
+  ...sleepAlerts.filter((r) => r.id === 'sleepEmergency'),
+]
+
 // Each alert is indexed only for the pathways with applicable trigger questions.
 export const pathwayAlerts = {
+  behaviourChange: [
+    ...changeSafety,
+    ...behaviourAlerts,
+    ...changeAlerts.filter((r) => r.id === 'physicalChange'),
+    ...decisionAlerts.filter((r) => r.id === 'immediateNeeds'),
+    ...moodChangeAlerts.filter((r) =>
+      ['perceptionWithChange', 'postnatalActivityReview'].includes(r.id),
+    ),
+  ],
+  substanceUse: [...changeSafety, ...useAlerts],
   sleepDisturbance: [
     ...activitySafety,
     ...sleepAlerts.filter((r) => ['sleepSafety', 'sleepEmergency'].includes(r.id)),
@@ -4000,6 +4101,8 @@ export const pathwayAlerts = {
   other: [],
 }
 export const alerts = [
+  ...behaviourAlerts,
+  ...useAlerts,
   ...sleepPatternAlerts,
   ...moodChangeAlerts,
   ...decisionAlerts,
@@ -4085,6 +4188,35 @@ export const alerts = [
 export function referenceFor(q: Question, symptom?: Symptom): Source {
   if (!symptom) return q.ref
   // Use the same history references as the episode's specific timing prompts.
+  if (symptom === 'behaviourChange') {
+    if (q.key === 'dizzyConfusion') return 'suddenConfusion'
+    if (['giFever', 'changeHeadache', 'changeInjury', 'activityPerception'].includes(q.key))
+      return 'behaviourSigns'
+    if (
+      [
+        'duration',
+        'otherStart',
+        'mentalCare',
+        'mentalCareDetail',
+        'changeIntake',
+        'changeIntakeTiming',
+        'changeMedicalCourse',
+        'changePrior',
+        'changePriorCourse',
+      ].includes(q.key) ||
+      q.ref === 'mentalFunction'
+    )
+      return 'behaviourHistory'
+  }
+  if (symptom === 'substanceUse') {
+    if (q.key === 'dizzyConfusion') return 'acuteConfusion'
+    if (q.key === 'changeSeizure') return 'poisoningSigns'
+    if (
+      ['duration', 'otherStart', 'mentalCare', 'mentalCareDetail'].includes(q.key) ||
+      q.ref === 'mentalFunction'
+    )
+      return 'substanceHistory'
+  }
   if (moodSleepPaths.includes(symptom)) {
     if (
       symptom === 'sleepDisturbance' &&

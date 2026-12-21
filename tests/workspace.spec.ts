@@ -4814,3 +4814,128 @@ for (const lang of ['en', 'ar'] as const) {
     await clear([timing, watched, awakenings])
   })
 }
+
+for (const lang of ['en', 'ar'] as const) {
+  test('offline substance use and behaviour change evidence in ' + lang, async ({ page, isMobile }) => {
+    const { ar, yes, no, dir, picker, add, fill, clear } = await offlineHistory(
+      page,
+      isMobile,
+      lang,
+      'useEpisode',
+    )
+    const initial = ar ? 'التقييم الأولي' : 'Initial assessment'
+    const safety = ar ? 'السلامة الشخصية' : 'Personal safety'
+    const use = ar ? 'استخدام المواد' : 'Substance use'
+    const behaviour = ar ? 'السلوك والروتين' : 'Behaviour and routine'
+    const witness = ar ? 'إفادة الشاهد' : 'Witness account'
+    const timing = ar ? 'آخر استخدام مساء أمس' : 'last used yesterday evening'
+    const baseline = ar ? 'اعتاد المشي صباحًا' : 'usually walked each morning'
+    const watched = ar ? 'كالمعتاد عند الفجر' : 'as usual at dawn'
+    const first = await add(ar ? 'تعاطي المخدرات' : 'drug use', 'substanceUse')
+    await expect(page.locator('#private-useEpisode')).toContainText(ar ? 'على انفراد' : 'in private')
+    await (await choice(page, 'useEpisode', yes)).press('Space')
+    await chooseAnswer(page, 'possiblePoison', yes)
+    await expect(page.locator('.strip')).toBeInViewport()
+    await section(page, use)
+    const last = await question(page, 'lastUse')
+    await expect(last.locator('.prompt')).toHaveAttribute('dir', dir)
+    await last.locator('button.icon').press('Enter')
+    await expect(last).toContainText('substanceHistory')
+    await last.locator('button.icon').press('Enter')
+    await fill('lastUse', timing)
+    await chooseAnswer(page, 'injectedUse', yes)
+    await chooseAnswer(page, 'sharedKit', yes)
+    await section(page, safety)
+    await chooseAnswer(page, 'dangerNow', yes)
+    await (await question(page, 'suicideIntent')).locator('.state').selectOption('declined')
+    await width(page)
+    const second = await add(
+      ar ? 'تغير السلوك' : 'change in behavior',
+      'behaviourChange',
+      'behaviourEpisode',
+    )
+    await expect(page.locator('#private-behaviourEpisode')).toContainText(
+      ar ? 'على انفراد' : 'in private',
+    )
+    await chooseAnswer(page, 'behaviourEpisode', yes)
+    await chooseAnswer(page, 'suddenBehaviour', yes)
+    await section(page, behaviour)
+    await fill('behaviourBaseline', baseline)
+    await section(page, witness)
+    await chooseAnswer(page, 'mentalWitness', yes)
+    await fill('observedBaseline', watched)
+    await expect(page.locator('.accounts')).toContainText(ar ? 'شاهد مباشر' : 'Direct witness')
+    await chooseAnswer(page, 'observedSlowing', yes)
+    await section(page, safety)
+    await expect(await choice(page, 'dangerNow', yes)).toHaveAttribute('aria-pressed', 'true')
+    await expect((await question(page, 'suicideIntent')).locator('.state')).toHaveValue('declined')
+    await page.locator('.strip').press('Enter')
+    await expect(page.locator('#safety')).toBeFocused()
+    const warnings = page.locator('.safety .warning')
+    await expect(warnings).toHaveCount(5)
+    await expect(page.locator('.safetyQuestions')).toContainText(
+      ar ? 'نيّة الانتحار حاليًا' : 'Current suicidal intent',
+    )
+    const poison = ar ? 'احتمال التعرّض لمادة مؤذية' : 'Possible harmful exposure'
+    await warnings.filter({ hasText: poison }).locator('.option').press('Enter')
+    await expect(warnings).toHaveCount(5)
+    await width(page)
+    const presentation = tab(page, ar ? 'العرض' : 'Presentation')
+    const mode = page.locator('.format select')
+    const report = page.locator('.narrative')
+    await presentation.click()
+    for (const format of ['brief', 'standard', 'long']) {
+      await mode.selectOption(format)
+      await expect(report).toHaveAttribute('dir', dir)
+      for (const value of [timing, baseline, watched]) await expect(report).toContainText(value)
+      await expect(
+        report.locator('.statement').filter({
+          hasText: ar ? 'خشية من أذى فوري من شخص آخر' : 'immediate harm from another person',
+        }),
+      ).toHaveCount(1)
+      await expect(report).not.toContainText(
+        /dependence|addiction|risk score|delirium|suicidal intent|إدمان|هذيان|نيّة الانتحار/i,
+      )
+      await width(page)
+    }
+    await report.locator('.statement').filter({ hasText: watched }).press('Enter')
+    await report.locator('.evidence button').filter({ hasText: 'observedBaseline · r' }).press('Enter')
+    await expect(picker).toHaveValue(second)
+    await expect(page.locator('#q-observedBaseline')).toBeFocused()
+    await chooseAnswer(page, 'mentalWitness', no)
+    await chooseAnswer(page, 'mentalWitness', yes)
+    await expect((await question(page, 'observedBaseline')).locator('input')).toHaveValue('')
+    await presentation.click()
+    await mode.selectOption('reasoning')
+    const teaching = page.locator('.education')
+    await expect(teaching).toHaveAttribute('dir', dir)
+    await expect(teaching.locator('article')).toHaveCount(2)
+    await expect(report).toHaveCount(0)
+    await width(page)
+    await teaching.locator('button').filter({ hasText: 'lastUse · r' }).press('Enter')
+    await expect(picker).toHaveValue(first)
+    await expect(page.locator('#q-lastUse')).toBeFocused()
+    await section(page, initial)
+    await chooseAnswer(page, 'useEpisode', no)
+    await presentation.click()
+    for (const [key, label, episode, left] of [
+      ['suddenBehaviour', ar ? 'تغيّر مفاجئ في السلوك' : 'Sudden change in behaviour', second, 2],
+      ['possiblePoison', poison, first, 1],
+      ['dangerNow', ar ? 'خطر فوري من الآخرين' : 'Immediate danger from others', first, 0],
+    ] as const) {
+      await warnings.locator('.link').filter({ hasText: label }).press('Enter')
+      await expect(picker).toHaveValue(episode)
+      await expect(page.locator('#q-' + key)).toBeFocused()
+      await chooseAnswer(page, key, no)
+      await presentation.click()
+      await expect(warnings).toHaveCount(left)
+    }
+    await expect(page.locator('.strip')).toHaveCount(0)
+    await expect(page.locator('.log')).toBeVisible()
+    await mode.selectOption('long')
+    await expect(report).toContainText(baseline)
+    for (const value of [watched, timing]) await expect(report).not.toContainText(value)
+    await width(page)
+    await clear([timing, watched, baseline])
+  })
+}

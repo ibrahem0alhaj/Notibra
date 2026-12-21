@@ -173,6 +173,8 @@ export function present(
     'profile',
     'urgent',
     'personalSafety',
+    'behaviour',
+    'substances',
     'sleepPattern',
     'activity',
     'mood',

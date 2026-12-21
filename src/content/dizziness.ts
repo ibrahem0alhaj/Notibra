@@ -78,7 +78,10 @@ export const dizzyChecks = [
       'صار فيه تشوّش مفاجئ بالتفكير هالمرة حتى لو راح؟',
     ),
     L('sudden confusion during this episode', 'تشوّش مفاجئ خلال النوبة'),
-    { ref: 'suddenNeuro', also: [...perceptionPaths, ...moodSleepPaths] },
+    {
+      ref: 'suddenNeuro',
+      also: [...perceptionPaths, ...moodSleepPaths, 'substanceUse', 'behaviourChange'],
+    },
   ),
   urgent(
     'doubleVision',
