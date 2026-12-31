@@ -1,4 +1,4 @@
-import { deficitPaths, musclePaths, perceptionPaths, moodSleepPaths } from './catalog.ts'
+import { movementPaths, deficitPaths, musclePaths, perceptionPaths, moodSleepPaths } from './catalog.ts'
 import { L, type Predicate, type Question } from '../domain/model.ts'
 import { choice, free, group } from './builder.ts'
 import { is, possible } from './sources.ts'
@@ -45,7 +45,7 @@ export const dizzyChecks = [
       'new unsteadiness or difficulty walking during this episode',
       'اختلال توازن أو صعوبة في المشي ظهرت خلال النوبة',
     ),
-    { ref: 'dizzyNeuro', also: [...musclePaths, ...deficitPaths] },
+    { ref: 'dizzyNeuro', also: [...musclePaths, ...deficitPaths, 'tremor'] },
   ),
   urgent(
     'hearingLoss',
@@ -81,6 +81,7 @@ export const dizzyChecks = [
     {
       ref: 'suddenNeuro',
       also: [
+        ...movementPaths,
         ...perceptionPaths,
         ...moodSleepPaths,
         'substanceUse',
@@ -97,7 +98,7 @@ export const dizzyChecks = [
       'صرت تشوف الشيء اثنين في أي وقت خلال هالنوبة؟',
     ),
     L('new double vision during this episode', 'ازدواج الرؤية خلال النوبة'),
-    { ref: 'vertigoAdvice', also: [...musclePaths, ...deficitPaths] },
+    { ref: 'vertigoAdvice', also: [...musclePaths, ...deficitPaths, ...movementPaths] },
   ),
   urgent(
     'visionLoss',
@@ -107,7 +108,7 @@ export const dizzyChecks = [
       'فقدت جزء من نظرك أو كله بأي عين ولو لفترة قصيرة هالمرة؟',
     ),
     L('loss of vision during this episode', 'فقدان البصر جزئيًا أو كليًا خلال النوبة'),
-    { ref: 'vertigoAdvice', also: deficitPaths },
+    { ref: 'vertigoAdvice', also: [...deficitPaths, ...movementPaths] },
   ),
   urgent(
     'veryNauseous',

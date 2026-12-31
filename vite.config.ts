@@ -12,8 +12,9 @@ export default defineConfig({
           groups: [
             {
               name: 'references',
-              test: /[/\\]src[/\\](domain[/\\]|content[/\\](sources|upperGiSources|abdominalSources|teaching|formats)\.ts)/,
+              test: /[/\\]src[/\\](domain[/\\]|content[/\\](sources|upperGiSources|abdominalSources|formats)\.ts)/,
             },
+            { name: 'teaching', test: /[/\\]src[/\\]content[/\\]teaching\.ts/ },
             {
               name: 'musculoskeletal',
               test: /[/\\]src[/\\]content[/\\](back|joints|movement|muscle|musculoskeletal|mucocutaneous|rheumatologySources|raynaud)\.ts/,
@@ -32,7 +33,7 @@ export default defineConfig({
             },
             {
               name: 'neurology',
-              test: /[/\\]src[/\\]content[/\\](dizziness|dizzinessSources|neurologicalEvents|neuroEventSources|neurologicalDeficits|seizure|lossOfConsciousness)\.ts/,
+              test: /[/\\]src[/\\]content[/\\](dizziness|dizzinessSources|neurologicalEvents|neuroEventSources|neurologicalDeficits|tremor|gait|seizure|lossOfConsciousness)\.ts/,
             },
             { name: 'history', test: /[/\\]src[/\\]content[/\\]/ },
           ],

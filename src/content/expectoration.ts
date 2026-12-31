@@ -1,4 +1,5 @@
 import {
+  movementPaths,
   deficitPaths,
   nodeSweatPaths,
   fatiguePallorPaths,
@@ -628,6 +629,7 @@ export const expectoration = [
         ...haemPaths,
         ...fatiguePallorPaths,
         ...deficitPaths,
+        ...movementPaths,
       ],
     },
   ),
@@ -647,6 +649,7 @@ export const expectoration = [
         ...haemPaths,
         ...fatiguePallorPaths,
         ...deficitPaths,
+        ...movementPaths,
       ],
       ...text,
       when: is('antithrombotic'),

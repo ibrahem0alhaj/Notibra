@@ -1,6 +1,6 @@
 import { L, type Question } from '../domain/model.ts'
 import { choice, free, group, number } from './builder.ts'
-import { deficitPaths, musclePaths } from './catalog.ts'
+import { movementPaths, deficitPaths, musclePaths } from './catalog.ts'
 import { is, possible } from './sources.ts'
 
 const check = group('urgent', 'muscleProgression', 'critical', 'muscleWeakness')
@@ -28,7 +28,7 @@ export const muscleChecks = [
       'هالمرّة حسّيت فجأة إن قوتك قلّت في أي جزء من جسمك حتى لو رجعت؟',
     ),
     L('sudden loss of strength during this episode', 'فقدان مفاجئ للقوة خلال هذه النوبة'),
-    { ref: 'suddenDeficit', also: deficitPaths },
+    { ref: 'suddenDeficit', also: [...deficitPaths, ...movementPaths] },
   ),
   check(
     'muscleRapid',
@@ -38,7 +38,7 @@ export const muscleChecks = [
       'هالمرّة فيه ضعف قاعد يزيد بسرعة؟',
     ),
     L('rapidly worsening weakness during this episode', 'ضعف سريع التفاقم خلال هذه النوبة'),
-    { also: deficitPaths },
+    { also: [...deficitPaths, 'gaitDisturbance'] },
   ),
   check(
     'muscleAscending',
@@ -48,7 +48,7 @@ export const muscleChecks = [
       'هالمرّة بدأ الضعف في رجولك وامتدّ لفوق؟',
     ),
     L('weakness spreading upwards from the legs', 'ضعف يمتدّ من الساقين إلى الأعلى'),
-    { also: deficitPaths },
+    { also: [...deficitPaths, 'gaitDisturbance'] },
   ),
   check(
     'muscleSwallow',
@@ -85,7 +85,7 @@ export const muscleChecks = [
       'هالمرّة حسّيت إن قوة عضلاتك أقل من المعتاد، غير التعب أو إن الألم يحدّ من حركتك؟',
     ),
     L('reduced muscle strength during this episode', 'نقص قوة العضلات خلال هذه النوبة'),
-    { ref: 'muscleHistory', also: deficitPaths },
+    { ref: 'muscleHistory', also: [...deficitPaths, ...movementPaths] },
   ),
   check(
     'muscleAche',

@@ -330,6 +330,21 @@ export function assess(e: Encounter, c?: Complaint) {
       conflicts.add('senseLoss')
     }
   }
+  // A recent fall is still a safety signal when the recorded annual count is zero.
+  const noFalls =
+    value('gaitFallCount') === 0
+      ? 'gaitFallCount'
+      : value('gaitFallRecall') === false
+        ? 'gaitFallRecall'
+        : undefined
+  if (noFalls) {
+    for (const key of ['gaitFallHead', 'gaitFallInjury', 'gaitFallBlackout']) {
+      if (value(key) === true) {
+        conflicts.add(noFalls)
+        conflicts.add(key)
+      }
+    }
+  }
   // Withhold contradictory statements, but keep direct positive safety signals.
   for (const [positive, denied] of [
     ['loss', 'awarenessChange'],
@@ -350,6 +365,12 @@ export function assess(e: Encounter, c?: Complaint) {
     ['observedSlowing', 'slowerResponses'],
     ['observedUseBreathing', 'useBreathing'],
     ['opioidOverlap', 'useOverlap'],
+    ['tremorSudden', 'tremorEpisode'],
+    ['tremorRapid', 'tremorEpisode'],
+    ['tremorAfterReduction', 'tremorEpisode'],
+    ['gaitSudden', 'gaitChange'],
+    ['gaitUnable', 'gaitChange'],
+    ['gaitRapid', 'gaitChange'],
     ['numbSudden', 'senseLoss'],
     ['numbRapid', 'senseLoss'],
     ['backSaddle', 'senseLoss'],

@@ -4,6 +4,7 @@ import {
   acuteInfectionPaths,
   nodeSweatPaths,
   surfacePaths,
+  movementPaths,
   deficitPaths,
   musclePaths,
   dizzyPaths,
@@ -19,7 +20,10 @@ const background = group('history', 'pillHistory')
 const intake = group('intake', 'swallowReview', 'important', 'dysphagia')
 const both = { also: ['odynophagia'] as Symptom[] }
 const neurological = { also: [...both.also, ...dizzyPaths, ...musclePaths] }
-const focalChange = { also: [...neurological.also, ...deficitPaths], ref: 'suddenNeuro' as const }
+const focalChange = {
+  also: [...neurological.also, ...deficitPaths, ...movementPaths],
+  ref: 'suddenNeuro' as const,
+}
 const upper = { also: ['odynophagia', 'heartburn'] as Symptom[] }
 const immunePaths: Symptom[] = [
   ...swallowPaths,

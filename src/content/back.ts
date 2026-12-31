@@ -22,7 +22,7 @@ export const backChecks = [
       'new numbness in the saddle area during this episode',
       'خدر جديد في منطقة العجان أو حولها خلال هذه النوبة',
     ),
-    { also: deficitPaths },
+    { also: [...deficitPaths, 'gaitDisturbance'] },
   ),
   check(
     'backEmpty',
@@ -35,7 +35,7 @@ export const backChecks = [
       'new difficulty starting urination or emptying the bladder',
       'صعوبة جديدة في بدء التبوّل أو إفراغ المثانة',
     ),
-    { ref: 'spinalBladder', also: deficitPaths },
+    { ref: 'spinalBladder', also: [...deficitPaths, 'gaitDisturbance'] },
   ),
   check(
     'backUrge',
@@ -48,7 +48,7 @@ export const backChecks = [
       'a change in awareness of the need to urinate during this episode',
       'تغيّر الإحساس بالحاجة إلى التبوّل خلال هذه النوبة',
     ),
-    { ref: 'spinalBladder', also: deficitPaths },
+    { ref: 'spinalBladder', also: [...deficitPaths, 'gaitDisturbance'] },
   ),
   check(
     'backUrineLeak',
@@ -58,7 +58,7 @@ export const backChecks = [
       'هالمرّة صار البول ينزل غصب عنك وهذا شي جديد عليك؟',
     ),
     L('new loss of bladder control', 'فقدان حديث للتحكم بالبول'),
-    { also: deficitPaths },
+    { also: [...deficitPaths, 'gaitDisturbance'] },
   ),
   check(
     'backBowel',
@@ -68,7 +68,7 @@ export const backChecks = [
       'إذا يناسبك نتكلم على انفراد، هالمرّة صار البراز يطلع غصب عنك وهذا شي جديد عليك؟',
     ),
     L('new loss of bowel control', 'فقدان حديث للتحكم بالبراز'),
-    { also: deficitPaths },
+    { also: [...deficitPaths, 'gaitDisturbance'] },
   ),
   check(
     'backLegPower',

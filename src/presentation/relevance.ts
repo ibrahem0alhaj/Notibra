@@ -7,6 +7,23 @@ import { dependencies } from '../engine/session.ts'
 // Select before composing sentences. One observation must never pull unrelated
 // findings into a shorter report just because they share a sentence.
 const core = new Set([
+  'tremorSite',
+  'tremorSide',
+  'tremorRest',
+  'tremorRestDetail',
+  'tremorPosture',
+  'tremorAction',
+  'tremorTask',
+  'tremorImpact',
+  'gaitBaseline',
+  'gaitSupportDetail',
+  'gaitCurrent',
+  'gaitSteps',
+  'gaitSideDetail',
+  'gaitStartStop',
+  'gaitFallCount',
+  'gaitFallWhen',
+  'gaitFallAfter',
   'sensorySide',
   'sensorySite',
   'sensoryExtent',
