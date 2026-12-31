@@ -1,6 +1,6 @@
 import { L, type Label, type Informant, type Lang, type Symptom } from '../domain/model.ts'
 
-export const templateVersion = '40'
+export const templateVersion = '41'
 export const formats = {
   brief: L('Brief Case Presentation', 'عرض موجز للحالة'),
   standard: L('Standard Consultant Presentation', 'عرض الحالة للاستشاري'),
@@ -218,6 +218,8 @@ export const introduction = {
   history: L('The reported medical history includes ', 'بحسب الإفادة، يشمل التاريخ المرضي '),
   contrast: L(' but denies ', ' ونُفي وجود '),
   initial: L('The presenting concern is ', 'تتعلّق الاستشارة ب'),
+  grouped: L('This episode was explored for ', 'شمل الاستفسار في هذه النوبة '),
+  separateGroup: L('A separate episode was explored for ', 'شمل الاستفسار في نوبة منفصلة '),
   additional: L('The history also includes ', 'ومن الشكاوى الأخرى '),
   repeated: L('A separate episode concerns ', 'وتتعلّق نوبة منفصلة ب'),
 }

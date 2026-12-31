@@ -1,8 +1,8 @@
 import { timeline } from './timeline.ts'
 import type { Encounter, Complaint, Question, Rule, Answer } from '../domain/model.ts'
-import { concurrentAlerts, pathwayAlerts } from '../content/sources.ts'
+import { concurrentAlerts } from '../content/sources.ts'
 import { evaluate, keys } from './rules.ts'
-import { assess, address, compareFollowUps, priority, type View } from './session.ts'
+import { assess, address, compareFollowUps, episodeAlerts, priority, type View } from './session.ts'
 
 export type Item = { q: Question; c?: Complaint; view: View; id: string }
 export type Trigger = { q: Question; c: Complaint; answer: Answer }
@@ -101,7 +101,7 @@ export function overview(e: Encounter) {
     warnings.some((w) => w.rule.priority === 'critical') ||
     disputedSafety.some(({ q, c }) => {
       if (!c) return true
-      const rules = pathwayAlerts[c.symptom].filter((r) => keys(r.when).includes(q.key))
+      const rules = episodeAlerts(c).filter((r) => keys(r.when).includes(q.key))
       return !rules.length || rules.some((r) => r.priority === 'critical')
     })
   const total = items.length + Math.max(1, episodes.length)

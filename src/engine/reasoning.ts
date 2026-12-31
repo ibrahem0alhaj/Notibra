@@ -1,4 +1,5 @@
 import type { Lang } from '../domain/model.ts'
+import { pathsFor } from '../content/episodeFamilies.ts'
 import { teaching } from '../content/teaching.ts'
 import { templateVersion } from '../content/formats.ts'
 import type { Overview } from './overview.ts'
@@ -9,7 +10,8 @@ import { evidence, keys } from './rules.ts'
 export function reasoning(all: Overview, lang: Lang) {
   return all.episodes.map(({ c, view }) => {
     const read = (key: string) => (view.conflicts.has(key) ? undefined : view.read(key))
-    const topics = teaching.filter((t) => t.paths.includes(c.symptom))
+    const paths = pathsFor(c)
+    const topics = teaching.filter((t) => paths.some((p) => t.paths.includes(p)))
     const comparisons = topics.flatMap((t) => {
       const matched = evidence(t.when, read)
       if (!matched.length) return []

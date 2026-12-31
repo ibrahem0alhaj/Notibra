@@ -4,6 +4,7 @@
 
 | Hazard | Controls | Residual risk |
 |---|---|---|
+| Treating different events as one history | Grouping requires an explicit choice within a [defined family](../src/content/episodeFamilies.ts). Match timing, sites and the scope of the answers. Keep uncertain events separate. Existing duplicate accounts have a merge preview and conflict review. | Users can choose the wrong scope. Review each concern, source and warning after grouping. |
 | Provoking a fall or interpreting reported movements as examination findings | Ask about [tremor and gait](CLINICAL_CONTENT.md#m03-04-tremor-and-gait-disturbance) from experience only. Never ask for a movement, standing or walking test. Seek immediate supervisory help for acute changes, even after improvement. | Self-report cannot measure gait, establish a tremor type or exclude danger. |
 | Missing head impact, possible serious injury or a blackout because the fall count is uncertain or zero | Ask directly and independently. Positive safety evidence survives disagreement. Review prior falls separately from immediate danger. | Timing, severity and recall may be unreliable. No risk score or imaging decision. |
 | Exposing sensitive reports about alcohol reduction or bladder or bowel changes | Seek privacy before asking. Respect refusal. Check what is visible to others in the history, warnings and report. Clear the encounter after practice. | Earlier answers and acknowledgements can remain in memory until cleared. Offline operation offers no protection from others viewing the screen. |

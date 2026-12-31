@@ -31,6 +31,7 @@ import { starts, durations } from '../content/timeline.ts'
 import { selection } from './relevance.ts'
 import { byKey } from '../content/questions.ts'
 import { catalog } from '../content/catalog.ts'
+import { pathsFor } from '../content/episodeFamilies.ts'
 import type { Overview } from '../engine/overview.ts'
 import type { View } from '../engine/session.ts'
 export const states: Record<Exclude<Status, 'answered'>, ReturnType<typeof L>> = {
@@ -137,7 +138,22 @@ export function present(
   if (c) {
     const key = presentingFeatures[c.symptom]
     const feature = key && answer(key)
-    if (feature) {
+    // A chosen path is a reason to ask. Only a direct answer can affirm or
+    // deny it. Keep confirmed findings in their normal sections when other
+    // reasons for exploring this episode still need a neutral introduction.
+    const pending = c.additional?.length
+      ? pathsFor(c).filter((path) => {
+          const key = presentingFeatures[path]
+          return !key || !answer(key)
+        })
+      : []
+    if (pending.length) {
+      const intro = repeated ? introduction.separateGroup : introduction.grouped
+      const names = pending.map((path) =>
+        path === 'other' ? c.wording : catalog[path].label[lang].toLowerCase(),
+      )
+      add('chief', intro[lang] + join(names, lang) + '.', [c.id])
+    } else if (feature) {
       const q = byKey.get(feature.key)!
       const phrase = phraseFor(q)
       // A direct comparison (such as 24-hour output) is neither a yes nor a denial.
@@ -429,8 +445,8 @@ export function presentAll(all: Overview, lang: Lang, format: FactualFormat = 'l
   return [
     ...shared.filter((l) => l.section === 'profile'),
     ...all.episodes.flatMap(({ view, c }, index) => {
-      const repeated = seen.has(c.symptom)
-      seen.add(c.symptom)
+      const repeated = pathsFor(c).some((path) => seen.has(path))
+      for (const path of pathsFor(c)) seen.add(path)
       return present(view, c, lang, {
         scopedOnly: true,
         selected,

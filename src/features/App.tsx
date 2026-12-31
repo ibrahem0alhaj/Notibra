@@ -37,7 +37,9 @@ import {
   X,
 } from 'lucide-react'
 import { type Section, type Question, type Symptom, type Complaint, L, sections } from '../domain/model'
-import { addComplaint, blank, record, resolve, address } from '../engine/session'
+import { extendEpisode } from '../engine/episodes'
+import { pathsFor } from '../content/episodeFamilies'
+import { addComplaint, blank, record, resolve, address, applies } from '../engine/session'
 import { episodeLabels } from './episodeLabels'
 import { sectionFor, sectionOrder } from '../content/catalog'
 import { Switcher, Episodes } from './Episodes'
@@ -174,6 +176,7 @@ function Workspace({
   const dialog = useRef<HTMLDialogElement>(null)
   const { ui, report } = languages
   const [active, setActive] = useState<string>()
+  const [extension, setExtension] = useState<{ previous: Complaint; revision: number }>()
   const all = useMemo(() => overview(e), [e])
   const scope = useMemo(() => episodeLabels(all.episodes), [all])
   const current = all.episodes.find((x) => x.c.id === active) ?? all.episodes[0]
@@ -251,11 +254,18 @@ function Workspace({
     if (key) setPositions((prev) => ({ ...prev, [position(p, episode)]: key }))
   }
   function go(next: Tab, target = page, key?: string, episode = c) {
+    // A new episode's first card can render before its position is saved.
+    // Keep the actual card on departure so switching back restores it.
+    if (tab === 'interview' && focused) remember(page, c, focused.key)
     close()
     setTab(next)
     setPage(target)
     setActive(episode?.id)
-    if (next === 'interview') remember(target, episode, key)
+    if (next === 'interview') {
+      const view = episode ? all.episodes.find((it) => it.c === episode)?.view : all.shared
+      const first = view?.visible.find((q) => q.section === target && view.queue.includes(q))
+      remember(target, episode, key ?? positions[position(target, episode)] ?? first?.key)
+    }
     if (!key) setBack(undefined)
     setDestination({ y: 0 })
   }
@@ -276,15 +286,31 @@ function Workspace({
     const target = view?.visible.some((q) => q.section === last) ? last : sectionFor(episode.symptom)
     go('interview', target, undefined, episode)
   }
+  const remaining = group.slice(index + 1).find((q) => v.queue.includes(q))
+  const nextSection = pages
+    .slice(pages.indexOf(page) + 1)
+    .find((p) => v.queue.some((q) => q.section === p))
   function step(delta: number) {
-    const target = group[index + delta]
-    if (target) go('interview', page, target.key)
-    else {
-      const section = delta > 0 ? forward : previous
-      if (!section) return go('review')
-      const questions = v.visible.filter((q) => q.section === section)
-      go('interview', section, questions.at(delta > 0 ? 0 : -1)?.key)
+    if (delta > 0) {
+      const next = remaining ?? v.visible.find((q) => q.section === nextSection && v.queue.includes(q))
+      if (next) go('interview', next.section, next.key)
+      else go('review')
+      return
     }
+    const target = group[index - 1] ?? v.visible.filter((q) => q.section === previous).at(-1)
+    go('interview', target?.section ?? 'chief', target?.key)
+  }
+  function extend(id: Symptom) {
+    if (!c) return
+    const next = extendEpisode(e, c, id, query)
+    setExtension({ previous: c, revision: next.revision })
+    const episode = next.complaints.find((item) => item.id === c.id)!
+    const view = overview(next).episodes.find((item) => item.c === episode)!.view
+    const first = view.queue.find((q) => q.scope === 'complaint' && applies(q, id))
+    update(next)
+    setQuery('')
+    if (first) go('interview', first.section, first.key, episode)
+    else go('review', 'chief', undefined, episode)
   }
   function choose(id: Symptom) {
     const next = addComplaint(e, id, query)
@@ -447,7 +473,9 @@ function Workspace({
       accounts={v.accounts(q)}
       current={v.raw(q)}
       historySource={all.shared.read('informant')}
-      symptom={c?.symptom}
+      symptom={
+        c && pathsFor(c).find((p) => applies(q, p) && (!q.relevantTo || q.relevantTo.includes(p)))
+      }
       resolve={(id) => update(resolve(e, c, q, id))}
       languages={languages}
       save={(input, source, id, partial) => {
@@ -563,6 +591,23 @@ function Workspace({
               add={() => go('interview', 'chief')}
             />
           )}
+          {extension && extension.revision === e.revision && c?.id === extension.previous.id && (
+            <button
+              className="link undoExtension"
+              onClick={() => {
+                const original = extension.previous
+                update({
+                  ...e,
+                  revision: e.revision + 1,
+                  complaints: e.complaints.map((x) => (x === c ? original : x)),
+                })
+                setExtension(undefined)
+                go('interview', 'chief', undefined, original)
+              }}
+            >
+              {L('Undo adding to this episode', 'تراجع عن الإضافة إلى هذه النوبة')[ui]}
+            </button>
+          )}
           {c?.symptom === 'other' && <p className="hint">{t.unsupported[ui]}</p>}
           {tab === 'presentation' && c && (
             <small className="subtitle">
@@ -604,7 +649,15 @@ function Workspace({
                         <small className="mobile privacy">{t.loss[ui]}</small>
                       </>
                     )}
-                    <Chief ui={ui} query={query} setQuery={setQuery} choose={choose} />
+                    <Chief
+                      ui={ui}
+                      query={query}
+                      setQuery={setQuery}
+                      choose={choose}
+                      episode={c}
+                      scope={scope}
+                      extend={extend}
+                    />
                     {c && (
                       <Episodes
                         key={c.id}
@@ -652,11 +705,7 @@ function Workspace({
                         </bdi>
                       </span>
                       <button className="primary" onClick={() => step(1)}>
-                        {index + 1 < group.length
-                          ? L('Next', 'التالي')[ui]
-                          : forward
-                            ? t.next[ui]
-                            : t.review[ui]}
+                        {remaining ? L('Next', 'التالي')[ui] : nextSection ? t.next[ui] : t.review[ui]}
                         <ArrowRight className="forward" />
                       </button>
                     </div>
