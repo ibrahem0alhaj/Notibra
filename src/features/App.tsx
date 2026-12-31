@@ -254,6 +254,9 @@ function Workspace({
     if (key) setPositions((prev) => ({ ...prev, [position(p, episode)]: key }))
   }
   function go(next: Tab, target = page, key?: string, episode = c) {
+    // A new episode's first card can render before its position is saved.
+    // Keep the actual card on departure so switching back restores it.
+    if (tab === 'interview' && focused) remember(page, c, focused.key)
     close()
     setTab(next)
     setPage(target)

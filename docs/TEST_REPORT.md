@@ -7,6 +7,7 @@
 - Corrected an assertion to use the authored joint pain phrase. `npm run check` passed with 641 tests before adding the last two regression cases. Type checking, lint and 26 focused tests including all 11 grouping cases then passed.
 - [Six production browser cases](../tests/combined.spec.ts) passed on desktop and 360 px, with English and Arabic grouped episodes offline. Checked undo, keyboard focus, positive and negative corrections, warning reversal, source navigation, separate histories, unknown responses, storage and clearing. Eighteen targeted browser regressions also passed in the isolated first increment.
 - `npm audit --audit-level=high` passed with two moderate development dependency findings. No dependencies added. GitHub Actions runs two isolated browser workers to leave room within the existing eight-minute job. Same cases and assertions, no retries. Use final PR CI for full results.
+- The first broad run exposed a focus regression when returning to the first question of an episode. Four bilingual desktop and mobile cases expected the previously viewed answer. Saving the current card on departure restored it. All 14 relevant production browser cases passed on the corrected build, including those four. The earlier CI run is superseded by the corrected head.
 - [Clinical limits and review needs](CLINICAL_CONTENT.md#quality-1-related-complaints) remain open.
 
 # M03-04 Tremor and gait disturbance
