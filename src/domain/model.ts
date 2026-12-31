@@ -1,4 +1,4 @@
-export const version = '0.27.0'
+export const version = '0.28.0'
 export type Lang = 'en' | 'ar'
 export type Label = Record<Lang, string>
 export const L = (en: string, ar: string): Label => ({ en, ar })
@@ -178,7 +178,9 @@ export type Complaint = {
   episode: number
   symptom: Symptom
   wording: string
-  merged: { episode: number; wording: string }[]
+  // Additional interview paths explicitly chosen for this single episode.
+  additional?: { symptom: Symptom; wording: string }[]
+  merged: { episode: number; wording: string; additional?: string[] }[]
 }
 export type Accounts = { entries: Answer[]; selected?: string }
 export type Acknowledgement = {

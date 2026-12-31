@@ -1,3 +1,4 @@
+import { pathsFor } from '../content/episodeFamilies.ts'
 import { neuroEvents } from '../content/catalog.ts'
 import { starts, durations } from '../content/timeline.ts'
 import { presentingFeatures, type FactualFormat } from '../content/formats.ts'
@@ -268,7 +269,7 @@ function relevance({ q, c, view }: Item) {
     ['lossDuration', 'prodromeDetails', 'eventContext'].includes(q.key)
   )
     return 1
-  if (core.has(q.key) || (c && presentingFeatures[c.symptom] === q.key)) return 1
+  if (core.has(q.key) || (c && pathsFor(c).some((p) => presentingFeatures[p] === q.key))) return 1
   if (q.priority === 'optional') return 5
   const a = view.read(q.key)
   if (a?.status !== 'answered') return 5

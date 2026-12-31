@@ -442,6 +442,31 @@ main {
   outline: none;
   color: var(--ink);
 }
+.sameEpisode {
+  margin-block: 16px;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--pale);
+  border: 1px solid color-mix(in srgb, var(--teal) 22%, var(--line));
+}
+.sameEpisode h3 {
+  color: var(--teal);
+}
+.sameEpisode small {
+  display: block;
+  margin-block: 6px 10px;
+}
+.sameEpisode .option {
+  background: var(--paper);
+  color: var(--teal);
+  padding: 9px 12px;
+}
+.sameEpisode .option:hover {
+  background: var(--light);
+}
+.sameEpisode .chips {
+  margin: 0;
+}
 .choiceHeader {
   margin: 14px 0 8px;
   min-height: 44px;

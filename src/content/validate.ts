@@ -10,6 +10,7 @@ import {
   presentingFeatures,
   terminology,
 } from './formats.ts'
+import { episodeFamilies } from './episodeFamilies.ts'
 import { catalog } from './catalog.ts'
 import { questions } from './questions.ts'
 import { sources, alerts, pathwayAlerts, concurrentAlerts, referenceFor } from './sources.ts'
@@ -157,6 +158,20 @@ export function validate(bank = questions, warnings = alerts) {
         applies(q, id),
       id + ' opening',
     )
+  }
+  const assigned = new Set<string>()
+  for (const family of episodeFamilies) {
+    check(family.length > 1, 'episode family')
+    for (const path of family) {
+      check(pathways.includes(path) && !assigned.has(path), path + ' family')
+      assigned.add(path)
+    }
+    for (const timing of [starts, durations]) {
+      check(
+        bank.filter((q) => timing.has(q.key) && family.some((p) => applies(q, p))).length === 1,
+        family.join('/') + ' timing',
+      )
+    }
   }
   const visit = seen.get('visitDate')
   check(

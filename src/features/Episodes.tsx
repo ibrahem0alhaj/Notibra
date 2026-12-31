@@ -1,3 +1,4 @@
+import { canCombine } from '../content/episodeFamilies'
 import { byKey } from '../content/questions'
 import { useState } from 'react'
 import { Plus, ArrowUp, ArrowDown, GitFork, Combine } from 'lucide-react'
@@ -51,7 +52,7 @@ export function Episodes({
 }) {
   const [keys, setKeys] = useState<string[]>([])
   const [other, setOther] = useState('')
-  const candidates = e.complaints.filter((x) => x.symptom === c.symptom && x !== c)
+  const candidates = e.complaints.filter((x) => canCombine(c, x))
   const target = candidates.find((x) => x.id === other)
   const preview = target && merge(e, c, target)
   const after =
@@ -90,9 +91,18 @@ export function Episodes({
                     <bdi>{x.wording}</bdi>
                   </small>
                 )}
+                {x.additional?.map(
+                  (m) =>
+                    m.wording && (
+                      <small key={m.symptom}>
+                        <bdi>{m.wording}</bdi>
+                      </small>
+                    ),
+                )}
                 {x.merged.map((m) => (
                   <small key={m.episode}>
-                    + {entryLabel(m.episode, ui)} <bdi>{m.wording}</bdi>
+                    + {entryLabel(m.episode, ui)}{' '}
+                    <bdi>{[m.wording, ...(m.additional ?? [])].filter(Boolean).join(' · ')}</bdi>
                   </small>
                 ))}
               </span>
@@ -163,8 +173,8 @@ export function Episodes({
           <p>
             {
               L(
-                'Only combine records of the same event. Keep separate events apart. Conflicting accounts need review before reporting.',
-                'ادمج فقط سجلات نفس الحدث. افصل الأحداث المختلفة. راجع التعارضات قبل العرض.',
+                'Combine only if timing, location and shared answers refer to the same event. Review any disagreements before reporting.',
+                'ادمج فقط إذا كان التوقيت والموضع والإجابات المشتركة تخص الحدث نفسه. راجع أي تعارض قبل العرض.',
               )[ui]
             }
           </p>

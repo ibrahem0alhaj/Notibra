@@ -28,6 +28,7 @@ import { byKey } from '../content/questions'
 import { sources, alerts } from '../content/sources'
 import { type Item, type Overview } from '../engine/overview'
 import { entryLabel, type Scope } from './episodeLabels'
+import { companions } from '../content/episodeFamilies'
 import { suggest, catalog } from '../content/catalog'
 import { formats, guidance, type Format } from '../content/formats'
 import { reasoning } from '../engine/reasoning'
@@ -49,8 +50,14 @@ export function Chief({
   choose,
   query,
   setQuery,
+  episode,
+  scope,
+  extend,
 }: {
   ui: Lang
+  episode?: Complaint
+  scope: Scope
+  extend: (id: Symptom) => void
   choose: (id: Symptom) => void
   query: string
   setQuery: (value: string) => void
@@ -61,6 +68,9 @@ export function Chief({
   const hasTerm = /[\p{L}\p{N}]/u.test(query.replaceAll('ـ', ''))
   const emptyChoices = browse ? Object.values(catalog) : shortcuts
   const candidates = searching ? (hasTerm ? suggest(query) : []) : emptyChoices
+  const together = episode
+    ? companions(episode).filter((path) => !searching || candidates.some((entry) => entry.id === path))
+    : []
   const heading = browse ? L('All complaints', 'جميع الشكاوى') : L('Common complaints', 'شكاوى شائعة')
   const second = ui === 'en' ? 'ar' : 'en'
   return (
@@ -83,6 +93,41 @@ export function Chief({
           placeholder={L('Search in English or Arabic…', 'ابحث بالعربية أو الإنجليزية…')[ui]}
         />
       </div>
+      {episode && together.length > 0 && (
+        <section className="sameEpisode" aria-labelledby="sameEpisodeLabel">
+          <h3 id="sameEpisodeLabel">
+            {L('Same episode', 'النوبة نفسها')[ui]} · {scope(episode, ui)}
+          </h3>
+          <small>
+            {
+              L(
+                'Add here only if timing and sites match. Shared questions are asked once. No answers are assumed.',
+                'أضف هنا فقط إذا تطابق التوقيت والموضع. تُطرح الأسئلة المشتركة مرة واحدة ولا تُفترض أي إجابة.',
+              )[ui]
+            }
+          </small>
+          <div className="chips">
+            {together.map(
+              (path) =>
+                path !== 'other' && (
+                  <button
+                    key={path}
+                    className="option"
+                    data-together={path}
+                    aria-label={
+                      L('Add to this episode', 'أضف إلى هذه النوبة')[ui] +
+                      ' · ' +
+                      catalog[path].label[ui]
+                    }
+                    onClick={() => extend(path)}
+                  >
+                    <Link2 /> {catalog[path].label[ui]}
+                  </button>
+                ),
+            )}
+          </div>
+        </section>
+      )}
       <div className="between choiceHeader">
         <span className={candidates.length ? 'eyebrow' : undefined} role="status">
           {!candidates.length
@@ -90,9 +135,11 @@ export function Chief({
                 'No matching pathway. Try “chest pain” or “ألم الصدر”.',
                 'لا يوجد مسار مطابق. جرّب «ألم الصدر».',
               )[ui]
-            : searching
-              ? L('Confirm a pathway', 'اختر المسار المناسب')[ui] + ' · ' + candidates.length
-              : heading[ui]}
+            : episode && together.length > 0
+              ? L('Start a separate episode', 'بدء نوبة منفصلة')[ui]
+              : searching
+                ? L('Confirm a pathway', 'اختر المسار المناسب')[ui] + ' · ' + candidates.length
+                : heading[ui]}
         </span>
         {!searching && (
           <button
@@ -665,9 +712,22 @@ export function Report({
                               return (
                                 <p key={id}>
                                   {scope(c, ui)} <bdi>{c.wording}</bdi>
+                                  {c.additional?.map(
+                                    (item) =>
+                                      item.wording && (
+                                        <small key={item.symptom}>
+                                          <bdi>{item.wording}</bdi>
+                                        </small>
+                                      ),
+                                  )}
                                   {c.merged.map((m) => (
                                     <small key={m.episode}>
-                                      + {entryLabel(m.episode, ui)} <bdi>{m.wording}</bdi>
+                                      + {entryLabel(m.episode, ui)}{' '}
+                                      <bdi>
+                                        {[m.wording, ...(m.additional ?? [])]
+                                          .filter(Boolean)
+                                          .join(' · ')}
+                                      </bdi>
                                     </small>
                                   ))}
                                 </p>

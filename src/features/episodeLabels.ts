@@ -1,3 +1,4 @@
+import { pathsFor } from '../content/episodeFamilies'
 import { catalog } from '../content/catalog'
 import { byKey } from '../content/questions'
 import type { Complaint, Lang } from '../domain/model'
@@ -77,7 +78,9 @@ export function episodeLabels(episodes: Overview['episodes']) {
 
   return (c: Complaint | undefined, lang: Lang, placement?: 'option' | 'order') => {
     if (!c) return labels.shared[lang]
-    const name = (c.symptom === 'other' ? labels.custom : catalog[c.symptom].label)[lang]
+    const name = pathsFor(c)
+      .map((path) => (path === 'other' ? labels.custom : catalog[path].label)[lang])
+      .join(' + ')
     const detail = details[lang].get(c.id)
     // The ordering list already shows duration on its own line.
     if (!detail || (placement === 'order' && detail.key === 'duration')) return name

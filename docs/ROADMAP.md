@@ -33,8 +33,12 @@ Initial adult GI coverage (#16), the four bilingual formats (#18) and initial di
 25. **[M03-10l · Adult functional impairment history](TEST_REPORT.md#m03-10-functional-impairment)** merged in [#48](https://github.com/ibrahem0alhaj/Notibra/pull/48) at `2263c59`. [PR and main CI passed](TEST_REPORT.md#m03-04-seizure-and-loss-of-consciousness).
 26. **[M03-04c/d · Adult seizure and loss of consciousness histories](TEST_REPORT.md#m03-04-seizure-and-loss-of-consciousness)** merged in [#49](https://github.com/ibrahem0alhaj/Notibra/pull/49) at `ed96fed`. [PR CI passed on retry and main CI passed](TEST_REPORT.md#m03-04-neurological-weakness-and-numbness).
 27. **[M03-04e/f · Adult neurological weakness and numbness histories](TEST_REPORT.md#m03-04-neurological-weakness-and-numbness)** merged in [#51](https://github.com/ibrahem0alhaj/Notibra/pull/51) at `5218148`. [Final PR CI and main CI passed](TEST_REPORT.md#m03-04-tremor-and-gait-disturbance).
-28. **[M03-04g/h · Adult tremor and gait disturbance histories](TEST_REPORT.md#m03-04-tremor-and-gait-disturbance)** await owner review.
-29. **M03-04i/j · Adult memory impairment and speech disturbance histories** are proposed next in [inventory order](#required-inventory-beyond-the-slice) after owner merge of M03-04g/h and verification of final PR and latest main CI.
+28. **[M03-04g/h · Adult tremor and gait disturbance histories](TEST_REPORT.md#m03-04-tremor-and-gait-disturbance)** merged in [#52](https://github.com/ibrahem0alhaj/Notibra/pull/52) at `ed23cf8`. Final PR CI and main CI passed.
+29. **Quality 1 · Ask shared questions once** in an explicitly grouped episode. Preserve separate histories, warnings and evidence.
+30. **Quality 2 · Interview usability** on desktop and phone, including fast entry, corrections and accessible safety review.
+31. **Quality 3 · Consultant presentation** with clear chronology, concise oral formats and evidence for every finding.
+32. **Quality 4 · Fictional workflow checks** for repetition, interaction count, presentation quality and offline privacy.
+33. **M03-04i/j · Adult memory impairment and speech disturbance histories** remain next in [clinical inventory order](#required-inventory-beyond-the-slice) after the four quality steps.
 
 ## Deferred scope
 

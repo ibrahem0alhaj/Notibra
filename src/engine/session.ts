@@ -1,3 +1,4 @@
+import { pathsFor } from '../content/episodeFamilies.ts'
 import { isTiming } from '../content/timeline.ts'
 import { regions, mapped } from '../content/anatomy.ts'
 import { catalog } from '../content/catalog.ts'
@@ -104,10 +105,10 @@ export function project(e: Encounter, c?: Complaint) {
   const disputes = new Set<string>()
   const accounts = (q: Question): Accounts | undefined => e.facts[address(q, c)]
   const raw = (q: Question) => agreed(accounts(q))
+  const encounterPaths = new Set(e.complaints.flatMap(pathsFor))
   for (const q of questions) {
-    if (!applies(q, c?.symptom)) continue
-    const { relevantTo } = q
-    if (relevantTo && !e.complaints.some((item) => relevantTo.includes(item.symptom))) continue
+    if (!applies(q, c?.symptom) && !c?.additional?.some((item) => applies(q, item.symptom))) continue
+    if (q.relevantTo && !q.relevantTo.some((p) => encounterPaths.has(p))) continue
     const fact = raw(q)
     if (accounts(q)?.entries.some((a) => a.stale)) stale.push(q)
     if (q.gate && evaluate(q.gate.when, read) !== true) continue
@@ -226,10 +227,25 @@ const alertInputs = new Map(
     new Set(rules.flatMap((rule) => keys(rule.when))),
   ]),
 )
+// A rule or question reused across paths contributes only once to this episode.
+export function episodeAlerts(c: Complaint) {
+  if (!c.additional?.length) return pathwayAlerts[c.symptom]
+  const rules = pathsFor(c).flatMap((path) => pathwayAlerts[path])
+  // Combining paths must preserve any acute pair previously seen across episodes.
+  return [
+    ...new Set([
+      ...rules,
+      ...concurrentAlerts.filter((rule) =>
+        keys(rule.when).every((k) => pathsFor(c).some((p) => applies(byKey.get(k)!, p))),
+      ),
+    ]),
+  ]
+}
+
 export function assess(e: Encounter, c?: Complaint) {
   const view = project(e, c),
     { visible, read } = view
-  const bank = c ? pathwayAlerts[c.symptom] : []
+  const bank = c ? episodeAlerts(c) : []
   const value = (k: string) => {
     const a = read(k)
     return a?.status === 'answered' ? a.value : undefined
@@ -544,11 +560,15 @@ export function assess(e: Encounter, c?: Complaint) {
       ({ rule, triggers }) =>
         !concurrentAlerts.includes(rule) || !triggers.some((key) => conflicts.has(key)),
     )
+  const activePaths = e.complaints.flatMap(pathsFor)
+  const localInputs = c?.additional?.length
+    ? new Set(bank.flatMap((r) => keys(r.when)))
+    : c && alertInputs.get(c.symptom)
   const rank = (q: Question): Priority => {
     const safetyInput =
       q.scope === 'encounter'
-        ? e.complaints.some(({ symptom }) => alertInputs.get(symptom)?.has(q.key))
-        : q.also && c && alertInputs.get(c.symptom)?.has(q.key)
+        ? activePaths.some((path) => alertInputs.get(path)?.has(q.key))
+        : (q.also || c?.additional?.length) && localInputs?.has(q.key)
     return safetyInput ? 'critical' : q.priority
   }
   const gaps = visible

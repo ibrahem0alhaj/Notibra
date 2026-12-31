@@ -5,7 +5,8 @@ const url = 'http://127.0.0.1:' + port
 export default defineConfig({
   testDir: './tests',
   testMatch: '*.spec.ts',
-  workers: 1,
+  // Each browser case has its own in-memory encounter and isolated context.
+  workers: process.env.GITHUB_ACTIONS ? 2 : 1,
   retries: 0,
   timeout: 30000,
   use: {

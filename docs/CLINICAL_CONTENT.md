@@ -1,4 +1,8 @@
-# Content register · 0.27.0
+# Content register · 0.28.0
+
+## Quality 1 Related complaints
+
+[Twenty groups](../src/content/episodeFamilies.ts) cover 52 of the 84 histories. They reuse the existing authored questions and their references within one explicitly identified episode. The grouping is a documentation choice. It neither establishes co-occurrence nor affirms the selected symptoms. Template v41 identifies unanswered concerns separately from direct findings. No new clinical claims, thresholds or sources. Family boundaries, bilingual prompts, merged histories and warning interactions still require independent review.
 
 **Fictional adult practice only. All content and translations remain unreviewed clinical drafts.** The checked-in bank has 2,245 distinct bilingual question IDs, 1,142 conditional prompts and 328 warning rules. Every question has an English and Arabic prompt, label and report mapping. The release has 84 dedicated pathways and one generic fallback. There are 89 limited educational comparisons. No validated score or completed specialty. The command `npm run validate:content` prints per-pathway question IDs and references, sections, gate IDs, warning predicates, sources and review state. Counts below overlap where a definition is reused by different complaints.
 
